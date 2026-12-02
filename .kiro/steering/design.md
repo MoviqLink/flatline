@@ -25,10 +25,11 @@ Nothing else is decoration. This is an instrument, and people may open it during
 | `--ink-soft` | `#8D96A8` | Secondary text, units |
 | `--light` | `#F2B84B` | Lit zones, normal traces |
 | `--watch` | `#F2B84B` | "Watch" outline, dashed |
-| `--confirmed` | `#FF4D6D` | "Confirmed" outline, solid, and the fused trace during an outage |
-| `--stale` | `#5B6475` | No data or stale data, always with a hatch pattern |
+| `--confirmed` | `#FF4D6D` | "Confirmed" outline, solid, and the fused trace while the level is confirmed |
+| `--stale` | `#5B6475` | A covered zone with no usable witness now, always with a hatch pattern |
 
 - A lit zone is filled with `--light` at an opacity that follows its reporting share. A dark zone has no fill.
+- A covered zone (one the replay or the feed has data for) always has a hairline outline and its name. Its fill is `--light` at an opacity of 0.15 + 0.85 × lit share while the level is none or watch, and it has no fill while the level is confirmed: the hole in the light. A zone that is not covered is bare land, with no fill, no outline and no name, and one legend line says so.
 - State is never carried by colour alone. Watch is a dashed outline plus the word. Confirmed is a solid outline plus the word. Stale is hatched plus the word.
 - Text contrast is at least 4.5:1. No gradients, no glow effects, no glass.
 
@@ -43,7 +44,7 @@ Nothing else is decoration. This is an instrument, and people may open it during
 Desktop, 1440 wide:
 
 - The map fills the window.
-- Left rail, 320 px: zones ordered by level, then by probability. Each row has the zone name, the level in words, the probability with its interval and a small trace of the last six hours.
+- Left rail, 320 px: zones ordered by level, then by probability. Each row has the zone name, the level in words, the probability and a small trace of the last six hours. The probability of an outage has no interval; the interval belongs to the dark share.
 - Right panel, 420 px, when a zone is selected: headline, the fused trace, then one small chart per witness on a shared time axis, then attribution ("power" or "network", with the two figures behind it), then sources with credit lines.
 - Bottom bar: time. Live by default. In a replay it is a scrubber with the onset marked.
 
@@ -55,12 +56,12 @@ The calm state is the normal state and must look finished: "All quiet in N zones
 
 - Nothing loops. No pulsing, no spinners that run for more than a moment, no animated backgrounds.
 - A change of state transitions once, in 200 ms or less.
-- A replay moves only while the user holds play, and stops at the end.
+- A replay starts only when the user presses play, advances one bin per step at a stated rate, and stops at the end. It never starts by itself.
 - `prefers-reduced-motion` removes every transition.
 
 ## Words
 
-- Plain and exact. "Likely outage. 0.93 (0.88 to 0.97). Three independent witnesses." No exclamation marks, no drama, no jokes inside the instrument.
+- Plain and exact. "Power outage confirmed. Probability 0.93. Dark share 0.15 (0.11 to 0.19). Three independent blocks." No exclamation marks, no drama, no jokes inside the instrument.
 - Say what is not known. "No witnesses here" is an answer.
 - Sentence case everywhere. Times in UTC with the local time of the zone beside it.
 
