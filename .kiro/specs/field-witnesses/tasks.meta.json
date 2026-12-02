@@ -1,0 +1,639 @@
+{
+  "pbtResults": {
+    "9.5 Write property test for call sign identity": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216559575
+    },
+    "9.4 Write property test for robustness on truncated and malformed input": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216563614
+    },
+    "9.2 Write property test for heartbeat output invariant": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216629625
+    },
+    "9.7 Write property test for locator length": {
+      "status": "passed",
+      "lastRunTimestamp": 1796216694413
+    }
+  },
+  "executionHistory": {
+    "1.1 Extend `packages/adapters/src/types.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800359
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215813688
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215850801
+      }
+    ],
+    "1.2 Widen the registry types in `packages/adapters/src/registry/witness-registry.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800365
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215813697
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215851490
+      }
+    ],
+    "1.3 Update the id assertion in `packages/adapters/src/registry/witness-registry.test.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800371
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215857834
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215917851
+      }
+    ],
+    "2.1 Create `packages/adapters/src/sensor-community/guards.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800375
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215857851
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215918479
+      }
+    ],
+    "2.2 Implement `parseSensorArchive` in `packages/adapters/src/sensor-community/adapter.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800381
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215926255
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216010416
+      }
+    ],
+    "2.3 Implement `parseSensorLive` in `packages/adapters/src/sensor-community/adapter.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800385
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216017723
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216075163
+      }
+    ],
+    "2.4 Write the contract test in `packages/adapters/src/sensor-community/adapter.test.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800390
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216079079
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216188267
+      }
+    ],
+    "3.1 Create `packages/adapters/src/wspr/locator.ts` and `packages/adapters/src/wspr/guards.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800395
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215857857
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215919484
+      }
+    ],
+    "3.2 Implement `parseWsprArchive` in `packages/adapters/src/wspr/adapter.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800399
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215927722
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216011104
+      }
+    ],
+    "3.3 Implement `parseWsprLive` in `packages/adapters/src/wspr/adapter.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800406
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216018510
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216075863
+      }
+    ],
+    "3.4 Write the contract test in `packages/adapters/src/wspr/adapter.test.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800408
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216080420
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216188925
+      }
+    ],
+    "4.1 Create `packages/adapters/src/energy-charts/guards.ts` and the shared series builder": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800409
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215858223
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215921019
+      }
+    ],
+    "4.2 Implement `parsePublicPower` and `parseFrequency` in `packages/adapters/src/energy-charts/adapter.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800411
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215928373
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216012557
+      }
+    ],
+    "4.3 Write the contract test in `packages/adapters/src/energy-charts/adapter.test.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800412
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216081418
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216190231
+      }
+    ],
+    "5.1 Create `packages/adapters/src/ree/guards.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800414
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215858847
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215921841
+      }
+    ],
+    "5.2 Implement `parseDemand` and `creditLineFor` in `packages/adapters/src/ree/adapter.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800417
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215931144
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216013439
+      }
+    ],
+    "5.3 Write the contract test in `packages/adapters/src/ree/adapter.test.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800435
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216082217
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216191220
+      }
+    ],
+    "6.1 Add the `sensor-community` entry to `WITNESS_REGISTRY`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800446
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216194750
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216221166
+      }
+    ],
+    "6.2 Add the `wspr` entry to `WITNESS_REGISTRY`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800448
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216224310
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216246848
+      }
+    ],
+    "6.3 Add the `energy-charts` entry to `WITNESS_REGISTRY`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800450
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216249629
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216279396
+      }
+    ],
+    "6.4 Add the `ree` entry to `WITNESS_REGISTRY`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800453
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216282891
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216302662
+      }
+    ],
+    "6.5 Add the registry-linked contract assertions": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800456
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216307668
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216400976
+      }
+    ],
+    "7.1 Wire the exports in `packages/adapters/src/index.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800459
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216307740
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216401774
+      }
+    ],
+    "7.2 Extend the parser table of `packages/adapters/src/robustness.property.test.ts`": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800462
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216308573
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216403200
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800465
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216406009
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216477270
+      }
+    ],
+    "10. Final check - lint, typecheck and tests": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215800468
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216704637
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216765396
+      }
+    ],
+    "9.1 Write property test for heartbeat confluence": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215805000
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216491564
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216574226
+      }
+    ],
+    "9.2 Write property test for heartbeat output invariant": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215805016
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216580783
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216637176
+      }
+    ],
+    "9.3 Write property test for level series shape preservation": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215805972
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216491570
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216574933
+      }
+    ],
+    "9.4 Write property test for robustness on truncated and malformed input": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215806948
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216492845
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216576292
+      }
+    ],
+    "9.5 Write property test for call sign identity": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215807667
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216493635
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216576676
+      }
+    ],
+    "9.6 Write property test for receiver identity across payloads": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215808953
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216580889
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216638026
+      }
+    ],
+    "9.7 Write property test for locator length": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215809668
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216638825
+      },
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216703951
+      }
+    ],
+    "1. Shared types and registry shape": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796215917859
+      }
+    ],
+    "2. sensor-community adapter": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216188272
+      }
+    ],
+    "3. wspr adapter": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216188927
+      }
+    ],
+    "4. energy-charts adapter": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216190236
+      }
+    ],
+    "5. ree adapter": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216191221
+      }
+    ],
+    "6. Registry entries": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216400978
+      }
+    ],
+    "7. Package exports and parser-table extension": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216403202
+      }
+    ],
+    "9. Property tests": [
+      {
+        "executionId": "a1962dfd-1ba5-4885-bd04-21ea68032720",
+        "chatSessionId": "sess_77f93852-2184-4182-90f2-bb79bd0991ac",
+        "timestamp": 1796216574229
+      }
+    ]
+  }
+}

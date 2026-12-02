@@ -4,12 +4,24 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { findEntry, lookupSignal, WITNESS_REGISTRY } from "./witness-registry.js";
 
-const REQUIRED_IDS = ["ripe-atlas", "ioda", "ripestat"] as const;
+const REQUIRED_IDS = [
+  "ripe-atlas",
+  "ioda",
+  "ripestat",
+  "sensor-community",
+  "wspr",
+  "energy-charts",
+  "ree",
+] as const;
 
 const EXPECTED_CREDIT_LINES: Record<(typeof REQUIRED_IDS)[number], string> = {
   "ripe-atlas": "Data: RIPE Atlas (RIPE NCC)",
   ioda: "Data: IODA, Georgia Institute of Technology",
   ripestat: "Data: RIPEstat (RIPE NCC)",
+  "sensor-community": "Data: Sensor.Community (DbCL 1.0 / ODbL)",
+  wspr: "Data: wspr.live, from WSPRnet reports",
+  "energy-charts": "Data: energy-charts.info",
+  ree: "Source: Red Eléctrica de España. Last updated <date>",
 };
 
 const SOURCES_MD = readFileSync(

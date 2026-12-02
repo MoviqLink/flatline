@@ -1,4 +1,7 @@
-/** ISO 3166-1 alpha-2, upper case. */
+/**
+ * A zone, in upper case: an ISO 3166-1 alpha-2 country code, or a Region_Zone
+ * (country code, a hyphen, then one to three upper-case letters or digits).
+ */
 export type Zone = string;
 
 /** Autonomous system number, or null when the source did not give one. */
@@ -45,7 +48,8 @@ export interface LevelSeries {
 
 export interface IrregularPoint {
   t: number;
-  value: number;
+  /** Null when the source did not publish a value. Never read as zero. */
+  value: number | null;
 }
 
 export interface IrregularSeries {
@@ -58,6 +62,26 @@ export interface IrregularSeries {
 export interface LevelWitness {
   kind: "level";
   series: readonly (LevelSeries | IrregularSeries)[];
+}
+
+export interface HeartbeatReport {
+  /** UTC epoch seconds. */
+  t: number;
+  deviceId: string;
+}
+
+export interface HeartbeatWitness {
+  kind: "heartbeat";
+  devices: readonly DeviceRecord[];
+  reports: readonly HeartbeatReport[];
+}
+
+/**
+ * Optional context for an adapter call. Callers that know the HTTP status of
+ * the response pass it. When it is absent the adapter examines the payload only.
+ */
+export interface AdapterContext {
+  httpStatus?: number;
 }
 
 /** Named skip reason, defined per adapter. */
@@ -77,7 +101,7 @@ export interface AdapterError {
   message: string;
 }
 
-export interface AdapterSuccess<W extends DeviceWitness | LevelWitness> {
+export interface AdapterSuccess<W extends DeviceWitness | LevelWitness | HeartbeatWitness> {
   ok: true;
   witness: W;
   skipReport: SkipReport;
@@ -88,5 +112,5 @@ export interface AdapterFailure {
   error: AdapterError;
 }
 
-export type AdapterResult<W extends DeviceWitness | LevelWitness> =
+export type AdapterResult<W extends DeviceWitness | LevelWitness | HeartbeatWitness> =
   AdapterSuccess<W> | AdapterFailure;

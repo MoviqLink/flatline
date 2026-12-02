@@ -35,6 +35,7 @@ Every endpoint below was called by hand during the reference analysis. None need
 ### Sensor.Community — citizen air sensors
 
 - Live, by country: `https://data.sensor.community/airrohr/v1/filter/country=<CC>` (CORS yes).
+  - Response checked on 2 December 2026: a JSON array of readings. Each reading has `id`, `timestamp` (a UTC string, `YYYY-MM-DD HH:MM:SS`), `location` (`id` as a number, `country` as a two-letter code, `latitude`, `longitude` and `altitude` as strings, `exact_location`, `indoor`), `sensor` (`id`, `pin`, `sensor_type`), `sampling_rate` and `sensordatavalues`. The response carries no region.
 - Archive, past years: `https://archive.sensor.community/<YYYY>/<YYYY-MM-DD>/<YYYY-MM-DD>_<type>_sensor_<id>.csv.gz`.
   - Semicolon-separated, with `sensor_id;sensor_type;location;lat;lon;timestamp;...`. One row about every 2.5 minutes.
   - The day index is large; request it with HTTP/1.1.
@@ -44,6 +45,8 @@ Every endpoint below was called by hand during the reference analysis. None need
 
 - SQL over HTTP: `https://db1.wspr.live/?query=<SQL>`; table `wspr.rx` with `time, rx_sign, rx_lat, rx_lon, tx_sign, ...`. History since 2008.
 - Count distinct `rx_sign` per 10-minute bin inside a bounding box.
+- Query checked on 2 December 2026, for the last twenty minutes and for 28 April 2025: `SELECT toUnixTimestamp(time) AS t, rx_sign, substring(rx_loc, 1, 4) AS loc, count() AS n FROM wspr.rx WHERE time >= '<from>' AND time < '<to>' AND rx_lat > <south> AND rx_lat < <north> AND rx_lon > <west> AND rx_lon < <east> GROUP BY t, rx_sign, loc ORDER BY t, rx_sign FORMAT JSONCompact`.
+  - The answer is an object with `meta`, `data`, `rows` and `statistics`. Each row is an array in the order of `meta`; `t` and `n` are numbers. With `FORMAT JSON` each row is an object instead.
 - Per receiver: group by `time, rx_sign` to get the two-minute slots in which each receiver reported. A receiver reports only when it decodes a signal, so short gaps are normal. The call sign (`rx_sign`) is the receiver's id. It is public, because the operator transmits it and the source publishes it, and it is the only key that follows a receiver from one request to the next. Keep it trimmed and in upper case, and add nothing about the operator.
 - Caveat: counts dip at the top of every hour everywhere.
 
