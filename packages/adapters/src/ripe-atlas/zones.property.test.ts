@@ -21,8 +21,8 @@ const messyProbeArb = fc.record({
   asn_v4: networkArb,
   status_name: fc.constantFrom("Connected", "Disconnected", "Abandoned"),
   is_anchor: fc.boolean(),
-  latitude: fc.double({ min: -90, max: 90, noNaN: true }),
-  longitude: fc.double({ min: -180, max: 180, noNaN: true }),
+  latitude: fc.option(fc.double({ min: -90, max: 90, noNaN: true }), { nil: null }),
+  longitude: fc.option(fc.double({ min: -180, max: 180, noNaN: true }), { nil: null }),
 });
 
 const messyArchiveArb = fc

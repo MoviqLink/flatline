@@ -95,8 +95,8 @@ describe("ripe-atlas contract (recorded fixtures)", () => {
         expect(Number.isFinite(population.count)).toBe(true);
         for (const device of population.devices) {
           expect(device.zone).toBe(population.zone);
-          expect(Number.isFinite(device.lat)).toBe(true);
-          expect(Number.isFinite(device.lon)).toBe(true);
+          expect(device.lat === null || Number.isFinite(device.lat)).toBe(true);
+          expect(device.lon === null || Number.isFinite(device.lon)).toBe(true);
         }
       }
       const populationZones = new Set(archive.witness.populations.map((p) => p.zone));

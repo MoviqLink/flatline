@@ -70,6 +70,26 @@ describe("parseProbeArchive", () => {
     });
   });
 
+  it("keeps a Connected probe whose coordinates are absent or null, with lat and lon null", () => {
+    const absent = probe(10);
+    delete absent["latitude"];
+    delete absent["longitude"];
+    const nulled = probe(11, { latitude: null, longitude: null });
+    const r = ok(parseProbeArchive(archive([probe(9), absent, nulled])));
+    expect(r.skipReport).toMatchObject({ read: 3, kept: 3, skipped: 0 });
+    expect(r.skipReport.byReason).toEqual({});
+    const pop = r.witness.populations[0];
+    expect(pop?.zone).toBe("ES");
+    expect(pop?.count).toBe(3);
+    expect(pop?.devices).toHaveLength(3);
+    for (const id of ["10", "11"]) {
+      const d = pop?.devices.find((x) => x.deviceId === id);
+      expect(d).toBeDefined();
+      expect(d?.lat).toBeNull();
+      expect(d?.lon).toBeNull();
+    }
+  });
+
   it("skips a probe without a country under no_country", () => {
     const r = ok(
       parseProbeArchive(
@@ -110,8 +130,8 @@ describe("parseProbeArchive", () => {
           probe(1),
           "nope",
           { id: "x" },
-          probe(2, { latitude: null }),
-          probe(3, { longitude: undefined }),
+          probe(2, { latitude: "x" }),
+          probe(3, { longitude: "y" }),
         ]),
       ),
     );

@@ -39,8 +39,8 @@ export interface RawProbeShape {
   asn_v4: number | null;
   status_name: string;
   is_anchor: boolean;
-  latitude: number;
-  longitude: number;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export interface RawConnectionShape {
@@ -56,8 +56,8 @@ export const probeArb: fc.Arbitrary<RawProbeShape> = fc.record({
   asn_v4: networkArb,
   status_name: fc.constantFrom("Connected", "Disconnected", "Abandoned"),
   is_anchor: fc.boolean(),
-  latitude: fc.double({ min: -90, max: 90, noNaN: true }),
-  longitude: fc.double({ min: -180, max: 180, noNaN: true }),
+  latitude: fc.option(fc.double({ min: -90, max: 90, noNaN: true }), { nil: null }),
+  longitude: fc.option(fc.double({ min: -180, max: 180, noNaN: true }), { nil: null }),
 });
 
 export interface RawProbeArchiveShape {

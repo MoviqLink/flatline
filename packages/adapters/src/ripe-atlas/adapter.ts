@@ -51,17 +51,13 @@ export function parseProbeArchive(input: unknown): AdapterResult<DeviceWitness> 
       counter.skip("no_country");
       continue;
     }
-    if (typeof raw.latitude !== "number" || typeof raw.longitude !== "number") {
-      counter.skip("bad_probe");
-      continue;
-    }
 
     const device: DeviceRecord = {
       deviceId: String(raw.id),
       zone,
       network: raw.asn_v4 ?? null,
-      lat: raw.latitude,
-      lon: raw.longitude,
+      lat: raw.latitude ?? null,
+      lon: raw.longitude ?? null,
       isAnchor: (raw as { is_anchor?: unknown }).is_anchor === true,
     };
 

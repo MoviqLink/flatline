@@ -134,8 +134,8 @@ export interface DeviceRecord {
   deviceId: string;
   zone: Zone;
   network: Network;
-  lat: number;
-  lon: number;
+  lat: number | null; // null when the source gives no coordinates
+  lon: number | null; // null when the source gives no coordinates
   isAnchor: boolean;
 }
 
@@ -185,7 +185,10 @@ export interface LevelWitness {
   series: readonly (LevelSeries | IrregularSeries)[];
 }
 
-export type SkipReason = string; // named reasons, see per-adapter guards
+// Named reasons, see per-adapter guards. The ripe-atlas reasons are
+// "bad_probe" | "no_country" | "duplicate_device" (probe archive) and
+// "bad_record" | "unknown_probe" | "unknown_event" (connection log).
+export type SkipReason = string;
 
 export interface SkipReport {
   read: number;
@@ -237,8 +240,10 @@ export function parseConnections(
 
 Behavior:
 - `guards.ts` validates the top-level shape (`{ meta, objects: [] }` for probes; a bare array for connections) by hand (Requirement 3.1). A string that is not valid JSON, or JSON cut mid-structure, is `malformed` (Requirement 3.2); a parsed value whose top-level shape does not match (e.g. `objects` missing, or not an array at all) is `unexpected_shape` (Requirement 3.3). There is no top-level `source_error` case for `ripe-atlas` — RIPE's archive format carries no error envelope — so Requirement 3.4 does not apply to this adapter.
-- Per-probe: a probe without `country_code` is dropped and counted under `no_country` (5.3). A repeated `id` keeps the first occurrence and counts the rest under `duplicate_device` (5.13) — "first" is defined by position in the `objects` array as given, before any sorting.
+- Per-probe: a probe item that fails the shape guard, that is, its `id` is missing or not a number, or a field has the wrong type, is dropped and counted under `bad_probe`. A missing country is `no_country`, not `bad_probe`. Missing coordinates are not a skip at all.
+- A probe without `country_code` is dropped and counted under `no_country` (5.3). A probe with a country and no coordinates is kept and counted, with `lat` and `lon` set to `null`, because `reference/METHOD.md` counts probes by country and never looks at coordinates (5.1). A repeated `id` keeps the first occurrence and counts the rest under `duplicate_device` (5.13) — "first" is defined by position in the `objects` array as given, before any sorting.
 - `Population.count` for a zone is the number of kept probes in that zone with `status_name === "Connected"` (5.2); `Population.devices` lists every kept probe of that zone regardless of status, each as a `DeviceRecord`.
+- A connection record that fails the shape guard is dropped and counted under `bad_record`: `timestamp` or `prb_id` missing or not a number, `event` not a string, or `asn` neither a number nor `null`.
 - Per-connection-record: `event: "disconnect"` → `kind: "down"`; `event: "connect"` → `kind: "up"` (5.4). `zone` comes from the matching probe's zone (5.5). `network` is the record's own `asn`, copied through as given — including `null` — and never backfilled from the probe archive (5.6, 5.7). A record naming a probe absent from the archive, or whose probe has no zone, is dropped under `unknown_probe` (5.8). A record with an `event` value other than `"connect"`/`"disconnect"` is dropped under `unknown_event` (5.9).
 - The combined event list is sorted by `t` ascending, then `deviceId` ascending, then `kind` (5.10) — a fixed tie-break order so the output of `parseConnections` never depends on input order (also required by Property 2 below).
 - Multiple `down` records for the same probe in one window are all kept as separate events (5.11); de-duplication of devices is explicitly the engine's job, not the adapter's.
@@ -369,7 +374,7 @@ export async function run(deps: FetchDeps): Promise<FetchReport>;
 Each adapter's `adapter.test.ts`:
 - Iterates its fixture set (`fixtures/ripe-atlas/*/{connections,probes}.json.gz` read with `node:zlib`'s `gunzipSync`; `fixtures/ioda/**/*.json`; `fixtures/ripestat/**/*.json`) (8.1–8.4).
 - Asserts, per file: the result is a success; every `zone` is an upper-case alpha-2 code; every time value is `Number.isFinite`; `skipReport.read === skipReport.kept + skipReport.skipped` (8.5).
-- `ripe-atlas`: for every event folder, every country listed for that event in `reference/events.json` has `Population.count > 0` (8.6); skip counts are asserted present, and `events.length + totalSkipped === connectionRecordsRead` (8.12).
+- `ripe-atlas`: for every event folder, for every country listed for that event in `reference/events.json`, `Population.count` equals `probesConnected` in `reference/expected.json`, and Cuba is zero (8.6); skip counts are asserted present, and `events.length + totalSkipped === connectionRecordsRead` (8.12).
 - `ioda`: for every file, at least one returned series has `signal === "ping-slash24"` and at least one has `signal === "bgp"` (8.7).
 - If `fixtures/ioda` (or `fixtures/ripestat`) is empty or absent, the suite calls Vitest's `describe.skip`/`it.skip` with a message that names `npm run fixtures:fetch` literally in the skip reason string (8.8, 8.9) — e.g. `it.skip("… run \`npm run fixtures:fetch\` to populate fixtures/ioda", …)`.
 - Each adapter's test file also includes hand-built malformed/unexpected-shape/source-error fixtures as inline string literals (not files under `fixtures/`, since these are synthetic edge cases, not recorded payloads) covering: text cut mid-structure, text that is not JSON at all, a parsed value with the wrong top-level shape, and (for `ioda`/`ripestat` only) a source-reported failure — asserting the exact `AdapterError.code` (8.11).
@@ -476,7 +481,7 @@ The prework above lists the full pass over every acceptance criterion in Require
 ## Error Handling
 
 - **Parse-time failures** (`malformed`, `unexpected_shape`, `source_error`) short-circuit before any witness data is built — guards run first, and the adapter function returns immediately on the first failing guard. This keeps Property 9 true by construction: the success and failure branches are disjoint union members (`AdapterSuccess` vs `AdapterFailure`), so a failure value is never able to carry a `witness` field.
-- **Per-record failures** (`no_country`, `duplicate_device`, `unknown_probe`, `unknown_event`, `nested_values`, `bad_series_header`, `no_value`, `bad_timeline`) never abort the adapter; they increment `SkipReport.byReason[reason]` and the record is simply excluded from the output, per Requirement 3.5.
+- **Per-record failures** (`bad_probe`, `no_country`, `duplicate_device`, `bad_record`, `unknown_probe`, `unknown_event`, `nested_values`, `bad_series_header`, `no_value`, `bad_timeline`) never abort the adapter; they increment `SkipReport.byReason[reason]` and the record is simply excluded from the output, per Requirement 3.5.
 - **No adapter throws.** Every guard and every parsing step is written to return `undefined`/a tagged failure rather than throw; the one place an exception could originate — `JSON.parse` on malformed text, or `Date.parse` on a bad `starttime` — is wrapped in a `try`/`catch` that converts the exception into the matching `Adapter_Error` or skip reason (3.2, 3.6, 7.4's `bad_timeline` case for an unparseable `starttime`).
 - **Fetcher failures** are data, not exceptions: a failed HTTP request is captured as a `{ url, status }` entry in `FetchReport.failures` and the loop continues (9.9); only the process's final exit code (non-zero when any failure occurred) signals failure to the shell (9.10).
 

@@ -23,7 +23,7 @@ Acceptance of the adapters against `reference/expected.json` belongs to the next
 - **Skip_Report**: A record of how many input records an Adapter read, how many it kept, and how many it skipped for each reason.
 - **Device_Witness**: A witness made of devices that are either reporting or silent. It has a Population and a stream of Device_Events.
 - **Population**: For one Device_Witness and one zone, the count of devices that were up at the snapshot, together with the Device_Record of each device.
-- **Device_Record**: `{ deviceId, zone, network, lat, lon, isAnchor }` for one device. The `lat` and `lon` are the values rounded to one decimal that the source provides.
+- **Device_Record**: `{ deviceId, zone, network, lat, lon, isAnchor }` for one device. The `lat` and `lon` are the rounded values that the source provides, or null when the source provides none.
 - **Device_Event**: `{ t, deviceId, zone, network, kind }` where `kind` is `"up"` or `"down"`, `t` is UTC epoch seconds, and `network` is a number or null, kept exactly as the source record gives it.
 - **Level_Witness**: A witness that gives a number per time bin for a zone.
 - **Level_Series**: `{ zone, signal, from, step, values }` with `null` for a missing bin, or an Irregular_Series.
@@ -110,7 +110,7 @@ Acceptance of the adapters against `reference/expected.json` belongs to the next
 
 #### Acceptance Criteria
 
-1. WHEN a valid probe archive is given, THE ripe-atlas Adapter SHALL return one Device_Record for each probe that has a `country_code`, with `deviceId` equal to the probe `id`, `zone` equal to the upper-cased `country_code`, `network` equal to `asn_v4`, and `lat` and `lon` equal to the archive values.
+1. WHEN a valid probe archive is given, THE ripe-atlas Adapter SHALL return one Device_Record for each probe that has a `country_code`, with `deviceId` equal to the probe `id`, `zone` equal to the upper-cased `country_code`, `network` equal to `asn_v4`, and `lat` and `lon` equal to the archive values, or null when the archive gives none.
 2. WHEN a valid probe archive is given, THE ripe-atlas Adapter SHALL compute the Population of each Zone as the number of probes with `status_name` equal to `"Connected"`.
 3. WHEN a probe has no `country_code`, THE ripe-atlas Adapter SHALL leave that probe out of the output and SHALL count it in the Skip_Report under the reason `no_country`.
 4. WHEN a valid connection log and a probe archive are given, THE ripe-atlas Adapter SHALL turn each record with `event` equal to `"disconnect"` into a Device_Event of kind `"down"` and each record with `event` equal to `"connect"` into a Device_Event of kind `"up"`.
@@ -123,6 +123,9 @@ Acceptance of the adapters against `reference/expected.json` belongs to the next
 11. WHEN a probe has several `down` records in one window, THE ripe-atlas Adapter SHALL keep every record as a separate Device_Event and SHALL leave the counting of distinct devices to the engine.
 12. THE ripe-atlas Adapter SHALL keep the rounded latitude and longitude of each probe in the Device_Record and SHALL not alter their precision.
 13. WHEN the same ripe-atlas payload contains a probe `id` twice, THE ripe-atlas Adapter SHALL keep the first occurrence and SHALL count the other in the Skip_Report under the reason `duplicate_device`.
+14. WHEN a probe has a `country_code` and its `latitude` or `longitude` is absent or null, THE ripe-atlas Adapter SHALL keep that probe, SHALL count it in the Population when its `status_name` is `"Connected"`, and SHALL set `lat` and `lon` of its Device_Record to null, because `reference/METHOD.md` counts probes by country and never reads coordinates.
+15. WHEN a probe record has an `id` that is missing or not a number, or has a field of the wrong type, THE ripe-atlas Adapter SHALL leave that probe out of the output and SHALL count it in the Skip_Report under the reason `bad_probe`.
+16. THE ripe-atlas Adapter SHALL use exactly these Skip_Report reasons for the probe archive: `no_country` for a probe without a country, `duplicate_device` for a repeated id, and `bad_probe` for a probe whose id is missing or not a number or whose fields have the wrong type.
 
 ### Requirement 6: IODA adapter
 
@@ -165,7 +168,7 @@ Acceptance of the adapters against `reference/expected.json` belongs to the next
 3. THE Contract_Test of the ripestat Adapter SHALL run the Adapter on every `<CC>.json` file in `fixtures/ripestat/`.
 4. WHEN a fixture file is read, THE Contract_Test SHALL read gzip files with `node:zlib` and SHALL pass parsed JSON to the Adapter.
 5. THE Contract_Test SHALL check, for every fixture file, that the Adapter_Result is a success, that every Zone is an ISO 3166-1 alpha-2 code, that every time value is a finite number, and that the Skip_Report satisfies `read = kept + skipped`.
-6. THE Contract_Test of the ripe-atlas Adapter SHALL check, for every event folder, that the Population of every country in the Events_File is greater than zero.
+6. THE Contract_Test of the ripe-atlas Adapter SHALL check, for every event folder, that, for every country listed in an event of the Events_File, the connected count of its Population equals `probesConnected` in `reference/expected.json`. Cuba (CU) has no probes in its archive, and its reference count is zero.
 7. THE Contract_Test of the ioda Adapter SHALL check that, for every event file `<CC>.json`, the output holds at least one Level_Series with `signal` equal to `"ping-slash24"` and at least one with `signal` equal to `"bgp"`. Control files `<CC>.minus{1,2,3}w.json` SHALL satisfy every other check of criterion 5 but MAY lack either signal, because the source returned no `ping-slash24` series for some control weeks (`fixtures/ioda/pakistan/PK.minus3w.json` and `fixtures/ioda/srilanka/LK.minus2w.json`).
 8. IF `fixtures/ioda` is absent or empty, THEN THE Contract_Test of the ioda Adapter SHALL be skipped with a message that names `npm run fixtures:fetch`.
 9. IF `fixtures/ripestat` is absent or empty, THEN THE Contract_Test of the ripestat Adapter SHALL be skipped with a message that names `npm run fixtures:fetch`.

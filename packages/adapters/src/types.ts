@@ -8,8 +8,8 @@ export interface DeviceRecord {
   deviceId: string;
   zone: Zone;
   network: Network;
-  lat: number;
-  lon: number;
+  lat: number | null;
+  lon: number | null;
   isAnchor: boolean;
 }
 

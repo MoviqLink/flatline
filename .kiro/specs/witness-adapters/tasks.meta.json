@@ -623,6 +623,49 @@
         "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
         "timestamp": 1796212581128
       }
+    ],
+    "13.1 Make probe coordinates nullable": [
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212836514
+      },
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212885887
+      }
+    ],
+    "13.2 Write an example test for probes without coordinates": [
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212889818
+      },
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212919845
+      }
+    ],
+    "13.3 Run lint, typecheck and tests": [
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212922870
+      },
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212946230
+      }
+    ],
+    "13. Keep probes without coordinates": [
+      {
+        "executionId": "490dc307-e180-4e69-972e-118d3da1bc1e",
+        "chatSessionId": "sess_c467ad36-44d9-4d6b-9da8-ebb256bc4579",
+        "timestamp": 1796212946233
+      }
     ]
   }
 }

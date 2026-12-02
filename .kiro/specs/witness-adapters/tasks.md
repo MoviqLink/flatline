@@ -122,7 +122,7 @@ Constraints that apply to every task:
 - [x] 7. Contract tests against fixtures
   - [x] 7.1 Add the ripe-atlas contract test to `packages/adapters/src/ripe-atlas/contract.test.ts`
     - For every event folder in `fixtures/ripe-atlas/`, read `connections.json.gz` and `probes.json.gz` with `node:zlib` `gunzipSync` and pass the parsed JSON to the adapter. Read the fixtures only, never write to them.
-    - Check: success, every zone is an upper-case alpha-2 code, every time value is finite, `read = kept + skipped`, the Population of every country listed for that event in `reference/events.json` is greater than zero, skip counts are reported, and `events.length + skipped` equals the number of connection records read.
+    - Check: success, every zone is an upper-case alpha-2 code, every time value is finite, `read = kept + skipped`, the connected count of every listed country equals `probesConnected` in `reference/expected.json`, and Cuba's is zero, skip counts are reported, and `events.length + skipped` equals the number of connection records read.
     - _Requirements: 8.1, 8.4, 8.5, 8.6, 8.10, 8.12_
 
   - [x] 7.2 Add the ioda contract test to `packages/adapters/src/ioda/contract.test.ts`
@@ -220,6 +220,23 @@ Constraints that apply to every task:
   - Ensure all tests pass, ask the user if questions arise.
   - _Requirements: 1.6, 2.2, 2.3, 8.10, 9.16_
 
+- [x] 13. Keep probes without coordinates
+  - [x] 13.1 Make probe coordinates nullable
+    - Make `DeviceRecord.lat` and `lon` `number | null` in `packages/adapters/src/types.ts`.
+    - In `parseProbeArchive`, keep a probe with a country and absent or null coordinates, with `lat` and `lon` null, and count it in the Population when it is Connected.
+    - Return `bad_probe` only for a probe that fails the shape guard (`id` missing or not a number, or a wrongly typed field). A missing country stays `no_country`.
+    - Update the tests and generators that assume finite coordinates. The contract test checks that coordinates are finite or null. Shared generators may produce null coordinates.
+    - _Requirements: 1.1, 5.1, 5.14, 5.15, 5.16_
+
+  - [x] 13.2 Write an example test for probes without coordinates
+    - In `packages/adapters/src/ripe-atlas/adapter.test.ts`, check that a Connected probe with a country and no coordinates (absent, and null) is kept, is counted in its Population, and has `lat` and `lon` null.
+    - _Requirements: 5.14_
+
+  - [x] 13.3 Run lint, typecheck and tests
+    - Run `npm run lint`, `npm run typecheck` and `npm test`, and fix failures in this spec's files.
+    - Do not edit `reference/`, `fixtures/` or `.kiro/steering/`. Do not commit.
+    - _Requirements: 8.6_
+
 ## Notes
 
 - Tasks marked with `*` are optional property tests. Each property has its own task so it can be run and reported separately (Requirement 10.11).
@@ -252,7 +269,10 @@ Constraints that apply to every task:
     { "id": 17, "tasks": ["11.7"] },
     { "id": 18, "tasks": ["11.8"] },
     { "id": 19, "tasks": ["11.9"] },
-    { "id": 20, "tasks": ["12"] }
+    { "id": 20, "tasks": ["12"] },
+    { "id": 21, "tasks": ["13.1"] },
+    { "id": 22, "tasks": ["13.2"] },
+    { "id": 23, "tasks": ["13.3"] }
   ]
 }
 ```
