@@ -11,5 +11,11 @@
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["vitest.config.ts", "eslint.config.ts", "scripts/fixtures-fetch/**/*.ts"]
+  "include": [
+    "vitest.config.ts",
+    "eslint.config.ts",
+    "scripts/fixtures-fetch/**/*.ts",
+    "scripts/mcp-docs.ts"
+  ],
+  "references": [{ "path": "mcp/outage-lab" }]
 }

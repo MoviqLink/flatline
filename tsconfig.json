@@ -5,6 +5,7 @@
     { "path": "packages/adapters" },
     { "path": "apps/web" },
     { "path": "apps/worker" },
+    { "path": "mcp/outage-lab" },
     { "path": "tsconfig.node.json" }
   ]
 }

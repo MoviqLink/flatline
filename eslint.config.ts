@@ -34,6 +34,7 @@ export default tseslint.config(
       "catalog/**",
       "validation/**",
       ".kiro/**",
+      ".cache/**",
     ],
   },
   eslint.configs.recommended,

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "outage-lab": {
+      "command": "npm",
+      "args": ["run", "mcp"],
+      "disabled": false
+    }
+  }
+}

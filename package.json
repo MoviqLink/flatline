@@ -6,7 +6,8 @@
     "packages/engine",
     "packages/adapters",
     "apps/web",
-    "apps/worker"
+    "apps/worker",
+    "mcp/outage-lab"
   ],
   "engines": {
     "node": ">=24"
@@ -17,7 +18,9 @@
     "typecheck": "tsc -b",
     "build": "tsc -b",
     "validate": "node -e \"console.error('not built yet');process.exit(1)\"",
-    "fixtures:fetch": "node scripts/fixtures-fetch/main.ts"
+    "fixtures:fetch": "node scripts/fixtures-fetch/main.ts",
+    "mcp": "node mcp/outage-lab/src/main.ts",
+    "mcp:docs": "node scripts/mcp-docs.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

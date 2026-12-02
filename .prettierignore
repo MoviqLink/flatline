@@ -6,6 +6,7 @@ fixtures
 catalog
 validation
 .kiro
+.cache/
 package-lock.json
 
 docs/SOURCES.md

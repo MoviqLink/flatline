@@ -1,0 +1,6 @@
+{
+  "name": "add-a-witness",
+  "version": "0.1.0",
+  "description": "Walks an agent through adding one witness (data source) to Flatline: terms, fixture, adapter, registry entry, contract test and validation.",
+  "keywords": ["witness", "adapter", "data source", "fixtures", "registry"]
+}
