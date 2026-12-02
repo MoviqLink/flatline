@@ -45,7 +45,10 @@ After an event has closed, a Rauch–Tung–Striebel pass over the stored bins m
 - The scoreboard carries an ablation table: the same figures with each piece of the model removed in turn. A piece that does not change a figure is reported as such.
 - Controls are unaffected countries in the same windows, and the same zones one, two and three weeks earlier.
 - Acceptance targets are in `reference/expected.json` and `reference/iberia-witnesses.json`. The engine must reproduce counted values exactly and ratios within 0.02.
-- Every filter is tested against a hand-computed example, and against the property that with one family and no noise it returns that family's own measurement.
+- Every recursion is tested against a hand-computed example.
+- The two Kalman filters are also tested against the property that with one family and no noise they return that family's own measurement.
+- The other recursions have their own identity. With one family the zone CUSUM equals that family's CUSUM. When the same observation repeats, the Beta-Binomial mean moves from the prior towards `k / n` and never passes it. With no evidence the hidden Markov model settles at the stationary distribution of its transition matrix.
+- Every weight in attribution comes from counts in `reference/` or `fixtures/`, or is one half when no reference case exists. An observation that is not independent from bin to bin counts once per event.
 
 ## Known artefacts (each needs a test)
 
