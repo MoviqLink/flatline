@@ -8,7 +8,7 @@ inclusion: always
 .kiro/             steering, specs, hooks, agents (never git-ignored)
 packages/engine    detection, fusion, attribution, magnitude (pure)
 packages/adapters  one folder per witness: parse and normalise
-packages/catalog-types  types of the replay bundle, the catalogue index and the scoreboard headline (shared by apps/web and the replay catalogue)
+packages/catalog-types  types of the replay bundle, the catalogue index and the scoreboard headline, and the validator of a bundle (shared by apps/web and the replay catalogue)
 apps/web           map, replay theatre, scoreboard, sentinel page
 apps/worker        cron collector, API, /lite, sentinel intake
 catalog/           replay bundles generated from open archives (JSON)
