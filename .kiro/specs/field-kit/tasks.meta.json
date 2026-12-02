@@ -1,0 +1,218 @@
+{
+  "pbtResults": {
+    "3.5 Write property test for the round trip of every carried field": {
+      "status": "passed",
+      "lastRunTimestamp": 1796234904836
+    },
+    "3.6 Write property test for the UTF-8 byte bound": {
+      "status": "passed",
+      "lastRunTimestamp": 1796234904847
+    }
+  },
+  "executionHistory": {
+    "1. Workspace wiring and package scaffolds": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234473621
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234550311
+      }
+    ],
+    "2. Compact package: settings, shared types and token list": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234550705
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234626932
+      }
+    ],
+    "3. Compact package: building, printing and encoding Answer_Lines": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234627344
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234926467
+      }
+    ],
+    "4. Compact package: the decoder": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234926051
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234978739
+      }
+    ],
+    "6. Compact package: answering a typed query": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796234978744
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235095517
+      }
+    ],
+    "7. Compact package: unreachable lines, public surface and purity": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235095047
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235193022
+      }
+    ],
+    "8. Checkpoint - compact package": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235193415
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235253832
+      }
+    ],
+    "9. Radio gateway: settings and rate limiter": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235253840
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235321713
+      }
+    ],
+    "10. Radio gateway: source clients": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235322168
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235498526
+      }
+    ],
+    "11. Radio gateway: reply logic, loop and command line": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235498388
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235702583
+      }
+    ],
+    "12. Checkpoint - radio gateway": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235702146
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235739124
+      }
+    ],
+    "13. Node program: settings, power reader and debounce": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235739535
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235812508
+      }
+    ],
+    "14. Node program: reports, zone, id and the reporting loop": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235812977
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235913162
+      }
+    ],
+    "15. Node program: queue, delivery, runner and command line": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796235912972
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236293756
+      }
+    ],
+    "16. Checkpoint - node program": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236293763
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236347439
+      }
+    ],
+    "17. docs/RADIO.md": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236347825
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236585481
+      }
+    ],
+    "18. docs/NODE.md": [
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236585490
+      },
+      {
+        "executionId": "68a3a724-e595-4649-a723-c43c708746f2",
+        "chatSessionId": "sess_ce02d961-653c-49e3-8e6f-7c2e235d35fd",
+        "timestamp": 1796236750494
+      }
+    ]
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "id": "hand-made",
+  "kind": "recorded",
+  "name": "Hand-made test bundle",
+  "zones": ["ES", "PT"],
+  "zoneTimeZones": {
+    "ES": "Europe/Madrid",
+    "PT": "Europe/Lisbon"
+  },
+  "timeZone": "Europe/Madrid",
+  "bins": [1745836800, 1745837100, 1745837400],
+  "results": {
+    "ES": {
+      "1745836800": {
+        "zone": "ES",
+        "bin": 1745836800,
+        "pOutage": {
+          "value": 0.93,
+          "unit": "probability",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "level": "none",
+        "alert": true,
+        "episode": {
+          "open": false,
+          "openedAt": null,
+          "recovering": false
+        },
+        "kind": null,
+        "kindLabel": "Power outage",
+        "fusedDarkShare": {
+          "value": 0.15,
+          "unit": "share",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "fusedDarkShareInterval": {
+          "lower": {
+            "value": 0.11,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "upper": {
+            "value": 0.19,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "intervalWidened": false,
+          "fullRangeNoBetaFit": false
+        },
+        "familyDarkShares": {},
+        "magnitude": null,
+        "magnitudeInterval": null,
+        "magnitudeCalibration": null,
+        "magnitudeMissingReason": null,
+        "attribution": {
+          "kind": "electrical",
+          "statistic": 0,
+          "lowerThreshold": 0,
+          "upperThreshold": 0,
+          "decidedAt": null,
+          "attributionCalibration": "uncalibrated"
+        },
+        "provisional": false,
+        "hindsight": false,
+        "baselines": {},
+        "witnesses": {
+          "used": [],
+          "stale": [],
+          "unreachable": [],
+          "noBaseline": [],
+          "baselineTooShort": [],
+          "noSpread": [],
+          "routesStatus": "no_data"
+        },
+        "note": null,
+        "disagreements": [],
+        "creditLines": [],
+        "supportingFamilies": [],
+        "supportingBlocks": ["block-a", "block-b", "block-c"]
+      },
+      "1745837100": {
+        "zone": "ES",
+        "bin": 1745837100,
+        "pOutage": {
+          "value": 0.93,
+          "unit": "probability",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "level": "confirmed",
+        "alert": true,
+        "episode": {
+          "open": true,
+          "openedAt": 1745836200,
+          "recovering": false
+        },
+        "kind": "electrical",
+        "kindLabel": "Power outage",
+        "fusedDarkShare": {
+          "value": 0.15,
+          "unit": "share",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "fusedDarkShareInterval": {
+          "lower": {
+            "value": 0.11,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "upper": {
+            "value": 0.19,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "intervalWidened": false,
+          "fullRangeNoBetaFit": false
+        },
+        "familyDarkShares": {},
+        "magnitude": null,
+        "magnitudeInterval": null,
+        "magnitudeCalibration": null,
+        "magnitudeMissingReason": null,
+        "attribution": {
+          "kind": "electrical",
+          "statistic": 0,
+          "lowerThreshold": 0,
+          "upperThreshold": 0,
+          "decidedAt": null,
+          "attributionCalibration": "uncalibrated"
+        },
+        "provisional": false,
+        "hindsight": false,
+        "baselines": {},
+        "witnesses": {
+          "used": [],
+          "stale": [],
+          "unreachable": [],
+          "noBaseline": [],
+          "baselineTooShort": [],
+          "noSpread": [],
+          "routesStatus": "no_data"
+        },
+        "note": null,
+        "disagreements": [],
+        "creditLines": [],
+        "supportingFamilies": [],
+        "supportingBlocks": ["block-a", "block-b", "block-c"]
+      }
+    },
+    "PT": {
+      "1745837400": {
+        "zone": "PT",
+        "bin": 1745837400,
+        "pOutage": {
+          "value": 0.93,
+          "unit": "probability",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "level": "confirmed",
+        "alert": true,
+        "episode": {
+          "open": true,
+          "openedAt": 1745836500,
+          "recovering": false
+        },
+        "kind": "electrical",
+        "kindLabel": "Power outage",
+        "fusedDarkShare": {
+          "value": 0.15,
+          "unit": "share",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "fusedDarkShareInterval": {
+          "lower": {
+            "value": 0.11,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "upper": {
+            "value": 0.19,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "intervalWidened": false,
+          "fullRangeNoBetaFit": false
+        },
+        "familyDarkShares": {},
+        "magnitude": null,
+        "magnitudeInterval": null,
+        "magnitudeCalibration": null,
+        "magnitudeMissingReason": null,
+        "attribution": {
+          "kind": "electrical",
+          "statistic": 0,
+          "lowerThreshold": 0,
+          "upperThreshold": 0,
+          "decidedAt": null,
+          "attributionCalibration": "uncalibrated"
+        },
+        "provisional": false,
+        "hindsight": false,
+        "baselines": {},
+        "witnesses": {
+          "used": [],
+          "stale": [],
+          "unreachable": [],
+          "noBaseline": [],
+          "baselineTooShort": [],
+          "noSpread": [],
+          "routesStatus": "no_data"
+        },
+        "note": null,
+        "disagreements": [],
+        "creditLines": [],
+        "supportingFamilies": [],
+        "supportingBlocks": ["block-a", "block-b", "block-c"]
+      }
+    }
+  },
+  "hindsight": {
+    "ES": {
+      "1745837100": {
+        "zone": "ES",
+        "bin": 1745837100,
+        "pOutage": {
+          "value": 0.93,
+          "unit": "probability",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "level": "none",
+        "alert": true,
+        "episode": {
+          "open": true,
+          "openedAt": 1745836200,
+          "recovering": false
+        },
+        "kind": null,
+        "kindLabel": "Power outage",
+        "fusedDarkShare": {
+          "value": 0.15,
+          "unit": "share",
+          "sourceId": ["fixture-source"],
+          "observedAt": 0,
+          "retrievedAt": 0,
+          "certainty": "inferred"
+        },
+        "fusedDarkShareInterval": {
+          "lower": {
+            "value": 0.11,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "upper": {
+            "value": 0.19,
+            "unit": "share",
+            "sourceId": ["fixture-source"],
+            "observedAt": 0,
+            "retrievedAt": 0,
+            "certainty": "inferred"
+          },
+          "intervalWidened": false,
+          "fullRangeNoBetaFit": false
+        },
+        "familyDarkShares": {},
+        "magnitude": null,
+        "magnitudeInterval": null,
+        "magnitudeCalibration": null,
+        "magnitudeMissingReason": null,
+        "attribution": {
+          "kind": "electrical",
+          "statistic": 0,
+          "lowerThreshold": 0,
+          "upperThreshold": 0,
+          "decidedAt": null,
+          "attributionCalibration": "uncalibrated"
+        },
+        "provisional": false,
+        "hindsight": true,
+        "baselines": {},
+        "witnesses": {
+          "used": [],
+          "stale": [],
+          "unreachable": [],
+          "noBaseline": [],
+          "baselineTooShort": [],
+          "noSpread": [],
+          "routesStatus": "no_data"
+        },
+        "note": null,
+        "disagreements": [],
+        "creditLines": [],
+        "supportingFamilies": [],
+        "supportingBlocks": ["block-a", "block-b", "block-c"]
+      }
+    }
+  },
+  "series": {},
+  "beaconCells": {},
+  "familyCounts": {},
+  "creditLines": ["Test credit line"],
+  "verifiedAccount": {
+    "verdict": "no-precise-source",
+    "sourceGrade": null,
+    "sourceUrl": null,
+    "quote": null,
+    "localTime": null,
+    "verifiedOnsetUtc": null,
+    "assumedOnsetUtc": "2025-04-28T10:33:00Z"
+  }
+}

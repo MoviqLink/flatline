@@ -1,0 +1,23 @@
+{
+  "name": "@flatline/radio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "docs": "node src/build-radio-doc.ts > ../../docs/RADIO.md.tmp && mv ../../docs/RADIO.md.tmp ../../docs/RADIO.md"
+  },
+  "devDependencies": {
+    "@flatline/catalog-types": "*",
+    "@flatline/compact": "*",
+    "@flatline/engine": "*"
+  }
+}

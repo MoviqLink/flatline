@@ -1,0 +1,21 @@
+{
+  "name": "@flatline/node",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "docs": "node src/build-node-doc.ts > ../../docs/NODE.md.tmp && mv ../../docs/NODE.md.tmp ../../docs/NODE.md"
+  },
+  "devDependencies": {
+    "@flatline/compact": "*"
+  }
+}
