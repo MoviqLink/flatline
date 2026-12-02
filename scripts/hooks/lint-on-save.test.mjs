@@ -1,7 +1,8 @@
 import { cpSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { recordedEvent, REAL_ROOT, runHook, tempRepo } from "./testkit.mjs";
+import { filePathOf, isPlaceholder } from "./lint-on-save.mjs";
+import { REAL_ROOT, runHook, tempRepo } from "./testkit.mjs";
 
 // Purity rules of packages/engine. Built from parts so this file does not trip its own rules.
 const DATE_NOW = ["Date", "now()"].join(".");
@@ -23,14 +24,24 @@ beforeAll(() => {
 });
 afterAll(() => repo.dispose());
 
+// The real call: the placeholder argument unreplaced, the path in file_path on stdin
+// (scripts/hooks/events/post-file-save.json has the same shape).
 const save = (path) =>
   runHook("lint-on-save.mjs", {
     root: repo.root,
-    args: [join(repo.root, path)],
-    stdin: recordedEvent("post-file-save", repo.root),
+    args: ["{{filePath}}"],
+    stdin: JSON.stringify({
+      session_id: "sess_00000000-0000-0000-0000-000000000000",
+      hook_event_name: "PostFileSave",
+      cwd: repo.root,
+      file_path: join(repo.root, path),
+    }),
   });
 
-describe("lint-on-save", () => {
+// Each case starts ESLint in a throw-away repository; a cold start can pass 5 s under load.
+const ESLINT = { timeout: 30_000 };
+
+describe("lint-on-save", ESLINT, () => {
   it("reports an engine purity violation and exits 1", () => {
     const result = save("packages/engine/src/clock.ts");
     expect(result.code).toBe(1);
@@ -51,13 +62,49 @@ describe("lint-on-save", () => {
     expect(save("notes.md")).toMatchObject({ code: 0, stderr: "" });
   });
 
-  it("reads the path from the event when no argument is given", () => {
+  it("still reads the older tool_input.filePath key when no argument is given", () => {
     const stdin = JSON.stringify({ tool_input: { filePath: "packages/engine/src/clock.ts" } });
     expect(runHook("lint-on-save.mjs", { root: repo.root, stdin }).code).toBe(1);
   });
 });
 
-describe("engine purity rules", () => {
+describe("filePathOf", () => {
+  const event = (extra) => ({ hook_event_name: "PostFileSave", cwd: "/r", ...extra });
+
+  it("takes file_path from the event before the argument", () => {
+    expect(filePathOf(["{{filePath}}"], event({ file_path: "/r/a.ts" }))).toBe("/r/a.ts");
+    expect(filePathOf(["/r/other.ts"], event({ file_path: "/r/a.ts" }))).toBe("/r/a.ts");
+  });
+
+  it("falls back to a real argument when the event has no usable file_path", () => {
+    expect(filePathOf(["/r/a.ts"], undefined)).toBe("/r/a.ts");
+    expect(filePathOf(["/r/a.ts"], event({ file_path: "{{filePath}}" }))).toBe("/r/a.ts");
+    expect(filePathOf(["/r/a.ts"], event({ file_path: "" }))).toBe("/r/a.ts");
+    expect(filePathOf(["/r/a.ts"], event({ file_path: 3 }))).toBe("/r/a.ts");
+  });
+
+  it.each(["filePath", "file_path", "path", "file"])("reads the older key %s", (key) => {
+    expect(filePathOf([], { tool_input: { [key]: "a.ts" } })).toBe("a.ts");
+  });
+
+  it("returns undefined when nothing holds a usable path", () => {
+    expect(filePathOf(["{{filePath}}"], undefined)).toBeUndefined();
+    expect(filePathOf(["{{ file_path }}"], event({}))).toBeUndefined();
+    expect(filePathOf(["x {{filePath}} y"], event({}))).toBeUndefined();
+    expect(filePathOf([""], event({ file_path: null }))).toBeUndefined();
+    expect(filePathOf([], { tool_input: { path: "{{filePath}}" } })).toBeUndefined();
+  });
+
+  it("recognises placeholders", () => {
+    expect(isPlaceholder("{{filePath}}")).toBe(true);
+    expect(isPlaceholder("{{ file_path }}")).toBe(true);
+    expect(isPlaceholder("a {{x}} b")).toBe(true);
+    expect(isPlaceholder("/r/{a}.ts")).toBe(false);
+    expect(isPlaceholder("/r/a.ts")).toBe(false);
+  });
+});
+
+describe("engine purity rules", ESLINT, () => {
   const cases = [
     ["Date.now", `export const a = ${DATE_NOW};`, "no-restricted-properties"],
     ["Math.random", `export const a = ${MATH_RANDOM};`, "no-restricted-properties"],

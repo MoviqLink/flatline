@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { countTasks } from "./session-brief.mjs";
-import { REAL_ROOT, runHook, tempRepo } from "./testkit.mjs";
+import { REAL_ROOT, recordedEvent, runHook, tempRepo } from "./testkit.mjs";
 
 let repo;
 afterEach(() => repo?.dispose());
@@ -8,7 +8,7 @@ afterEach(() => repo?.dispose());
 const start = (root) =>
   runHook("session-brief.mjs", {
     root,
-    stdin: JSON.stringify({ hook_event_name: "SessionStart" }),
+    stdin: recordedEvent("session-start", root),
   });
 
 describe("session-brief", () => {

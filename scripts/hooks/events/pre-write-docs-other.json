@@ -1,7 +1,10 @@
 {
+  "session_id": "sess_00000000-0000-0000-0000-000000000000",
+  "hook_event_name": "PreToolUse",
   "cwd": "$ROOT",
-  "hook_event_name": "preToolUse",
-  "session_id": "s-0001",
   "tool_name": "fs_write",
-  "tool_input": { "command": "create", "path": "docs/KIRO.md", "file_text": "x" }
+  "tool_input": {
+    "path": "$ROOT/docs/KIRO.md",
+    "text": "x"
+  }
 }

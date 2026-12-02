@@ -1,6 +1,6 @@
 import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it } from "vitest";
-import { REAL_ROOT, runHook, tempRepo } from "./testkit.mjs";
+import { REAL_ROOT, recordedEvent, runHook, tempRepo } from "./testkit.mjs";
 
 // Every forbidden value is assembled at run time so this file is itself publishable.
 const home = ["", "Users", "jane", "project"].join("/");
@@ -18,7 +18,7 @@ const run = (files) => {
   repo = tempRepo(files);
   return runHook("publishable.mjs", {
     root: repo.root,
-    stdin: JSON.stringify({ hook_event_name: "Stop" }),
+    stdin: recordedEvent("stop", repo.root),
   });
 };
 
@@ -47,7 +47,10 @@ describe("publishable", () => {
   it("looks inside gzip files, as the committed fixtures are gzip", () => {
     repo = tempRepo();
     repo.write("fixtures/x/data.json.gz", gzipSync(ioda));
-    const result = runHook("publishable.mjs", { root: repo.root });
+    const result = runHook("publishable.mjs", {
+      root: repo.root,
+      stdin: recordedEvent("stop", repo.root),
+    });
     expect(result.code).toBe(1);
     expect(result.stderr).toContain("data.json.gz: IODA payload");
   });
@@ -76,18 +79,23 @@ describe("publishable", () => {
     repo = tempRepo({ "staged.md": `at ${home}/x` });
     repo.git("add", "staged.md");
     repo.write("untracked.md", `at ${home}/y`);
-    const result = runHook("publishable.mjs", { root: repo.root });
+    const result = runHook("publishable.mjs", {
+      root: repo.root,
+      stdin: recordedEvent("stop", repo.root),
+    });
     expect(result.stderr).toContain("staged.md");
     expect(result.stderr).toContain("untracked.md");
   });
 
   it("passes on this repository as it stands", () => {
-    expect(runHook("publishable.mjs", { root: REAL_ROOT })).toMatchObject({ code: 0, stderr: "" });
+    expect(
+      runHook("publishable.mjs", { root: REAL_ROOT, stdin: recordedEvent("stop", REAL_ROOT) }),
+    ).toMatchObject({ code: 0, stderr: "" });
   });
 
   it("finishes in under two seconds on this repository", () => {
     const start = performance.now();
-    runHook("publishable.mjs", { root: REAL_ROOT });
+    runHook("publishable.mjs", { root: REAL_ROOT, stdin: recordedEvent("stop", REAL_ROOT) });
     expect(performance.now() - start).toBeLessThan(2000);
   });
 });

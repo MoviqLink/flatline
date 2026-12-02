@@ -4,7 +4,7 @@
     {
       "name": "protect-targets",
       "trigger": "PreToolUse",
-      "matcher": "^(fs_write|write|fsWrite|fsAppend|str_replace|strReplace|edit|multiEdit|delete|deleteFile|create)$",
+      "matcher": "^(fs_write|fs_append|write|fsWrite|fsAppend|str_replace|strReplace|edit|multiEdit|delete|delete_file|deleteFile|create)$",
       "action": {
         "type": "command",
         "command": "node scripts/hooks/protect-targets.mjs"

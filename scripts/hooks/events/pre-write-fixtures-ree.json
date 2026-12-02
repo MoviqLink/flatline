@@ -1,0 +1,10 @@
+{
+  "session_id": "sess_00000000-0000-0000-0000-000000000000",
+  "hook_event_name": "PreToolUse",
+  "cwd": "$ROOT",
+  "tool_name": "fs_write",
+  "tool_input": {
+    "path": "$ROOT/fixtures/ree/x/new.json",
+    "text": "x"
+  }
+}

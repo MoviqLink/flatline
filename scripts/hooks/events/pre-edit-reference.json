@@ -1,0 +1,12 @@
+{
+  "session_id": "sess_00000000-0000-0000-0000-000000000000",
+  "hook_event_name": "PreToolUse",
+  "cwd": "$ROOT",
+  "tool_name": "str_replace",
+  "tool_input": {
+    "path": "$ROOT/reference/expected.json",
+    "oldStr": "a",
+    "newStr": "b",
+    "replace_all": false
+  }
+}

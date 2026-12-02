@@ -1,6 +1,8 @@
 // PostFileSave hook. Runs ESLint on the saved .ts or .tsx file and prints what it finds.
-// The file path comes from argv[2] (the hook command passes {{filePath}}) or, failing that,
-// from the event JSON on stdin. Exit 1 when ESLint reports a problem, 0 otherwise.
+// The file path comes from the `file_path` field of the event JSON on stdin, which is where the
+// client puts it. The command argument is a fallback: the client passes "{{filePath}}" through
+// unreplaced, so an argument that still holds a {{...}} placeholder is ignored.
+// Exit 1 when ESLint reports a problem, 0 otherwise.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
@@ -9,11 +11,25 @@ import { logEvent, parseEvent, readStdin, repoRoot } from "./lib.mjs";
 
 const LINTABLE = /\.tsx?$/;
 
+const PLACEHOLDER = /\{\{[^}]*\}\}/;
+
+/** True when the text still holds an unreplaced {{...}} template placeholder. */
+export function isPlaceholder(text) {
+  return PLACEHOLDER.test(text);
+}
+
+const usable = (value) => typeof value === "string" && value !== "" && !isPlaceholder(value);
+
+/**
+ * The saved file: the event's file_path first, then a real (non-placeholder) argument, then the
+ * older event keys. Returns undefined when none of them holds a usable path.
+ */
 export function filePathOf(argv, event) {
-  if (argv[0]) return argv[0];
+  if (usable(event?.file_path)) return event.file_path;
+  if (usable(argv[0])) return argv[0];
   const input = event?.tool_input ?? event;
   for (const key of ["filePath", "file_path", "path", "file"]) {
-    if (typeof input?.[key] === "string") return input[key];
+    if (usable(input?.[key])) return input[key];
   }
   return undefined;
 }

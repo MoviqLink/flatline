@@ -1,6 +1,6 @@
 {
-  "cwd": "$ROOT",
+  "session_id": "sess_00000000-0000-0000-0000-000000000000",
   "hook_event_name": "PostFileSave",
-  "session_id": "s-0001",
-  "tool_input": { "filePath": "packages/engine/src/bad.ts" }
+  "cwd": "$ROOT",
+  "file_path": "$ROOT/packages/engine/src/clock.ts"
 }

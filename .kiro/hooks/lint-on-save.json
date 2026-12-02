@@ -7,7 +7,7 @@
       "matcher": "\\.tsx?$",
       "action": {
         "type": "command",
-        "command": "node scripts/hooks/lint-on-save.mjs \"{{filePath}}\""
+        "command": "node scripts/hooks/lint-on-save.mjs"
       }
     }
   ]

@@ -1,7 +1,15 @@
 {
+  "session_id": "sess_00000000-0000-0000-0000-000000000000",
+  "hook_event_name": "PreToolUse",
   "cwd": "$ROOT",
-  "hook_event_name": "preToolUse",
-  "session_id": "s-0001",
   "tool_name": "fs_read",
-  "tool_input": { "operations": [{ "mode": "Line", "path": "reference/expected.json" }] }
+  "tool_input": {
+    "operations": [
+      {
+        "mode": "Line",
+        "path": "$ROOT/reference/expected.json"
+      }
+    ]
+  },
+  "_note": "The tool_input keys of this tool were not observed in a recorded event. Only tool_name and the top-level keys follow the observed PreToolUse shape."
 }

@@ -1,0 +1,8 @@
+{
+  "generatedBy": "node scripts/hooks/measure-green.mjs",
+  "command": "npm run lint && npm run typecheck && npm test",
+  "measuredAt": "2026-12-02T12:17:21.819Z",
+  "runsSeconds": [9.8, 19.9, 12.1],
+  "slowestSeconds": 19.9,
+  "timeoutSeconds": 180
+}

@@ -6,10 +6,10 @@ Five hooks run in every session. Each is one file in `.kiro/hooks/` (format `ver
 
 | Hook                | Trigger                          | What it automates                                                                                                                                                                                                                                                                                  | Why                                                                                                                                                       |
 | ------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `protect-targets`   | `PreToolUse`, write tools        | Blocks (exit 2, one line on STDERR) any write under `reference/`, `fixtures/ripe-atlas/` or `.kiro/steering/`, and to `docs/SOURCES.md` and `LICENSE`.                                                                                                                                             | These files are the acceptance targets and the rules. An agent that cannot get a test to pass must not change the target.                                 |
-| `lint-on-save`      | `PostFileSave`, `.ts` and `.tsx` | Runs ESLint on the saved file and prints what it finds. `eslint.config.ts` carries the purity rules of `packages/engine`: no `Date.now`, no `new Date()` without arguments, no `Math.random`, no `fetch`, no `process`, no `node:` imports.                                                        | The engine must run unchanged in Node, in a Worker and in a browser. A violation is caught at the save, not in review.                                    |
+| `protect-targets`   | `PreToolUse`, write tools        | Blocks (exit 2, one line on STDERR) any agent write under `reference/`, `.kiro/steering/` or any folder under `fixtures/`, and to `docs/SOURCES.md` and `LICENSE`. Write tools: `fs_write`, `fs_append`, `str_replace`, `delete_file` and older names.                                             | These files are the acceptance targets and the rules. An agent that cannot get a test to pass must not change the target.                                 |
+| `lint-on-save`      | `PostFileSave`, `.ts` and `.tsx` | Runs ESLint on the saved file (the `file_path` field of the event on stdin) and prints what it finds. `eslint.config.ts` carries the purity rules of `packages/engine`: no `Date.now`, no `new Date()` without arguments, no `Math.random`, no `fetch`, no `process`, no `node:` imports.          | The engine must run unchanged in Node, in a Worker and in a browser. A violation is caught at the save, not in review.                                    |
 | `publishable`       | `Stop`                           | Scans every file git would commit (tracked and untracked, ignore rules applied, gzip unpacked) for IODA and RIPEstat payloads, absolute home paths, e-mail addresses other than `noreply@…invalid`, and key or token shapes. On a finding it exits 1 with the paths and the rule, never the value. | `data-truth.md` forbids committing IODA and RIPEstat payloads, and `privacy.md` forbids personal data. The session continues and fixes it before it ends. |
-| `green-before-done` | `Stop`                           | Runs `npm run lint`, `npm run typecheck` and `npm test`. On a failure it exits 1 with the command and the last 40 lines.                                                                                                                                                                           | A session should not end on a red workspace.                                                                                                              |
+| `green-before-done` | `Stop`                           | Runs `npm run lint`, `npm run typecheck` and `npm test`, with a measured `timeout`. On a failure it exits 1 with the command and the last 40 lines.                                                                                                                                                | A session should not end on a red workspace.                                                                                                              |
 | `session-brief`     | `SessionStart`                   | Prints at most 15 lines: the last commit, each spec with tasks done over total, and the headline of `validation/scoreboard.json` when it exists.                                                                                                                                                   | A new session starts oriented without reading the repository. Every figure is read from git or a file, none is typed.                                     |
 
 ### Details that are easy to get wrong
@@ -19,12 +19,54 @@ Five hooks run in every session. Each is one file in `.kiro/hooks/` (format `ver
 - **Event log.** Every hook writes the last raw event it received to `.cache/hooks/events/<hook>.last.json`. That folder is git-ignored. Read it to see the real event shape of the client in use.
 - **Speed.** All hooks finish well under two seconds on this repository, except `green-before-done`, which runs the full checks.
 
-### What is confirmed and what is not
+### What was wrong, and how it was found
 
-The event shapes in `scripts/hooks/events/` follow the Kiro CLI hook contract as documented and as reported in public issue threads: JSON on stdin with `cwd`, `hook_event_name`, `session_id`, `tool_name` and `tool_input`, and exit code 2 on `PreToolUse` blocking the call and returning STDERR to the agent. They were not captured from a live session when the hooks were written, because a hook only loads when a session starts. After the first session with these hooks, compare `.cache/hooks/events/*.last.json` with the recorded events and fix any difference.
+The hooks were written from the documented hook contract before any of them had run in a session. Each hook logs the last raw event it receives to `.cache/hooks/events/<hook>.last.json`, and reading those logs after a real session showed the defects.
 
-Known limits:
+- **`lint-on-save` never linted anything.** The command passed `"{{filePath}}"` as an argument, and the script trusted its first argument over the event. The log showed `argv: ["{{filePath}}"]`: the client does not replace the placeholder. The real path was in the `file_path` field of the event on stdin all along. The literal `{{filePath}}` does not end in `.ts`, so the script exited 0 without output on every save. The script now reads `file_path` first, ignores any argument that still holds a `{{...}}` placeholder, and the hook command no longer passes one.
+- **Why the tests did not see it.** The recorded events in `scripts/hooks/events/` were guessed (`tool_input.filePath`, `file_text`, a lower-case `preToolUse`), and the lint test always gave the path as a real argument. No test fed the script the placeholder. The event files now have the observed shapes, `scripts/hooks/events.test.mjs` fixes their key sets, and `scripts/hooks/lint-on-save.regression.test.mjs` feeds the real event with the unreplaced placeholder.
+- **`protect-targets` guarded one fixture folder of seven.** It listed `fixtures/ripe-atlas/` only. It now blocks any path under `fixtures/<folder>/`, also for folders added later, and the deletion of a whole folder. `fixtures/README.md` stays writable. The fixture fetcher runs as `npm run fixtures:fetch`, a shell command this hook never sees, so the hook needs no exception for it. The matcher also gained `fs_append` and `delete_file`, the names of the write tools of the agent in use; the older names stay.
+- **`green-before-done` had no timeout.** The client default is 60 seconds. It now has a measured one (below).
 
-- `protect-targets` sees only tools named in its matcher and only the path fields `path`, `file_path`, `filePath`, `file`, `target`, `targetFile`, `destination`, `paths` and `files`. It does not read shell commands, so `cat > reference/x` through a shell tool is not stopped. An event it cannot parse passes.
+### Observed event shapes
+
+Recorded in `.cache/hooks/events/*.last.json` during real sessions. `<root>` is the absolute repository root; the files in `scripts/hooks/events/` write it as `$ROOT`.
+
+| Event          | JSON on stdin                                                                                                                    |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `PostFileSave` | `{ session_id, hook_event_name: "PostFileSave", cwd: "<root>", file_path: "<root>/<file>" }`, argument `{{filePath}}` unreplaced |
+| `PreToolUse`   | `{ session_id, hook_event_name: "PreToolUse", cwd: "<root>", tool_name, tool_input }`                                            |
+| `Stop`         | `{ session_id, hook_event_name: "Stop", cwd: "<root>" }`                                                                         |
+| `SessionStart` | `{ hook_event_name: "SessionStart" }`, with no `cwd` and no `session_id`                                                         |
+
+Observed `tool_input` shapes: `fs_write` has `{ path, text }` and `str_replace` has `{ path, oldStr, newStr, replace_all }`, with an absolute `path`. The `tool_input` of read and shell tools was not observed; `pre-read-reference.json` and `pre-shell.json` say so in a `_note` field, and their tests only check that a non-write tool passes.
+
+### The other hooks against the real events
+
+| Hook                | Finding                                                                                                                                                      | Change                                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| `protect-targets`   | The real `PreToolUse` event matches what the script reads: `tool_name`, `cwd` and an absolute `tool_input.path`. `str_replace` was observed and was matched. | Every `fixtures/` folder; two tool names. |
+| `publishable`       | Reads nothing from the `Stop` event; it scans the files git would commit.                                                                                    | None.                                     |
+| `green-before-done` | Reads nothing from the `Stop` event; the loop guard uses its own state file.                                                                                 | Timeout only.                             |
+| `session-brief`     | `SessionStart` carries no `cwd`; the script finds the root from its own location, so that does not matter.                                                   | None.                                     |
+
+### Timeout of green-before-done
+
+`node scripts/hooks/measure-green.mjs` times the full check (`npm run lint`, `npm run typecheck`, `npm test`) three times in a row, writes `scripts/hooks/green-before-done.timing.json` and sets `timeout` in `.kiro/hooks/green-before-done.json` to `max(180, ceil(3 × slowest run))` seconds. A test fails if the hook file, the timing file and this table disagree.
+
+| Full check | Time   |
+| ---------- | ------ |
+| Run 1      | 9.8 s  |
+| Run 2      | 19.9 s |
+| Run 3      | 12.1 s |
+| Slowest    | 19.9 s |
+| Timeout    | 180 s  |
+
+Run the script again when the test suite grows, and commit the three files together.
+
+### Known limits
+
+- `protect-targets` sees only tools named in its matcher and only the path fields `path`, `file_path`, `filePath`, `file`, `target`, `targetFile`, `destination`, `paths` and `files`. It guards agent write tools only. It does not read shell commands, so `cat > reference/x` through a shell tool is not stopped, and the fixture fetcher, started with `npm run`, is not seen at all. An event it cannot parse passes.
+- Files in fixture folders, such as `fixtures/ioda/README.md`, are blocked for the agent too. A person edits them.
+- `fs_append` and `delete_file` come from the tool list of the agent in use; no event with these names has been recorded yet.
 - The Kiro IDE may not pass the event JSON to command hooks on tool events. In that case `protect-targets` has nothing to check and passes everything.
-- The hook files set no timeout. If the client's default is shorter than a full `npm test`, set one for `green-before-done`.

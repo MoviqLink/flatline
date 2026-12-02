@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { runHook, tempRepo } from "./testkit.mjs";
+import { recordedEvent, runHook, tempRepo } from "./testkit.mjs";
 
 const pass = JSON.stringify([["step one", ["node", "-e", "0"]]]);
 const fail = JSON.stringify([
@@ -18,7 +18,7 @@ afterEach(() => repo?.dispose());
 const stop = (commands) =>
   runHook("green-before-done.mjs", {
     root: repo.root,
-    stdin: JSON.stringify({ hook_event_name: "Stop" }),
+    stdin: recordedEvent("stop", repo.root),
     env: { GREEN_BEFORE_DONE_COMMANDS: commands },
   });
 const state = () =>
