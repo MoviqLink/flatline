@@ -1,0 +1,6 @@
+{
+  "cwd": "$ROOT",
+  "hook_event_name": "PostFileSave",
+  "session_id": "s-0001",
+  "tool_input": { "filePath": "packages/engine/src/bad.ts" }
+}

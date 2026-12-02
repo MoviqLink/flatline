@@ -10,6 +10,11 @@ import tseslint from "typescript-eslint";
 
 const ref = "See .kiro/steering/structure.md (Rules).";
 
+// Purity rules for packages/engine (.kiro/steering/tech.md): the same code runs unchanged in
+// Node, in a Cloudflare Worker and in a browser, so no clock, no randomness, no network, no
+// `process` and no `node:` imports. Time and data are arguments.
+const purity = "See .kiro/steering/tech.md (packages/engine).";
+
 const adaptersPackage = [
   { name: "@flatline/adapters", message: `The engine must not import adapters. ${ref}` },
 ];
@@ -53,9 +58,56 @@ export default tseslint.config(
               group: ["**/scripts", "**/scripts/**"],
               message: `The engine must not import scripts. ${ref}`,
             },
+            {
+              group: ["node:*"],
+              message: `The engine must not import Node built-ins. ${purity}`,
+            },
           ],
         },
       ],
+      "no-restricted-globals": [
+        "error",
+        { name: "fetch", message: `The engine must not touch the network. ${purity}` },
+        { name: "process", message: `The engine must not use process. ${purity}` },
+      ],
+      "no-restricted-properties": [
+        "error",
+        { object: "Date", property: "now", message: `Time is an argument, not a clock. ${purity}` },
+        {
+          object: "Math",
+          property: "random",
+          message: `The engine must be deterministic. ${purity}`,
+        },
+        {
+          object: "globalThis",
+          property: "fetch",
+          message: `The engine must not touch the network. ${purity}`,
+        },
+        {
+          object: "globalThis",
+          property: "process",
+          message: `The engine must not use process. ${purity}`,
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length=0]",
+          message: `new Date() without arguments reads the clock. Pass the time in. ${purity}`,
+        },
+      ],
+    },
+  },
+  {
+    // Hook scripts run in Node and are plain ES modules.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        process: "readonly",
+        Buffer: "readonly",
+        console: "readonly",
+        performance: "readonly",
+      },
     },
   },
   {

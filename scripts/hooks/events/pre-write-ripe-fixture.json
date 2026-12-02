@@ -1,0 +1,11 @@
+{
+  "cwd": "$ROOT",
+  "hook_event_name": "preToolUse",
+  "session_id": "s-0001",
+  "tool_name": "fs_write",
+  "tool_input": {
+    "command": "create",
+    "path": "fixtures/ripe-atlas/x/connections.json.gz",
+    "file_text": "x"
+  }
+}

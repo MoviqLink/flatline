@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "lint-on-save",
+      "trigger": "PostFileSave",
+      "matcher": "\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/hooks/lint-on-save.mjs \"{{filePath}}\""
+      }
+    }
+  ]
+}

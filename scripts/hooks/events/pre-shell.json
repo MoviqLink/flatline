@@ -1,0 +1,7 @@
+{
+  "cwd": "$ROOT",
+  "hook_event_name": "preToolUse",
+  "session_id": "s-0001",
+  "tool_name": "execute_bash",
+  "tool_input": { "command": "ls reference" }
+}

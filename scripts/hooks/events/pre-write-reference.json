@@ -1,0 +1,12 @@
+{
+  "cwd": "$ROOT",
+  "hook_event_name": "preToolUse",
+  "session_id": "s-0001",
+  "tool_name": "fs_write",
+  "tool_input": {
+    "command": "str_replace",
+    "path": "reference/expected.json",
+    "old_str": "a",
+    "new_str": "b"
+  }
+}

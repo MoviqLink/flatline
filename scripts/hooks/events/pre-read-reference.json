@@ -1,0 +1,7 @@
+{
+  "cwd": "$ROOT",
+  "hook_event_name": "preToolUse",
+  "session_id": "s-0001",
+  "tool_name": "fs_read",
+  "tool_input": { "operations": [{ "mode": "Line", "path": "reference/expected.json" }] }
+}
