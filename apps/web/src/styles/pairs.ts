@@ -1,0 +1,12 @@
+import type { TokenName } from "./tokens";
+
+/** Every text-on-background token pair the stylesheets use. `--stale` is never used for text. */
+export const TEXT_PAIRS: ReadonlyArray<readonly [text: TokenName, background: TokenName]> = [
+  ["--ink", "--night"],
+  ["--ink", "--panel"],
+  ["--ink-soft", "--night"],
+  ["--ink-soft", "--panel"],
+  ["--light", "--night"],
+  ["--confirmed", "--night"],
+  ["--watch", "--night"],
+];

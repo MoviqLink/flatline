@@ -1,0 +1,19 @@
+:root {
+  --night: #0b0e14;
+  --panel: #121722;
+  --hairline: #222a38;
+  --ink: #e8eaf0;
+  --ink-soft: #8d96a8;
+  --light: #f2b84b;
+  --watch: #f2b84b;
+  --confirmed: #ff4d6d;
+  --stale: #5b6475;
+
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --size-label: 13px;
+  --size-body: 15px;
+  --size-zone: 20px;
+  --size-headline: 32px;
+}

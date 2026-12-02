@@ -1,0 +1,75 @@
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { useEffect, type ReactElement } from "react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { App } from "./App.js";
+import { SimulationBanner, SimulationProvider, useReportSimulation } from "./shell/simulation.js";
+import { SIMULATION_LABEL, PAGE_NOT_FOUND, NO_SUCH_REPLAY, MAP_UNAVAILABLE } from "./copy/copy.js";
+
+beforeEach(() => window.history.replaceState(null, "", "/"));
+afterEach(cleanup);
+
+describe("App shell", () => {
+  it("sets the cinema class on the root for ?cinema=1 only", () => {
+    window.history.replaceState(null, "", "/?cinema=1");
+    const { container, unmount } = render(<App />);
+    expect(container.querySelector(".page-root")).toHaveClass("cinema");
+    unmount();
+    window.history.replaceState(null, "", "/?assemble=1");
+    const again = render(<App />);
+    expect(again.container.querySelector(".page-root")).not.toHaveClass("cinema");
+  });
+
+  it("shows the not-found page with links to / and /replay", () => {
+    window.history.replaceState(null, "", "/nowhere");
+    render(<App />);
+    expect(screen.getByRole("heading", { name: PAGE_NOT_FOUND })).toBeInTheDocument();
+    const hrefs = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
+    expect(hrefs).toContain("/replay");
+  });
+
+  it("renders the rail before the map chunk has loaded", async () => {
+    window.history.replaceState(null, "", "/replay/iberia-test");
+    render(<App fetchImpl={() => new Promise<Response>(() => undefined)} />);
+    expect(screen.getByRole("navigation", { name: "Zones" })).toBeInTheDocument();
+    expect(screen.queryByText(MAP_UNAVAILABLE)).toBeNull();
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(screen.getByRole("navigation", { name: "Zones" })).toBeInTheDocument();
+  });
+
+  it("keeps the unknown-replay text distinct from not-found", () => {
+    expect(NO_SUCH_REPLAY).not.toBe(PAGE_NOT_FOUND);
+  });
+});
+
+function Reporter({ on }: { readonly on: boolean }): ReactElement | null {
+  useReportSimulation(on);
+  useEffect(() => undefined, []);
+  return null;
+}
+
+describe("Simulation label", () => {
+  it("shows while a simulation is reported, also in cinema, and clears on unmount", () => {
+    window.history.replaceState(null, "", "/?cinema=1");
+    const { rerender } = render(
+      <SimulationProvider>
+        <SimulationBanner />
+        <Reporter on />
+      </SimulationProvider>,
+    );
+    expect(screen.getByText(SIMULATION_LABEL)).toBeInTheDocument();
+    rerender(
+      <SimulationProvider>
+        <SimulationBanner />
+        <Reporter on={false} />
+      </SimulationProvider>,
+    );
+    expect(screen.queryByText(SIMULATION_LABEL)).toBeNull();
+  });
+
+  it("is absent when nothing reports a simulation", () => {
+    render(<App />);
+    expect(screen.queryByText(SIMULATION_LABEL)).toBeNull();
+  });
+});

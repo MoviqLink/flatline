@@ -1,0 +1,62 @@
+.timebar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--hairline);
+}
+.timebar-play {
+  min-width: 44px;
+  min-height: 44px;
+}
+.timebar-track {
+  position: relative;
+  flex: 1 1 240px;
+  height: 44px;
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+}
+.timebar-thumb {
+  position: absolute;
+  top: 8px;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  transition: left 200ms;
+}
+.timebar-mark {
+  position: absolute;
+  top: 0;
+  height: 12px;
+  width: 2px;
+  background: var(--confirmed);
+}
+.timebar-mark[data-mark="Assumed onset"] {
+  background: var(--watch);
+}
+.timebar-onsets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.timebar-now {
+  margin: 0;
+  font-size: 13px;
+}
+.timebar-provisional {
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  padding: 0 4px;
+}
+[data-reduced-motion="true"] .timebar-thumb {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .timebar-thumb {
+    transition: none;
+  }
+}

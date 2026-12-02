@@ -1,0 +1,96 @@
+/* Desktop: the map fills the window, the rail (320 px) and the panel (420 px) sit over it. */
+.theatre {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+  overflow-x: hidden;
+}
+
+.theatre-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.theatre-map {
+  position: relative;
+  flex: 1;
+  min-height: 60vh;
+  min-width: 0;
+}
+
+.theatre-map .map-slot,
+.theatre-map .map {
+  position: absolute;
+  inset: 0;
+}
+
+.theatre-sheet {
+  display: contents;
+}
+
+.theatre-sheet .rail,
+.theatre-sheet .right-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  box-sizing: border-box;
+}
+
+.theatre-sheet .rail {
+  left: 0;
+  width: 320px;
+}
+
+.theatre-sheet .right-panel {
+  right: 0;
+  width: 420px;
+}
+
+.cinema-readout {
+  display: none;
+}
+
+.cinema .cinema-readout {
+  display: block;
+  padding: 8px 16px;
+  background: var(--panel);
+  font-size: var(--size-body);
+}
+
+.cinema-credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-label);
+  color: var(--ink);
+}
+
+/* Phone: map on top, then a sheet with the rail and the panel in the same order. No sideways scroll. */
+@media (max-width: 700px) {
+  .theatre-map {
+    flex: none;
+    height: 45vh;
+    min-height: 0;
+  }
+
+  .theatre-sheet {
+    display: block;
+    max-width: 100%;
+  }
+
+  .theatre-sheet .rail,
+  .theatre-sheet .right-panel {
+    position: static;
+    width: auto;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}

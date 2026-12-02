@@ -1,0 +1,66 @@
+import { useEffect, useState, type ReactElement } from "react";
+import { WITNESS_REGISTRY } from "@flatline/adapters";
+import { WitnessRow, lacksTerms } from "../sources/WitnessRow.js";
+import { readSourcesFile, type SourcesFile, type WitnessEntryView } from "../sources/types.js";
+
+export const NATURAL_EARTH_CREDIT = "Made with Natural Earth";
+export const ISC_NOTICE =
+  "The world-atlas package is distributed under the ISC licence. Natural Earth data is in the public domain.";
+
+/** One row per entry. The pure part of the page, also used by tests. */
+export function SourcesList({
+  entries,
+  sources,
+}: {
+  entries: readonly WitnessEntryView[];
+  sources: SourcesFile | null;
+}): ReactElement {
+  const byId = new Map((sources?.witnesses ?? []).map((w) => [w.id, w]));
+  const rows = entries.map((entry, i) => ({
+    entry,
+    info: byId.get(entry.id),
+    key: `${entry.id}#${i}`,
+  }));
+  const logged = rows
+    .filter((r) => lacksTerms(r.entry, r.info))
+    .map((r) => r.entry.id)
+    .join("\n");
+  useEffect(() => {
+    for (const id of logged === "" ? [] : logged.split("\n")) {
+      console.error(`Sources: no credit line or terms on record for ${id}`);
+    }
+  }, [logged]);
+  return (
+    <ul aria-label="Witnesses">
+      {rows.map((r) => (
+        <WitnessRow key={r.key} entry={r.entry} info={r.info} />
+      ))}
+    </ul>
+  );
+}
+
+export function SourcesPage({ fetchImpl }: { fetchImpl?: typeof fetch }): ReactElement {
+  const [sources, setSources] = useState<SourcesFile | null>(null);
+  useEffect(() => {
+    const doFetch = fetchImpl ?? globalThis.fetch?.bind(globalThis);
+    if (!doFetch) return;
+    let live = true;
+    doFetch("sources.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: unknown) => {
+        if (live) setSources(readSourcesFile(j));
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [fetchImpl]);
+  return (
+    <section>
+      <h1>Sources</h1>
+      <SourcesList entries={WITNESS_REGISTRY} sources={sources} />
+      <p data-field="natural-earth">{NATURAL_EARTH_CREDIT}</p>
+      <p data-field="isc">{ISC_NOTICE}</p>
+    </section>
+  );
+}

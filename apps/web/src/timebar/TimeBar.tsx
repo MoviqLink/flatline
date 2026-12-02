@@ -1,0 +1,83 @@
+import {
+  useCallback,
+  useMemo,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactElement,
+} from "react";
+import { useBundle } from "../data/BundleContext.js";
+import { buildRailSnapshot, orderRail } from "../rail/order.js";
+import { zoneLabel } from "../time/labels.js";
+import { OnsetList, OnsetTicks, onsetMarks } from "./OnsetMarks.js";
+import { binToPosition, positionToBin, stepBin, type StepKey } from "./scrubber.js";
+import { usePlayback } from "./usePlayback.js";
+import "./timebar.css";
+
+const KEYS: Readonly<Record<string, StepKey>> = {
+  ArrowLeft: "left",
+  ArrowRight: "right",
+  Home: "home",
+  End: "end",
+};
+
+export function TimeBar(): ReactElement {
+  const { bundle, selectedBin, selectedZone, setSelectedBin } = useBundle();
+  const { bins } = bundle;
+  const index = Math.max(0, bins.indexOf(selectedBin));
+  const goTo = useCallback(
+    (i: number) => setSelectedBin(bins[i] as number),
+    [bins, setSelectedBin],
+  );
+  const { playing, toggle } = usePlayback(index, bins.length, goTo);
+
+  const zone = useMemo(
+    () =>
+      selectedZone ?? orderRail(buildRailSnapshot(bundle, selectedBin))[0]?.zone ?? bundle.zones[0],
+    [selectedZone, bundle, selectedBin],
+  );
+  const iana = (zone === undefined ? undefined : bundle.zoneTimeZones[zone]) ?? bundle.timeZone;
+  const label = zoneLabel(selectedBin, iana);
+  const marks = onsetMarks(bundle);
+  const provisional = bundle.zones.some(
+    (z) => bundle.results[z]?.[String(selectedBin)]?.provisional === true,
+  );
+
+  const onKey = (e: KeyboardEvent<HTMLDivElement>): void => {
+    const key = KEYS[e.key];
+    if (key === undefined) return;
+    e.preventDefault();
+    goTo(stepBin(index, bins.length, key));
+  };
+  const onClick = (e: MouseEvent<HTMLDivElement>): void => {
+    const r = e.currentTarget.getBoundingClientRect();
+    if (r.width > 0) goTo(positionToBin(e.clientX - r.left, bins, r.width));
+  };
+
+  return (
+    <section className="timebar" aria-label="Time bar">
+      <button type="button" className="timebar-play" aria-pressed={playing} onClick={toggle}>
+        Play
+      </button>
+      <div
+        className="timebar-track"
+        role="slider"
+        tabIndex={0}
+        aria-label="Replay time"
+        aria-valuemin={0}
+        aria-valuemax={Math.max(bins.length - 1, 0)}
+        aria-valuenow={index}
+        aria-valuetext={label}
+        onKeyDown={onKey}
+        onClick={onClick}
+      >
+        <span className="timebar-thumb" style={{ left: `${binToPosition(index, bins, 100)}%` }} />
+        <OnsetTicks bundle={bundle} marks={marks} />
+      </div>
+      <p className="timebar-now">
+        <span className="mono">{label}</span>
+        {provisional ? <span className="timebar-provisional"> Provisional</span> : null}
+      </p>
+      <OnsetList marks={marks} ianaZone={iana} />
+    </section>
+  );
+}
