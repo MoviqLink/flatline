@@ -11,6 +11,7 @@ The analysis was done before the build, with exploratory Python scripts that are
 - `earlier-weeks.json`: the probe statistic over the same hours one, two and three weeks before each event, for every country with at least 10 connected probes: 3,123 windows, 24,984 zone-hours. Nobody looked up what happened in those weeks, so a high peak there may be a real outage; the 25 highest are listed so that they can be checked by hand.
 - `METHOD.md`: the exact procedure behind both files, step by step.
 - `onsets-verified.json`: the onset time of each event checked against a citable source, with the literal quote. Eleven match the time used in the analysis, Cuba differs by seven minutes (15:07 UTC, not 15:00) and no source read gives the minute for Czechia.
+- `zone-time-zones.json`: one IANA time zone per country that appears in these files, so that a time can be shown in UTC with the local time of that zone beside it. Portugal and Spain differ by an hour, which is why there is one per zone and not one per event.
 
 Cautions:
 
