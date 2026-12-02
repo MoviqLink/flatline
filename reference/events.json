@@ -1,0 +1,97 @@
+[
+ {
+  "id": "iberia",
+  "assumedOnsetUtc": "2025-04-28T10:33:00Z",
+  "countries": [
+   "ES",
+   "PT"
+  ]
+ },
+ {
+  "id": "chile",
+  "assumedOnsetUtc": "2025-02-25T18:16:00Z",
+  "countries": [
+   "CL"
+  ]
+ },
+ {
+  "id": "ecuador",
+  "assumedOnsetUtc": "2024-06-19T20:17:00Z",
+  "countries": [
+   "EC"
+  ]
+ },
+ {
+  "id": "balcanes",
+  "assumedOnsetUtc": "2024-06-21T10:24:00Z",
+  "countries": [
+   "ME",
+   "BA",
+   "AL",
+   "HR"
+  ]
+ },
+ {
+  "id": "puertorico",
+  "assumedOnsetUtc": "2024-12-31T09:30:00Z",
+  "countries": [
+   "PR"
+  ]
+ },
+ {
+  "id": "chequia",
+  "assumedOnsetUtc": "2025-07-04T09:51:00Z",
+  "countries": [
+   "CZ"
+  ]
+ },
+ {
+  "id": "cuba",
+  "assumedOnsetUtc": "2024-10-18T15:00:00Z",
+  "countries": [
+   "CU"
+  ]
+ },
+ {
+  "id": "srilanka",
+  "assumedOnsetUtc": "2025-02-09T06:00:00Z",
+  "countries": [
+   "LK"
+  ]
+ },
+ {
+  "id": "pakistan",
+  "assumedOnsetUtc": "2023-01-23T02:34:00Z",
+  "countries": [
+   "PK"
+  ]
+ },
+ {
+  "id": "argentina",
+  "assumedOnsetUtc": "2023-03-01T19:00:00Z",
+  "countries": [
+   "AR"
+  ]
+ },
+ {
+  "id": "kenia",
+  "assumedOnsetUtc": "2023-08-25T18:45:00Z",
+  "countries": [
+   "KE"
+  ]
+ },
+ {
+  "id": "bangladesh",
+  "assumedOnsetUtc": "2022-10-04T08:05:00Z",
+  "countries": [
+   "BD"
+  ]
+ },
+ {
+  "id": "panama",
+  "assumedOnsetUtc": "2025-03-16T04:40:00Z",
+  "countries": [
+   "PA"
+  ]
+ }
+]

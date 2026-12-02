@@ -1,0 +1,984 @@
+{
+ "about": "Independent reference analysis done before the build with exploratory Python scripts that are not part of the app. The app must reproduce these values from the same open archives.",
+ "caveat": "Event dates and onset times were recalled from public reporting and must be checked against a citable source before publication.",
+ "method": {
+  "probeStatistic": "distinct probes with a disconnect event in any 20-minute window (step 5 minutes) over [onset-5h, onset+3h], divided by probes with status Connected in that day's archive",
+  "observatoryStatistic": "minimum of the signal over [onset-30min, onset+3h] divided by its median over [onset-5h, onset-30min]",
+  "control": "every unaffected country with at least 10 connected probes, over the same 8-hour windows"
+ },
+ "events": [
+  {
+   "id": "iberia",
+   "assumedOnsetUtc": "2025-04-28T10:33:00Z",
+   "windowUtc": [
+    "2025-04-28T05:33:00Z",
+    "2025-04-28T13:33:00Z"
+   ],
+   "zones": [
+    {
+     "country": "ES",
+     "probesConnected": 196,
+     "peakDisconnected20min": 142,
+     "peakShare": 0.724,
+     "operatorsInPeak": 34,
+     "baselineMedian20min": 1.0,
+     "peakWindowStartUtc": "2025-04-28T10:33:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.292,
+      "gtr-norm": 0.302,
+      "merit-nt": 0.278,
+      "bgp": 0.983,
+      "ping-slash24": 0.295
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 0.989,
+       "gtr-norm": 0.931,
+       "merit-nt": 0.891,
+       "bgp": 1.0,
+       "ping-slash24": 1.0
+      },
+      "minus2w": {
+       "gtr": 0.926,
+       "gtr-norm": 0.903,
+       "merit-nt": 0.94,
+       "bgp": 1.0,
+       "ping-slash24": 1.001
+      },
+      "minus3w": {
+       "gtr": 0.808,
+       "gtr-norm": 0.84,
+       "merit-nt": 0.863,
+       "bgp": 1.0,
+       "ping-slash24": 1.0
+      }
+     }
+    },
+    {
+     "country": "PT",
+     "probesConnected": 143,
+     "peakDisconnected20min": 143,
+     "peakShare": 1.0,
+     "operatorsInPeak": 7,
+     "baselineMedian20min": 0.5,
+     "peakWindowStartUtc": "2025-04-28T10:38:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.665,
+      "gtr-norm": 0.516,
+      "merit-nt": 0.114,
+      "bgp": 0.989,
+      "ping-slash24": 0.262
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.829,
+       "gtr-norm": 1.484,
+       "merit-nt": 0.881,
+       "bgp": 1.0,
+       "ping-slash24": 1.0
+      },
+      "minus2w": {
+       "gtr": 1.62,
+       "gtr-norm": 1.397,
+       "merit-nt": 0.953,
+       "bgp": 1.0,
+       "ping-slash24": 1.002
+      },
+      "minus3w": {
+       "gtr": 1.47,
+       "gtr-norm": 1.319,
+       "merit-nt": 0.917,
+       "bgp": 1.0,
+       "ping-slash24": 1.002
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chile",
+   "assumedOnsetUtc": "2025-02-25T18:16:00Z",
+   "windowUtc": [
+    "2025-02-25T13:16:00Z",
+    "2025-02-25T21:16:00Z"
+   ],
+   "zones": [
+    {
+     "country": "CL",
+     "probesConnected": 58,
+     "peakDisconnected20min": 39,
+     "peakShare": 0.672,
+     "operatorsInPeak": 13,
+     "baselineMedian20min": 1.5,
+     "peakWindowStartUtc": "2025-02-25T18:31:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.444,
+      "gtr-norm": 0.64,
+      "merit-nt": 0.318,
+      "bgp": 0.995,
+      "ping-slash24": 0.418
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.044,
+       "gtr-norm": 1.027,
+       "merit-nt": 0.841,
+       "bgp": 1.0,
+       "ping-slash24": 0.997
+      },
+      "minus2w": {
+       "gtr": 1.039,
+       "gtr-norm": 1.013,
+       "merit-nt": 0.848,
+       "bgp": 1.0,
+       "ping-slash24": 0.996
+      },
+      "minus3w": {
+       "gtr": 1.027,
+       "gtr-norm": 1.007,
+       "merit-nt": 0.941,
+       "bgp": 1.0,
+       "ping-slash24": 0.993
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ecuador",
+   "assumedOnsetUtc": "2024-06-19T20:17:00Z",
+   "windowUtc": [
+    "2024-06-19T15:17:00Z",
+    "2024-06-19T23:17:00Z"
+   ],
+   "zones": [
+    {
+     "country": "EC",
+     "probesConnected": 12,
+     "peakDisconnected20min": 5,
+     "peakShare": 0.417,
+     "operatorsInPeak": 4,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-06-19T20:17:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.634,
+      "gtr-norm": 0.618,
+      "merit-nt": 0.264,
+      "bgp": 0.996,
+      "ping-slash24": 0.609
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.306,
+       "gtr-norm": 1.131,
+       "merit-nt": 0.705,
+       "bgp": 1.0,
+       "ping-slash24": 0.996
+      },
+      "minus2w": {
+       "gtr": 1.3,
+       "gtr-norm": 1.13,
+       "merit-nt": 0.626,
+       "bgp": 1.0,
+       "ping-slash24": 0.995
+      },
+      "minus3w": {
+       "gtr": 1.247,
+       "gtr-norm": 1.125,
+       "merit-nt": 0.557,
+       "bgp": 1.0,
+       "ping-slash24": 0.987
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "balcanes",
+   "assumedOnsetUtc": "2024-06-21T10:24:00Z",
+   "windowUtc": [
+    "2024-06-21T05:24:00Z",
+    "2024-06-21T13:24:00Z"
+   ],
+   "zones": [
+    {
+     "country": "ME",
+     "probesConnected": 6,
+     "peakDisconnected20min": 5,
+     "peakShare": 0.833,
+     "operatorsInPeak": 3,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-06-21T10:19:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 1.037,
+      "gtr-norm": 0.716,
+      "bgp": 0.996,
+      "ping-slash24": 0.398
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.114,
+       "gtr-norm": 1.033,
+       "merit-nt": 0.778,
+       "bgp": 1.0,
+       "ping-slash24": 0.956
+      },
+      "minus2w": {
+       "gtr": 1.117,
+       "gtr-norm": 1.044,
+       "merit-nt": 0.6,
+       "bgp": 1.0,
+       "ping-slash24": 0.971
+      },
+      "minus3w": {
+       "gtr": 1.046,
+       "gtr-norm": 1.075,
+       "merit-nt": 0.667,
+       "bgp": 1.0,
+       "ping-slash24": 0.977
+      }
+     }
+    },
+    {
+     "country": "BA",
+     "probesConnected": 14,
+     "peakDisconnected20min": 8,
+     "peakShare": 0.571,
+     "operatorsInPeak": 6,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-06-21T10:24:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.723,
+      "gtr-norm": 0.498,
+      "bgp": 0.954,
+      "ping-slash24": 0.21
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.021,
+       "gtr-norm": 0.973,
+       "merit-nt": 0.727,
+       "bgp": 1.0,
+       "ping-slash24": 0.988
+      },
+      "minus2w": {
+       "gtr": 1.04,
+       "gtr-norm": 0.99,
+       "merit-nt": 0.878,
+       "bgp": 1.0,
+       "ping-slash24": 0.982
+      },
+      "minus3w": {
+       "gtr": 0.993,
+       "gtr-norm": 0.953,
+       "merit-nt": 0.679,
+       "bgp": 1.0,
+       "ping-slash24": 0.977
+      }
+     }
+    },
+    {
+     "country": "AL",
+     "probesConnected": 22,
+     "peakDisconnected20min": 5,
+     "peakShare": 0.227,
+     "operatorsInPeak": 2,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-06-21T10:24:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 1.102,
+      "gtr-norm": 0.923,
+      "bgp": 0.989,
+      "ping-slash24": 0.662
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.282,
+       "gtr-norm": 1.123,
+       "merit-nt": 0.5,
+       "bgp": 1.0,
+       "ping-slash24": 0.894
+      },
+      "minus2w": {
+       "gtr": 1.227,
+       "gtr-norm": 1.118,
+       "merit-nt": 0.95,
+       "bgp": 1.0,
+       "ping-slash24": 0.995
+      },
+      "minus3w": {
+       "gtr": 1.239,
+       "gtr-norm": 1.109,
+       "merit-nt": 0.75,
+       "bgp": 1.0,
+       "ping-slash24": 0.994
+      }
+     }
+    },
+    {
+     "country": "HR",
+     "probesConnected": 35,
+     "peakDisconnected20min": 3,
+     "peakShare": 0.086,
+     "operatorsInPeak": 3,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-06-21T07:04:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.958,
+      "gtr-norm": 0.873,
+      "bgp": 1.0,
+      "ping-slash24": 0.92
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 0.948,
+       "gtr-norm": 0.921,
+       "merit-nt": 1.013,
+       "bgp": 1.0,
+       "ping-slash24": 0.997
+      },
+      "minus2w": {
+       "gtr": 0.967,
+       "gtr-norm": 0.929,
+       "merit-nt": 1.016,
+       "bgp": 1.0,
+       "ping-slash24": 1.0
+      },
+      "minus3w": {
+       "gtr": 0.991,
+       "gtr-norm": 0.931,
+       "merit-nt": 0.972,
+       "bgp": 1.0,
+       "ping-slash24": 0.996
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "puertorico",
+   "assumedOnsetUtc": "2024-12-31T09:30:00Z",
+   "windowUtc": [
+    "2024-12-31T04:30:00Z",
+    "2024-12-31T12:30:00Z"
+   ],
+   "zones": [
+    {
+     "country": "PR",
+     "probesConnected": 1,
+     "peakDisconnected20min": 0,
+     "peakShare": 0.0,
+     "operatorsInPeak": 0,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-12-31T12:10:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.661,
+      "gtr-norm": 0.683,
+      "merit-nt": 0.143,
+      "bgp": 0.999,
+      "ping-slash24": 0.7
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 0.643,
+       "gtr-norm": 0.742,
+       "merit-nt": 0.444,
+       "bgp": 1.0,
+       "ping-slash24": 0.987
+      },
+      "minus2w": {
+       "gtr": 0.753,
+       "gtr-norm": 0.843,
+       "merit-nt": 0.636,
+       "bgp": 1.0,
+       "ping-slash24": 0.989
+      },
+      "minus3w": {
+       "gtr": 0.819,
+       "gtr-norm": 0.866,
+       "merit-nt": 0.375,
+       "bgp": 1.0,
+       "ping-slash24": 0.985
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chequia",
+   "assumedOnsetUtc": "2025-07-04T09:51:00Z",
+   "windowUtc": [
+    "2025-07-04T04:51:00Z",
+    "2025-07-04T12:51:00Z"
+   ],
+   "zones": [
+    {
+     "country": "CZ",
+     "probesConnected": 309,
+     "peakDisconnected20min": 69,
+     "peakShare": 0.223,
+     "operatorsInPeak": 42,
+     "baselineMedian20min": 1.0,
+     "peakWindowStartUtc": "2025-07-04T10:06:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.954,
+      "gtr-norm": 0.985,
+      "merit-nt": 0.576,
+      "bgp": 0.989,
+      "ping-slash24": 0.863
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.083,
+       "gtr-norm": 1.07,
+       "merit-nt": 0.973,
+       "bgp": 1.0,
+       "ping-slash24": 0.998
+      },
+      "minus2w": {
+       "gtr": 0.978,
+       "gtr-norm": 1.019,
+       "merit-nt": 0.887,
+       "bgp": 1.0,
+       "ping-slash24": 0.999
+      },
+      "minus3w": {
+       "gtr": 0.952,
+       "gtr-norm": 1.014,
+       "merit-nt": 0.791,
+       "bgp": 1.0,
+       "ping-slash24": 0.999
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cuba",
+   "assumedOnsetUtc": "2024-10-18T15:00:00Z",
+   "windowUtc": [
+    "2024-10-18T10:00:00Z",
+    "2024-10-18T18:00:00Z"
+   ],
+   "zones": [
+    {
+     "country": "CU",
+     "probesConnected": 0,
+     "peakDisconnected20min": 0,
+     "peakShare": null,
+     "operatorsInPeak": 0,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2024-10-18T17:40:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.683,
+      "gtr-norm": 0.686,
+      "bgp": 1.0,
+      "ping-slash24": 0.869
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.328,
+       "gtr-norm": 1.225,
+       "bgp": 1.0,
+       "ping-slash24": 0.975
+      },
+      "minus2w": {
+       "gtr": 1.221,
+       "gtr-norm": 1.183,
+       "bgp": 1.0,
+       "ping-slash24": 0.982
+      },
+      "minus3w": {
+       "gtr": 1.258,
+       "gtr-norm": 1.209,
+       "merit-nt": 0.0,
+       "bgp": 1.0,
+       "ping-slash24": 0.982
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "srilanka",
+   "assumedOnsetUtc": "2025-02-09T06:00:00Z",
+   "windowUtc": [
+    "2025-02-09T01:00:00Z",
+    "2025-02-09T09:00:00Z"
+   ],
+   "zones": [
+    {
+     "country": "LK",
+     "probesConnected": 4,
+     "peakDisconnected20min": 2,
+     "peakShare": 0.5,
+     "operatorsInPeak": 0,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2025-02-09T05:50:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 1.013,
+      "gtr-norm": 0.857,
+      "merit-nt": 0.4,
+      "bgp": 1.0,
+      "ping-slash24": 0.823
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.327,
+       "gtr-norm": 1.125,
+       "merit-nt": 0.714,
+       "bgp": 1.0,
+       "ping-slash24": 0.992
+      },
+      "minus2w": {
+       "gtr": 1.353,
+       "gtr-norm": 1.148,
+       "bgp": 1.0
+      },
+      "minus3w": {
+       "gtr": 1.502,
+       "gtr-norm": 1.223,
+       "merit-nt": 0.706,
+       "bgp": 1.0,
+       "ping-slash24": 0.99
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "pakistan",
+   "assumedOnsetUtc": "2023-01-23T02:34:00Z",
+   "windowUtc": [
+    "2023-01-22T21:34:00Z",
+    "2023-01-23T05:34:00Z"
+   ],
+   "zones": [
+    {
+     "country": "PK",
+     "probesConnected": 3,
+     "peakDisconnected20min": 1,
+     "peakShare": 0.333,
+     "operatorsInPeak": 1,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2023-01-23T03:09:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 1.352,
+      "gtr-norm": 1.257,
+      "merit-nt": 0.434,
+      "bgp": 0.999,
+      "ping-slash24": 0.854
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.296,
+       "gtr-norm": 1.228,
+       "merit-nt": 0.999,
+       "bgp": 1.0,
+       "ping-slash24": 0.988
+      },
+      "minus2w": {
+       "gtr": 1.232,
+       "gtr-norm": 1.225,
+       "merit-nt": 0.977,
+       "bgp": 1.0,
+       "ping-slash24": 0.994
+      },
+      "minus3w": {
+       "gtr": 1.222,
+       "gtr-norm": 1.194,
+       "merit-nt": 0.958,
+       "bgp": 1.0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "argentina",
+   "assumedOnsetUtc": "2023-03-01T19:00:00Z",
+   "windowUtc": [
+    "2023-03-01T14:00:00Z",
+    "2023-03-01T22:00:00Z"
+   ],
+   "zones": [
+    {
+     "country": "AR",
+     "probesConnected": 35,
+     "peakDisconnected20min": 13,
+     "peakShare": 0.371,
+     "operatorsInPeak": 9,
+     "baselineMedian20min": 2.0,
+     "peakWindowStartUtc": "2023-03-01T19:30:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 1.122,
+      "gtr-norm": 0.97,
+      "merit-nt": 0.595,
+      "bgp": 0.992,
+      "ping-slash24": 0.705
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 1.153,
+       "gtr-norm": 1.081,
+       "merit-nt": 0.77,
+       "bgp": 1.0,
+       "ping-slash24": 0.995
+      },
+      "minus2w": {
+       "gtr": 1.15,
+       "gtr-norm": 1.08,
+       "merit-nt": 0.798,
+       "bgp": 0.996,
+       "ping-slash24": 0.993
+      },
+      "minus3w": {
+       "gtr": 1.127,
+       "gtr-norm": 1.06,
+       "merit-nt": 0.898,
+       "bgp": 1.0,
+       "ping-slash24": 0.99
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "kenia",
+   "assumedOnsetUtc": "2023-08-25T18:45:00Z",
+   "windowUtc": [
+    "2023-08-25T13:45:00Z",
+    "2023-08-25T21:45:00Z"
+   ],
+   "zones": [
+    {
+     "country": "KE",
+     "probesConnected": 16,
+     "peakDisconnected20min": 4,
+     "peakShare": 0.25,
+     "operatorsInPeak": 3,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2023-08-25T18:45:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.765,
+      "gtr-norm": 0.498,
+      "merit-nt": 0.296,
+      "bgp": 1.0,
+      "ping-slash24": 0.637
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 0.996,
+       "gtr-norm": 0.782,
+       "merit-nt": 0.672,
+       "bgp": 1.0,
+       "ping-slash24": 0.811
+      },
+      "minus2w": {
+       "gtr": 1.074,
+       "gtr-norm": 0.782,
+       "merit-nt": 0.426,
+       "bgp": 1.0,
+       "ping-slash24": 0.989
+      },
+      "minus3w": {
+       "gtr": 0.887,
+       "gtr-norm": 0.728,
+       "merit-nt": 0.56,
+       "bgp": 1.0,
+       "ping-slash24": 0.991
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bangladesh",
+   "assumedOnsetUtc": "2022-10-04T08:05:00Z",
+   "windowUtc": [
+    "2022-10-04T03:05:00Z",
+    "2022-10-04T11:05:00Z"
+   ],
+   "zones": [
+    {
+     "country": "BD",
+     "probesConnected": 4,
+     "peakDisconnected20min": 0,
+     "peakShare": 0.0,
+     "operatorsInPeak": 0,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2022-10-04T10:45:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.636,
+      "gtr-norm": 0.657,
+      "merit-nt": 0.442,
+      "bgp": 0.938,
+      "ping-slash24": 0.859
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 0.831,
+       "gtr-norm": 0.844,
+       "merit-nt": 0.083,
+       "bgp": 0.999,
+       "ping-slash24": 0.988
+      },
+      "minus2w": {
+       "gtr": 0.869,
+       "gtr-norm": 0.866,
+       "merit-nt": 0.697,
+       "bgp": 0.998,
+       "ping-slash24": 0.986
+      },
+      "minus3w": {
+       "gtr": 0.851,
+       "gtr-norm": 0.863,
+       "merit-nt": 0.422,
+       "bgp": 0.999,
+       "ping-slash24": 0.994
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "panama",
+   "assumedOnsetUtc": "2025-03-16T04:40:00Z",
+   "windowUtc": [
+    "2025-03-15T23:40:00Z",
+    "2025-03-16T07:40:00Z"
+   ],
+   "zones": [
+    {
+     "country": "PA",
+     "probesConnected": 26,
+     "peakDisconnected20min": 12,
+     "peakShare": 0.462,
+     "operatorsInPeak": 7,
+     "baselineMedian20min": 0.0,
+     "peakWindowStartUtc": "2025-03-16T04:35:00Z",
+     "observatoryMinOverNormal": {
+      "gtr": 0.204,
+      "gtr-norm": 0.323,
+      "merit-nt": 0.227,
+      "bgp": 0.992,
+      "ping-slash24": 0.406
+     },
+     "observatoryNormalWeeks": {
+      "minus1w": {
+       "gtr": 0.391,
+       "gtr-norm": 0.513,
+       "merit-nt": 0.192,
+       "bgp": 1.0,
+       "ping-slash24": 0.979
+      },
+      "minus2w": {
+       "gtr": 0.417,
+       "gtr-norm": 0.51,
+       "merit-nt": 0.229,
+       "bgp": 1.0,
+       "ping-slash24": 0.989
+      },
+      "minus3w": {
+       "gtr": 0.364,
+       "gtr-norm": 0.497,
+       "merit-nt": 0.233,
+       "bgp": 1.0,
+       "ping-slash24": 0.925
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "control": {
+  "windows": 1033,
+  "zoneHours": 8264,
+  "peakShareQuantiles": {
+   "p50": 0.028,
+   "p90": 0.104,
+   "p99": 0.25,
+   "max": 0.333
+  },
+  "settings": [
+   {
+    "minShare": 0.05,
+    "minProbes": 3,
+    "minOperators": 2,
+    "detected": [
+     "AL",
+     "AR",
+     "BA",
+     "CL",
+     "CZ",
+     "EC",
+     "ES",
+     "HR",
+     "KE",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 144
+   },
+   {
+    "minShare": 0.05,
+    "minProbes": 5,
+    "minOperators": 3,
+    "detected": [
+     "AR",
+     "BA",
+     "CL",
+     "CZ",
+     "EC",
+     "ES",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 84
+   },
+   {
+    "minShare": 0.1,
+    "minProbes": 3,
+    "minOperators": 2,
+    "detected": [
+     "AL",
+     "AR",
+     "BA",
+     "CL",
+     "CZ",
+     "EC",
+     "ES",
+     "KE",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 84
+   },
+   {
+    "minShare": 0.1,
+    "minProbes": 5,
+    "minOperators": 3,
+    "detected": [
+     "AR",
+     "BA",
+     "CL",
+     "CZ",
+     "EC",
+     "ES",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 55
+   },
+   {
+    "minShare": 0.2,
+    "minProbes": 3,
+    "minOperators": 2,
+    "detected": [
+     "AL",
+     "AR",
+     "BA",
+     "CL",
+     "CZ",
+     "EC",
+     "ES",
+     "KE",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 25
+   },
+   {
+    "minShare": 0.2,
+    "minProbes": 5,
+    "minOperators": 3,
+    "detected": [
+     "AR",
+     "BA",
+     "CL",
+     "CZ",
+     "EC",
+     "ES",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 14
+   },
+   {
+    "minShare": 0.3,
+    "minProbes": 3,
+    "minOperators": 2,
+    "detected": [
+     "AR",
+     "BA",
+     "CL",
+     "EC",
+     "ES",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 5
+   },
+   {
+    "minShare": 0.3,
+    "minProbes": 5,
+    "minOperators": 3,
+    "detected": [
+     "AR",
+     "BA",
+     "CL",
+     "EC",
+     "ES",
+     "ME",
+     "PA",
+     "PT"
+    ],
+    "falseAlarms": 3
+   }
+  ]
+ },
+ "iberia2025OtherWitnesses": {
+  "note": "Measured by hand in the reference analysis for the blackout of 2025-04-28, onset 10:33 UTC.",
+  "spainDemandMW": {
+   "before": 26968,
+   "after": 1785,
+   "source": "apidatos.ree.es, 5-minute values at 12:30 and 12:35 local time"
+  },
+  "airSensorLocations": {
+   "peninsulaBefore": 25,
+   "peninsulaAfter": 1,
+   "islandsBefore": 21,
+   "islandsAfter": 21,
+   "medianLastReportUtc": "10:31:40",
+   "scope": "only sensors still active in December 2026"
+  },
+  "wsprReceivers": {
+   "iberiaBefore": 12,
+   "iberiaAfter": 1,
+   "franceBefore": 43,
+   "franceAfter": 42,
+   "bins": "10:20 and 10:40 UTC, 10-minute bins"
+  },
+  "ooniMeasurementsPerHourSpain": {
+   "09": 934,
+   "10": 261,
+   "11": 0,
+   "12": 0,
+   "13": 22,
+   "17": 78,
+   "18": 350
+  },
+  "frequencyHzGermanyMin": 49.844,
+  "franceSpainExchangeMW": {
+   "10:15": 1000,
+   "10:30": -400
+  }
+ }
+}
