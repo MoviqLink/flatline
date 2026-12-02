@@ -1,0 +1,112 @@
+{
+  "generated": {
+    "by": "reference analysis, outside the application",
+    "event": "iberia",
+    "assumedOnsetUtc": "2025-04-28T10:33:00Z"
+  },
+  "method": "See METHOD.md, sections 'Heartbeat statistic' and 'Grid statistics'.",
+  "sensorCommunity": {
+    "device": "location",
+    "zones": {
+      "ES": {
+        "devices": 26,
+        "reportingBefore": 26,
+        "reportingAfter": 3,
+        "silentShare": 0.885,
+        "medianLastReportOffsetSeconds": -80
+      },
+      "ES-CN": {
+        "devices": 2,
+        "reportingBefore": 2,
+        "reportingAfter": 2,
+        "silentShare": 0.0,
+        "medianLastReportOffsetSeconds": null
+      },
+      "ES-IB": {
+        "devices": 19,
+        "reportingBefore": 19,
+        "reportingAfter": 19,
+        "silentShare": 0.0,
+        "medianLastReportOffsetSeconds": null
+      }
+    }
+  },
+  "wspr": {
+    "device": "receiver",
+    "zones": {
+      "ES": {
+        "devices": 11,
+        "reportingBefore": 10,
+        "reportingAfter": 2,
+        "silentShare": 0.8,
+        "medianLastReportOffsetSeconds": -180.0
+      },
+      "FR": {
+        "devices": 2,
+        "reportingBefore": 2,
+        "reportingAfter": 1,
+        "silentShare": 0.5,
+        "medianLastReportOffsetSeconds": -300
+      },
+      "PT": {
+        "devices": 3,
+        "reportingBefore": 3,
+        "reportingAfter": 0,
+        "silentShare": 1.0,
+        "medianLastReportOffsetSeconds": -180
+      }
+    }
+  },
+  "energyCharts": {
+    "zone": "ES",
+    "series": {
+      "Nuclear": {
+        "medianBefore": 3384.0,
+        "minAfter": 0.0,
+        "minOverNormal": 0.0,
+        "missingAfter": 0
+      },
+      "Fossil gas": {
+        "medianBefore": 2320.0,
+        "minAfter": 420.0,
+        "minOverNormal": 0.181,
+        "missingAfter": 0
+      },
+      "Wind onshore": {
+        "medianBefore": 3004.0,
+        "minAfter": 2248.0,
+        "minOverNormal": 0.748,
+        "missingAfter": 0
+      },
+      "Solar": {
+        "medianBefore": 17570.0,
+        "minAfter": 4876.0,
+        "minOverNormal": 0.278,
+        "missingAfter": 0
+      },
+      "Load": {
+        "medianBefore": 26444.0,
+        "minAfter": 24944.0,
+        "minOverNormal": 0.943,
+        "missingAfter": 13
+      }
+    },
+    "frequency": {
+      "region": "DE-Freiburg",
+      "minHz": 49.844,
+      "minAtUtc": 1745836420,
+      "secondsFromOnset": 40,
+      "medianHz": 49.903
+    }
+  },
+  "redElectrica": {
+    "zone": "ES",
+    "lastUpdate": "2025-12-02T12:13:03.000+01:00",
+    "realDemand": {
+      "medianBefore": 27576,
+      "minAfter": 1769,
+      "minOverNormal": 0.064,
+      "missingAfter": 0
+    }
+  }
+}

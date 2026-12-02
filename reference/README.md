@@ -7,7 +7,8 @@ These files are the acceptance targets for the detection engine.
 
 The analysis was done before the build, with exploratory Python scripts that are not part of the app. The app is a second, independent implementation: it must reproduce the counted values exactly and the ratios within 0.02, from the same archives.
 
-- `METHOD.md`: the exact procedure behind `expected.json`, step by step.
+- `iberia-witnesses.json`: what the same analysis measured for the Iberian blackout from four witnesses that have nothing to do with the internet: citizen air sensors, amateur radio receivers, generation data and the grid operator's own demand curve. Islands that kept their power are the control.
+- `METHOD.md`: the exact procedure behind both files, step by step.
 - `onsets-verified.json`: the onset time of each event checked against a citable source, with the literal quote. Eleven match the time used in the analysis, Cuba differs by seven minutes (15:07 UTC, not 15:00) and no source read gives the minute for Czechia.
 
 Cautions:

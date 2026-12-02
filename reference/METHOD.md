@@ -35,6 +35,34 @@ Input: `fixtures/ripestat/<event>/<CC>.json`.
 
 Points are `(timeline[0].starttime, value)` from `data.stats`, without nulls and `-1`. `pre` holds the points in `[onset - 5 h, onset - 30 min)` and `post` those in `[onset - 30 min, onset + 3 h)`. The result is `min(post) / median(pre)` rounded to three decimals, or null when either side is empty. `v4Prefixes` uses `v4_prefixes_ris` and `originNetworks` uses `asns_ris`.
 
+## Heartbeat statistic (Sensor.Community, WSPR)
+
+These witnesses do not say when a device goes down. A device reports while it is alive, and silence is the signal.
+
+Inputs: `fixtures/sensor-community/<event>/sensors.json.gz` and `reports.json.gz`; `fixtures/wspr/<event>/receivers.json.gz` and `reports.json.gz`.
+
+1. The device is the `location` for Sensor.Community (several sensors share one box) and the receiver for WSPR.
+2. The zone of a device is its `region` when it has one, otherwise its `country`. A location takes the zone of its sensors.
+3. `devices` is the number of devices of the zone in the archive.
+4. `reportingBefore` is the number of devices with at least one report in `[onset - 60 min, onset)`.
+5. `reportingAfter` is the number of those devices with at least one report in `[onset + 30 min, onset + 90 min)`.
+6. `silentShare = 1 - reportingAfter / reportingBefore`, rounded to three decimals, or null when `reportingBefore` is zero.
+7. `medianLastReportOffsetSeconds` is, over the devices counted in step 4 and not in step 5, the median of `lastReport - onset`, where `lastReport` is their last report before `onset + 30 min`. Null when there is no such device.
+
+## Grid statistics (energy-charts, Red Eléctrica)
+
+Inputs: `fixtures/energy-charts/<event>/public_power.<cc>.json` and `frequency.json`; `fixtures/ree/<event>/demand.json`.
+
+For a series of `(t, value)` points: `pre` holds the non-null values in `[onset - 5 h, onset - 30 min)` and `post` those in `[onset - 30 min, onset + 3 h)`.
+
+- `medianBefore = median(pre)`, `minAfter = min(post)`, `minOverNormal = minAfter / medianBefore` rounded to three decimals, or null when either side is empty or the median is zero.
+- `missingAfter` is the number of null values in the `post` interval. A null is a value the source did not publish. It is never read as zero.
+- energy-charts series are matched by their `name`: `Load`, `Nuclear`, `Solar`, `Wind onshore`, `Fossil gas`.
+- Red Eléctrica uses the `real` value of each row.
+- Frequency: `minHz` is the lowest value, `minAtUtc` the first second at which it occurs, `secondsFromOnset = minAtUtc - onset`, and `medianHz` the median of all non-null values in the file.
+
+The median of an even number of values is the mean of the two central ones, here and in the heartbeat statistic. The statistics above this section use the definitions written in their own sections.
+
 ## Control
 
 For each event, every country that is not in the event's list and has at least 10 connected probes is a control zone. Its value is the peak share from the probe statistic over the same window. `windows` counts these zones over all events and `zoneHours` is `windows × 8`.
