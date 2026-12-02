@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+reference
+fixtures
+catalog
+validation
+.kiro
+package-lock.json
+
+docs/SOURCES.md
+LICENSE
