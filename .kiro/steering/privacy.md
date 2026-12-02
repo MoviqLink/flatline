@@ -1,3 +1,7 @@
+---
+inclusion: always
+---
+
 # Privacy
 
 - Volunteer devices (probes, sensors, receivers, sentinels) are never drawn as individual points below country level. They are aggregated into cells. A cell of about 10 km is shown only when it holds at least 3 devices. On a world or continent view the cells are 100 km or larger and may show any count.

@@ -1,3 +1,9 @@
+---
+inclusion: auto
+name: science
+description: The statistical model and the validation rules: baselines, evidence, filters, fusion, attribution, levels and known artefacts. Use when writing or changing the detection engine, the validation script, the scoreboard or any figure that is a statistical claim.
+---
+
 # Scientific method
 
 Flatline makes statistical claims. These conventions are binding.
@@ -43,3 +49,9 @@ Flatline makes statistical claims. These conventions are binding.
 - Customer counts without calibration.
 - Predicting the date of a blackout.
 - Any statistic that `npm run validate` does not regenerate.
+
+## The reference procedure
+
+The exact steps behind the acceptance targets:
+
+#[[file:reference/METHOD.md]]

@@ -1,3 +1,7 @@
+---
+inclusion: always
+---
+
 # Data truth
 
 Every figure shown to a user or written into a generated file is a `Fact`:

@@ -1,3 +1,7 @@
+---
+inclusion: always
+---
+
 # Product: Flatline
 
 Flatline is an independent, open observatory that detects electrical blackouts from the outside. It never asks a utility. It fuses "silent witnesses": mains-powered devices and signals that were never designed to work together and that go quiet, at the same moment, when the power fails.

@@ -1,3 +1,9 @@
+---
+inclusion: auto
+name: design
+description: Art direction of the interface: colour, type, layout, motion, words and accessibility. Use when writing or changing anything a person sees: the web app, the light page, the sentinel page, charts and copy.
+---
+
 # Design
 
 ## The idea
