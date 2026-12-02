@@ -17,7 +17,7 @@
     "typecheck": "tsc -b",
     "build": "tsc -b",
     "validate": "node -e \"console.error('not built yet');process.exit(1)\"",
-    "fixtures:fetch": "node -e \"console.error('not built yet');process.exit(1)\""
+    "fixtures:fetch": "node scripts/fixtures-fetch/main.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

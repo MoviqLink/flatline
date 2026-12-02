@@ -36,12 +36,13 @@ Findings that shape the design:
 
 ### Open point 2 — pause between fetcher requests
 
-`docs/SOURCES.md`'s terms table is explicit for one source and silent for the others:
+`docs/SOURCES.md` and the source terms give no numeric rate limit for either host the fetcher calls:
 
-- `energy-charts.info` states a hard limit of "2 requests per minute" (30 s per request) — not used by this spec's fetcher, but it is the only numeric rate limit published anywhere in the document, so it anchors the order of magnitude we should assume for "a reasonable citizen" pause on sources that publish no limit.
-- RIPEstat's terms (art. 3) ask only for `sourceapp` on "regular use" — no numeric limit — and IODA publishes no terms at all beyond a copyright notice.
+- RIPEstat's terms (art. 3) ask only for `sourceapp` on "regular use". They state no numeric limit.
+- IODA publishes no terms beyond a copyright notice, so it states no numeric limit either.
+- `energy-charts.info` publishes "2 requests per minute", but it is a different source that this fetcher does not call. Its limit is not comparable and does not anchor the choice here.
 
-The fetcher is a batch, one-off script (`npm run fixtures:fetch`), not a cron hitting these hosts continuously, and Requirement 9.7 only requires "a fixed pause between two consecutive requests to the same host." Design choice: **1000 ms** between consecutive requests to the same host. Reasoning: it is well under the only published numeric ceiling (2/min, i.e. ≥30 s apart) by a wide margin in the conservative direction — 1 request/second is 30× more conservative than that ceiling — while keeping a fetch run over 13 events × ~1–4 countries each (see `reference/events.json`) finish in well under a minute per host. Each host (`ioda` vs `ripestat`) is paced independently since they are different hosts and the requirement is per-host.
+The fetcher is a batch, one-off script (`npm run fixtures:fetch`) that sends a few hundred requests in total, not a cron hitting these hosts continuously. Requirement 9.7 only requires "a fixed pause between two consecutive requests to the same host." Design choice: **2000 ms (2 seconds)** between consecutive requests to the same host, for both hosts. Reasoning: with no published limit to follow, 2 seconds is a polite, conservative pace for a one-off run of this size. Each host (`ioda` vs `ripestat`) is paced independently, since they are different hosts and the requirement is per host.
 
 ### Open point 3 — RIPEstat `sourceapp`
 
@@ -356,7 +357,7 @@ export async function run(deps: FetchDeps): Promise<FetchReport>;
   - IODA signals request for the window → `fixtures/ioda/<event>/<CC>.json` (9.3)
   - IODA signals requests for `onset - 1w/2w/3w` same-length windows → `<CC>.minus1w.json` / `minus2w.json` / `minus3w.json` (9.4)
   - RIPEstat `country-routing-stats` request with `resolution=5m` and `sourceapp=flatline-observatory` → `fixtures/ripestat/<event>/<CC>.json` (9.5, 9.6, Open point 3)
-- Calls `deps.pause(1000)` between two consecutive requests to the same host (Open point 2), tracked per host (`api.ioda.inetintel.cc.gatech.edu` vs `stat.ripe.net`) so the two hosts are paced independently and the required "fixed pause" is honored per Requirement 9.7.
+- Calls `deps.pause(2000)` between two consecutive requests to the same host (Open point 2), tracked per host (`api.ioda.inetintel.cc.gatech.edu` vs `stat.ripe.net`) so the two hosts are paced independently and the required "fixed pause" is honored per Requirement 9.7.
 - If the target file already exists, the request is not sent; it is counted as skipped (9.8).
 - A failed request (network error or non-2xx) writes nothing, is recorded in `failures` with its URL path and status, and the run continues (9.9).
 - At the end, prints `downloaded`, `skipped`, `failed` and exits non-zero if `failed > 0` (9.10).

@@ -166,7 +166,7 @@ Acceptance of the adapters against `reference/expected.json` belongs to the next
 4. WHEN a fixture file is read, THE Contract_Test SHALL read gzip files with `node:zlib` and SHALL pass parsed JSON to the Adapter.
 5. THE Contract_Test SHALL check, for every fixture file, that the Adapter_Result is a success, that every Zone is an ISO 3166-1 alpha-2 code, that every time value is a finite number, and that the Skip_Report satisfies `read = kept + skipped`.
 6. THE Contract_Test of the ripe-atlas Adapter SHALL check, for every event folder, that the Population of every country in the Events_File is greater than zero.
-7. THE Contract_Test of the ioda Adapter SHALL check that, for every file, the output holds at least one Level_Series with `signal` equal to `"ping-slash24"` and at least one with `signal` equal to `"bgp"`.
+7. THE Contract_Test of the ioda Adapter SHALL check that, for every event file `<CC>.json`, the output holds at least one Level_Series with `signal` equal to `"ping-slash24"` and at least one with `signal` equal to `"bgp"`. Control files `<CC>.minus{1,2,3}w.json` SHALL satisfy every other check of criterion 5 but MAY lack either signal, because the source returned no `ping-slash24` series for some control weeks (`fixtures/ioda/pakistan/PK.minus3w.json` and `fixtures/ioda/srilanka/LK.minus2w.json`).
 8. IF `fixtures/ioda` is absent or empty, THEN THE Contract_Test of the ioda Adapter SHALL be skipped with a message that names `npm run fixtures:fetch`.
 9. IF `fixtures/ripestat` is absent or empty, THEN THE Contract_Test of the ripestat Adapter SHALL be skipped with a message that names `npm run fixtures:fetch`.
 10. THE Contract_Test SHALL make no network request.
