@@ -79,3 +79,14 @@ For each `minShare` in 0.05, 0.10, 0.20, 0.30 and each pair `(minProbes, minOper
 ## Tolerances
 
 Counts, window starts and lists must match exactly. Ratios must match within 0.02; in practice they match to the third decimal.
+
+## Earlier-week controls
+
+`earlier-weeks.json` repeats the probe statistic for each event and each `K` in 1, 2, 3, over `[onset - K × 7 days - 5 h, onset - K × 7 days + 3 h)`, with the files `fixtures/ripe-atlas/<event>/connections.minus<K>w.json.gz` and `probes.minus<K>w.json.gz`.
+
+- A zone is every country with at least 10 probes with status `Connected` in that file, the countries of the event included.
+- `windows` counts the zones over all events and weeks, and `zoneHours` is `windows × 8`.
+- `settings` applies the same eight rows of thresholds as `expected.json` and counts the zones that meet them. Each one is a false alarm of that row unless a real outage is found for it.
+- `highestPeaks` lists the 25 zones with the highest peak share, ordered by share, then event, week and country.
+
+These weeks hold one witness only, the probes. A zone needs two independent blocks to reach `confirmed`, so these files can measure false `watch` levels but cannot, alone, measure false alerts.

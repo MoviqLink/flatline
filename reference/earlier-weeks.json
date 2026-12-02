@@ -1,0 +1,1108 @@
+{
+ "about": "Reference figures of the earlier-week controls, computed with the probe statistic of METHOD.md from the committed RIPE Atlas fixtures. No known blackout was looked up for these weeks: a high peak here may be a real outage, and the list of highest peaks is given so that it can be checked by hand.",
+ "method": {
+  "window": "[onset - K x 7 days - 5 h, onset - K x 7 days + 3 h), K = 1, 2, 3",
+  "zones": "every country with at least 10 probes with status Connected in the probe archive of that day, the countries affected in the event included",
+  "probeStatistic": "as in expected.json"
+ },
+ "windows": 3123,
+ "zoneHours": 24984,
+ "peakShareQuantiles": {
+  "p50": 0.023,
+  "p90": 0.091,
+  "p99": 0.247,
+  "max": 0.505
+ },
+ "settings": [
+  {
+   "minShare": 0.05,
+   "minProbes": 3,
+   "minOperators": 2,
+   "falseAlarms": 325,
+   "ofWhichInAffectedCountries": 2
+  },
+  {
+   "minShare": 0.05,
+   "minProbes": 5,
+   "minOperators": 3,
+   "falseAlarms": 187,
+   "ofWhichInAffectedCountries": 0
+  },
+  {
+   "minShare": 0.1,
+   "minProbes": 3,
+   "minOperators": 2,
+   "falseAlarms": 155,
+   "ofWhichInAffectedCountries": 1
+  },
+  {
+   "minShare": 0.1,
+   "minProbes": 5,
+   "minOperators": 3,
+   "falseAlarms": 98,
+   "ofWhichInAffectedCountries": 0
+  },
+  {
+   "minShare": 0.2,
+   "minProbes": 3,
+   "minOperators": 2,
+   "falseAlarms": 48,
+   "ofWhichInAffectedCountries": 1
+  },
+  {
+   "minShare": 0.2,
+   "minProbes": 5,
+   "minOperators": 3,
+   "falseAlarms": 35,
+   "ofWhichInAffectedCountries": 0
+  },
+  {
+   "minShare": 0.3,
+   "minProbes": 3,
+   "minOperators": 2,
+   "falseAlarms": 18,
+   "ofWhichInAffectedCountries": 0
+  },
+  {
+   "minShare": 0.3,
+   "minProbes": 5,
+   "minOperators": 3,
+   "falseAlarms": 14,
+   "ofWhichInAffectedCountries": 0
+  }
+ ],
+ "weeks": [
+  {
+   "event": "iberia",
+   "week": 1,
+   "windowUtc": [
+    "2025-04-21T05:33:00Z",
+    "2025-04-21T13:33:00Z"
+   ],
+   "zones": 87,
+   "zoneHours": 696
+  },
+  {
+   "event": "iberia",
+   "week": 2,
+   "windowUtc": [
+    "2025-04-14T05:33:00Z",
+    "2025-04-14T13:33:00Z"
+   ],
+   "zones": 87,
+   "zoneHours": 696
+  },
+  {
+   "event": "iberia",
+   "week": 3,
+   "windowUtc": [
+    "2025-04-07T05:33:00Z",
+    "2025-04-07T13:33:00Z"
+   ],
+   "zones": 86,
+   "zoneHours": 688
+  },
+  {
+   "event": "chile",
+   "week": 1,
+   "windowUtc": [
+    "2025-02-18T13:16:00Z",
+    "2025-02-18T21:16:00Z"
+   ],
+   "zones": 83,
+   "zoneHours": 664
+  },
+  {
+   "event": "chile",
+   "week": 2,
+   "windowUtc": [
+    "2025-02-11T13:16:00Z",
+    "2025-02-11T21:16:00Z"
+   ],
+   "zones": 82,
+   "zoneHours": 656
+  },
+  {
+   "event": "chile",
+   "week": 3,
+   "windowUtc": [
+    "2025-02-04T13:16:00Z",
+    "2025-02-04T21:16:00Z"
+   ],
+   "zones": 82,
+   "zoneHours": 656
+  },
+  {
+   "event": "ecuador",
+   "week": 1,
+   "windowUtc": [
+    "2024-06-12T15:17:00Z",
+    "2024-06-12T23:17:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "ecuador",
+   "week": 2,
+   "windowUtc": [
+    "2024-06-05T15:17:00Z",
+    "2024-06-05T23:17:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "ecuador",
+   "week": 3,
+   "windowUtc": [
+    "2024-05-29T15:17:00Z",
+    "2024-05-29T23:17:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "balcanes",
+   "week": 1,
+   "windowUtc": [
+    "2024-06-14T05:24:00Z",
+    "2024-06-14T13:24:00Z"
+   ],
+   "zones": 77,
+   "zoneHours": 616
+  },
+  {
+   "event": "balcanes",
+   "week": 2,
+   "windowUtc": [
+    "2024-06-07T05:24:00Z",
+    "2024-06-07T13:24:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "windowUtc": [
+    "2024-05-31T05:24:00Z",
+    "2024-05-31T13:24:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "puertorico",
+   "week": 1,
+   "windowUtc": [
+    "2024-12-24T04:30:00Z",
+    "2024-12-24T12:30:00Z"
+   ],
+   "zones": 81,
+   "zoneHours": 648
+  },
+  {
+   "event": "puertorico",
+   "week": 2,
+   "windowUtc": [
+    "2024-12-17T04:30:00Z",
+    "2024-12-17T12:30:00Z"
+   ],
+   "zones": 81,
+   "zoneHours": 648
+  },
+  {
+   "event": "puertorico",
+   "week": 3,
+   "windowUtc": [
+    "2024-12-10T04:30:00Z",
+    "2024-12-10T12:30:00Z"
+   ],
+   "zones": 83,
+   "zoneHours": 664
+  },
+  {
+   "event": "chequia",
+   "week": 1,
+   "windowUtc": [
+    "2025-06-27T04:51:00Z",
+    "2025-06-27T12:51:00Z"
+   ],
+   "zones": 85,
+   "zoneHours": 680
+  },
+  {
+   "event": "chequia",
+   "week": 2,
+   "windowUtc": [
+    "2025-06-20T04:51:00Z",
+    "2025-06-20T12:51:00Z"
+   ],
+   "zones": 86,
+   "zoneHours": 688
+  },
+  {
+   "event": "chequia",
+   "week": 3,
+   "windowUtc": [
+    "2025-06-13T04:51:00Z",
+    "2025-06-13T12:51:00Z"
+   ],
+   "zones": 86,
+   "zoneHours": 688
+  },
+  {
+   "event": "cuba",
+   "week": 1,
+   "windowUtc": [
+    "2024-10-11T10:00:00Z",
+    "2024-10-11T18:00:00Z"
+   ],
+   "zones": 83,
+   "zoneHours": 664
+  },
+  {
+   "event": "cuba",
+   "week": 2,
+   "windowUtc": [
+    "2024-10-04T10:00:00Z",
+    "2024-10-04T18:00:00Z"
+   ],
+   "zones": 82,
+   "zoneHours": 656
+  },
+  {
+   "event": "cuba",
+   "week": 3,
+   "windowUtc": [
+    "2024-09-27T10:00:00Z",
+    "2024-09-27T18:00:00Z"
+   ],
+   "zones": 82,
+   "zoneHours": 656
+  },
+  {
+   "event": "srilanka",
+   "week": 1,
+   "windowUtc": [
+    "2025-02-02T01:00:00Z",
+    "2025-02-02T09:00:00Z"
+   ],
+   "zones": 82,
+   "zoneHours": 656
+  },
+  {
+   "event": "srilanka",
+   "week": 2,
+   "windowUtc": [
+    "2025-01-26T01:00:00Z",
+    "2025-01-26T09:00:00Z"
+   ],
+   "zones": 81,
+   "zoneHours": 648
+  },
+  {
+   "event": "srilanka",
+   "week": 3,
+   "windowUtc": [
+    "2025-01-19T01:00:00Z",
+    "2025-01-19T09:00:00Z"
+   ],
+   "zones": 81,
+   "zoneHours": 648
+  },
+  {
+   "event": "pakistan",
+   "week": 1,
+   "windowUtc": [
+    "2023-01-15T21:34:00Z",
+    "2023-01-16T05:34:00Z"
+   ],
+   "zones": 75,
+   "zoneHours": 600
+  },
+  {
+   "event": "pakistan",
+   "week": 2,
+   "windowUtc": [
+    "2023-01-08T21:34:00Z",
+    "2023-01-09T05:34:00Z"
+   ],
+   "zones": 76,
+   "zoneHours": 608
+  },
+  {
+   "event": "pakistan",
+   "week": 3,
+   "windowUtc": [
+    "2023-01-01T21:34:00Z",
+    "2023-01-02T05:34:00Z"
+   ],
+   "zones": 75,
+   "zoneHours": 600
+  },
+  {
+   "event": "argentina",
+   "week": 1,
+   "windowUtc": [
+    "2023-02-22T14:00:00Z",
+    "2023-02-22T22:00:00Z"
+   ],
+   "zones": 75,
+   "zoneHours": 600
+  },
+  {
+   "event": "argentina",
+   "week": 2,
+   "windowUtc": [
+    "2023-02-15T14:00:00Z",
+    "2023-02-15T22:00:00Z"
+   ],
+   "zones": 75,
+   "zoneHours": 600
+  },
+  {
+   "event": "argentina",
+   "week": 3,
+   "windowUtc": [
+    "2023-02-08T14:00:00Z",
+    "2023-02-08T22:00:00Z"
+   ],
+   "zones": 74,
+   "zoneHours": 592
+  },
+  {
+   "event": "kenia",
+   "week": 1,
+   "windowUtc": [
+    "2023-08-18T13:45:00Z",
+    "2023-08-18T21:45:00Z"
+   ],
+   "zones": 79,
+   "zoneHours": 632
+  },
+  {
+   "event": "kenia",
+   "week": 2,
+   "windowUtc": [
+    "2023-08-11T13:45:00Z",
+    "2023-08-11T21:45:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "kenia",
+   "week": 3,
+   "windowUtc": [
+    "2023-08-04T13:45:00Z",
+    "2023-08-04T21:45:00Z"
+   ],
+   "zones": 78,
+   "zoneHours": 624
+  },
+  {
+   "event": "bangladesh",
+   "week": 1,
+   "windowUtc": [
+    "2022-09-27T03:05:00Z",
+    "2022-09-27T11:05:00Z"
+   ],
+   "zones": 73,
+   "zoneHours": 584
+  },
+  {
+   "event": "bangladesh",
+   "week": 2,
+   "windowUtc": [
+    "2022-09-20T03:05:00Z",
+    "2022-09-20T11:05:00Z"
+   ],
+   "zones": 75,
+   "zoneHours": 600
+  },
+  {
+   "event": "bangladesh",
+   "week": 3,
+   "windowUtc": [
+    "2022-09-13T03:05:00Z",
+    "2022-09-13T11:05:00Z"
+   ],
+   "zones": 74,
+   "zoneHours": 592
+  },
+  {
+   "event": "panama",
+   "week": 1,
+   "windowUtc": [
+    "2025-03-08T23:40:00Z",
+    "2025-03-09T07:40:00Z"
+   ],
+   "zones": 83,
+   "zoneHours": 664
+  },
+  {
+   "event": "panama",
+   "week": 2,
+   "windowUtc": [
+    "2025-03-01T23:40:00Z",
+    "2025-03-02T07:40:00Z"
+   ],
+   "zones": 83,
+   "zoneHours": 664
+  },
+  {
+   "event": "panama",
+   "week": 3,
+   "windowUtc": [
+    "2025-02-22T23:40:00Z",
+    "2025-02-23T07:40:00Z"
+   ],
+   "zones": 83,
+   "zoneHours": 664
+  }
+ ],
+ "affectedCountriesInEarlierWeeks": [
+  {
+   "event": "iberia",
+   "week": 1,
+   "country": "ES",
+   "affectedInEvent": true,
+   "probesConnected": 247,
+   "peakDisconnected20min": 4,
+   "peakShare": 0.016,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-04-21T09:38:00Z"
+  },
+  {
+   "event": "iberia",
+   "week": 1,
+   "country": "PT",
+   "affectedInEvent": true,
+   "probesConnected": 172,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.012,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-04-21T10:48:00Z"
+  },
+  {
+   "event": "iberia",
+   "week": 2,
+   "country": "ES",
+   "affectedInEvent": true,
+   "probesConnected": 250,
+   "peakDisconnected20min": 4,
+   "peakShare": 0.016,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2025-04-14T12:33:00Z"
+  },
+  {
+   "event": "iberia",
+   "week": 2,
+   "country": "PT",
+   "affectedInEvent": true,
+   "probesConnected": 170,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.012,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2025-04-14T13:13:00Z"
+  },
+  {
+   "event": "iberia",
+   "week": 3,
+   "country": "ES",
+   "affectedInEvent": true,
+   "probesConnected": 251,
+   "peakDisconnected20min": 4,
+   "peakShare": 0.016,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2025-04-07T08:48:00Z"
+  },
+  {
+   "event": "iberia",
+   "week": 3,
+   "country": "PT",
+   "affectedInEvent": true,
+   "probesConnected": 166,
+   "peakDisconnected20min": 1,
+   "peakShare": 0.006,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2025-04-07T13:13:00Z"
+  },
+  {
+   "event": "chile",
+   "week": 1,
+   "country": "CL",
+   "affectedInEvent": true,
+   "probesConnected": 74,
+   "peakDisconnected20min": 3,
+   "peakShare": 0.041,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2025-02-18T20:56:00Z"
+  },
+  {
+   "event": "chile",
+   "week": 2,
+   "country": "CL",
+   "affectedInEvent": true,
+   "probesConnected": 69,
+   "peakDisconnected20min": 3,
+   "peakShare": 0.043,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-02-11T13:41:00Z"
+  },
+  {
+   "event": "chile",
+   "week": 3,
+   "country": "CL",
+   "affectedInEvent": true,
+   "probesConnected": 75,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.027,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-02-04T20:56:00Z"
+  },
+  {
+   "event": "ecuador",
+   "week": 1,
+   "country": "EC",
+   "affectedInEvent": true,
+   "probesConnected": 12,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.167,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2024-06-12T15:27:00Z"
+  },
+  {
+   "event": "ecuador",
+   "week": 2,
+   "country": "EC",
+   "affectedInEvent": true,
+   "probesConnected": 12,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2024-06-05T22:57:00Z"
+  },
+  {
+   "event": "ecuador",
+   "week": 3,
+   "country": "EC",
+   "affectedInEvent": true,
+   "probesConnected": 12,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2024-05-29T22:57:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 1,
+   "country": "AL",
+   "affectedInEvent": true,
+   "probesConnected": 21,
+   "peakDisconnected20min": 1,
+   "peakShare": 0.048,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-06-14T12:09:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 1,
+   "country": "BA",
+   "affectedInEvent": true,
+   "probesConnected": 12,
+   "peakDisconnected20min": 1,
+   "peakShare": 0.083,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-06-14T11:59:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 1,
+   "country": "HR",
+   "affectedInEvent": true,
+   "probesConnected": 34,
+   "peakDisconnected20min": 1,
+   "peakShare": 0.029,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-06-14T07:34:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 2,
+   "country": "AL",
+   "affectedInEvent": true,
+   "probesConnected": 21,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2024-06-07T13:04:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 2,
+   "country": "BA",
+   "affectedInEvent": true,
+   "probesConnected": 11,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.182,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-06-07T08:09:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 2,
+   "country": "HR",
+   "affectedInEvent": true,
+   "probesConnected": 36,
+   "peakDisconnected20min": 3,
+   "peakShare": 0.083,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-06-07T05:29:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "country": "AL",
+   "affectedInEvent": true,
+   "probesConnected": 20,
+   "peakDisconnected20min": 4,
+   "peakShare": 0.2,
+   "operatorsInPeak": 4,
+   "peakWindowStartUtc": "2024-05-31T12:09:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "country": "BA",
+   "affectedInEvent": true,
+   "probesConnected": 13,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.154,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2024-05-31T12:09:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "country": "HR",
+   "affectedInEvent": true,
+   "probesConnected": 33,
+   "peakDisconnected20min": 1,
+   "peakShare": 0.03,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-05-31T06:04:00Z"
+  },
+  {
+   "event": "chequia",
+   "week": 1,
+   "country": "CZ",
+   "affectedInEvent": true,
+   "probesConnected": 313,
+   "peakDisconnected20min": 7,
+   "peakShare": 0.022,
+   "operatorsInPeak": 5,
+   "peakWindowStartUtc": "2025-06-27T08:01:00Z"
+  },
+  {
+   "event": "chequia",
+   "week": 2,
+   "country": "CZ",
+   "affectedInEvent": true,
+   "probesConnected": 321,
+   "peakDisconnected20min": 3,
+   "peakShare": 0.009,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-06-20T04:51:00Z"
+  },
+  {
+   "event": "chequia",
+   "week": 3,
+   "country": "CZ",
+   "affectedInEvent": true,
+   "probesConnected": 318,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.006,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-06-13T12:31:00Z"
+  },
+  {
+   "event": "argentina",
+   "week": 1,
+   "country": "AR",
+   "affectedInEvent": true,
+   "probesConnected": 40,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.05,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2023-02-22T20:40:00Z"
+  },
+  {
+   "event": "argentina",
+   "week": 2,
+   "country": "AR",
+   "affectedInEvent": true,
+   "probesConnected": 41,
+   "peakDisconnected20min": 3,
+   "peakShare": 0.073,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2023-02-15T18:35:00Z"
+  },
+  {
+   "event": "argentina",
+   "week": 3,
+   "country": "AR",
+   "affectedInEvent": true,
+   "probesConnected": 41,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.049,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2023-02-08T15:10:00Z"
+  },
+  {
+   "event": "kenia",
+   "week": 1,
+   "country": "KE",
+   "affectedInEvent": true,
+   "probesConnected": 20,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2023-08-18T21:25:00Z"
+  },
+  {
+   "event": "kenia",
+   "week": 2,
+   "country": "KE",
+   "affectedInEvent": true,
+   "probesConnected": 20,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2023-08-11T21:25:00Z"
+  },
+  {
+   "event": "kenia",
+   "week": 3,
+   "country": "KE",
+   "affectedInEvent": true,
+   "probesConnected": 19,
+   "peakDisconnected20min": 2,
+   "peakShare": 0.105,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2023-08-04T16:55:00Z"
+  },
+  {
+   "event": "panama",
+   "week": 1,
+   "country": "PA",
+   "affectedInEvent": true,
+   "probesConnected": 25,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2025-03-09T07:20:00Z"
+  },
+  {
+   "event": "panama",
+   "week": 2,
+   "country": "PA",
+   "affectedInEvent": true,
+   "probesConnected": 26,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2025-03-02T07:20:00Z"
+  },
+  {
+   "event": "panama",
+   "week": 3,
+   "country": "PA",
+   "affectedInEvent": true,
+   "probesConnected": 27,
+   "peakDisconnected20min": 0,
+   "peakShare": 0.0,
+   "operatorsInPeak": 0,
+   "peakWindowStartUtc": "2025-02-23T07:20:00Z"
+  }
+ ],
+ "highestPeaks": [
+  {
+   "event": "chequia",
+   "week": 2,
+   "country": "PH",
+   "affectedInEvent": false,
+   "probesConnected": 105,
+   "peakDisconnected20min": 53,
+   "peakShare": 0.505,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-06-20T09:16:00Z"
+  },
+  {
+   "event": "bangladesh",
+   "week": 2,
+   "country": "TJ",
+   "affectedInEvent": false,
+   "probesConnected": 10,
+   "peakDisconnected20min": 5,
+   "peakShare": 0.5,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2022-09-20T10:30:00Z"
+  },
+  {
+   "event": "argentina",
+   "week": 3,
+   "country": "KZ",
+   "affectedInEvent": false,
+   "probesConnected": 58,
+   "peakDisconnected20min": 28,
+   "peakShare": 0.483,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2023-02-08T21:00:00Z"
+  },
+  {
+   "event": "puertorico",
+   "week": 3,
+   "country": "UY",
+   "affectedInEvent": false,
+   "probesConnected": 15,
+   "peakDisconnected20min": 7,
+   "peakShare": 0.467,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2024-12-10T12:10:00Z"
+  },
+  {
+   "event": "chile",
+   "week": 1,
+   "country": "TJ",
+   "affectedInEvent": false,
+   "probesConnected": 10,
+   "peakDisconnected20min": 4,
+   "peakShare": 0.4,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2025-02-18T19:01:00Z"
+  },
+  {
+   "event": "chequia",
+   "week": 1,
+   "country": "IR",
+   "affectedInEvent": false,
+   "probesConnected": 39,
+   "peakDisconnected20min": 15,
+   "peakShare": 0.385,
+   "operatorsInPeak": 7,
+   "peakWindowStartUtc": "2025-06-27T09:51:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 2,
+   "country": "UZ",
+   "affectedInEvent": false,
+   "probesConnected": 19,
+   "peakDisconnected20min": 7,
+   "peakShare": 0.368,
+   "operatorsInPeak": 7,
+   "peakWindowStartUtc": "2024-06-07T06:59:00Z"
+  },
+  {
+   "event": "puertorico",
+   "week": 3,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 76,
+   "peakDisconnected20min": 28,
+   "peakShare": 0.368,
+   "operatorsInPeak": 11,
+   "peakWindowStartUtc": "2024-12-10T12:05:00Z"
+  },
+  {
+   "event": "chequia",
+   "week": 3,
+   "country": "PA",
+   "affectedInEvent": false,
+   "probesConnected": 26,
+   "peakDisconnected20min": 9,
+   "peakShare": 0.346,
+   "operatorsInPeak": 5,
+   "peakWindowStartUtc": "2025-06-13T05:51:00Z"
+  },
+  {
+   "event": "chile",
+   "week": 1,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 77,
+   "peakDisconnected20min": 26,
+   "peakShare": 0.338,
+   "operatorsInPeak": 8,
+   "peakWindowStartUtc": "2025-02-18T20:01:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 1,
+   "country": "IR",
+   "affectedInEvent": false,
+   "probesConnected": 85,
+   "peakDisconnected20min": 27,
+   "peakShare": 0.318,
+   "operatorsInPeak": 5,
+   "peakWindowStartUtc": "2024-06-14T07:04:00Z"
+  },
+  {
+   "event": "argentina",
+   "week": 3,
+   "country": "UY",
+   "affectedInEvent": false,
+   "probesConnected": 16,
+   "peakDisconnected20min": 5,
+   "peakShare": 0.312,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2023-02-08T15:45:00Z"
+  },
+  {
+   "event": "panama",
+   "week": 3,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 80,
+   "peakDisconnected20min": 25,
+   "peakShare": 0.312,
+   "operatorsInPeak": 7,
+   "peakWindowStartUtc": "2025-02-23T04:00:00Z"
+  },
+  {
+   "event": "chile",
+   "week": 2,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 77,
+   "peakDisconnected20min": 24,
+   "peakShare": 0.312,
+   "operatorsInPeak": 7,
+   "peakWindowStartUtc": "2025-02-11T20:01:00Z"
+  },
+  {
+   "event": "puertorico",
+   "week": 1,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 81,
+   "peakDisconnected20min": 25,
+   "peakShare": 0.309,
+   "operatorsInPeak": 8,
+   "peakWindowStartUtc": "2024-12-24T06:50:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "country": "NP",
+   "affectedInEvent": false,
+   "probesConnected": 10,
+   "peakDisconnected20min": 3,
+   "peakShare": 0.3,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2024-05-31T10:19:00Z"
+  },
+  {
+   "event": "panama",
+   "week": 2,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 80,
+   "peakDisconnected20min": 24,
+   "peakShare": 0.3,
+   "operatorsInPeak": 7,
+   "peakWindowStartUtc": "2025-03-02T04:00:00Z"
+  },
+  {
+   "event": "puertorico",
+   "week": 2,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 80,
+   "peakDisconnected20min": 24,
+   "peakShare": 0.3,
+   "operatorsInPeak": 8,
+   "peakWindowStartUtc": "2024-12-17T06:50:00Z"
+  },
+  {
+   "event": "srilanka",
+   "week": 2,
+   "country": "CN",
+   "affectedInEvent": false,
+   "probesConnected": 70,
+   "peakDisconnected20min": 21,
+   "peakShare": 0.3,
+   "operatorsInPeak": 6,
+   "peakWindowStartUtc": "2025-01-26T08:25:00Z"
+  },
+  {
+   "event": "puertorico",
+   "week": 3,
+   "country": "AE",
+   "affectedInEvent": false,
+   "probesConnected": 25,
+   "peakDisconnected20min": 7,
+   "peakShare": 0.28,
+   "operatorsInPeak": 7,
+   "peakWindowStartUtc": "2024-12-10T12:05:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "country": "LT",
+   "affectedInEvent": false,
+   "probesConnected": 43,
+   "peakDisconnected20min": 12,
+   "peakShare": 0.279,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2024-05-31T06:44:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 3,
+   "country": "UY",
+   "affectedInEvent": false,
+   "probesConnected": 18,
+   "peakDisconnected20min": 5,
+   "peakShare": 0.278,
+   "operatorsInPeak": 1,
+   "peakWindowStartUtc": "2024-05-31T11:54:00Z"
+  },
+  {
+   "event": "balcanes",
+   "week": 1,
+   "country": "TH",
+   "affectedInEvent": false,
+   "probesConnected": 30,
+   "peakDisconnected20min": 8,
+   "peakShare": 0.267,
+   "operatorsInPeak": 5,
+   "peakWindowStartUtc": "2024-06-14T06:04:00Z"
+  },
+  {
+   "event": "bangladesh",
+   "week": 1,
+   "country": "UY",
+   "affectedInEvent": false,
+   "probesConnected": 15,
+   "peakDisconnected20min": 4,
+   "peakShare": 0.267,
+   "operatorsInPeak": 2,
+   "peakWindowStartUtc": "2022-09-27T03:20:00Z"
+  },
+  {
+   "event": "argentina",
+   "week": 3,
+   "country": "IR",
+   "affectedInEvent": false,
+   "probesConnected": 100,
+   "peakDisconnected20min": 26,
+   "peakShare": 0.26,
+   "operatorsInPeak": 3,
+   "peakWindowStartUtc": "2023-02-08T18:55:00Z"
+  }
+ ]
+}

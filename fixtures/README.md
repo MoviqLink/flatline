@@ -6,6 +6,7 @@ Recorded payloads for tests and for the validation run. Tests never touch the ne
 | --- | --- | --- |
 | `ripe-atlas/<event>/connections.json.gz` | Probe connect and disconnect events (measurement 7000) from five hours before the onset to three hours after | Yes |
 | `ripe-atlas/<event>/probes.json.gz` | That day's probe archive: country, network and status of each probe | Yes |
+| `ripe-atlas/<event>/connections.minus{1,2,3}w.json.gz`, `probes.minus{1,2,3}w.json.gz` | The same two files for the same hours one, two and three weeks earlier. They are the controls of the scoreboard | Yes |
 | `ioda/<event>/<CC>.json`, `<CC>.minus{1,2,3}w.json` | Observatory signals for the same window and for the same hours one, two and three weeks earlier | No |
 | `ripestat/<event>/<CC>.json` | Routed prefixes of the country over the same window | No |
 | `sensor-community/<event>/sensors.json.gz`, `reports.json.gz` | Citizen air sensors of the area and the time of each of their readings in the window | Yes |
@@ -27,7 +28,7 @@ They are field-reduced copies of the original responses. Structure and field nam
 - Red Eléctrica: the values as published, with the indicator name and the date of last update given by the source. Nothing was rescaled.
 - Gzip files are written with a zero timestamp, so rebuilding them gives identical bytes.
 
-The reference analysis run on these files gives exactly `reference/expected.json` and `reference/iberia-witnesses.json`.
+The reference analysis run on these files gives exactly `reference/expected.json` and `reference/iberia-witnesses.json`. Run on the earlier-week files it gives `reference/earlier-weeks.json`.
 
 ## Licences
 
