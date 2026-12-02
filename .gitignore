@@ -9,3 +9,9 @@ coverage/
 .DS_Store
 .npmrc
 .cache/
+
+# Recorded payloads whose owners do not allow redistribution (see fixtures/README.md)
+fixtures/ioda/*
+!fixtures/ioda/README.md
+fixtures/ripestat/*
+!fixtures/ripestat/README.md

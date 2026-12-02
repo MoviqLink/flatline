@@ -24,6 +24,14 @@ Every endpoint below was called by hand during the reference analysis. None need
 - CORS: yes. 253 countries and territories.
 - Key behaviour: in an electrical blackout `ping-slash24` falls and `bgp` stays flat.
 
+### RIPEstat — routed prefixes per country (RIPE NCC route collectors)
+
+- `https://stat.ripe.net/data/country-routing-stats/data.json?resource=<cc>&starttime=<YYYY-MM-DDTHH:MM>&endtime=<...>&resolution=5m`
+- `data.stats[]`: `timeline[0].starttime`, `v4_prefixes_ris`, `v6_prefixes_ris`, `asns_ris`. `-1` means no value. Points are irregular: a quiet period returns few of them, and two of the 17 reference zones (CU, LK) returned a single point.
+- Cross-origin reads are allowed (`access-control-allow-origin: *`).
+- This is the "routes intact" half of the attribution signature. Iberian blackout, Spain: 15,908 prefixes two minutes before the cascade ended, 15,511 at +27 min, 14,175 at +3 h 27 min. The edge goes dark at once; routes erode slowly as batteries run out.
+- Pass `sourceapp=<project id>` on regular use.
+
 ### Sensor.Community — citizen air sensors
 
 - Live, by country: `https://data.sensor.community/airrohr/v1/filter/country=<CC>` (CORS yes).
@@ -64,6 +72,25 @@ Every endpoint below was called by hand during the reference analysis. None need
 - Meshtastic nodes: `https://meshmap.net/nodes.json` (`batteryLevel` 101 means mains powered).
 - Home seismographs: `https://data.raspberryshake.org/fdsnws/station/1/query?network=AM&level=station&format=text`.
 
-## Before publishing
+## Terms of use and attribution (read on 2026-12-02)
 
-Read and respect each source's terms of use and attribution rules. This has not been done yet.
+Flatline is free, open source and non-commercial: no ads, no paid tier, no resale of data. Several sources allow non-commercial use only, so a commercial fork must clear them first. The MIT licence covers the code. Third-party data keeps the terms of its source.
+
+| Source | Terms | What binds us | Credit line shown in the app | Recorded payloads in this repo |
+| --- | --- | --- | --- | --- |
+| RIPE Atlas | Service Terms and Conditions v3.5 | Data is public by design. Commercial use needs prior permission from the RIPE NCC. | Data: RIPE Atlas (RIPE NCC) | Yes, field-reduced |
+| RIPEstat | Service Terms and Conditions, art. 3 | For network analysis, monitoring and research. Attribute the RIPE NCC. No re-packaging or redistribution of the data. | Data: RIPEstat (RIPE NCC) | No. Read from the source |
+| IODA | None published. Every response says "Copyright (c) 2021-2025 Georgia Tech Research Corporation. All Rights Reserved." | No licence to redistribute. | Data: IODA, Georgia Institute of Technology | No. Read from the source |
+| Sensor.Community | Database Contents License 1.0, which refers to the ODbL | Attribution. A derived database stays under the same licence. The live API asks for a User-Agent that identifies the client. | Data: Sensor.Community (DbCL 1.0 / ODbL) | Trimmed samples, under their own licence |
+| WSPR (wspr.live) | Notice on the site | No commercial or profit-oriented use. | Data: wspr.live, from WSPRnet reports | Aggregated counts only |
+| OONI | CC BY-NC-SA 4.0 | Non-commercial. Adapted data keeps the same licence. | Data: OONI (CC BY-NC-SA 4.0) | Aggregated counts only |
+| Red Eléctrica de España | Legal notice of ree.es, section 5.1 | Publication for information and without commercial purpose is allowed. Name the source, do not alter the meaning, state the date of last update, never use its logos. | Source: Red Eléctrica de España. Last updated <date> | Cited values only |
+| energy-charts API | CC BY 4.0 unless the response has a `license` field | Attribution. Default limit: 2 requests per minute. | Data: energy-charts.info | Yes |
+| RTE / ODRE | Licence Ouverte 2.0 | Name the source and the date of last update. | Source: RTE, ODRE. Last updated <date> | Yes |
+| Elexon BMRS | BMRS data licence | Use the literal credit. | Contains BMRS data © Elexon Limited copyright and database right <year> | Yes |
+| UK Power Networks | CC BY 4.0 | Attribution. | Data: UK Power Networks (CC BY 4.0) | Yes |
+| Natural Earth, `world-atlas` | Public domain; ISC for the package | Keep the ISC notice. | Made with Natural Earth | Through the npm package |
+
+Not used: Cloudflare Radar (CC BY-NC 4.0 and an API token). The live-only sources further up have no terms on record yet and stay out until they do.
+
+How the "read from the source" rule works: the browser or a script fetches those payloads from the owner's public API. Nothing of theirs is committed. The scoreboard publishes only the figures the engine computes from them, with the credit line. `fixtures/ioda/` and `fixtures/ripestat/` are git-ignored; `npm run fixtures:fetch` fills them for anyone who wants to rerun the validation.

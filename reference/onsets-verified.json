@@ -1,0 +1,192 @@
+{
+ "about": "Onset times of the 13 reference blackouts checked against citable sources on 2026-12-02. verdict: match (within 5 minutes), differs, or no-precise-source. sourceGrade: official (operator, regulator or ENTSO-E, read directly), press (often quoting an official body) or encyclopedia. Quotes are literal, in the language of the source.",
+ "events": [
+  {
+   "id": "iberia",
+   "countries": [
+    "ES",
+    "PT"
+   ],
+   "assumedOnsetUtc": "2025-04-28T10:33Z",
+   "verifiedOnsetUtc": "2025-04-28T10:33Z",
+   "localTime": "2025-04-28 12:33 CEST",
+   "timeZone": "Europe/Madrid",
+   "verdict": "match",
+   "sourceGrade": "official",
+   "sourceUrl": "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/",
+   "quote": "On 28 April 2025, at 12:33 CEST, the power systems of continental Spain and Portugal experienced a total blackout."
+  },
+  {
+   "id": "chile",
+   "countries": [
+    "CL"
+   ],
+   "assumedOnsetUtc": "2025-02-25T18:16Z",
+   "verifiedOnsetUtc": "2025-02-25T18:16Z",
+   "localTime": "15:16 (derivada: reinicio del módulo 15:13 + 3 min)",
+   "timeZone": "America/Santiago",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.meganoticias.cl/nacional/479373-megacorte-de-luz-informe-final-coordinador-electrico-nacional-errores-interchile-brk-19-03-2025.html",
+   "quote": "a las 15:13 horas, personal de la empresa reinició el módulo de comunicaciones e intentó resincronizar la protección sin avisar al Coordinador Eléctrico"
+  },
+  {
+   "id": "ecuador",
+   "countries": [
+    "EC"
+   ],
+   "assumedOnsetUtc": "2024-06-19T20:17Z",
+   "verifiedOnsetUtc": "2024-06-19T20:17Z",
+   "localTime": "15:17",
+   "timeZone": "America/Guayaquil",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.eluniverso.com/noticias/ecuador/cortes-de-luz-ecuador-ministro-roberto-luque-nota",
+   "quote": "Luque explicó que a las 15:17 se registró un blackout de todo el sistema."
+  },
+  {
+   "id": "balcanes",
+   "countries": [
+    "ME",
+    "BA",
+    "AL",
+    "HR"
+   ],
+   "assumedOnsetUtc": "2024-06-21T10:24Z",
+   "verifiedOnsetUtc": "2024-06-21T10:24Z",
+   "localTime": "12:24 CEST (colapso de tensión 12:24:21-28); primer disparo de línea 12:09:16 CEST",
+   "timeZone": "Europe/Podgorica",
+   "verdict": "match",
+   "sourceGrade": "official",
+   "sourceUrl": "https://cges.me/wp-content/uploads/2026/06/entso-e_incident_report_240621_interim_fatual_report_241104a.pdf",
+   "quote": "In this report, all times are Central European Summer Time (CEST) ... 12:09:16.213 Ribarevine (CGES) Podgorica 2 (CGES) 400 OHL ... 12:24:21:587 Brinje (HOPS) Paŝene (HOPS) 220 OHL"
+  },
+  {
+   "id": "puertorico",
+   "countries": [
+    "PR",
+    "US"
+   ],
+   "assumedOnsetUtc": "2024-12-31T09:30Z",
+   "verifiedOnsetUtc": "2024-12-31T09:30Z",
+   "localTime": "05:30",
+   "timeZone": "America/Puerto_Rico",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.cbsnews.com/amp/news/puerto-rico-power-outage-blackout-new-years-eve-power-grid-electricity",
+   "quote": "The lights went off in Puerto Rico at 5:30 a.m. on Tuesday, darkening almost the entire archipelago"
+  },
+  {
+   "id": "chequia",
+   "countries": [
+    "CZ"
+   ],
+   "assumedOnsetUtc": "2025-07-04T09:51Z",
+   "verifiedOnsetUtc": null,
+   "localTime": "«krátce před 12:00» (sin minuto oficial)",
+   "timeZone": "Europe/Prague",
+   "verdict": "no-precise-source",
+   "sourceGrade": "official",
+   "sourceUrl": "https://www.entsoe.eu/news/2025/07/04/power-system-incident-in-czech-republic/",
+   "quote": "On 4 July 2025, shortly before 12:00 CEST, an incident occurred in the Czech power system which led to significant outages in the eastern and northern part of the Czech Republic including areas of Prague."
+  },
+  {
+   "id": "cuba",
+   "countries": [
+    "CU"
+   ],
+   "assumedOnsetUtc": "2024-10-18T15:00Z",
+   "verifiedOnsetUtc": "2024-10-18T15:07Z",
+   "localTime": "11:07",
+   "timeZone": "America/Havana",
+   "verdict": "differs",
+   "sourceGrade": "press",
+   "sourceUrl": "https://primicias.ec/internacional/crisis-electrica-cuba-colapsa-apagones-cortes-luz-81497",
+   "quote": "\"A las 11:07 de esta mañana, debido a las condiciones en que está operando el (sistema eléctrico nacional) SEN, se produjo su desconexión total\""
+  },
+  {
+   "id": "srilanka",
+   "countries": [
+    "LK"
+   ],
+   "assumedOnsetUtc": "2025-02-09T06:00Z",
+   "verifiedOnsetUtc": "2025-02-09T06:00Z",
+   "localTime": "11:30 (aprox.)",
+   "timeZone": "Asia/Colombo",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.geo.tv/latest/589814-sri-lankan-monkey-causes-nationwide-blackout",
+   "quote": "The power outage, which began around 11:30am (0600 GMT), had yet to be fully restored."
+  },
+  {
+   "id": "pakistan",
+   "countries": [
+    "PK"
+   ],
+   "assumedOnsetUtc": "2023-01-23T02:34Z",
+   "verifiedOnsetUtc": "2023-01-23T02:34Z",
+   "localTime": "07:34",
+   "timeZone": "Asia/Karachi",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.aljazeera.com/news/2023/1/23/pakistan-hit-by-nationwide-power-outage-after-grid",
+   "quote": "the energy ministry said the system frequency of the national grid went down at 7:34am (02:34 GMT) on Monday morning."
+  },
+  {
+   "id": "argentina",
+   "countries": [
+    "AR"
+   ],
+   "assumedOnsetUtc": "2023-03-01T19:00Z",
+   "verifiedOnsetUtc": "2023-03-01T18:59Z",
+   "localTime": "15:59",
+   "timeZone": "America/Argentina/Buenos_Aires",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.lapoliticaonline.com/energia/un-incendio-en-una-linea-de-alta-tension-dejo-sin-luz-a-media-capital-y-varias-provincias/",
+   "quote": "el 1 de marzo a las 15:59 horas, se produjo la salida de servicio de 3 Líneas de Alta Tensión que vinculan las Estaciones Transformadoras de General Rodríguez y con el área del Litoral, como consecuencia de un incendio de campo."
+  },
+  {
+   "id": "kenia",
+   "countries": [
+    "KE"
+   ],
+   "assumedOnsetUtc": "2023-08-25T18:45Z",
+   "verifiedOnsetUtc": "2023-08-25T18:45Z",
+   "localTime": "21:45",
+   "timeZone": "Africa/Nairobi",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.the-star.co.ke/news/africa/2023-08-25-system-disturbance-caused-bulk-blackout-kenya-power",
+   "quote": "The company said the outage occurred at 945pm."
+  },
+  {
+   "id": "bangladesh",
+   "countries": [
+    "BD"
+   ],
+   "assumedOnsetUtc": "2022-10-04T08:05Z",
+   "verifiedOnsetUtc": "2022-10-04T08:00Z",
+   "localTime": "14:00 (aprox.)",
+   "timeZone": "Asia/Dhaka",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.thejakartapost.com/world/2022/10/05/bangladesh-plunged-into-darkness-by-national-grid-failure",
+   "quote": "The country's power grid malfunctioned at around 2 p.m. (0800 GMT) on Tuesday, leading to blackouts across 75-80 percent of the Bangladesh"
+  },
+  {
+   "id": "panama",
+   "countries": [
+    "PA"
+   ],
+   "assumedOnsetUtc": "2025-03-16T04:40Z",
+   "verifiedOnsetUtc": "2025-03-16T04:40Z",
+   "localTime": "23:40 del 15-mar",
+   "timeZone": "America/Panama",
+   "verdict": "match",
+   "sourceGrade": "press",
+   "sourceUrl": "https://www.laestrella.com.pa/panama/nacional/apagon-en-panama-autoridades-iniciaran-investigaciones-tras-incendio-en-termoelectrica-DG11177343",
+   "quote": "El apagón nacional fue a las 11:40 p.m., según la ASEP."
+  }
+ ]
+}

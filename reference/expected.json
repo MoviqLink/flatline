@@ -4,6 +4,7 @@
  "method": {
   "probeStatistic": "distinct probes with a disconnect event in any 20-minute window (step 5 minutes) over [onset-5h, onset+3h], divided by probes with status Connected in that day's archive",
   "observatoryStatistic": "minimum of the signal over [onset-30min, onset+3h] divided by its median over [onset-5h, onset-30min]",
+  "routingStatistic": "RIPEstat country-routing-stats (RIS route collectors), same minimum-over-median ratio as the observatory statistic; null when the archive holds fewer than two points",
   "control": "every unaffected country with at least 10 connected probes, over the same 8-hour windows"
  },
  "events": [
@@ -52,6 +53,10 @@
        "bgp": 1.0,
        "ping-slash24": 1.0
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.895,
+      "originNetworks": 0.885
      }
     },
     {
@@ -91,6 +96,10 @@
        "bgp": 1.0,
        "ping-slash24": 1.002
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.914,
+      "originNetworks": 0.92
      }
     }
    ]
@@ -140,6 +149,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.993
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.965,
+      "originNetworks": 0.918
      }
     }
    ]
@@ -189,6 +202,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.987
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.986,
+      "originNetworks": 0.962
      }
     }
    ]
@@ -237,6 +254,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.977
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.98,
+      "originNetworks": 0.882
      }
     },
     {
@@ -275,6 +296,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.977
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.917,
+      "originNetworks": 0.897
      }
     },
     {
@@ -313,6 +338,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.994
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.968,
+      "originNetworks": 0.99
      }
     },
     {
@@ -351,6 +380,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.996
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.997,
+      "originNetworks": 0.992
      }
     }
    ]
@@ -400,6 +433,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.985
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.903,
+      "originNetworks": 0.966
      }
     }
    ]
@@ -449,6 +486,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.999
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.995,
+      "originNetworks": 0.991
      }
     }
    ]
@@ -495,6 +536,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.982
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": null,
+      "originNetworks": null
      }
     }
    ]
@@ -542,6 +587,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.99
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": null,
+      "originNetworks": null
      }
     }
    ]
@@ -590,6 +639,10 @@
        "merit-nt": 0.958,
        "bgp": 1.0
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.997,
+      "originNetworks": 0.988
      }
     }
    ]
@@ -639,6 +692,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.99
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.964,
+      "originNetworks": 0.952
      }
     }
    ]
@@ -688,6 +745,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.991
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.93,
+      "originNetworks": 0.987
      }
     }
    ]
@@ -737,6 +798,10 @@
        "bgp": 0.999,
        "ping-slash24": 0.994
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.938,
+      "originNetworks": 0.922
      }
     }
    ]
@@ -786,6 +851,10 @@
        "bgp": 1.0,
        "ping-slash24": 0.925
       }
+     },
+     "routingMinOverNormal": {
+      "v4Prefixes": 0.965,
+      "originNetworks": 0.988
      }
     }
    ]
