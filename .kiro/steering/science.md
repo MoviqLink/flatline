@@ -19,7 +19,7 @@ Flatline makes statistical claims. These conventions are binding.
 
 Nine recursive pieces. Each has one job, constant cost and constant memory per update. A piece that repeats the job of another is not added.
 
-1. **Baseline.** Devices expected alive per family, zone and hour of week: the median and a robust spread of the last 8 weeks of that hour.
+1. **Baseline.** Devices expected alive per family, zone and hour of week: the median and a robust spread of the last 8 weeks of that hour. History is never invented: with fewer than two earlier weeks the baseline is the same-day window of the reference method, and the output says which baseline was used and from how many weeks.
 2. **Fleet drift.** An exponentially weighted moving average follows the slow change in the size of each family between weeks. It is frozen while an event is open, so that an outage is never learnt as normal.
 3. **Evidence.** Per family and time bin, a binomial log-likelihood ratio of `k` silent out of `n`.
    - The size of an outage is unknown, so the outage hypothesis takes the dark share as uniform between 0 and 1. The probability of any `k` is then exactly `1 / (n + 1)`, and the evidence is `ln(1 / (n + 1))` minus the log of the binomial probability at the baseline rate. A small `n` gives weak evidence by construction.
@@ -28,7 +28,7 @@ Nine recursive pieces. Each has one job, constant cost and constant memory per u
 4. **Dark share per family.** A Beta-Binomial update with a forgetting factor, from a Jeffreys prior. It gives a mean and a variance that stay within 0 and 1 and are honest with three devices: 0 silent of 3 is 0.125 with a standard deviation of 0.148, not "0 for certain".
 5. **Late data.** One mechanism for every piece: keep the last `L` bins per family and a copy of the state at the start of that window. An observation that arrives late corrects its own bin and the recursions are replayed from the copy. Figures inside the window are provisional and say so.
 6. **Onset.** One cumulative sum (CUSUM) per family, run on the time of the data and not on the time of arrival, so that families with different delays do not disturb each other. The zone statistic is the sum over families. The threshold comes from a false-alarm target and is not tuned by eye: `ln(bins per day × zones ÷ false alarms allowed per day)`, raised for correlated families by calibration on the control zones. The onset is the earliest time at which a contributing family last stood at zero.
-7. **P(outage).** A three-state hidden Markov model (normal, outage, recovering), run forward over the evidence. Evidence adds across independent correlation blocks. Inside a block it is a weighted mean, with weights proportional to the devices expected and adding up to one, so that witnesses which share infrastructure are not counted twice. Blocks are declared in the witness registry.
+7. **P(outage).** A three-state hidden Markov model (normal, outage, recovering), run forward over the evidence. Evidence adds across independent correlation blocks. Inside a block it is a weighted mean, with weights proportional to the devices expected and adding up to one, so that witnesses which share infrastructure are not counted twice. Blocks are declared in the witness registry. A block groups families whose measurement errors are correlated, because they share measurement infrastructure or the same underlying data. Two families that go quiet for the same real cause are not one block for that reason: that is what witnesses are for. P(outage) is a point probability and carries no interval; intervals belong to the dark share and the magnitude.
 8. **Attribution.** A sequential probability ratio test between "power" and "internet only", fed only by the witnesses that can tell them apart: grid demand and generation, grid frequency, battery reports and routing tables. The silence of a witness that needs the internet to speak weighs zero here. Three answers: electrical, internet disruption, and "undetermined" while the test sits between its two thresholds.
 9. **Fused dark share.** A one-number Kalman filter in information form. Each family is a measurement with the mean and variance of piece 4, never the raw `k / n`. Across independent blocks information adds. Inside a block it is averaged with weights that add up to one (covariance intersection), so the interval never narrows on repeated evidence. Its process noise rises when piece 7 sees a transition.
 
@@ -36,12 +36,12 @@ After an event has closed, a Rauch–Tung–Striebel pass over the stored bins m
 
 **Magnitude.** log10 of person-hours affected, with an interval. It is marked "calibrated" only where official ground truth exists.
 
-**Levels.** "Watch" needs one witness family. "Confirmed" needs two or more independent blocks. Only "confirmed" raises an alert.
+**Levels.** "Watch" needs one witness family that detects. "Confirmed" needs two or more independent blocks of families that detect. Only "confirmed" raises an alert, and the alert names the kind given by piece 8. The words "power outage" and "blackout" are used only when the kind is electrical. Otherwise the output says disruption, with "internet" or "cause undetermined".
 
 ## Validation
 
 - Thresholds are fixed in the spec before measuring. Changing one means re-running validation and committing the new scoreboard.
-- The scoreboard reports, per detector setting: events detected out of events, false alarms per zone-hours of control, and detection delay.
+- The scoreboard reports, per detector setting: events detected out of events, false alarms per zone-hours of control, and detection delay. It states how many zone-hours of control there were. When no false alarm is seen in `N` zone-hours it prints the 95 % upper bound `3 / N`, never zero.
 - The scoreboard carries an ablation table: the same figures with each piece of the model removed in turn. A piece that does not change a figure is reported as such.
 - Controls are unaffected countries in the same windows, and the same zones one, two and three weeks earlier.
 - Acceptance targets are in `reference/expected.json` and `reference/iberia-witnesses.json`. The engine must reproduce counted values exactly and ratios within 0.02.
