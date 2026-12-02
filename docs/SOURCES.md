@@ -44,7 +44,7 @@ Every endpoint below was called by hand during the reference analysis. None need
 
 - SQL over HTTP: `https://db1.wspr.live/?query=<SQL>`; table `wspr.rx` with `time, rx_sign, rx_lat, rx_lon, tx_sign, ...`. History since 2008.
 - Count distinct `rx_sign` per 10-minute bin inside a bounding box.
-- Per receiver: group by `time, rx_sign` to get the two-minute slots in which each receiver reported. A receiver reports only when it decodes a signal, so short gaps are normal. Call signs identify people: replace them before storing or showing anything.
+- Per receiver: group by `time, rx_sign` to get the two-minute slots in which each receiver reported. A receiver reports only when it decodes a signal, so short gaps are normal. The call sign (`rx_sign`) is the receiver's id. It is public, because the operator transmits it and the source publishes it, and it is the only key that follows a receiver from one request to the next. Keep it trimmed and in upper case, and add nothing about the operator.
 - Caveat: counts dip at the top of every hour everywhere.
 
 ### OONI — volunteer network measurements
@@ -84,7 +84,7 @@ Flatline is free, open source and non-commercial: no ads, no paid tier, no resal
 | RIPEstat | Service Terms and Conditions, art. 3 | For network analysis, monitoring and research. Attribute the RIPE NCC. No re-packaging or redistribution of the data. | Data: RIPEstat (RIPE NCC) | No. Read from the source |
 | IODA | None published. Every response says "Copyright (c) 2021-2025 Georgia Tech Research Corporation. All Rights Reserved." | No licence to redistribute. | Data: IODA, Georgia Institute of Technology | No. Read from the source |
 | Sensor.Community | Database Contents License 1.0, which refers to the ODbL | Attribution. A derived database stays under the same licence. The live API asks for a User-Agent that identifies the client. | Data: Sensor.Community (DbCL 1.0 / ODbL) | Trimmed samples, under their own licence |
-| WSPR (wspr.live) | Notice on the site | No commercial or profit-oriented use. | Data: wspr.live, from WSPRnet reports | Reduced: receivers without call signs, four-character locators |
+| WSPR (wspr.live) | Notice on the site | No commercial or profit-oriented use. | Data: wspr.live, from WSPRnet reports | Reduced: receiver call sign, four-character locator, reports per slot |
 | OONI | CC BY-NC-SA 4.0 | Non-commercial. Adapted data keeps the same licence. | Data: OONI (CC BY-NC-SA 4.0) | Aggregated counts only |
 | Red Eléctrica de España | Legal notice of ree.es, section 5.1 | Publication for information and without commercial purpose is allowed. Name the source, do not alter the meaning, state the date of last update, never use its logos. | Source: Red Eléctrica de España. Last updated <date> | Cited values, with the date of last update |
 | energy-charts API | CC BY 4.0 unless the response has a `license` field | Attribution. Default limit: 2 requests per minute. | Data: energy-charts.info | Yes |

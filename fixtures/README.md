@@ -22,7 +22,7 @@ They are field-reduced copies of the original responses. Structure and field nam
 - Connections keep `timestamp`, `prb_id`, `event` and `asn`. Controller names and address prefixes were dropped.
 - Probes keep `id`, `country_code`, `asn_v4`, `status_name`, `is_anchor`, and `latitude` and `longitude` rounded to one decimal (about 11 km). Addresses, prefixes and tags were dropped. Only probes that were connected that day or appear in the connection log are kept.
 - Sensor.Community: `sensors` keeps `sensor_id`, `sensor_type`, `location`, and `lat` and `lon` rounded to one decimal. `country` and `region` were added from the position, because the archive files do not carry them (the live API does). `reports` keeps `sensor_id` and `timestamp` in epoch seconds. Measured values were dropped: only the fact of reporting is used. The sample holds the sensors of the area that were still registered when the archive was read, not every sensor that existed that day.
-- WSPR: call signs were replaced by `rx00`, `rx01`… and locators cut to four characters. `reports` has one row per receiver and two-minute slot with the number of signals it reported.
+- WSPR: `rx` is the call sign of the receiver as the source publishes it, trimmed and in upper case. Locators were cut to four characters. `reports` has one row per receiver and two-minute slot with the number of signals it reported.
 - energy-charts: the responses as received.
 - Red Eléctrica: the values as published, with the indicator name and the date of last update given by the source. Nothing was rescaled.
 - Gzip files are written with a zero timestamp, so rebuilding them gives identical bytes.
