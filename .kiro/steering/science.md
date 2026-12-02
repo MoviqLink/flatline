@@ -17,22 +17,32 @@ Flatline makes statistical claims. These conventions are binding.
 
 ## Model
 
-1. **Per witness.** Binomial count `k` of `n` against the baseline rate. Evidence is the log-likelihood ratio against an outage alternative. A small `n` gives weak evidence by construction.
+Nine recursive pieces. Each has one job, constant cost and constant memory per update. A piece that repeats the job of another is not added.
+
+1. **Baseline.** Devices expected alive per family, zone and hour of week: the median and a robust spread of the last 8 weeks of that hour.
+2. **Fleet drift.** An exponentially weighted moving average follows the slow change in the size of each family between weeks. It is frozen while an event is open, so that an outage is never learnt as normal.
+3. **Evidence.** Per family and time bin, a binomial log-likelihood ratio of `k` silent out of `n`.
+   - The size of an outage is unknown, so the outage hypothesis takes the dark share as uniform between 0 and 1. The probability of any `k` is then exactly `1 / (n + 1)`, and the evidence is `ln(1 / (n + 1))` minus the log of the binomial probability at the baseline rate. A small `n` gives weak evidence by construction.
    - A level witness (a number per time bin) is tracked with a local-level Kalman filter around its hour-of-week baseline. The evidence is the log-likelihood ratio of the standardised innovation under "normal" against a drop.
    - A value the source did not publish is missing, never zero. Missing values add no evidence.
-2. **Onset.** A cumulative sum of that evidence over time. The alarm threshold comes from a target false-alarm rate and is not tuned by eye.
-3. **Fusion.** Evidence adds across independent witnesses. Witnesses that share infrastructure are discounted; correlation groups are declared in the witness registry.
-4. **State.** Two filters, each doing one job:
-   - A three-state hidden Markov model (normal, outage, recovering), run forward over the fused evidence, yields P(outage).
-   - A Kalman filter fuses the dark share measured by every witness family into one estimate with a credible interval. Each family is a measurement whose variance is its binomial variance, so a family with few devices weighs little. Families in the same correlation group share one measurement.
-5. **Attribution.** Edge dark and routing table intact, with grid data when available, means electrical. Routes withdrawn means internet disruption. Anything else is "undetermined".
-6. **Magnitude.** log10 of person-hours affected, with an interval. It is marked "calibrated" only where official ground truth exists.
-7. **Levels.** "Watch" needs one witness family. "Confirmed" needs two or more independent families. Only "confirmed" raises an alert.
+4. **Dark share per family.** A Beta-Binomial update with a forgetting factor, from a Jeffreys prior. It gives a mean and a variance that stay within 0 and 1 and are honest with three devices: 0 silent of 3 is 0.125 with a standard deviation of 0.148, not "0 for certain".
+5. **Late data.** One mechanism for every piece: keep the last `L` bins per family and a copy of the state at the start of that window. An observation that arrives late corrects its own bin and the recursions are replayed from the copy. Figures inside the window are provisional and say so.
+6. **Onset.** One cumulative sum (CUSUM) per family, run on the time of the data and not on the time of arrival, so that families with different delays do not disturb each other. The zone statistic is the sum over families. The threshold comes from a false-alarm target and is not tuned by eye: `ln(bins per day × zones ÷ false alarms allowed per day)`, raised for correlated families by calibration on the control zones. The onset is the earliest time at which a contributing family last stood at zero.
+7. **P(outage).** A three-state hidden Markov model (normal, outage, recovering), run forward over the evidence. Evidence adds across independent correlation blocks. Inside a block it is a weighted mean, with weights proportional to the devices expected and adding up to one, so that witnesses which share infrastructure are not counted twice. Blocks are declared in the witness registry.
+8. **Attribution.** A sequential probability ratio test between "power" and "internet only", fed only by the witnesses that can tell them apart: grid demand and generation, grid frequency, battery reports and routing tables. The silence of a witness that needs the internet to speak weighs zero here. Three answers: electrical, internet disruption, and "undetermined" while the test sits between its two thresholds.
+9. **Fused dark share.** A one-number Kalman filter in information form. Each family is a measurement with the mean and variance of piece 4, never the raw `k / n`. Across independent blocks information adds. Inside a block it is averaged with weights that add up to one (covariance intersection), so the interval never narrows on repeated evidence. Its process noise rises when piece 7 sees a transition.
+
+After an event has closed, a Rauch–Tung–Striebel pass over the stored bins may produce the hindsight curve. Hindsight figures are labelled as such and never replace what was published in real time.
+
+**Magnitude.** log10 of person-hours affected, with an interval. It is marked "calibrated" only where official ground truth exists.
+
+**Levels.** "Watch" needs one witness family. "Confirmed" needs two or more independent blocks. Only "confirmed" raises an alert.
 
 ## Validation
 
 - Thresholds are fixed in the spec before measuring. Changing one means re-running validation and committing the new scoreboard.
 - The scoreboard reports, per detector setting: events detected out of events, false alarms per zone-hours of control, and detection delay.
+- The scoreboard carries an ablation table: the same figures with each piece of the model removed in turn. A piece that does not change a figure is reported as such.
 - Controls are unaffected countries in the same windows, and the same zones one, two and three weeks earlier.
 - Acceptance targets are in `reference/expected.json` and `reference/iberia-witnesses.json`. The engine must reproduce counted values exactly and ratios within 0.02.
 - Every filter is tested against a hand-computed example, and against the property that with one family and no noise it returns that family's own measurement.
@@ -43,6 +53,9 @@ Flatline makes statistical claims. These conventions are binding.
 - Amateur-radio receiver counts dip at the top of every hour. Compare like with like.
 - Where most reachable hosts have backup power, even a national blackout produces a small drop (13–18 % in the reference cases). Report dark share, not customers.
 - A probe that disconnects several times in one window counts once.
+- Citizen air sensors go silent often for reasons of their own (Wi-Fi, a pulled plug). Their normal silence rate is high and is measured per device.
+- Routing tables can stay intact through a national blackout. Routes tell the kind of failure; they do not detect it.
+- A browser that cannot read its battery reports "charging". Only a change from charging to battery counts, and the absence of reports weighs zero.
 
 ## Forbidden
 
