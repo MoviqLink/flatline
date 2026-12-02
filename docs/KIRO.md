@@ -99,7 +99,7 @@ Answer:
       "countries": ["ES", "PT"],
       "fixtures": [
         { "zone": "ES", "witnesses": ["ripe-atlas", "ioda", "ripestat", "... 4 more"] },
-        { "zone": "PT", "witnesses": ["ripe-atlas", "ioda", "ripestat", "... 2 more"] }
+        { "zone": "PT", "witnesses": ["ripe-atlas", "ioda", "ripestat", "... 3 more"] }
       ]
     },
     {
