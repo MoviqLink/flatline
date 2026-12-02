@@ -100,6 +100,34 @@ export default tseslint.config(
     },
   },
   {
+    // Engine tests may read fixtures and `reference/` from disk (a test is not engine source).
+    // Same restrictions as above except the `node:*` pattern. `boundaries.test.ts` still scans
+    // every non-test source file for Node imports.
+    files: ["packages/engine/**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [...adaptersPackage, ...webPackage, ...workerPackage],
+          patterns: [
+            {
+              group: ["@flatline/adapters/**", "**/adapters", "**/adapters/**"],
+              message: `The engine must not import adapters. ${ref}`,
+            },
+            {
+              group: ["@flatline/web/**", "@flatline/worker/**", "**/apps", "**/apps/**"],
+              message: `The engine must not import apps. ${ref}`,
+            },
+            {
+              group: ["**/scripts", "**/scripts/**"],
+              message: `The engine must not import scripts. ${ref}`,
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     // Hook scripts run in Node and are plain ES modules.
     files: ["scripts/**/*.mjs"],
     languageOptions: {

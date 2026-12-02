@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { resolveRepoRoot } from "./repo-root.ts";
@@ -82,21 +82,52 @@ describe("one example per tool on the real repository", () => {
 });
 
 describe("not-built-yet answers on the real repository state", () => {
-  it("compare answers not-built-yet as a normal answer while the engine has no export", async () => {
+  it("compare answers ok with the built engine", async () => {
     const result = await real.call("compare", { event: "iberia", statistic: "peakShare" });
     expect(result.isError).not.toBe(true);
-    expect(parse<{ status: string }>(result).status).toBe("not-built-yet");
+    const answer = parse<{
+      status: string;
+      comparisons: { zone: string; certainty: string; pass: boolean }[];
+    }>(result);
+    expect(answer.status).toBe("ok");
+    expect(answer.comparisons.map((c) => c.zone)).toEqual(["ES", "PT"]);
+    for (const c of answer.comparisons) {
+      expect(c.certainty).toBe("reference");
+      expect(c.pass).toBe(true);
+    }
   });
 
-  it("scoreboard answers not-built-yet as a normal answer while the file is absent", async () => {
+  it("scoreboard answers from the real file when `npm run validate` has written it", async () => {
     const result = await real.call("scoreboard");
     expect(result.isError).not.toBe(true);
-    expect(existsSync(join(root, "validation", "scoreboard.json"))).toBe(false);
-    expect(parse<{ status: string }>(result).status).toBe("not-built-yet");
+    const answer = parse<{ status: string; headline?: unknown }>(result);
+    if (!existsSync(join(root, "validation", "scoreboard.json"))) {
+      expect(answer.status).toBe("not-built-yet");
+      return;
+    }
+    const file = JSON.parse(
+      readFileSync(join(root, "validation", "scoreboard.json"), "utf8"),
+    ) as Record<string, unknown>;
+    if (Object.hasOwn(file, "headline")) {
+      expect(answer).toEqual({ status: "ok", headline: file["headline"] });
+    } else {
+      expect(answer.status).toBe("no-headline");
+    }
   });
 });
 
 describe("scoreboard states on a filtered repository", () => {
+  it("answers not-built-yet as a normal answer while the file is absent", async () => {
+    const harness = await connectFilteredHarness({ hideScoreboard: true }, DEFAULT_TOOLS);
+    try {
+      const result = await harness.call("scoreboard");
+      expect(result.isError).not.toBe(true);
+      expect(parse<{ status: string }>(result).status).toBe("not-built-yet");
+    } finally {
+      await harness.close();
+    }
+  });
+
   it("answers ok with the headline exactly as the file holds it", async () => {
     const harness = await connectFilteredHarness({ hideScoreboard: true }, DEFAULT_TOOLS);
     try {

@@ -6,6 +6,9 @@
     { "path": "apps/web" },
     { "path": "apps/worker" },
     { "path": "mcp/outage-lab" },
+    { "path": "packages/compact" },
+    { "path": "apps/radio" },
+    { "path": "apps/node" },
     { "path": "tsconfig.node.json" }
   ]
 }

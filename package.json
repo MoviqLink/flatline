@@ -4,10 +4,14 @@
   "type": "module",
   "workspaces": [
     "packages/engine",
+    "packages/catalog-types",
     "packages/adapters",
     "apps/web",
     "apps/worker",
-    "mcp/outage-lab"
+    "mcp/outage-lab",
+    "packages/compact",
+    "apps/radio",
+    "apps/node"
   ],
   "engines": {
     "node": ">=24"
@@ -17,9 +21,9 @@
     "lint": "eslint . && prettier --check .",
     "typecheck": "tsc -b",
     "build": "tsc -b",
-    "validate": "node -e \"console.error('not built yet');process.exit(1)\"",
+    "validate": "tsc -b packages/engine packages/adapters 1>&2 && node scripts/validate/main.ts; code=$?; tsc -b packages/engine 1>&2; exit $code",
     "fixtures:fetch": "node scripts/fixtures-fetch/main.ts",
-    "mcp": "node mcp/outage-lab/src/main.ts",
+    "mcp": "tsc -b packages/engine 1>&2 && node mcp/outage-lab/src/main.ts",
     "mcp:docs": "node scripts/mcp-docs.ts"
   },
   "devDependencies": {

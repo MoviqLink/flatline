@@ -5,35 +5,60 @@
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CONTROL_WEEKS,
+  controlsJob,
+  controlsTargetFor,
+  probeFileFor,
+  readControlCountries,
+  windowName,
+} from "./controls.ts";
 
 export interface FetchDeps {
   fetch: typeof globalThis.fetch;
   pause: (ms: number) => Promise<void>;
+  /** Per-request limit in milliseconds. Defaults to REQUEST_TIMEOUT_MS (120 s). */
+  timeoutMs?: number;
+}
+
+export interface FetchFailure {
+  url: string;
+  status: number | string;
+  /** Set for the IODA controls jobs (Requirement 39.10). */
+  event?: string;
+  window?: string;
 }
 
 export interface FetchReport {
   downloaded: number;
   skipped: number;
   failed: number;
-  failures: readonly { url: string; status: number | string }[];
+  failures: readonly FetchFailure[];
 }
 
 export const IODA_HOST = "api.ioda.inetintel.cc.gatech.edu";
 export const RIPESTAT_HOST = "stat.ripe.net";
 export const PAUSE_MS = 2000;
+/** One multi-country IODA request takes about 30 s; allow four times that (Requirement 39.9). */
+export const REQUEST_TIMEOUT_MS = 120_000;
 export const SOURCEAPP = "flatline-observatory";
 
 const HOUR = 3600;
 const WEEK = 7 * 24 * HOUR;
 const DEFAULT_ROOT = fileURLToPath(new URL("../../", import.meta.url));
 
-interface EventEntry {
+export interface EventEntry {
   id: string;
   assumedOnsetUtc: string;
   countries: string[];
 }
 
-interface Job {
+interface JobMeta {
+  event: string;
+  window: string;
+}
+
+export interface Job {
   host: string;
   url: string;
   /** Path relative to the repository root, always under fixtures/ioda or fixtures/ripestat. */
@@ -107,15 +132,19 @@ export async function run(deps: FetchDeps, root: string = DEFAULT_ROOT): Promise
 
   let downloaded = 0;
   let skipped = 0;
-  const failures: { url: string; status: number | string }[] = [];
+  const failures: FetchFailure[] = [];
   const sentToHost = new Set<string>();
+  const timeoutMs = deps.timeoutMs ?? REQUEST_TIMEOUT_MS;
 
-  for (const job of jobs) {
+  const fail = (url: string, status: number | string, meta?: JobMeta): void => {
+    failures.push(meta ? { url, status, ...meta } : { url, status });
+  };
+
+  const execute = async (job: Job, meta?: JobMeta): Promise<void> => {
     const path = join(root, job.target);
-
     if (await exists(path)) {
       skipped += 1;
-      continue;
+      return;
     }
 
     if (sentToHost.has(job.host)) await deps.pause(PAUSE_MS);
@@ -123,15 +152,17 @@ export async function run(deps: FetchDeps, root: string = DEFAULT_ROOT): Promise
 
     let body: string;
     try {
-      const res = await deps.fetch(job.url);
+      const res = await deps.fetch(job.url, { signal: AbortSignal.timeout(timeoutMs) });
       if (res.status < 200 || res.status > 299) {
-        failures.push({ url: urlPath(job.url), status: res.status });
-        continue;
+        fail(urlPath(job.url), res.status, meta);
+        return;
       }
       body = await res.text();
-    } catch {
-      failures.push({ url: urlPath(job.url), status: "network_error" });
-      continue;
+    } catch (e) {
+      const name = (e as { name?: unknown } | null)?.name;
+      const timedOut = name === "TimeoutError" || name === "AbortError";
+      fail(urlPath(job.url), timedOut ? "timeout" : "network_error", meta);
+      return;
     }
 
     try {
@@ -140,7 +171,32 @@ export async function run(deps: FetchDeps, root: string = DEFAULT_ROOT): Promise
       await writeFile(path, body, { flag: "wx" });
       downloaded += 1;
     } catch {
-      failures.push({ url: urlPath(job.url), status: "write_error" });
+      fail(urlPath(job.url), "write_error", meta);
+    }
+  };
+
+  for (const job of jobs) await execute(job);
+
+  // IODA controls: one multi-country request per Event and window (Requirement 39.7).
+  for (const ev of raw) {
+    for (const k of CONTROL_WEEKS) {
+      const meta: JobMeta = { event: ev.id, window: windowName(k) };
+      if (await exists(join(root, controlsTargetFor(ev, k)))) {
+        skipped += 1;
+        continue;
+      }
+      let countries: string[];
+      try {
+        countries = await readControlCountries(root, ev, k);
+      } catch {
+        fail(probeFileFor(ev, k), "probe_file_unreadable", meta);
+        continue;
+      }
+      if (countries.length === 0) {
+        fail(probeFileFor(ev, k), "no_countries", meta);
+        continue;
+      }
+      await execute(controlsJob(ev, k, countries, IODA_HOST), meta);
     }
   }
 

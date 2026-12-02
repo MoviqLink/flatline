@@ -6,7 +6,7 @@ import type { AdapterResult, LevelSeries, LevelWitness, Zone } from "../types.js
 import { isIodaResponse, isIodaSeriesHeader, isNumbersAndNulls } from "./guards.js";
 
 /** Skip reasons of this adapter. */
-export const IODA_SKIP_REASONS = ["nested_values", "bad_series_header"] as const;
+export const IODA_SKIP_REASONS = ["nested_values", "bad_series_header", "entity_mismatch"] as const;
 
 /**
  * Parse an IODA signals response for one zone. Accepts parsed JSON or the text
@@ -35,6 +35,12 @@ export function parseSignals(input: unknown, zone: Zone): AdapterResult<LevelWit
     const readSeries = (item: unknown): void => {
       if (!isIodaSeriesHeader(item)) {
         counter.skip("bad_series_header");
+        return;
+      }
+      // A series of another entity is never assigned to this zone.
+      const entityCode = (item as { readonly entityCode?: unknown }).entityCode;
+      if (typeof entityCode === "string" && entityCode !== zone) {
+        counter.skip("entity_mismatch");
         return;
       }
       if (!isNumbersAndNulls(item.values)) {

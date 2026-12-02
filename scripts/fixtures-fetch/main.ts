@@ -9,5 +9,8 @@ const report = await run({
 console.log(
   `downloaded: ${report.downloaded}, skipped: ${report.skipped}, failed: ${report.failed}`,
 );
-for (const f of report.failures) console.error(`failed: ${f.url} (${String(f.status)})`);
+for (const f of report.failures) {
+  const where = f.event === undefined ? "" : ` [${f.event}, ${String(f.window)}]`;
+  console.error(`failed:${where} ${f.url} (${String(f.status)})`);
+}
 process.exitCode = exitCodeFor(report);

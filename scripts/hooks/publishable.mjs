@@ -7,11 +7,12 @@
 //     IODA signal, and the `"v4_prefixes_ris"` key of RIPEstat country-routing-stats.
 //     Any file under fixtures/ioda/ or fixtures/ripestat/ other than README.md also counts.
 //   - Absolute home paths, e-mail addresses other than noreply@...invalid, and key or token shapes.
-import { readFileSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
-import { pathToFileURL } from "node:url";
-import { committableFiles, logEvent, readStdin, repoRoot } from "./lib.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { committableFiles, logEvent, readStdin, repoRoot, stateDir } from "./lib.mjs";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 
@@ -79,10 +80,61 @@ function pathFinding(path) {
   return undefined;
 }
 
-/** Returns [{ path, reasons }] for every file git would commit that breaks a rule. */
-export function scan(root = repoRoot(), files = committableFiles()) {
+/**
+ * Cache of files that were scanned and found clean, so that an unchanged file is not read again.
+ * A file is identified by path, size, modification and change time, and the cache is tied to the
+ * text of this script, so changing a rule discards it. Only clean results are stored: a file with
+ * a finding is always scanned again. The cache lives in .cache/ (git-ignored) and is best effort.
+ */
+const SCRIPT_VERSION = createHash("sha256")
+  .update(readFileSync(fileURLToPath(import.meta.url)))
+  .digest("hex");
+
+function cachePath() {
+  return join(stateDir(), "publishable-clean.json");
+}
+
+function loadCache() {
+  try {
+    const data = JSON.parse(readFileSync(cachePath(), "utf8"));
+    if (data.version === SCRIPT_VERSION && data.clean && typeof data.clean === "object") {
+      return data.clean;
+    }
+  } catch {
+    /* no cache yet, or unreadable */
+  }
+  return {};
+}
+
+function saveCache(clean) {
+  try {
+    mkdirSync(stateDir(), { recursive: true });
+    writeFileSync(cachePath(), JSON.stringify({ version: SCRIPT_VERSION, clean }));
+  } catch {
+    /* ignore */
+  }
+}
+
+function fileKey(path, root) {
+  try {
+    const s = statSync(join(root, path));
+    return `${s.size}:${s.mtimeMs}:${s.ctimeMs}`;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Returns [{ path, reasons }] for every file git would commit that breaks a rule.
+ * With `clean` (a map of path to file key), files whose key is unchanged are skipped and the map
+ * is updated in place with the files found clean.
+ */
+export function scan(root = repoRoot(), files = committableFiles(), clean = undefined) {
   const findings = [];
+  const seen = new Set(files);
   for (const path of files) {
+    const key = clean ? fileKey(path, root) : undefined;
+    if (key !== undefined && clean[path] === key) continue;
     const reasons = [];
     const byPath = pathFinding(path);
     if (byPath) reasons.push(byPath);
@@ -96,13 +148,17 @@ export function scan(root = repoRoot(), files = committableFiles()) {
       for (const rule of RULES) if (rule.test(text)) reasons.push(rule.name);
     }
     if (reasons.length > 0) findings.push({ path, reasons });
+    else if (clean && key !== undefined) clean[path] = key;
   }
+  if (clean) for (const path of Object.keys(clean)) if (!seen.has(path)) delete clean[path];
   return findings;
 }
 
 async function main() {
   logEvent("publishable", await readStdin());
-  const findings = scan();
+  const clean = loadCache();
+  const findings = scan(repoRoot(), committableFiles(), clean);
+  saveCache(clean);
   if (findings.length === 0) return;
   const lines = findings.map((f) => `  ${f.path}: ${f.reasons.join(", ")}`);
   process.stderr.write(

@@ -87,6 +87,21 @@ describe("publishable", () => {
     expect(result.stderr).toContain("untracked.md");
   });
 
+  it("still catches a file changed after a clean run, gzip included", () => {
+    repo = tempRepo({ "a.md": "fine\n" });
+    repo.write("fixtures/x/data.json.gz", gzipSync("{}"));
+    const hook = () =>
+      runHook("publishable.mjs", { root: repo.root, stdin: recordedEvent("stop", repo.root) });
+    expect(hook().code).toBe(0);
+    repo.write("fixtures/x/data.json.gz", gzipSync(ioda));
+    repo.write("b.md", `at ${home}/z`);
+    const result = hook();
+    expect(result.code).toBe(1);
+    expect(result.stderr).toContain("data.json.gz: IODA payload");
+    expect(result.stderr).toContain("b.md: absolute home path");
+    expect(result.stderr).not.toContain("a.md");
+  });
+
   it("passes on this repository as it stands", () => {
     expect(
       runHook("publishable.mjs", { root: REAL_ROOT, stdin: recordedEvent("stop", REAL_ROOT) }),

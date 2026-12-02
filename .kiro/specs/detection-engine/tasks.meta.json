@@ -1,0 +1,476 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Housekeeping: remove scratch files from the repository root": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158677
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227162247
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227212327
+      }
+    ],
+    "2. Witness registry declarations in `packages/adapters`": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158681
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227217122
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227411704
+      }
+    ],
+    "3. Engine package skeleton, public types and boundary test": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158684
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227217486
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227412182
+      }
+    ],
+    "4. Statistics primitives": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158686
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227415204
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227731848
+      }
+    ],
+    "5. Reference statistics, part 1: probe, observatory, routing, control and earlier weeks": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158689
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227738852
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796228235917
+      }
+    ],
+    "6. Reference statistics, part 2: heartbeat, grid and frequency": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158692
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796228240996
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796228500234
+      }
+    ],
+    "7. `npm run validate`: wiring, fixture discovery and the acceptance gate": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158696
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796228503484
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229344785
+      }
+    ],
+    "8. Fetch script: IODA controls": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158699
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227739847
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796228236520
+      }
+    ],
+    "9. Settings file, canonical hash and measured cadence floors": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158701
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227740713
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796228237521
+      }
+    ],
+    "10. Checkpoint: the acceptance gate": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158704
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229348265
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229396251
+      }
+    ],
+    "11. Piece 1: baseline and slot": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158707
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229400904
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229646475
+      }
+    ],
+    "12. Piece 2: fleet drift": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158709
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229653467
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229898684
+      }
+    ],
+    "13. Piece 3a: evidence from device and heartbeat witnesses": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158712
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229654368
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229899717
+      }
+    ],
+    "14. Piece 3b: evidence from level witnesses": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158714
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229903448
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230291841
+      }
+    ],
+    "15. Piece 4: dark share per family": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158716
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796229904643
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230291851
+      }
+    ],
+    "16. Piece 5: late data": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158719
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230300842
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230480104
+      }
+    ],
+    "17. Piece 6: onset CUSUM and threshold calibration": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158722
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230483655
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230825920
+      }
+    ],
+    "18. Piece 7: two-state hidden Markov model and Episode lifecycle": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158724
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796230829447
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231074723
+      }
+    ],
+    "19. Piece 8: attribution": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158727
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231079427
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231388970
+      }
+    ],
+    "20. Piece 9: fused dark share": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158729
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231395477
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231519851
+      }
+    ],
+    "21. Levels, kind labels, magnitude and Fact assembly": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158731
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231526765
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231776377
+      }
+    ],
+    "22. Zone update, determinism and CPU benchmark": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158733
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796231782568
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796232799959
+      }
+    ],
+    "23. Hindsight re-run": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158736
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796232803384
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796232934135
+      }
+    ],
+    "24. Checkpoint: the engine": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158738
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796232937532
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796233174936
+      }
+    ],
+    "25. Engine statistics export and the outage-lab tests": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158740
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796233178817
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796233480511
+      }
+    ],
+    "26. Detector run in the validator: events, controls, ablation and accounting": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158743
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796233484052
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796236351765
+      }
+    ],
+    "27. `npm run validate` writes the scoreboard": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158745
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796236355246
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796237905698
+      }
+    ],
+    "28. `docs/METHOD.md`": [
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796227158747
+      },
+      {
+        "executionId": "1e601d0a-1dc1-4992-974d-805f08b9a563",
+        "chatSessionId": "sess_87bf791b-ac18-45f4-b948-c8356e183eb8",
+        "timestamp": 1796237905705
+      }
+    ]
+  }
+}

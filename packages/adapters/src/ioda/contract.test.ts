@@ -65,3 +65,67 @@ if (files.length === 0) {
     });
   });
 }
+
+/** Two-country payload in the shape of fixtures/ioda/iberia/controls.json, trimmed to a few bins. */
+function countrySeries(code: string, datasource: string, values: (number | null)[]) {
+  return {
+    entityType: "country",
+    entityCode: code,
+    entityName: code === "ES" ? "Spain" : "Portugal",
+    entityFqid: `geo.provider.EU.${code}`,
+    datasource,
+    subtype: "",
+    from: 1745818200,
+    until: 1745818200 + 300 * values.length,
+    step: 300,
+    nativeStep: 300,
+    values,
+  };
+}
+
+describe("ioda contract: entity code guard", () => {
+  const payload = {
+    type: "signal",
+    metadata: { requestedEntities: ["ES", "PT"] },
+    requestParameters: {},
+    error: null,
+    perf: {},
+    copyright: "example",
+    data: [
+      countrySeries("ES", "bgp", [100, 99, 98]),
+      countrySeries("PT", "bgp", [50, 49, 48]),
+      countrySeries("ES", "ping-slash24", [10, null, 8]),
+      countrySeries("PT", "ping-slash24", [5, 5, 5]),
+    ],
+  };
+
+  it("assigns to the zone only series of that entity and rejects the rest with a reason", () => {
+    const r = parseSignals(payload, "ES");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.witness.series.map((s) => [s.zone, s.signal])).toEqual([
+      ["ES", "bgp"],
+      ["ES", "ping-slash24"],
+    ]);
+    expect(r.skipReport).toEqual({
+      read: 4,
+      kept: 2,
+      skipped: 2,
+      byReason: { entity_mismatch: 2 },
+    });
+  });
+
+  it("gives the other country its own series from the same payload", () => {
+    const r = parseSignals(payload, "PT");
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.witness.series.map((s) => s.zone)).toEqual(["PT", "PT"]);
+    expect(r.skipReport.byReason).toEqual({ entity_mismatch: 2 });
+  });
+
+  it("returns no series for a zone absent from the payload", () => {
+    const r = parseSignals(payload, "FR");
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.witness.series).toEqual([]);
+  });
+});

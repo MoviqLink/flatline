@@ -154,9 +154,6 @@ describe("energy-charts contract: recorded fixtures", () => {
         if (fx.kind === "power") {
           const load = series.filter((s) => s.signal === "Load");
           expect(load.length).toBeGreaterThan(0);
-          for (const s of load) {
-            expect(pointsOf(s).some((p) => p.value === null)).toBe(true);
-          }
         }
       });
     });
@@ -176,6 +173,16 @@ describe("energy-charts contract: recorded fixtures", () => {
       expect(pointsOf(s).length).toBe(97);
       if (s.kind === "regular") expect(s.step).toBe(900);
     }
+  });
+
+  it("public_power.es.json: Load has at least one null (fixture fact)", () => {
+    const fx = fixtures.find((f) => f.label.endsWith("public_power.es.json"));
+    if (!fx) throw new Error("fixtures/energy-charts has no public_power.es.json");
+    const load = ok(parsePublicPower(readJson(fx.path), "ES")).witness.series.filter(
+      (s) => s.signal === "Load",
+    );
+    expect(load.length).toBeGreaterThan(0);
+    for (const s of load) expect(pointsOf(s).some((p) => p.value === null)).toBe(true);
   });
 
   it("frequency.json: the series has 241 points one second apart (fixture fact)", () => {
@@ -429,8 +436,14 @@ describe("energy-charts registry-linked assertions", () => {
     const names = raw.production_types.map((p) => p.name);
     const entry = findEntry("energy-charts");
     if (!entry) throw new Error("energy-charts is not in the registry");
-    expect(entry.signals.map((s) => s.signal).sort()).toEqual([...names, "frequency"].sort());
-    expect(entry.signals.every((s) => s.family === "grid")).toBe(true);
+    const registered = entry.signals.map((s) => s.signal);
+    // The registry also carries production types seen only in other countries (PT, BA, CZ).
+    for (const name of [...names, "frequency"]) expect(registered).toContain(name);
+    expect(
+      entry.signals.every(
+        (s) => s.family === (s.signal === "frequency" ? "grid-frequency" : "grid"),
+      ),
+    ).toBe(true);
   });
 
   it("lookupSignal returns undefined for an unknown energy-charts signal", () => {

@@ -61,12 +61,13 @@ async function compareOne(statistic: string): Promise<Comparison> {
 }
 
 describe("compare with the real repository", () => {
-  it("answers not-built-yet without an error flag while the engine has no engineStatisticsFor", async () => {
-    const result = await harness.call("compare", { event: "iberia", statistic: "peakShare" });
-    expect(result.isError).not.toBe(true);
-    const answer = JSON.parse(text(result)) as { status: string; reason: string };
-    expect(answer.status).toBe("not-built-yet");
-    expect(answer.reason).toContain("engineStatisticsFor");
+  it("answers ok with the real engine export, and every iberia peakShare passes", async () => {
+    const answer = parse<{ status: string; comparisons: Comparison[] }>(
+      await harness.call("compare", { event: "iberia", statistic: "peakShare" }),
+    );
+    expect(answer.status).toBe("ok");
+    expect(answer.comparisons.map((c) => c.zone)).toEqual(["ES", "PT"]);
+    expect(answer.comparisons.every((c) => c.pass === true)).toBe(true);
   });
 
   it("rejects an unknown event with an error that lists the valid events", async () => {
@@ -85,6 +86,16 @@ describe("compare with the real repository", () => {
 });
 
 describe("compare with a fake engine", () => {
+  it("answers not-built-yet without an error flag while the engine has no engineStatisticsFor", async () => {
+    // An explicit undefined: Vitest throws on a key that a mock factory does not define.
+    vi.doMock("@flatline/engine", () => ({ engineStatisticsFor: undefined }));
+    const result = await harness.call("compare", { event: "iberia", statistic: "peakShare" });
+    expect(result.isError).not.toBe(true);
+    const answer = JSON.parse(text(result)) as { status: string; reason: string };
+    expect(answer.status).toBe("not-built-yet");
+    expect(answer.reason).toContain("engineStatisticsFor");
+  });
+
   it("passes a ratio inside 0.02 and reports the difference and tolerance", async () => {
     fakeEngine({ "ES.peakShare": { kind: "number", value: 0.74 } });
     const c = await compareOne("ES.peakShare");

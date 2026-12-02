@@ -104,7 +104,12 @@ async function prettyJson(value: unknown, repoRoot: string): Promise<string> {
 }
 
 async function renderAnswer(text: string, repoRoot: string): Promise<string> {
-  const clean = scrubPaths(text, repoRoot);
+  // retrievedAt is the time of the last `npm run validate`, so it would make this sample stale
+  // after every validation run. It is shown as a fixed marker.
+  const clean = scrubPaths(text, repoRoot).replace(
+    /("retrievedAt"\s*:\s*)"[^"]*"/g,
+    '$1"<time of the last validate run>"',
+  );
   let parsed: unknown;
   try {
     parsed = JSON.parse(clean);

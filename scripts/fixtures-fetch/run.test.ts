@@ -1,6 +1,7 @@
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { exitCodeFor, run, type FetchDeps, type FetchReport } from "./run.ts";
 
@@ -40,7 +41,19 @@ async function listFiles(dir: string): Promise<string[]> {
   for (const e of await readdir(dir, { withFileTypes: true, recursive: true })) {
     if (e.isFile()) out.push(join(e.parentPath, e.name).slice(dir.length + 1));
   }
-  return out.sort();
+  // The probe files are inputs of the controls jobs, not outputs of the run.
+  return out.filter((f) => !f.startsWith("fixtures/ripe-atlas/")).sort();
+}
+
+/** ES and PT have 10 Connected probes, FR has 9, DE has 12 that are not connected. */
+function probeArchive(): Buffer {
+  const objects = [
+    ...Array.from({ length: 10 }, () => ({ country_code: "ES", status_name: "Connected" })),
+    ...Array.from({ length: 10 }, () => ({ country_code: "PT", status_name: "Connected" })),
+    ...Array.from({ length: 9 }, () => ({ country_code: "FR", status_name: "Connected" })),
+    ...Array.from({ length: 12 }, () => ({ country_code: "DE", status_name: "Disconnected" })),
+  ];
+  return gzipSync(JSON.stringify({ objects }));
 }
 
 beforeEach(async () => {
@@ -52,6 +65,13 @@ beforeEach(async () => {
     join(root, "reference", "events.json"),
     JSON.stringify([{ id: "iberia", assumedOnsetUtc: "2025-04-28T10:33:00Z", countries: ["ES"] }]),
   );
+  await mkdir(join(root, "fixtures/ripe-atlas/iberia"), { recursive: true });
+  for (const suffix of ["", ".minus1w", ".minus2w", ".minus3w"]) {
+    await writeFile(
+      join(root, `fixtures/ripe-atlas/iberia/probes${suffix}.json.gz`),
+      probeArchive(),
+    );
+  }
 });
 
 afterEach(async () => {
@@ -59,15 +79,19 @@ afterEach(async () => {
 });
 
 describe("fixtures-fetch run", () => {
-  it("writes the five payloads of one country to the expected paths", async () => {
+  it("writes the nine payloads of one country to the expected paths", async () => {
     const { deps } = fakeDeps(ok);
     const report = await run(deps, root);
-    expect(report).toMatchObject({ downloaded: 5, skipped: 0, failed: 0, failures: [] });
+    expect(report).toMatchObject({ downloaded: 9, skipped: 0, failed: 0, failures: [] });
     expect(await listFiles(root)).toEqual([
       "fixtures/ioda/iberia/ES.json",
       "fixtures/ioda/iberia/ES.minus1w.json",
       "fixtures/ioda/iberia/ES.minus2w.json",
       "fixtures/ioda/iberia/ES.minus3w.json",
+      "fixtures/ioda/iberia/controls.json",
+      "fixtures/ioda/iberia/controls.minus1w.json",
+      "fixtures/ioda/iberia/controls.minus2w.json",
+      "fixtures/ioda/iberia/controls.minus3w.json",
       "fixtures/ripestat/iberia/ES.json",
       "reference/events.json",
     ]);
@@ -78,7 +102,7 @@ describe("fixtures-fetch run", () => {
   it("requests the event window and the same hours one to three weeks earlier", async () => {
     const { deps } = fakeDeps(ok);
     await run(deps, root);
-    const ioda = urls.filter((u) => u.includes("ioda"));
+    const ioda = urls.filter((u) => u.includes("/country/ES?"));
     expect(ioda).toHaveLength(4);
     for (const [i, u] of ioda.entries()) {
       const q = new URL(u).searchParams;
@@ -104,17 +128,26 @@ describe("fixtures-fetch run", () => {
   it("pauses 2000 ms before a request to a host already used, per host", async () => {
     const { deps, pauses } = fakeDeps(ok);
     await run(deps, root);
-    // 4 IODA requests need 3 pauses; the first RIPEstat request needs none.
-    expect(pauses).toEqual([2000, 2000, 2000]);
+    // 8 IODA requests (4 per country, 4 controls) need 7 pauses; the one RIPEstat request needs none.
+    expect(pauses).toEqual([2000, 2000, 2000, 2000, 2000, 2000, 2000]);
+    const ioda = "fetch api.ioda.inetintel.cc.gatech.edu";
     expect(log).toEqual([
-      "fetch api.ioda.inetintel.cc.gatech.edu",
+      ioda,
       "pause 2000",
-      "fetch api.ioda.inetintel.cc.gatech.edu",
+      ioda,
       "pause 2000",
-      "fetch api.ioda.inetintel.cc.gatech.edu",
+      ioda,
       "pause 2000",
-      "fetch api.ioda.inetintel.cc.gatech.edu",
+      ioda,
       "fetch stat.ripe.net",
+      "pause 2000",
+      ioda,
+      "pause 2000",
+      ioda,
+      "pause 2000",
+      ioda,
+      "pause 2000",
+      ioda,
     ]);
   });
 
@@ -127,10 +160,11 @@ describe("fixtures-fetch run", () => {
     );
     const { deps, pauses } = fakeDeps(ok);
     await run(deps, root);
-    // 8 IODA requests: 7 pauses. 2 RIPEstat requests: 1 pause.
-    expect(pauses).toHaveLength(8);
-    expect(log[log.length - 2]).toBe("pause 2000");
-    expect(log[log.length - 1]).toBe("fetch stat.ripe.net");
+    // 12 IODA requests (8 + 4 controls): 11 pauses. 2 RIPEstat requests: 1 pause.
+    expect(pauses).toHaveLength(12);
+    const lastStat = log.lastIndexOf("fetch stat.ripe.net");
+    expect(log[lastStat - 1]).toBe("pause 2000");
+    expect(log.filter((l) => l === "fetch stat.ripe.net")).toHaveLength(2);
   });
 
   it("leaves an existing file unchanged, sends no request for it and counts it as skipped", async () => {
@@ -139,10 +173,15 @@ describe("fixtures-fetch run", () => {
     await writeFile(existing, "KEEP");
     const { deps } = fakeDeps(ok);
     const report = await run(deps, root);
-    expect(report).toMatchObject({ downloaded: 4, skipped: 1, failed: 0 });
+    expect(report).toMatchObject({ downloaded: 8, skipped: 1, failed: 0 });
     expect(await readFile(existing, "utf8")).toBe("KEEP");
-    expect(urls).toHaveLength(4);
-    expect(urls.some((u) => new URL(u).searchParams.get("from") === String(FROM))).toBe(false);
+    expect(urls).toHaveLength(8);
+    expect(urls.some((u) => u.includes("/country/ES?"))).toBe(true);
+    expect(
+      urls.some(
+        (u) => u.includes("/country/ES?") && new URL(u).searchParams.get("from") === String(FROM),
+      ),
+    ).toBe(false);
   });
 
   it("sends no request and no pause when everything exists", async () => {
@@ -152,19 +191,19 @@ describe("fixtures-fetch run", () => {
     urls = [];
     const second = fakeDeps(ok);
     const report = await run(second.deps, root);
-    expect(report).toMatchObject({ downloaded: 0, skipped: 5, failed: 0 });
+    expect(report).toMatchObject({ downloaded: 0, skipped: 9, failed: 0 });
     expect(urls).toEqual([]);
     expect(second.pauses).toEqual([]);
   });
 
   it("writes nothing for a failed request, reports its path and status, and continues", async () => {
     const { deps } = fakeDeps((url) =>
-      new URL(url).searchParams.get("from") === String(FROM - WEEK)
+      url.includes("/country/ES?") && new URL(url).searchParams.get("from") === String(FROM - WEEK)
         ? { status: 503, body: "busy" }
         : ok(url),
     );
     const report = await run(deps, root);
-    expect(report.downloaded).toBe(4);
+    expect(report.downloaded).toBe(8);
     expect(report.failed).toBe(1);
     expect(report.failures).toHaveLength(1);
     const failure = report.failures[0];
@@ -182,7 +221,7 @@ describe("fixtures-fetch run", () => {
       url.includes("stat.ripe.net") ? new Error("down") : ok(url),
     );
     const report = await run(deps, root);
-    expect(report.downloaded).toBe(4);
+    expect(report.downloaded).toBe(8);
     expect(report.failures).toEqual([
       {
         url: expect.stringContaining("/data/country-routing-stats/data.json"),

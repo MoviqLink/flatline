@@ -260,7 +260,7 @@ describe("ree registry-linked assertions", () => {
     const other: RegistryEntry = {
       id: "ree",
       kind: "level",
-      signals: [{ signal: "real", family: "grid" }],
+      signals: [{ signal: "real", family: "grid", evidence: true }],
       creditLine: "Source: Another operator. Last updated <date>",
       maxAgeSeconds: 900,
       storable: true,

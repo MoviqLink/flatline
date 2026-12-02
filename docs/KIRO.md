@@ -213,7 +213,7 @@ Answer:
     "unit": "devices",
     "sourceId": "ripe-atlas",
     "observedAt": "2025-04-28T05:33:00.000Z",
-    "retrievedAt": "2026-12-02T10:52:09.869Z",
+    "retrievedAt": "<time of the last validate run>",
     "certainty": "measured",
     "creditLine": "Data: RIPE Atlas (RIPE NCC)"
   }
@@ -301,7 +301,36 @@ Arguments:
 Answer:
 
 ```json
-{ "status": "not-built-yet", "reason": "packages/engine exports no engineStatisticsFor yet." }
+{
+  "status": "ok",
+  "event": "iberia",
+  "comparisons": [
+    {
+      "zone": "ES",
+      "statistic": "ES.peakShare",
+      "kind": "number",
+      "certainty": "reference",
+      "source": "reference/expected.json",
+      "engineValue": 0.724,
+      "targetValue": 0.724,
+      "tolerance": 0.02,
+      "absoluteDifference": 0,
+      "pass": true
+    },
+    {
+      "zone": "PT",
+      "statistic": "PT.peakShare",
+      "kind": "number",
+      "certainty": "reference",
+      "source": "reference/expected.json",
+      "engineValue": 1,
+      "targetValue": 1,
+      "tolerance": 0.02,
+      "absoluteDifference": 0,
+      "pass": true
+    }
+  ]
+}
 ```
 
 ### `scoreboard`
@@ -317,7 +346,178 @@ Arguments:
 Answer:
 
 ```json
-{ "status": "not-built-yet", "reason": "validation/scoreboard.json has not been generated yet." }
+{
+  "status": "ok",
+  "headline": {
+    "gateStatus": "pass",
+    "settingsHash": "a9472404",
+    "eventsTotal": {
+      "value": 13,
+      "unit": "events",
+      "sourceId": ["energy-charts", "ioda", "ree", "... 4 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "measured"
+    },
+    "eventsDetectedAtWatch": {
+      "value": 11,
+      "unit": "events",
+      "sourceId": ["energy-charts", "ioda", "ree", "... 4 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "inferred"
+    },
+    "eventsDetectedAtConfirmed": {
+      "value": 10,
+      "unit": "events",
+      "sourceId": ["energy-charts", "ioda", "ree", "... 4 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "inferred"
+    },
+    "falseAlarmsWatch": {
+      "rate": {
+        "value": 10.607521697203472,
+        "unit": "alarms per 1,000 zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "inferred"
+      },
+      "upperLimit95": {
+        "value": 12.020067023151627,
+        "unit": "alarms per 1,000 zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "inferred"
+      },
+      "alarms": {
+        "value": 176,
+        "unit": "count",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "measured"
+      },
+      "zoneHours": {
+        "value": 16592,
+        "unit": "zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "measured"
+      },
+      "isUpperBound": false,
+      "boundedNotVerified": false
+    },
+    "falseAlarmsConfirmed": {
+      "rate": {
+        "value": 1.5067502410800386,
+        "unit": "alarms per 1,000 zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "inferred"
+      },
+      "upperLimit95": {
+        "value": 2.104392488544122,
+        "unit": "alarms per 1,000 zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "inferred"
+      },
+      "alarms": {
+        "value": 25,
+        "unit": "count",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "measured"
+      },
+      "zoneHours": {
+        "value": 16592,
+        "unit": "zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "measured"
+      },
+      "isUpperBound": false,
+      "boundedNotVerified": false
+    },
+    "falseAlarmsConfirmedTwoOrMoreBlocks": {
+      "rate": {
+        "value": 1.5067502410800386,
+        "unit": "alarms per 1,000 zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "inferred"
+      },
+      "upperLimit95": {
+        "value": 2.104392488544122,
+        "unit": "alarms per 1,000 zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "inferred"
+      },
+      "alarms": {
+        "value": 25,
+        "unit": "count",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "measured"
+      },
+      "zoneHours": {
+        "value": 16592,
+        "unit": "zone-hours",
+        "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+        "observedAt": "2025-07-04T12:51:00.000Z",
+        "retrievedAt": "<time of the last validate run>",
+        "certainty": "measured"
+      },
+      "isUpperBound": false,
+      "boundedNotVerified": false
+    },
+    "falseBlackoutAlarms": {
+      "value": 0,
+      "unit": "count",
+      "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "measured"
+    },
+    "medianDelaySecondsToWatch": {
+      "value": 60,
+      "unit": "seconds",
+      "sourceId": ["energy-charts", "ioda", "ree", "... 4 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "inferred"
+    },
+    "medianDelaySecondsToConfirmed": {
+      "value": 90,
+      "unit": "seconds",
+      "sourceId": ["energy-charts", "ioda", "ree", "... 4 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "inferred"
+    },
+    "controlZoneHours": {
+      "value": 16592,
+      "unit": "zone-hours",
+      "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
+      "observedAt": "2025-07-04T12:51:00.000Z",
+      "retrievedAt": "<time of the last validate run>",
+      "certainty": "measured"
+    },
+    "...": "4 more keys"
+  }
+}
 ```
 
 ### Client configuration

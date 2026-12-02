@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "assumptions": [
+    "baselineWeeksMax",
+    "sameDayMinBins",
+    "fleetDriftHalfLifeWeeks",
+    "gapRingSize",
+    "knownRhythmMinGaps",
+    "silenceMargin",
+    "levelProcessNoise",
+    "innovationGate",
+    "levelDropScale",
+    "episodeQuietBins",
+    "fusionVarianceRule",
+    "binMinCoverage",
+    "baselineSlot",
+    "darkShareWindowBins",
+    "lateWindowBins",
+    "falseAlarmTarget",
+    "blockErrorRate",
+    "outagesPerZoneYear",
+    "expectedOutageHours",
+    "intervalLowerQuantile",
+    "intervalUpperQuantile",
+    "incompleteBetaTolerance",
+    "incompleteBetaMaxIterations",
+    "routesIntactThreshold",
+    "sprtAlpha",
+    "sprtBeta",
+    "disagreementThreshold"
+  ],
+  "settings": {
+    "baselineWeeksMax": {
+      "value": 8,
+      "kind": "assumption",
+      "meaning": "Baselines use at most 8 weeks of history; older weeks are assumed no longer representative of current conditions."
+    },
+    "baselineMinWeeks": {
+      "value": 2,
+      "kind": "derived",
+      "formula": "The hour-of-week baseline needs at least two values to compute a non-degenerate MAD; below that, sameDayMinBins governs instead (Requirement 11.4)."
+    },
+    "sameDayMinBins": {
+      "value": 4,
+      "kind": "assumption",
+      "meaning": "A same-day baseline needs at least 4 non-null bins, the smallest sample for which the MAD is the mean of two central deviations and not the minimum gap from the median (Decision 18)."
+    },
+    "fleetDriftHalfLifeWeeks": {
+      "value": 4,
+      "kind": "assumption",
+      "meaning": "Half of a true change in a family's fleet size is assumed to be reflected in the fleet drift estimate within one month."
+    },
+    "gapRingSize": {
+      "value": 8,
+      "kind": "assumption",
+      "meaning": "A heartbeat device's rhythm is summarised by its last 8 gaps between reports, assumed enough to track a slowly drifting cadence without over-weighting one recent gap."
+    },
+    "knownRhythmMinGaps": {
+      "value": 4,
+      "kind": "assumption",
+      "meaning": "A heartbeat device needs at least 4 gaps in its ring before its rhythm is trusted, the same small-sample floor as sameDayMinBins (Decision 18)."
+    },
+    "silenceMargin": {
+      "value": 3,
+      "kind": "assumption",
+      "meaning": "A heartbeat device is silent once it is overdue by three times its own usual reporting interval (Decision 5, Requirement 25.4)."
+    },
+    "cadenceFloor.sensor-community": {
+      "value": 146,
+      "kind": "measured",
+      "measuredFrom": [
+        "fixtures/sensor-community/iberia/sensors.json.gz",
+        "fixtures/sensor-community/iberia/reports.json.gz",
+        "reference/events.json"
+      ],
+      "measuredBy": "scripts/measure-cadence.ts"
+    },
+    "cadenceFloor.wspr": {
+      "value": 120,
+      "kind": "measured",
+      "measuredFrom": ["fixtures/wspr/iberia/reports.json.gz", "reference/events.json"],
+      "measuredBy": "scripts/measure-cadence.ts"
+    },
+    "levelProcessNoise": {
+      "value": 0.5,
+      "kind": "assumption",
+      "meaning": "The true level of a signal is assumed to move between two bins by a random step of variance 0.5 squared baseline spread units, so half of the baseline variance of one bin is a real change that carries forward and half is noise of that bin."
+    },
+    "levelMeasurementNoise": {
+      "value": 0.2928932188134524,
+      "kind": "derived",
+      "formula": "r = 1 - sqrt(levelProcessNoise), the value that makes the steady-state innovation variance S = P- + r equal 1, so z has the scale of one baseline spread unit."
+    },
+    "innovationGate": {
+      "value": 4,
+      "kind": "assumption",
+      "meaning": "A normal innovation is assumed to exceed 4 standard deviations only about once in 15,800 bins, so an innovation beyond that is treated as a possible outage rather than noise to learn from."
+    },
+    "levelDropScale": {
+      "value": 10,
+      "kind": "assumption",
+      "meaning": "The outage hypothesis for a level signal draws the size of the drop uniformly between 0 and 10 baseline spread units, which shapes the likelihood without capping the evidence and is assumed wide enough to cover a national-scale drop."
+    },
+    "episodeQuietBins": {
+      "value": 3,
+      "kind": "assumption",
+      "meaning": "An episode whose P(outage) never reached one half is assumed to have ended once the onset statistic has stayed below the onset threshold for 3 bins in a row, which is 15 minutes."
+    },
+    "fusionVarianceRule": {
+      "value": "(Σ wᵢ σᵢ)²",
+      "kind": "assumption",
+      "meaning": "Inside a block the variance of the fused dark share is the square of the weighted mean of the standard deviations, so correlated families are never counted as independent and the block is never narrower than its best family."
+    },
+    "binMinCoverage": {
+      "value": 0.8,
+      "kind": "assumption",
+      "meaning": "A bin made from several samples is used only when it holds at least 80 % of the samples a full bin would hold."
+    },
+    "baselineSlot": {
+      "value": {
+        "default": 3600,
+        "radio": 300
+      },
+      "kind": "assumption",
+      "meaning": "A baseline compares a bin with the same slot of the week, one hour by default in seconds, and only the radio receivers are assumed to change their normal behaviour inside the hour, at the top of each hour, so only they use a 5-minute slot."
+    },
+    "blockThreshold": {
+      "value": 2.995732273553991,
+      "kind": "derived",
+      "formula": "ln(1 / blockErrorRate) = ln 20 (Requirement 21.13)."
+    },
+    "transitionIn": {
+      "value": 0.000009506426344208684,
+      "kind": "derived",
+      "formula": "outagesPerZoneYear / binsPerYear, with binsPerYear = 365.25 x 24 x 12 = 105,192, so 1 / 105,192 per bin (Requirement 18.10)."
+    },
+    "transitionOut": {
+      "value": 0.013888888888888888,
+      "kind": "derived",
+      "formula": "1 / (expectedOutageHours x 12) = 1 / 72 per bin (Requirement 18.10)."
+    },
+    "sprtUpper": {
+      "value": 4.59511985013459,
+      "kind": "derived",
+      "formula": "Wald upper threshold ln((1 - sprtBeta) / sprtAlpha) = ln 99."
+    },
+    "sprtLower": {
+      "value": -4.59511985013459,
+      "kind": "derived",
+      "formula": "Wald lower threshold ln(sprtBeta / (1 - sprtAlpha)) = -ln 99."
+    },
+    "darkShareWindowBins": {
+      "value": 5,
+      "kind": "assumption",
+      "meaning": "The dark share of a family looks at the last 5 bins, the largest window for which a full-outage step takes the mean above one half within three bins for every n (M < 6), taken as the working value."
+    },
+    "lateWindowBins": {
+      "value": 12,
+      "kind": "assumption",
+      "meaning": "An observation arriving more than one hour (12 bins) after its bin is assumed late enough to be refused rather than replayed."
+    },
+    "falseAlarmTarget": {
+      "value": 10000,
+      "kind": "assumption",
+      "meaning": "At most one false alarm per 10,000 control zone-hours is the stated product target, an assumption because no measurement determines how many false alarms are tolerable; the value is the number of zone-hours per allowed false alarm."
+    },
+    "onsetThreshold": {
+      "value": 11.695247021764184,
+      "kind": "derived",
+      "formula": "ln(bins per day x zones / false alarms allowed per day) with the zone count cancelling: ln(288 x falseAlarmTarget / 24) = ln 120,000, before the calibration factor (Requirement 17.3)."
+    },
+    "onsetCalibrationFactor": {
+      "value": 4.000000000000001,
+      "kind": "measured",
+      "measuredFrom": [
+        "fixtures/ripe-atlas/<event>/connections.minus2w.json.gz",
+        "fixtures/ripe-atlas/<event>/probes.minus2w.json.gz",
+        "fixtures/ripe-atlas/<event>/connections.minus3w.json.gz",
+        "fixtures/ripe-atlas/<event>/probes.minus3w.json.gz",
+        "fixtures/ioda/<event>/controls.minus2w.json",
+        "fixtures/ioda/<event>/controls.minus3w.json",
+        "fixtures/ioda/<event>/<CC>.minus2w.json",
+        "fixtures/ioda/<event>/<CC>.minus3w.json"
+      ],
+      "measuredBy": "scripts/validate/detector-calibration.ts",
+      "note": "max(1, thr_empirical / thr) from the Earlier_Week_Control windows of weeks 2 and 3 only (Requirement 17.4, Decision 45): 2,082 zone windows, 16,656 zone-hours, every one on the same-day baseline (none on hour_of_week). The budget was floor(16,656 / 10,000) = 1 upward crossing. thr_empirical = 46.78098808705674 is the next number above the highest level that more than 1 crossing reached, and that level is twice the Family cap of the factor-1 detector in each of two Blocks: 7 zone windows reached it, so the factor is a ceiling and not a fitted quantile, and it rests on the saturation of the statistic."
+    },
+    "onsetThresholdCalibrationWindows": {
+      "value": [
+        "argentina/2",
+        "argentina/3",
+        "balcanes/2",
+        "balcanes/3",
+        "bangladesh/2",
+        "bangladesh/3",
+        "chequia/2",
+        "chequia/3",
+        "chile/2",
+        "chile/3",
+        "cuba/2",
+        "cuba/3",
+        "ecuador/2",
+        "ecuador/3",
+        "iberia/2",
+        "iberia/3",
+        "kenia/2",
+        "kenia/3",
+        "pakistan/2",
+        "pakistan/3",
+        "panama/2",
+        "panama/3",
+        "puertorico/2",
+        "puertorico/3",
+        "srilanka/2",
+        "srilanka/3"
+      ],
+      "kind": "measured",
+      "measuredFrom": [
+        "fixtures/ripe-atlas/<event>/connections.minus2w.json.gz",
+        "fixtures/ripe-atlas/<event>/connections.minus3w.json.gz"
+      ],
+      "measuredBy": "scripts/validate/detector-calibration.ts",
+      "note": "The event/week windows that fixed onsetCalibrationFactor: 13 Events by weeks 2 and 3, in the order of the Calibration_Windows list of the Scoreboard."
+    },
+    "blockErrorRate": {
+      "value": 0.05,
+      "kind": "assumption",
+      "meaning": "A block is accepted as supporting confirmed when the chance of it standing above its threshold by noise alone is assumed to be at most 1 in 20."
+    },
+    "outagesPerZoneYear": {
+      "value": 1,
+      "kind": "assumption",
+      "meaning": "A zone is assumed to have, on average, one electrical outage large enough to be a reference event per year (Requirement 18.10)."
+    },
+    "expectedOutageHours": {
+      "value": 6,
+      "kind": "assumption",
+      "meaning": "An outage, once it starts, is assumed to last 6 hours on average (Requirement 18.10)."
+    },
+    "intervalLowerQuantile": {
+      "value": 0.05,
+      "kind": "assumption",
+      "meaning": "A dark share interval is assumed to need a 90 % coverage level, and this is its lower end, the 5th percentile (Requirement 15.7, Decision 4)."
+    },
+    "intervalUpperQuantile": {
+      "value": 0.95,
+      "kind": "assumption",
+      "meaning": "A dark share interval is assumed to need a 90 % coverage level, and this is its upper end, the 95th percentile (Requirement 15.7, Decision 4)."
+    },
+    "incompleteBetaTolerance": {
+      "value": 1e-15,
+      "kind": "assumption",
+      "meaning": "A numerical stopping tolerance and not a statistical claim: the continued fraction for the incomplete beta function is assumed converged once a step changes the value by less than 1e-15."
+    },
+    "incompleteBetaMaxIterations": {
+      "value": 10000,
+      "kind": "assumption",
+      "meaning": "The continued fraction is assumed never to need more than 10,000 terms; exceeding this is reported as an error and never silently truncated."
+    },
+    "routesIntactThreshold": {
+      "value": 0.9,
+      "kind": "assumption",
+      "meaning": "Routes count as intact when at least 90 % of the prefixes are still announced at the minimum of the window; the value was chosen after the fifteen routing ratios of the reference set (0.895 to 0.997) were seen, is kept for that reason and not re-derived (Decision 27, Requirement 29.9)."
+    },
+    "attributionJeffreysPrior": {
+      "value": 0.5,
+      "kind": "derived",
+      "formula": "The Jeffreys prior Beta(0.5, 0.5) of a Bernoulli rate with no data, used for both sides of the routes ratio and for any side with no reference case (Decision 13, 27)."
+    },
+    "sprtAlpha": {
+      "value": 0.01,
+      "kind": "assumption",
+      "meaning": "The attribution test is assumed to tolerate a false-positive rate of 1 %, since the reference set has no internet-only event to measure an empirical error rate against."
+    },
+    "sprtBeta": {
+      "value": 0.01,
+      "kind": "assumption",
+      "meaning": "The attribution test is assumed to tolerate a false-negative rate of 1 %, since the reference set has no internet-only event to measure an empirical error rate against."
+    },
+    "disagreementThreshold": {
+      "value": 0.25,
+      "kind": "assumption",
+      "meaning": "Two families are shown as disagreeing when their dark share means differ by more than 0.25; the value is not measured from any fixture (Decision 46, Requirement 32)."
+    }
+  }
+}
