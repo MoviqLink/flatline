@@ -20,6 +20,8 @@ Flatline is an independent, open observatory that detects electrical blackouts f
 4. **Prove.** Publish a validation scoreboard (hits, false alarms, detection delay) regenerated from data, never typed by hand.
 5. **Serve the people affected.** A text-first page under 15 KB that works without JavaScript, and a JSON API.
 6. **Recruit witnesses.** A "sentinel" page that reports when the visitor's device switches from mains to battery.
+7. **Reach people who have no internet.** The answer for a zone as one line of plain text, small enough for a single message on a low-rate radio link, and a gateway program that answers a query with that line over any radio that carries text.
+8. **Keep a witness of its own alive.** A node program for a small computer on a battery and a solar panel. It is a sentinel with no screen: it watches whether mains power is present and reports the change, during the outage and after it.
 
 On most days no large blackout is happening. The replay theatre and the scoreboard are therefore the centre of the product, and the live map is honest about a quiet world.
 
@@ -27,6 +29,8 @@ On most days no large blackout is happening. The replay theatre and the scoreboa
 
 - Never state a number of customers without power unless the zone has official ground truth to calibrate against. Without calibration the unit is "share of witnesses dark".
 - Never predict the date of a blackout.
+- Never estimate when power will return. Nobody outside the grid operator can know. Flatline says whether recovery has started and what share has come back.
+- Never say that a radio link, a gateway or a node was tested in the field unless it was. A design is called a design.
 - Never show a volunteer's device as a point at a home address.
 - Never present a figure without its source, timestamp and certainty label.
 - Never use another company's product name or logo in the UI, README or video.
