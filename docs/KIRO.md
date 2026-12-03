@@ -1,8 +1,8 @@
 # How Kiro was used
 
-Kiro wrote the application code of Flatline, one spec at a time, in Kiro CLI sessions without a screen, confined to this repository by `.kiro/settings/sandbox.json`. The people directing the project wrote the steering, the briefs and the reviews. Claude (Anthropic) was used outside the code: to plan and review the specs, diagnose defects on copies before each fix, draft documentation and make the video. The section "Work done outside Kiro" at the end lists what Kiro did not write.
+Kiro wrote the application code of Flatline, one spec at a time, in Kiro CLI sessions without a screen, confined to this repository by `.kiro/settings/sandbox.json`. The people directing the project wrote the steering, the briefs and the reviews. Claude (Anthropic) was used outside the code: to plan and review the specs, diagnose defects on copies before each fix, draft documentation and make the video. The section "Work done outside Kiro" at the end lists what Kiro did not write, with one exception to the first sentence: the last change to the web application.
 
-Every figure in this file was counted from the repository at commit `fedde3f` with `git` and `grep`, or read from the logs of the Kiro sessions.
+Every figure in this file was counted from the repository at commit `f06725b` with `git` and `grep`, or read from the logs of the Kiro sessions.
 
 ## At a glance
 
@@ -13,9 +13,9 @@ Every figure in this file was counted from the repository at commit `fedde3f` wi
 | Acceptance lines with SHALL                 | 1,623                                   | `requirements.md` and `bugfix.md`                      |
 | Task boxes marked done                      | 592 of 629                              | `tasks.md`                                             |
 | Correctness properties in designs           | 158                                     | `design.md`                                            |
-| Property-test files / fast-check assertions | 82 / 211                                | `*.property.test.ts(x)`                                |
+| Property-test files / fast-check assertions | 82 / 212                                | `*.property.test.ts(x)`                                |
 | Test files                                  | 286                                     | `*.test.*`                                             |
-| Tests run by `npm test`                     | 1,971, all passing                      | the web app's own suite, with its components, runs 516 |
+| Tests run by `npm test`                     | 1,979, all passing                      | the web app's own suite, with its components, runs 521 |
 | Hooks                                       | 5                                       | `.kiro/hooks/`                                         |
 | Steering files                              | 7 (5 always, 2 auto)                    | `.kiro/steering/`                                      |
 | Custom agents                               | 2                                       | `.kiro/agents/`                                        |
@@ -761,7 +761,9 @@ From the logs of the CLI sessions. One early session left no log (the design of 
 | `control-panel-fixes`                         | 1                    | 13.8      | 38.29        |
 | `live-reading-gaps`                           | 1                    | 5.6       | 11.09        |
 | `housekeeping-fixes`                          | 1                    | 27.5      | 58.29        |
-| **Total measured**                            | **37**               | **813.4** | **1,868.78** |
+| Live-site fixes (no spec)                     | 1                    | 12.6      | 16.85        |
+| Clarity pass (no spec, a patch applied)       | 1                    | 1.4       | 0.71         |
+| **Total measured**                            | **39**               | **827.5** | **1,886.34** |
 
 Session by session, in local time. The rows down to 19:01 are 2 December 2026 and the rows from 03:13 are 3 December.
 
@@ -804,7 +806,9 @@ Session by session, in local time. The rows down to 19:01 are 2 December 2026 an
 | 06:15              | Bugfix Spec                                      | Control panel: defects seen in a real browser                                       | 13.8         | 38.29        | 5            | 4            | 85           | 4            | 0                  |
 | 06:33              | Bugfix Spec                                      | Live reading: a missing witness no longer stops it                                  | 5.6          | 11.09        | 18           | 4            | 16           | 4            | 0                  |
 | 06:42              | Bugfix Spec                                      | Housekeeping: fresh install, gateway, hooks, docs and wording                       | 27.5         | 58.29        | 11           | 4            | 114          | 4            | 0                  |
-| **Total measured** |                                                  |                                                                                     | **813.4**    | **1868.78**  |              |              |              |              |                    |
+| 16:12              | Vibe, no spec                                    | Live site: the /lite address, one sentence, and the restricted-value check          | 12.6         | 16.85        | 6            | 25           | 66           | 0            | 0                  |
+| 18:06              | Vibe, no spec                                    | Clarity pass: applied and reviewed a patch prepared outside Kiro                    | 1.4          | 0.71         | 0            | 0            | 5            | 0            | 0                  |
+| **Total measured** |                                                  |                                                                                     | **827.5**    | **1886.34**  |              |              |              |              |                    |
 
 ## Work done outside Kiro
 
@@ -813,3 +817,6 @@ Session by session, in local time. The rows down to 19:01 are 2 December 2026 an
 - The briefs and the reviews.
 - The prose of the `README.md` outside its generated scoreboard block, and the prose of this file outside its generated MCP block.
 - The checks before each commit, the commits and the deployment.
+- The hero picture of the overview, rendered from the public positions of the devices with a script outside this repository.
+- The last change to the web application (commit `f06725b`). By then the Kiro credits were nearly spent. The clarity pass over the pages, its five tests and the three zones added to the watch list were written and tried on a copy outside Kiro, with Claude, and rehearsed on the repository. Kiro then applied that patch, ran the four checks and reviewed it against the steering (the session of 18:06 in the table above: 1.4 minutes, 0.71 credits). It changed nothing.
+- The schedule of the live-reading workflow, moved to minutes 7, 22, 37 and 52 of the hour (commit `cb82b8e`).
