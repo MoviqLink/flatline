@@ -36,6 +36,7 @@ npm run mcp:docs         # regenerate the MCP section of docs/KIRO.md
 npm run dev --workspace @flatline/web     # the web app, locally
 npm run build --workspace @flatline/web   # the static site
 node apps/radio/src/main.ts --replay <bundle-file> --at <time>   # the radio gateway on a replay file
+node apps/radio/src/main.ts --api <url>                          # the radio gateway on a deployed site
 ```
 
 `npm run validate` needs the fetched data; without it the comparisons that use IODA and RIPEstat cannot run.
@@ -69,7 +70,7 @@ Missed: Puerto Rico and Bangladesh. Cuba reached watch only. Full tables, ablati
 ## Declared limits
 
 - The detector does not meet its own false-alarm target. No setting was changed after the measurement windows were run.
-- The calibration factor rests on saturation, on very few crossings.
+- The calibration factor rests on very few crossings in the earlier-week windows (`validation/scoreboard.json#calibration`).
 - The attribution is uncalibrated. "Electrical" needs grid data, which only three of the 13 events have.
 - No count of customers without power: the unit is the share of witnesses dark.
 - Flatline never estimates when power will return and never predicts a blackout.
@@ -85,4 +86,6 @@ Code: MIT (`LICENSE`). Third-party data keeps the terms of its source. Some sour
 
 ## Built with Kiro
 
-Kiro wrote the application code, spec by spec: eleven specs, five hooks, seven steering files, an MCP server and a power of its own. How, with what went wrong and what it cost: [`docs/KIRO.md`](docs/KIRO.md).
+Kiro wrote the application code, spec by spec: seventeen specs (ten feature specs and seven bugfix specs), five hooks, seven steering files, two custom agents, an MCP server and a power of its own. How, with what went wrong and what it cost: [`docs/KIRO.md`](docs/KIRO.md).
+
+Claude (Anthropic) was used outside the code: to plan and review the specs, diagnose defects on copies before each fix, draft documentation and make the video. All application code was written by Kiro.
