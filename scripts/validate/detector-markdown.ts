@@ -36,7 +36,7 @@ export function renderDetection(d: DetectorReport): string[] {
   return [
     "## Detection, default settings",
     "",
-    `Run time ${String(d.runtimeSeconds)} s. Errors: ${String(d.errors.length)}. Missing files: ${String(d.missingFiles.length)}${d.missingFiles.length > 0 ? ` (${d.missingFiles.join(", ")})` : ""}.`,
+    `Errors: ${String(d.errors.length)}. Missing files: ${String(d.missingFiles.length)}${d.missingFiles.length > 0 ? ` (${d.missingFiles.join(", ")})` : ""}.`,
     "",
     ...EVENT_HEAD,
     ...eventRows(d.detector),

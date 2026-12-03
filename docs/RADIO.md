@@ -241,6 +241,13 @@ node apps/radio/src/main.ts --api <url>
 node apps/radio/src/main.ts --replay <bundle-file> --at <time>
 ```
 
+With `--api <url>` the gateway reads `<url>/api/v1/state.json`, the small state file of the
+live reading, and nothing else. It relays the line the reading already published for a zone
+(its short line for `SHORT`), lists the zones at watch or confirmed for `OPEN` and answers
+`CREDITS` from the credit lines in that file. It keeps one valid copy in memory and asks again
+only when the copy is older than a minute. A missing file, a file of the wrong shape or a
+reading older than its own stale limit gives the unreachable line, never a live line.
+
 ### Serial text interface of a mesh radio
 
 Use any program that reads the text messages the radio receives from its serial device and
@@ -290,5 +297,6 @@ Each limit is a setting of the gateway. None of them was checked against a duty-
 | `maxCachedAnswerSeconds` | `3600` | assumption | Oldest cached answer the gateway repeats when its source is unreachable. Older ones give only their age. |
 | `cacheMaxEntries`        | `64`   | assumption | Most distinct queries whose last answer is kept in memory for the unreachable case. Never written out.   |
 | `apiTimeoutSeconds`      | `10`   | assumption | How long the API client waits for the deployment before it counts as unreachable.                        |
+| `stateRefreshSeconds`    | `60`   | derived    | Age at which the API client asks for the state file again.                                               |
 
 <!-- end generated: rate limits -->

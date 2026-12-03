@@ -30,7 +30,9 @@ describe("wrangler.toml", () => {
     ]) {
       expect(code).not.toContain(word);
     }
-    expect(code).toMatch(/^LIVE_ORIGIN = ""$/m);
+    expect(code).toMatch(
+      /^LIVE_ORIGIN = "https:\/\/raw\.githubusercontent\.com\/MoviqLink\/flatline\/live"$/m,
+    );
   });
 
   it("runs the Worker first only for the live paths", () => {

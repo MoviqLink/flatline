@@ -5,6 +5,8 @@
 import type { RateFigure as AccountingRate } from "./control-accounting.ts";
 import { medianDelay } from "./detector-figures.ts";
 import type { FalseAlarmVerdict } from "./scoreboard-calibration.ts";
+import { retrievedAtFor } from "./retrieval-record.ts";
+import type { RetrievalRecord } from "./retrieval-record.ts";
 import type { ScoreboardBody } from "./scoreboard.ts";
 
 export type Unit =
@@ -22,7 +24,7 @@ export interface ScoreboardFact {
   readonly sourceId: readonly string[];
   /** End of the last window the figure covers, ISO 8601 UTC. */
   readonly observedAt: string;
-  /** The time of the run, read once in `main.ts`. */
+  /** The latest retrieval of the fixtures of its sources, from `retrieval-record.ts`. Never the run clock. */
   readonly retrievedAt: string;
   readonly certainty: "measured" | "inferred";
 }
@@ -74,7 +76,7 @@ export const NO_SOURCE = "no witness gave data";
 
 const unique = (xs: readonly string[]): string[] => [...new Set(xs)].sort();
 
-export function buildHeadline(body: ScoreboardBody, generatedAt: string): Headline {
+export function buildHeadline(body: ScoreboardBody, retrieval: RetrievalRecord): Headline {
   const base = { gateStatus: body.result, settingsHash: body.settingsHash };
   const d = body.detector;
   const cal = body.calibration;
@@ -113,7 +115,7 @@ export function buildHeadline(body: ScoreboardBody, generatedAt: string): Headli
     unit,
     sourceId,
     observedAt: d.observedUntilUtc,
-    retrievedAt: generatedAt,
+    retrievedAt: retrievedAtFor(retrieval, sourceId),
     certainty,
   });
   const rate = (r: AccountingRate): RateFigure | NotRun => {

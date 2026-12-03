@@ -48,7 +48,7 @@ function run(json: Record<string, unknown>, extra: Partial<RunDeps> = {}) {
   const summary = validate({
     fs: fakeFs(Object.keys(json), json),
     write: (path, text) => void written.set(path, text),
-    now: () => "2026-01-01T00:00:00Z",
+    retrieval: { "ripe-atlas": "2026-01-01T00:00:00Z" },
     settingsHash: () => "hash-1",
     ...extra,
   });

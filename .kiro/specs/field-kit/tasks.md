@@ -25,77 +25,77 @@ Working rules for every task:
 ## Tasks
 
 - [x] 1. Workspace wiring and package scaffolds
-  - [ ] 1.1 Wire the three packages into the root
+  - [x] 1.1 Wire the three packages into the root
     - Add `packages/compact`, `apps/radio` and `apps/node` to the root `package.json` `workspaces`.
     - Add the three matching `{ "path": ... }` entries to the root `tsconfig.json` `references`.
     - Touch no other line of either file. Leave `vitest.config.ts` alone: it already includes `packages/*/src/**` and `apps/*/src/**`. Confirm that by reading it.
     - _Requirements: 9.5, 23.4, 24.1_
 
-  - [ ] 1.2 Create the three package scaffolds
+  - [x] 1.2 Create the three package scaffolds
     - For each package create `package.json` (private, ES module, no `dependencies`, workspace dev links only), `tsconfig.json` (strict, composite, extending the repository base, `references` to `packages/engine` for compact and to `packages/compact` for the apps) and `src/index.ts` with an empty export.
     - `apps/radio` and `apps/node` get an entry file name, a `start` script and a `docs` script (used by tasks 17 and 18), and no other script.
     - Link the workspaces with `npm install --no-package-lock`. `package-lock.json` is outside the Requirement 24.1 paths: do not write it, and report in the task notes that the lockfile needs a workspace-link update by the user.
     - _Requirements: 9.3, 11.7, 23.4, 24.1, 24.3_
 
-  - [ ] 1.3 Verify the scaffolds and the change boundary
+  - [x] 1.3 Verify the scaffolds and the change boundary
     - Run `tsc -b` on the three packages and `npm test`; both must pass with the scaffolds.
     - Run `git status --short` and confirm that nothing outside the Requirement 24.1 paths changed, in particular nothing in `packages/engine`, `packages/adapters`, `packages/catalog-types`, `apps/web`, `scripts/`, `reference/`, `validation/` or `catalog/`. Record the output in the task notes. Make no commit.
     - _Requirements: 19.8, 9.2, 24.1, 24.2, 24.5_
 
 - [x] 2. Compact package: settings, shared types and token list
-  - [ ] 2.1 Write `packages/compact/src/settings.ts` (Line_Settings)
+  - [x] 2.1 Write `packages/compact/src/settings.ts` (Line_Settings)
     - Export `LINE_SETTINGS` with `longLineMaxBytes` (200), `shortLineMaxBytes` (67), `shortExcludedCharacters` (`|`, `~`, `{`) and `formatVersion` (1), each with `value`, `kind` (`assumption`, `derived` or `measured`) and `meaning`, as in design.md.
     - Add no entry that no module uses.
     - _Requirements: 1.1, 1.5, 23.3_
 
-  - [ ] 2.2 Write the shared type modules
+  - [x] 2.2 Write the shared type modules
     - `sentinel-report.ts`: the one definition of `SentinelReport { charging, t, id, zone }`. It has no line format.
     - `lookup.ts`: the `Lookup` interface and the `Origin` type (`live`, `recorded`, `simulation`).
     - `fields.ts`: `LineFields` (with `kind`, `recovering`, `since`, `supportingBlocks`, `intervalLower` null for the unbounded token), `DecodeReason`, `DecodeResult`, `EncodeReason`, `EncodeResult`, `EncodeOptions`.
     - Use `import type` from the engine for `ZoneResult`, `Kind` and `Level`. Check how `packages/adapters` imports engine types and copy that specifier style.
     - _Requirements: 10.1, 12.7, 9.2_
 
-  - [ ] 2.3 Write `tokens.ts`
+  - [x] 2.3 Write `tokens.ts`
     - One object literal that holds every token, label and code: `FL`, `.REC`, `.SIM`, `.PRV`, `NONE`, `WATCH`, `CONFIRMED`, `KIND=ELECTRICAL`, `KIND=INTERNET`, `KIND=UNDETERMINED`, the Kind_Codes `EL`, `NW`, `UD`, `P`, `D`, `NOWITNESS`, `I`, `IU-`, `B`, `SINCE=`, the Recovery_Token `EASING`, and the fixed reply tokens `UNREACHABLE`, `WAIT`, `AGE=`, `NOCACHE`.
     - Export `TOKEN_LIST` (token, label, meaning) and `QUERY_WORDS` derived from that literal. The encoder, the decoder and the doc generator read it; nothing restates a token.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.6, 8.3_
 
-  - [ ] 2.4 Write the token-table test
+  - [x] 2.4 Write the token-table test
     - No two tokens of `TOKEN_LIST` are equal. No Kind_Code and not `EASING` starts with `REC`, `SIM` or `PRV`. Every entry has a non-empty meaning and every `LINE_SETTINGS` entry has a kind and a meaning.
     - The words "power outage" and "blackout" occur in no token except those for kind `electrical`.
     - _Requirements: 1.1, 4.3, 4.4, 4.6_
 
 - [x] 3. Compact package: building, printing and encoding Answer_Lines
-  - [ ] 3.1 Write the generators in `packages/compact/src/test-support/arbitraries.ts`
+  - [x] 3.1 Write the generators in `packages/compact/src/test-support/arbitraries.ts`
     - fast-check arbitraries for a valid `ZoneResult` (all levels, kinds, episode states including open and recovering, provisional, hindsight false, `note` null or "No witnesses here", `lower` null or number, the longest zone shape `XX-999`), for an invalid-number variant, for call-sign-shaped and device-id-shaped strings, for `LineFields`, for each `Origin` and for each size.
     - Split into several files of at most 150 lines if needed.
     - _Requirements: 3.5, 5.3, 7.2, 23.1_
 
-  - [ ] 3.2 Write `build-fields.ts` and `print-line.ts`
+  - [x] 3.2 Write `build-fields.ts` and `print-line.ts`
     - `buildFields(result, options)` turns a `ZoneResult` into `LineFields`: kind only when not null (long line) and, in the short line, only when the level is `confirmed`; `since` and `recovering` only while `episode.open`; no-witness in place of dark share and interval; `intervalLower` null for the unbounded token; two-decimal rounding; minute resolution.
     - `printLine(fields, size)` is the only function that turns fields into tokens. Format_Tag `FL<v>[.REC|.SIM][.PRV]`, then the fields in the order of the final grammar in design.md. Long: kind word, `P`, dark share or `NOWITNESS`, interval, `B<n>`, `SINCE=`, `EASING`. Short: Kind_Code directly after the level, `P`, dark share or `NOWITNESS`, interval, `EASING` last, with no `B<n>` and no `SINCE=`.
     - Drop optional fields only as far as needed to fit. Long order: `EASING`, `SINCE=`, `B<n>`, interval, dark share or `NOWITNESS`. Short order: interval, then `EASING`, then dark share. Never drop the Format_Tag, zone, time, level, kind (the Kind_Code in the short line), probability or `NOWITNESS` in the short line.
     - Read no `sourceId`, `creditLines`, `magnitude` or `kindLabel`.
     - _Requirements: 1.6, 2.1 to 2.8, 3.1 to 3.7, 4.1, 4.2, 5.1, 5.4, 7.3_
 
-  - [ ] 3.3 Write `encode-line.ts`
+  - [x] 3.3 Write `encode-line.ts`
     - `encodeLine(result, size, options)` returns `{ ok: true, line }` or `{ ok: false, reason }` with the closed set `hindsight_not_encoded`, `invalid_number`, `invalid_zone`, `line_too_long`. Never throws.
     - Validate the zone against the grammar (two upper-case letters, or a country code, a hyphen and one to three upper-case letters or digits), validate every number is finite and in its unit range, refuse hindsight, check the byte limit and the short alphabet from `LINE_SETTINGS`, and return `line_too_long` when the required fields alone do not fit.
     - _Requirements: 1.2 to 1.6, 5.2, 6.1 to 6.5_
 
-  - [ ] 3.4 Write the worked-example test `encode-examples.test.ts`
+  - [x] 3.4 Write the worked-example test `encode-examples.test.ts`
     - Assert as exact strings and byte counts the worked examples of design.md: long lines L1 (94 bytes) and L2 (recorded, recovering, 105 bytes), the worst long line (116 bytes), short lines S1 (57), S2 (68 before the interval drop, 57 after), S3 (watch, no kind, 50) and S4 (no witnesses, 42).
     - Assert the worst-case short series for zone `XX-999`, both marks, `confirmed`, `EL`, recovering, bounded interval: 76 bytes before any drop, 65 after dropping the interval, 58 after dropping `EASING` as well, 52 after dropping the dark share as well, and that the Encoder returns the 65-byte line. Assert the no-witness line with `EASING` is 69 bytes, that the Encoder returns the 62-byte line without it, and that `NOWITNESS` stays. Assert the unbounded case: 73 bytes full (`IU-0.19`), 65 after the first drop.
     - Assert one provisional line, and one recorded and one simulation line with their different marks, in both sizes.
     - _Requirements: 2.2 to 2.7, 3.2 to 3.9, 6.5_
 
-  - [ ] 3.5 Write property test for the round trip of every carried field
+  - [x] 3.5 Write property test for the round trip of every carried field
     - **Property 1: Round trip of every carried field, both sizes, all origins**
     - File: `packages/compact/src/line-round-trip.property.test.ts`. Required; not optional.
     - For any valid ZoneResult, both sizes and every origin, `decodeLine(encodeLine(...))` gives every field the line carries at the stated rounding, including kind (kind word or Kind_Code), `recovering`, `since` and the block count in the long line only, the no-witness mark, the unbounded lower bound, and a dropped field decoding as absent.
     - **Validates: Requirements 7.2, 2.1 to 2.8, 3.1 to 3.4, 3.7, 6.5, 7.7, 23.1**
 
-  - [ ] 3.6 Write property test for the UTF-8 byte bound
+  - [x] 3.6 Write property test for the UTF-8 byte bound
     - **Property 2: Every encoded line fits its limit in UTF-8 bytes**
     - File: `packages/compact/src/line-bytes.property.test.ts`. Required; not optional.
     - Measure with `TextEncoder`. The generator covers `XX-999`, both marks, every Kind_Code, a recovering open episode, an unbounded lower bound, a bounded interval and the no-witness case, so that the drop path runs, for both sizes.
@@ -128,13 +128,13 @@ Working rules for every task:
     - **Validates: Requirements 3.3, 3.5, 3.6**
 
 - [x] 4. Compact package: the decoder
-  - [ ] 4.1 Write `decode-line.ts`
+  - [x] 4.1 Write `decode-line.ts`
     - `decodeLine(line)` reads both the long and the short form with one parser and returns `LineFields` or a reason from the closed set (`unknown_version`, `bad_character`, `missing_field`, `repeated_field`, `field_out_of_order`, `field_out_of_range`) with the field name where one applies. Never throws, never reads past a bad byte. Reasons name the field, not the offending text.
     - `kind-word` and `kind-code` give the same `kind`; a line with no kind gives null, and a line without `EASING` gives `recovering` false.
     - Reads tokens from `tokens.ts` only.
     - _Requirements: 7.1, 7.4, 7.5, 7.6, 7.7_
 
-  - [ ] 4.2 Write `decode-reasons.test.ts`
+  - [x] 4.2 Write `decode-reasons.test.ts`
     - One hand-built malformed line per reason: unknown version, byte outside 0x20 to 0x7E, line break, missing field, repeated field, out-of-order field, out-of-range number.
     - Add a short line with a Kind_Code and `EASING` that decodes to the kind and `recovering` true, and one without either.
     - _Requirements: 7.4, 7.5, 7.6, 7.7_
@@ -148,14 +148,14 @@ Working rules for every task:
     - **Validates: Requirements 7.1, 7.5**
 
 - [x] 6. Compact package: answering a typed query
-  - [ ] 6.1 Write `normalise.ts`, `query.ts` and the `Lookup` test double
+  - [x] 6.1 Write `normalise.ts`, `query.ts` and the `Lookup` test double
     - `normalise` trims, collapses spaces, upper-cases, and rejects control characters and text longer than the query bound before parsing.
     - `answerQuery(text, lookup)` handles `<ZONE>`, `<ZONE> SHORT`, `<ZONE> CREDITS`, `HELP`, `OPEN`, the not-understood line and the no-answer line. It passes the `Lookup` origin to `encodeLine`, never states a level for a missing zone, lists as many `OPEN` zones as fit followed by the count left out (`+<n>`), and bounds every credit line at `longLineMaxBytes`. If `encodeLine` returns a reason, answer with a line that states no figure. Never throws.
     - `HELP` lists the query words from `QUERY_WORDS` within `longLineMaxBytes`.
     - Put the in-memory `Lookup` double in `test-support/`.
     - _Requirements: 8.1 to 8.11, 1.2, 1.3_
 
-  - [ ] 6.2 Write `query-examples.test.ts`
+  - [x] 6.2 Write `query-examples.test.ts`
     - Fixed replies: `HELP`, `CREDITS` copied from a fixed `docs/SOURCES.md` excerpt held in the test, the no-answer line, the not-understood line, and case and space normalisation on representative inputs. A recorded origin gives a line with the replay mark.
     - _Requirements: 8.1, 8.2, 8.3, 8.5, 8.6, 8.7, 8.8, 8.10_
 
@@ -169,19 +169,19 @@ Working rules for every task:
     - **Validates: Requirements 8.4**
 
 - [x] 7. Compact package: unreachable lines, public surface and purity
-  - [ ] 7.1 Write `unreachable.ts` and its tests
+  - [x] 7.1 Write `unreachable.ts` and its tests
     - `encodeUnreachableLine(ageMinutes | null)` returns `FL1 UNREACHABLE AGE=<n>M` or `FL1 UNREACHABLE NOCACHE`, never a level, `P` or `D` token, within `shortLineMaxBytes`.
     - `encodeCachedAnswerLine(line, ageMinutes)` only prefixes `AGE=<n>M ` to the given line.
     - `encodeWaitLine(seconds)` returns `FL1 WAIT <n>S` within `shortLineMaxBytes`, for the gateway's rate-limit reply.
     - Write one example test per branch (no cache, age only, cached answer with age first, wait line) and assert no level token in any unreachable line.
     - _Requirements: 14.1, 14.2, 14.3, 14.5, 14.6_
 
-  - [ ] 7.2 Write the public surface `packages/compact/src/index.ts`
+  - [x] 7.2 Write the public surface `packages/compact/src/index.ts`
     - Export `encodeLine`, `decodeLine`, `printLine`, `answerQuery`, `encodeUnreachableLine`, `encodeCachedAnswerLine`, `encodeWaitLine`, `LINE_SETTINGS`, `TOKEN_LIST`, `QUERY_WORDS` and the public types, including `SentinelReport`, `Lookup` and `Origin`.
     - Export nothing that encodes or decodes a sentinel report.
     - _Requirements: 4.4, 7.3, 10.1, 10.2, 12.7_
 
-  - [ ] 7.3 Write `boundaries.test.ts` for the package
+  - [x] 7.3 Write `boundaries.test.ts` for the package
     - Mirror `packages/adapters/src/boundaries.test.ts`. Scan every source file of `packages/compact/src` (excluding test files) for `node:` imports, `fetch`, `Date.now()`, imports from `apps/`, `scripts/` and `packages/adapters`, and any non-`import type` import from the engine.
     - Assert `packages/compact/package.json` has no `dependencies`, and that the two byte-limit numbers appear as literals only in `settings.ts`.
     - Assert the engine package imports nothing from `packages/compact`, and that no file of the package defines a sentinel report line.
@@ -192,17 +192,17 @@ Working rules for every task:
   - Run `tsc -b` and `npm test`. Run `git status --short` and confirm nothing outside the Requirement 24.1 paths changed and that nothing was committed.
 
 - [x] 9. Radio gateway: settings and rate limiter
-  - [ ] 9.1 Write `apps/radio/src/settings.ts`
+  - [x] 9.1 Write `apps/radio/src/settings.ts`
     - `RADIO_SETTINGS` with `maxInputBytes` (512), `perSenderMaxReplies` (20), `perSenderWindowSeconds` (600), `stationMaxReplies` (120), `stationWindowSeconds` (600), `maxCachedAnswerSeconds` (3600), each with kind and meaning.
     - _Requirements: 11.5, 13.1, 14.4, 23.3_
 
-  - [ ] 9.2 Write `rate-limiter.ts`
+  - [x] 9.2 Write `rate-limiter.ts`
     - `RateLimiter(settings, clock)` with `checkAndCount(sender | null)` returning `ok`, `sender_limited` (with the seconds to wait) or `station_limited`. Sliding windows of timestamps in an in-memory `Map`, trimmed on each check, empty buckets discarded, one shared anonymous bucket for `null`.
     - Write nothing to disk, stdout, stderr or a log. The clock is an argument.
     - The rate-limit line `FL1 WAIT <n>S` comes from `encodeWaitLine` in `packages/compact` (task 7.1), within `shortLineMaxBytes`.
     - _Requirements: 13.2, 13.3, 13.4, 13.5, 13.6, 13.7_
 
-  - [ ] 9.3 Write the hand-computed example test `rate-limiter.test.ts`
+  - [x] 9.3 Write the hand-computed example test `rate-limiter.test.ts`
     - Literal case of design.md: `perSenderMaxReplies = 2`, window 600, replies at t = 0 and 100 are `ok`, t = 200 is `sender_limited` with 400 seconds, t = 601 is `ok` again.
     - Add a station-limit case, a `null`-sender shared bucket case, and a case that a discarded bucket leaves no entry.
     - _Requirements: 13.2, 13.3, 13.5, 13.6, 13.7, 23.2_
@@ -212,16 +212,16 @@ Working rules for every task:
     - **Validates: Requirements 13.2, 13.3, 13.4, 13.7**
 
 - [x] 10. Radio gateway: source clients
-  - [ ] 10.1 Write `source-client.ts`
+  - [x] 10.1 Write `source-client.ts`
     - The `SourceClient` interface (`lookupFor`, `unreachable`) and the transport type used by the API client. One file, as in design.md.
     - _Requirements: 12.1, 12.7_
 
-  - [ ] 10.2 Write `replay-source.ts` and the hand-made bundle
+  - [x] 10.2 Write `replay-source.ts` and the hand-made bundle
     - `ReplaySource(bundle, at)` validates with `validateReplayBundle` at construction, reads `bundle.results` only (never `hindsight`), picks the latest bin at or before `at()`, reports `origin: bundle.kind`, and returns no result when `at()` is before the first bin.
     - Put a small hand-made bundle in `test-support/` that passes `validateReplayBundle`. `catalog/` is empty and is not read.
     - _Requirements: 12.3, 12.4, 12.5_
 
-  - [ ] 10.3 Write `api-client.ts`
+  - [x] 10.3 Write `api-client.ts`
     - `ApiClient(url, transport)` calls the deployment's JSON API through the injected transport (default: built-in `fetch`), builds a `Lookup` with `origin: "live"`, supplies `openZones` and the credit lines as written in the result, and reports `unreachable` on a network error or a status of 500 or more.
     - A thrown error from the transport becomes the unreachable state, never an exception.
     - _Requirements: 12.1, 12.2, 12.7, 14.1_
@@ -232,32 +232,32 @@ Working rules for every task:
     - _Requirements: 12.2, 12.3, 12.4, 12.5, 12.7_
 
 - [x] 11. Radio gateway: reply logic, loop and command line
-  - [ ] 11.1 Write `gateway-reply.ts`
+  - [x] 11.1 Write `gateway-reply.ts`
     - Pure decision function: given the answer lines, the source state, the cached answer with its age, `maxCachedAnswerSeconds` and the rate-limiter verdict, return the lines to write. Unreachable with no cache or a cache older than the maximum gives `encodeUnreachableLine`; unreachable with a fresh cache gives `encodeCachedAnswerLine`; `station_limited` gives one empty line; `sender_limited` gives the wait line. Every line written is counted against the limits.
     - A thrown error from a source becomes the unreachable path.
     - _Requirements: 11.4, 13.2, 13.3, 13.4, 14.1, 14.2, 14.3, 14.4, 14.5_
 
-  - [ ] 11.2 Write `gateway.ts`
+  - [x] 11.2 Write `gateway.ts`
     - The loop over stdin lines (`node:readline`): split at the first tab into sender and query, answer lines longer than `maxInputBytes` with the not-understood line without parsing, write exactly one reply block per input line in order, never write the sender, never log query text, drain and exit 0 at EOF, write nothing when no line arrives.
     - Input and output are passed as streams so tests drive them without a process.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 12.8, 13.6, 13.8_
 
-  - [ ] 11.3 Write `main.ts`
+  - [x] 11.3 Write `main.ts`
     - `util.parseArgs` with `--api <url>` and `--replay <file> --at <time>`. Both or neither exits with code 2 and one stderr line naming the two valid invocations. Read the bundle file here, and build the clock here.
     - No radio, serial or modem import.
     - _Requirements: 11.7, 12.2, 12.3, 12.6, 23.4_
 
-  - [ ]* 11.4 Write the gateway integration test
+  - [x]* 11.4 Write the gateway integration test
     - Drive a single-line, a multi-reply (`CREDITS`) and an EOF-terminated sequence through `gateway.ts` with a fake `SourceClient`; check line-for-line pairing, order, no sender in the output, exit code 0.
     - Cover the over-length line, the station-limit empty line, and no input giving no output.
     - _Requirements: 11.1, 11.3, 11.4, 11.5, 11.6, 12.8, 13.3_
 
-  - [ ]* 11.5 Write unit tests for the reply decisions and the command line
+  - [x]* 11.5 Write unit tests for the reply decisions and the command line
     - One example per branch of `gateway-reply.ts`: no cache, stale cache, fresh cache, rate-limit line within `shortLineMaxBytes`, rate-limit line counted against the station limit.
     - Argument checks: both, neither, and each valid form.
     - _Requirements: 12.6, 13.2, 13.4, 14.1 to 14.5_
 
-  - [ ] 11.6 Write `apps/radio/src/boundaries.test.ts`
+  - [x] 11.6 Write `apps/radio/src/boundaries.test.ts`
     - Scan the app for radio, serial and modem imports, for any write of query text or sender to disk, and check `package.json` for new runtime dependencies.
     - _Requirements: 11.7, 13.6, 13.8_
 
@@ -266,16 +266,16 @@ Working rules for every task:
   - Run `git status --short` and confirm nothing outside the Requirement 24.1 paths changed and that nothing was committed.
 
 - [x] 13. Node program: settings, power reader and debounce
-  - [ ] 13.1 Write `apps/node/src/settings.ts`
+  - [x] 13.1 Write `apps/node/src/settings.ts`
     - `NODE_SETTINGS` with `beatSeconds` (600), `debounceReads` (3), `queueMaxReports` (200), `retryBackoffSeconds` (30), each with kind and meaning.
     - _Requirements: 15.7, 16.2, 17.6, 17.9, 23.3_
 
-  - [ ] 13.2 Write `power-reader.ts`
+  - [x] 13.2 Write `power-reader.ts`
     - `PowerSource` union for the three options, `PowerReaderIO` (read file, run command, read line), and `readPower(source, io)` returning `present`, `absent` or `unknown`. Trim white space; `1` is present, `0` is absent; any unreadable file, command that cannot start or exits outside 0 and 1, or other line is `unknown`, never `absent`.
     - A source-count check helper that rejects none or more than one source.
     - _Requirements: 15.1 to 15.4, 15.6, 15.8_
 
-  - [ ] 13.3 Write `debounce.ts`
+  - [x] 13.3 Write `debounce.ts`
     - `DebounceTracker` keeps the last known reading (never `unknown`) and the run of identical candidate readings, and reports a change only after `debounceReads` consecutive readings that differ from the last known one. It also returns the time of the first confirming read.
     - An `unknown` reading resets nothing and reports nothing.
     - _Requirements: 15.5, 15.7, 16.1_
@@ -289,12 +289,12 @@ Working rules for every task:
     - **Validates: Requirements 15.7**
 
 - [x] 14. Node program: reports, zone, id and the reporting loop
-  - [ ] 14.1 Write `zone.ts` and `id-file.ts`
+  - [x] 14.1 Write `zone.ts` and `id-file.ts`
     - `parseZone(text)` accepts a country code optionally followed by a cell identifier of about 100 km, with its own small grammar in `apps/node`, and refuses anything shaped like an address or coordinates. It shares no grammar with any line format.
     - `loadOrCreateId(io)` reads the id file or creates an id with `crypto.randomUUID()` and writes it, through an injected file interface. The id file holds the id and nothing else.
     - _Requirements: 16.4, 16.5, 16.6_
 
-  - [ ] 14.2 Write `program.ts`
+  - [x] 14.2 Write `program.ts`
     - A pure step function: given the previous state, a reading, the clock value, the id and the zone, return the next state and zero or more `SentinelReport` values. A Change_Report has `t` of the first confirming read; a Beat_Report is made every `beatSeconds` while the known reading is unchanged. A report holds exactly `charging`, `t`, `id`, `zone`. An `unknown` reading makes no report and returns one stderr diagnostic line to the caller.
     - Import `SentinelReport` from `packages/compact`.
     - _Requirements: 15.5, 16.1, 16.2, 16.3, 16.7, 16.8_
@@ -309,32 +309,32 @@ Working rules for every task:
     - **Validates: Requirements 16.8**
 
 - [x] 15. Node program: queue, delivery, runner and command line
-  - [ ] 15.1 Write `queue.ts`
+  - [x] 15.1 Write `queue.ts`
     - `ReportQueue` over an injected file interface. NDJSON on disk, one `{kind, report}` per line, at most `queueMaxReports`, drop the oldest beat first and the oldest change only when no beat is queued, drain oldest first, rewrite through a temporary file then rename, keep the original `t`.
     - A damaged or unreadable file starts an empty in-memory queue with one stderr diagnostic and leaves the file untouched until the next successful write.
     - _Requirements: 17.5, 17.6, 17.7, 17.8, 17.10_
 
-  - [ ] 15.2 Write the hand-computed queue example `queue.test.ts`
+  - [x] 15.2 Write the hand-computed queue example `queue.test.ts`
     - Literal cases of design.md with `queueMaxReports = 3`: `[beat@100, change@200, beat@300]` plus `beat@400`, then `beat@500`, then `change@600`, with the exact queue after each step; and a case where every entry is a change and the oldest change is dropped.
     - Add a damaged-file case and a restart case that keeps the queue.
     - _Requirements: 17.6, 17.7, 17.8, 23.2_
 
-  - [ ] 15.3 Write `delivery.ts`
+  - [x] 15.3 Write `delivery.ts`
     - The `DeliveryClient` interface and the `fetch` implementation (JSON body of type `SentinelReport`, no other field). A pure outcome function maps a status or network error to `delivered`, `keep` (network error or 500 and above) or `drop` (400 to 499).
     - _Requirements: 17.1, 17.3, 17.4_
 
-  - [ ] 15.4 Write `runner.ts`
+  - [x] 15.4 Write `runner.ts`
     - Connect the program step, the queue and the delivery client. Send each report through the delivery client and queue it on `keep`; drop and count it on `drop`. With the link back, drain oldest first with the original `t`, and resend the same `id` and `t` on a retry, waiting `retryBackoffSeconds` between attempts through an injected sleep.
     - The delivery client and the queue are the only outputs of a report. The runner has no radio output and no line encoder.
     - Count rejected reports in memory and write the count to stderr at exit.
     - _Requirements: 17.1 to 17.5, 17.9, 17.10_
 
-  - [ ] 15.5 Write `main.ts`
+  - [x] 15.5 Write `main.ts`
     - `util.parseArgs` for `--power-file`, `--power-command`, `--power-stdin`, `--zone`, `--deliver`, `--id-file`, `--queue-file`. Wrong power-source count, invalid zone or a missing `--deliver` exits with code 2 and one stderr line that states how to start it. Build the real IO here (`node:fs`, `node:child_process`, `node:readline`, `fetch`, the clock).
     - Nothing but the four report fields goes to the queue, the id file or the output.
     - _Requirements: 15.6, 16.4, 16.5, 16.6, 17.2, 23.4_
 
-  - [ ]* 15.6 Write unit tests for delivery outcomes
+  - [x]* 15.6 Write unit tests for delivery outcomes
     - Against a fake `DeliveryClient`: status 500 and a network error keep the report, 400 to 499 drop and count it, a retry resends the same `{id, t}`, the backoff is waited.
     - Add an argument check that a missing `--deliver` exits with code 2.
     - _Requirements: 17.1 to 17.5, 17.9, 17.10_
@@ -352,32 +352,32 @@ Working rules for every task:
   - Run `git status --short` and confirm nothing outside the Requirement 24.1 paths changed and that nothing was committed.
 
 - [x] 17. docs/RADIO.md
-  - [ ] 17.1 Write the generator `apps/radio/src/build-radio-doc.ts`
+  - [x] 17.1 Write the generator `apps/radio/src/build-radio-doc.ts`
     - Place it in `apps/radio`, not in `scripts/`, because `scripts/` is outside the Requirement 24.1 paths. Run it through the `docs` script of `apps/radio/package.json`, not a root script.
     - Generate, from `packages/compact` and `apps/radio` settings, the sections that carry numbers or tokens: the field-by-field format of the long and short line with one worked example each (produced by `encodeLine`), the token table (from `TOKEN_LIST`, including the Replay_Marks, `.PRV`, the Kind_Codes and `EASING`), the query word table (from `QUERY_WORDS`), and the limits and rate-limit settings with their kind and source.
     - Write each section between marker comments, with a header naming the script and its inputs.
     - _Requirements: 21.2, 21.3, 21.4, 21.8, 21.9, 4.4, 24.1_
 
-  - [ ] 17.2 Write `docs/RADIO.md`
+  - [x] 17.2 Write `docs/RADIO.md`
     - Title, then a plain heading stating that the gateway and the lines are not tested on air. Generated sections from 17.1. Prose for: piping the gateway to the serial text interface of a mesh radio and to a packet modem program with generic commands and no brand or model; the line carries no call sign and the operator's equipment is responsible for station identification; local rules for amateur and licence-free bands apply and were not checked; every figure is `inferred` and the line carries the bin time as its observation time; how to get credit lines with `CREDITS`; the gateway only answers and never transmits on its own; the short line carries the Kind_Code when confirmed and `EASING` when recovering, and its drop order is interval, `EASING`, dark share, never the kind.
     - _Requirements: 21.1 to 21.9_
 
-  - [ ] 17.3 Write `apps/radio/src/docs-sync.test.ts`
+  - [x] 17.3 Write `apps/radio/src/docs-sync.test.ts`
     - Fail if a token of `TOKEN_LIST` is missing from `docs/RADIO.md` or the document lists a token the list lacks; fail if the not-tested-on-air heading is missing; fail if the generated sections differ from a fresh run of the generator; fail on any brand-like word from a list kept in the test.
     - _Requirements: 4.5, 21.1, 21.3, 23.7_
 
 - [x] 18. docs/NODE.md
-  - [ ] 18.1 Write the generator `apps/node/src/build-node-doc.ts`
+  - [x] 18.1 Write the generator `apps/node/src/build-node-doc.ts`
     - Place it in `apps/node`, not in `scripts/` (outside the Requirement 24.1 paths), and run it through the `docs` script of `apps/node/package.json`.
     - Read `NODE_SETTINGS`; write the settings table and the power-budget section between marker comments, with a header naming the script and its inputs. Every budget number is either a setting with its default or arithmetic from an assumption written beside it. There is no line length in the budget, because the node has no radio line.
     - _Requirements: 22.3, 22.5, 23.3, 24.1_
 
-  - [ ] 18.2 Write `docs/NODE.md`
+  - [x] 18.2 Write `docs/NODE.md`
     - Title, then a plain heading "reference design, not built". Generic description (small single-board computer, network link, battery, solar panel, charge controller, mains sensor; no brand or model). The three power sources, the zone option, the id file, the queue and the beat. What the node reports and the privacy rules in plain words. Unverified assumptions, including whether a power-supply status file exists on a given board. No measured claim and no field-test result.
     - Add a heading "Not built" that lists two items: the node's compact report line and the node's radio output. Say there that the user cut both, that the node delivers to a URL and keeps a disk queue only, and that `packages/compact` has no encoder or decoder for a sentinel report.
     - _Requirements: 22.1 to 22.8_
 
-  - [ ] 18.3 Write `apps/node/src/docs-sync.test.ts`
+  - [x] 18.3 Write `apps/node/src/docs-sync.test.ts`
     - Fail if the heading is missing, if the "Not built" heading or either of its two items is missing, if any default in the document differs from `NODE_SETTINGS`, if the generated sections differ from a fresh run, or if the document holds a word that claims a measurement or field test, or a brand-like word from a list kept in the test.
     - _Requirements: 22.1, 22.3, 22.4, 22.7, 22.8_
 

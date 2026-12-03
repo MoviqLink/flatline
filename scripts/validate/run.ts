@@ -4,15 +4,22 @@
 import type { FixtureFs } from "./fixture-discovery.ts";
 import { runGate } from "./gate.ts";
 import type { DetectorReport } from "./detector-report.ts";
+import type { RetrievalRecord } from "./retrieval-record.ts";
 import { buildScoreboard, renderJson, renderMarkdown } from "./scoreboard.ts";
+import { README_FILE, renderReadmeBlock, replaceBlock, shortEventNames } from "./readme-block.ts";
 import { renderStatisticsTable, TABLE_FILE } from "./statistics-table-writer.ts";
 
 export interface RunDeps {
   readonly fs: FixtureFs;
   /** Writes a text file at a repository-relative path. Only `validation/` is ever asked for. */
   readonly write: (path: string, text: string) => void;
-  readonly now: () => string;
+  /** When the fixtures of each source were retrieved. Never the clock of the run. */
+  readonly retrieval: RetrievalRecord;
+  /** The version of the engine package, which identifies the run without a time. */
+  readonly engineVersion?: string;
   readonly settingsHash: () => string;
+  /** Text of a repository file, for the README block. A test without a README leaves it out. */
+  readonly readText?: (path: string) => string;
   /** The detector run of task 26; a test without fixtures leaves it out. */
   readonly detector?: (fs: FixtureFs) => DetectorReport;
 }
@@ -33,15 +40,36 @@ export function validate(deps: RunDeps): RunSummary {
   try {
     const report = runGate(deps.fs);
     const detector = deps.detector?.(deps.fs);
-    const scoreboard = buildScoreboard(report, deps.settingsHash(), deps.now(), detector);
+    const scoreboard = buildScoreboard(
+      report,
+      deps.settingsHash(),
+      deps.retrieval,
+      detector,
+      deps.engineVersion,
+    );
     const json = renderJson(scoreboard);
     const markdown = renderMarkdown(scoreboard);
     // A run that could not start must not replace the table of the last good run with an empty one.
     const table = report.structural.length === 0 ? renderStatisticsTable(report) : undefined;
     let tableNote: string | undefined;
+    let readme: string | undefined;
+    if (deps.readText !== undefined) {
+      const names = deps.fs.exists("catalog/index.json")
+        ? shortEventNames(deps.fs.readJson("catalog/index.json"))
+        : {};
+      const block = renderReadmeBlock(scoreboard, names);
+      const current = deps.readText(README_FILE);
+      const next = replaceBlock(current, block);
+      if (next === null) {
+        stderr.push(`${README_FILE}: the scoreboard markers are missing or not one pair`);
+        return { exitCode: 2, stdout, stderr };
+      }
+      if (next !== current) readme = next;
+    }
     try {
       deps.write(OUTPUT_FILES[0], json);
       deps.write(OUTPUT_FILES[1], markdown);
+      if (readme !== undefined) deps.write(README_FILE, readme);
       if (table !== undefined) {
         deps.write(TABLE_FILE, table);
         tableNote = `wrote ${TABLE_FILE} (${(table.length / 1024).toFixed(1)} KB)`;
@@ -85,7 +113,7 @@ export function validate(deps: RunDeps): RunSummary {
     stdout.push(`wrote ${OUTPUT_FILES.join(" and ")}`);
     if (detector !== undefined) {
       stdout.push(
-        `detector run: ${String(detector.detector.figures["eventsDetectedAtWatch"])} of 13 events at watch, ${String(detector.detector.figures["eventsDetectedAtConfirmed"])} at confirmed, ${String(detector.runtimeSeconds)} s`,
+        `detector run: ${String(detector.detector.figures["eventsDetectedAtWatch"])} of 13 events at watch, ${String(detector.detector.figures["eventsDetectedAtConfirmed"])} at confirmed`,
       );
       if (scoreboard.falseAlarmVerdict !== undefined) {
         stdout.push(`confirmed false-alarm target: ${scoreboard.falseAlarmVerdict.verdict}`);

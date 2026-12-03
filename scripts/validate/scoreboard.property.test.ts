@@ -3,6 +3,7 @@ import * as fc from "fast-check";
 import type { ControlWindow } from "./control-accounting.ts";
 import { median } from "./detector-figures.ts";
 import { figuresMissingFrom } from "./scoreboard-figures.ts";
+import { RETRIEVAL_RECORD as RETRIEVAL } from "./retrieval-record.ts";
 import { buildScoreboard, renderJson, renderMarkdown } from "./scoreboard.ts";
 import type { Scoreboard } from "./scoreboard.ts";
 import type { RateFigure, ScoreboardFact } from "./scoreboard-headline.ts";
@@ -56,7 +57,7 @@ const runArb = fc.tuple(
   fc.array(windowArb, { maxLength: 40 }),
 );
 const sbOf = ([events, windows]: [EventLite[], ControlWindow[]]): Scoreboard =>
-  buildScoreboard(gate, "hash-p", "2026-01-01T00:00:00.000Z", makeDetector(events, windows));
+  buildScoreboard(gate, "hash-p", RETRIEVAL, makeDetector(events, windows));
 
 const LIMIT_NONE = -Math.log(0.05);
 

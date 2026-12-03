@@ -3,6 +3,7 @@ import type { Size } from "./fields.js";
 import { ZONE } from "./format.js";
 import type { Lookup } from "./lookup.js";
 import { normalise } from "./normalise.js";
+import { LINE_SETTINGS } from "./settings.js";
 import {
   helpLine,
   noAnswerLine,
@@ -31,7 +32,28 @@ function parse(text: string): Parsed {
   return { kind: "bad" };
 }
 
+function answerPublished(
+  zone: string,
+  what: "long" | "short" | "credits",
+  lookup: Lookup,
+): string[] {
+  const published = lookup.publishedLines?.(zone) ?? null;
+  if (published === null) return [noAnswerLine(zone)];
+  if (what === "credits") {
+    const credits = lookup.creditLinesFor(zone).map(sendableCredit);
+    return credits.length > 0 ? credits : [`No credit lines for ${zone}.`];
+  }
+  const line = what === "short" ? published.lineShort : published.line;
+  // A relayed line is printable ASCII within the long-line bound, or it is not relayed.
+  const sendable =
+    typeof line === "string" &&
+    /^[\x20-\x7E]+$/.test(line) &&
+    line.length <= LINE_SETTINGS.longLineMaxBytes.value;
+  return [sendable ? line : noAnswerLine(zone)];
+}
+
 function answerZone(zone: string, what: "long" | "short" | "credits", lookup: Lookup): string[] {
+  if (lookup.publishedLines !== undefined) return answerPublished(zone, what, lookup);
   const found = lookup.resultFor(zone);
   if (found === null) return [noAnswerLine(zone)];
   if (what === "credits") {

@@ -1,0 +1,266 @@
+# Implementation Plan
+
+Nine tasks, one per defect, in the order of `bugfix.md`, then a checkpoint. Each defect task writes its failing test first (Property 1: Bug Condition, run on the unfixed code and expected to fail), pins what must not change (Property 2: Preservation, expected to pass on the unfixed code), applies the fix, and re-runs the same tests. The nine fixes are independent.
+
+Decision on the open question of `design.md`: `OPEN` in `--api` mode follows `bugfix.md` literally (level is not `none`). Replay mode lists only zones with an open episode and a reading (`replay-source.ts`: `resultAt(z)?.episode.open === true`), so a zone with `no_reading` is not listed there. The API mode mirrors it: `watch` and `confirmed` zones are listed, `no_reading` zones are not. A test name states this.
+
+- [x] 1. Test resolution without `dist/`
+  - [x] 1.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - Workspace packages resolve without `dist/`
+    - Add a test in `scripts/` that reads every `packages/*/package.json` and asserts that each workspace whose `main` starts with `./dist/` has an exact-match alias in `vitest.config.ts` to `packages/<name>/src/index.ts`
+    - Run `npx tsc -b --clean` and `npx vitest --run`; record the failing files naming `@flatline/catalog-types`, `@flatline/adapters` and `@flatline/compact` ("Failed to resolve entry for package"), and the failure of "gateway as a child process" with no `dist/`
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code
+    - _Bug_Condition: X.kind = "test-run" AND NOT dist_present(X) AND X.package IN {catalog-types, adapters, compact}_
+    - _Requirements: 1.1, 1.2, 2.1, 2.2_
+  - [x] 1.2 Write preservation tests
+    - **Property 2: Preservation** - Tests with a current `dist/` give the same results
+    - Observe on unfixed code after `npm run build` that the suite result is unchanged and that `package.json`, package manifests and `tsconfig*.json` are not touched
+    - Add a check that `git diff --name-only` for those files is empty after the fix
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code
+    - _Requirements: 3.1_
+  - [x] 1.3 Implement the fix
+    - In `vitest.config.ts` build the alias list from `packages/*/package.json`: exact-match `^@flatline/<name>$` to the absolute `packages/<name>/src/index.ts` for each workspace whose `main` starts with `./dist/`; add a comment that a missing or stale build must not make a test pass or fail
+    - In `apps/radio/src/cli.e2e.test.ts` add to the describe "gateway as a child process" a `beforeAll(..., 120_000)` running `process.execPath node_modules/typescript/bin/tsc -b packages/catalog-types packages/compact` from the repository root and expecting exit code 0
+    - _Bug_Condition: isBugCondition(X) with X.kind = "test-run"_
+    - _Expected_Behavior: 215 files and 1,861 tests pass with no `dist/`_
+    - _Preservation: no change to manifests or `tsconfig*.json`_
+    - _Requirements: 2.1, 2.2, 3.1_
+  - [x] 1.4 Verify the tests from 1.1 and 1.2
+    - **Property 1: Expected Behavior** - Workspace packages resolve without `dist/`
+    - **Property 2: Preservation** - Tests with a current `dist/` give the same results
+    - Re-run the same tests after `npx tsc -b --clean`, then after `npm run build`
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.1, 2.2, 3.1_
+
+- [x] 2. Radio gateway `--api` reads the state file
+  - [x] 2.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - `--api` mode answers from `/api/v1/state.json`
+    - In `apps/radio/src/api-client.test.ts` use a fake `Transport` that serves only `/api/v1/state.json` with a valid `StateFile`; query `ES`, `ES SHORT`, `OPEN`, `CREDITS`
+    - Add cases: 404, wrong shape (`validateStateFile` rejects), transport throw, closed port, file older than `staleAfterSeconds` (2,700 s) gives `UNREACHABLE AGE=<n>M`, zone absent from the file, `line: null`, two queries within 60 s cause one fetch
+    - Name one test "OPEN lists watch and confirmed zones and not no_reading zones, as replay mode does"
+    - Property test: every line produced from any valid state file decodes with `decodeLine` and stays within the long-line bound
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code (`FL1 UNREACHABLE NOCACHE`)
+    - _Bug_Condition: X.kind = "radio-api-query" AND X.mode = "--api"_
+    - _Requirements: 1.3, 2.3_
+  - [x] 2.2 Write preservation tests
+    - **Property 2: Preservation** - Replay mode answers are byte for byte unchanged
+    - Observe on unfixed code the replies of replay mode for `ES`, `ES SHORT`, `OPEN`, `CREDITS` (existing `gateway.test.ts`, `cli.e2e.test.ts`, `boundaries.test.ts`) and for `answerQuery` in `packages/compact` with a `Lookup` that has no `publishedLines`; pin them
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code
+    - _Requirements: 3.2_
+  - [x] 2.3 Implement the fix
+    - `packages/compact/src/lookup.ts`: add optional `publishedLines?(zone): { line: string | null; lineShort: string | null } | null`; `answerQuery` uses it for a zone query and `SHORT` when present, else `resultFor`; a zone absent or with `line: null` gets `noAnswerLine`
+    - `apps/radio/src/api-client.ts`: rewrite for `/api/v1/state.json`, accept the body only through `validateStateFile`, keep one valid copy and refetch after 60 s (setting in `apps/radio/src/settings.ts` with its derivation commented), age from `reading.generatedAt` and `reading.staleAfterSeconds`, stale file gives unreachable with `lastAnswerAgeSeconds`; `OPEN` from zones whose level is `watch` or `confirmed`; `CREDITS` from `sources` through `sendableCredit`; rewrite the header comment
+    - Change the `--api` text in `apps/radio/src/radio-doc-prose.ts` and regenerate `docs/RADIO.md` with `node apps/radio/src/build-radio-doc.ts > docs/RADIO.md`
+    - _Bug_Condition: isBugCondition(X) with X.kind = "radio-api-query"_
+    - _Expected_Behavior: relay published `line` and `lineShort`, unreachable on 404, wrong shape, closed port or stale file_
+    - _Preservation: replay mode unchanged_
+    - _Requirements: 2.3, 3.2_
+  - [x] 2.4 Verify the tests from 2.1 and 2.2
+    - **Property 1: Expected Behavior** - `--api` mode answers from `/api/v1/state.json`
+    - **Property 2: Preservation** - Replay mode answers are unchanged
+    - Re-run the same tests and the docs-sync test of `apps/radio`
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.3, 3.2_
+
+- [x] 3. Session brief prints the scoreboard summary
+  - [x] 3.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - An object headline gives the summary line
+    - In `scripts/hooks/session-brief.test.mjs` add a case on a copy of the committed `validation/scoreboard.json` shape expecting `Scoreboard: gate pass, 11 of 13 events at watch, 10 at confirmed, false-alarm target: does not meet`, and one case per missing or non-finite field expecting "has no headline field"; assert at most 15 output lines
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code
+    - _Bug_Condition: X.kind = "session-brief" AND is_object(X.scoreboard.headline)_
+    - _Requirements: 1.4, 2.4_
+  - [x] 3.2 Write preservation tests
+    - **Property 2: Preservation** - String headline, missing file and invalid JSON print as before
+    - Observe and pin the existing output for those inputs and for every other line of the brief
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code
+    - _Requirements: 3.3_
+  - [x] 3.3 Implement the fix
+    - In `scripts/hooks/session-brief.mjs` `scoreboardLine`, after the string case accept the object headline when the three `.value` fields are finite numbers and `gateStatus` and `falseAlarmTarget.verdict` are non-empty strings; print the one line of 2.4; otherwise keep the "has no headline field" line
+    - _Bug_Condition: isBugCondition(X) with X.kind = "session-brief"_
+    - _Expected_Behavior: summary line from the file_
+    - _Preservation: string headline and other lines unchanged_
+    - _Requirements: 2.4, 3.3_
+  - [x] 3.4 Verify the tests from 3.1 and 3.2
+    - **Property 1: Expected Behavior** - An object headline gives the summary line
+    - **Property 2: Preservation** - String headline, missing file and invalid JSON print as before
+    - Re-run the same tests and `node scripts/hooks/session-brief.mjs` on the real tree
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.4, 3.3_
+
+- [x] 4. `npm run validate` is reproducible
+  - [x] 4.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - Two runs with different clocks give identical bytes
+    - In `scripts/validate/` run `validate` twice on the in-memory `RunDeps` fake with two different clocks; assert identical bytes of `scoreboard.json`, `SCOREBOARD.md` and the generated engine files; property test over any two clocks
+    - Add a test that every source named in the scoreboard inputs has an entry in `scripts/validate/retrieval-record.json`
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code (differing `retrievedAt`, `generatedAt`, `runtimeSeconds`)
+    - _Bug_Condition: X.kind = "validate-run" AND X.tree_unchanged AND X.clock differs from previous run_
+    - _Requirements: 1.5, 2.5_
+  - [x] 4.2 Write preservation tests
+    - **Property 2: Preservation** - Figures, settings hash and gate do not change
+    - Assert that the figures, settings hash and gate of a run equal those of the committed scoreboard apart from the removed time fields; `catalog/` stays byte for byte unchanged after `npm run build:catalog`; `reference/` is not written
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code
+    - _Requirements: 3.4_
+  - [x] 4.3 Implement the fix
+    - Add `scripts/validate/retrieval-record.json` (per fixture source, UTC retrieval time taken from the repository history of the fixtures, with a header naming the reader)
+    - `scoreboard-headline.ts`: `buildHeadline(body, retrievedAtFor)` uses the latest retrieval of the Fact's `sourceId` entries; update the Fact doc comment
+    - `scoreboard.ts`, `run.ts`, `main.ts`: drop `generatedAt` from `generatedBy` (keep `script`, `inputs`, `settingsHash`, add engine version); remove `runtimeSeconds` from JSON and Markdown (`detector-markdown.ts`, `scoreboard-markdown.ts`); print duration on the console only, measured in `main.ts`
+    - Regenerate with `npm run validate` and adjust `scoreboard.test.ts` and `scoreboard.property.test.ts` only where they pass `generatedAt`
+    - _Bug_Condition: isBugCondition(X) with X.kind = "validate-run"_
+    - _Expected_Behavior: identical bytes on an unchanged tree; `retrievedAt` from the retrieval record_
+    - _Preservation: figures, settings hash, gate, `catalog/` and `reference/` unchanged_
+    - _Requirements: 2.5, 3.4_
+  - [x] 4.4 Verify the tests from 4.1 and 4.2
+    - **Property 1: Expected Behavior** - Two runs with different clocks give identical bytes
+    - **Property 2: Preservation** - Figures, settings hash and gate do not change
+    - Re-run the same tests; run `npm run validate` twice and expect `git status --short validation packages/engine/src/generated` to be empty after the second run
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.5, 3.4_
+
+- [x] 5. README scoreboard block is written from the JSON
+  - [x] 5.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - The README block equals the rendering of the committed scoreboard
+    - In `scripts/validate/readme-block.test.ts` assert `renderReadmeBlock(committed scoreboard)` equals the README block apart from the first sentence ("Generated by `npm run validate` from `validation/scoreboard.json`, settings hash `<hash>`.") and that the "Missed: …. … reached watch only." sentence comes from the data; running twice is idempotent; a missing or doubled marker fails with exit code 2
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code (module and block writer do not exist)
+    - _Bug_Condition: X.kind = "readme-scoreboard-block"_
+    - _Requirements: 1.6, 2.6_
+  - [x] 5.2 Write preservation tests
+    - **Property 2: Preservation** - README text outside the markers is unchanged
+    - Property test: for any surrounding text with one marker pair, `replaceBlock` keeps every byte outside the pair; check on the real README that `git diff` outside the block is empty
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code where they test the pure replacement over a local helper, and are written against the new module otherwise
+    - _Requirements: 3.5_
+  - [x] 5.3 Implement the fix
+    - New `scripts/validate/readme-block.ts` with pure `renderReadmeBlock(scoreboard)` and `replaceBlock(readme, block)` between `<!-- scoreboard:start -->` and `<!-- scoreboard:end -->`
+    - `run.ts`: after writing the scoreboard, read `README.md`, call `replaceBlock`, write only when the text differs; markers missing is an error on stderr and exit code 2
+    - _Bug_Condition: isBugCondition(X) with X.kind = "readme-scoreboard-block"_
+    - _Expected_Behavior: block rewritten from `validation/scoreboard.json` without a time_
+    - _Preservation: README outside the block unchanged_
+    - _Requirements: 2.6, 3.5_
+  - [x] 5.4 Verify the tests from 5.1 and 5.2
+    - **Property 1: Expected Behavior** - The README block equals the rendering of the committed scoreboard
+    - **Property 2: Preservation** - README text outside the markers is unchanged
+    - Re-run the same tests and `npm run validate`; check `git diff README.md` touches only the block
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.6, 3.5_
+
+- [x] 6. MCP `list_zones` and `get_zone` short forms
+  - [x] 6.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - Short answers stay within their bounds
+    - In `apps/worker/src/mcp/handler.test.ts`: 27 quiet zones answer under 1,800 characters with the leading count sentence and the freshness; a confirmed zone shows `kind`, `since`, `line`; `get_zone` answers under 900 characters with the fields of 2.8; both tools accept `full` in their `inputSchema`
+    - Property test over generated state files up to 60 zones for the length bounds
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code (about 6,100 and 4,600 characters)
+    - _Bug_Condition: X.kind = "mcp-call" AND X.tool IN {list_zones, get_zone} AND NOT X.full_
+    - _Requirements: 1.7, 1.8, 2.7, 2.8_
+  - [x] 6.2 Write preservation tests
+    - **Property 2: Preservation** - `full: true` and the other tools answer as before
+    - Record the current answers of `get_line`, `list_blackouts`, `get_scoreboard`, the stale and absent reading messages and the unknown-zone message; assert `full: true` returns the entries of the file unchanged (property test: identity on the entries)
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code except the `full` input schema assertion, which is kept in 6.1
+    - _Requirements: 3.6_
+  - [x] 6.3 Implement the fix
+    - New `apps/worker/src/mcp/short-forms.ts`; in `tools.ts` add the optional boolean `full` and one description sentence to both tools; the early returns for stale or absent readings stay first; the `full: true` path is the current one
+    - `scripts/mcp-docs.ts` describes both forms; regenerate `docs/API.md` with `npm run live:docs`
+    - _Bug_Condition: isBugCondition(X) with X.kind = "mcp-call"_
+    - _Expected_Behavior: short forms under 1,800 and 900 characters_
+    - _Preservation: `full: true`, `get_line`, `list_blackouts`, `get_scoreboard` unchanged_
+    - _Requirements: 2.7, 2.8, 3.6_
+  - [x] 6.4 Verify the tests from 6.1 and 6.2
+    - **Property 1: Expected Behavior** - Short answers stay within their bounds
+    - **Property 2: Preservation** - `full: true` and the other tools answer as before
+    - Re-run the same tests and the docs test for `docs/API.md`
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.7, 2.8, 3.6_
+
+- [x] 7. Task lists and NODE.md say what is done
+  - [x] 7.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - Done items are marked and the sentence is replaced
+    - Add a test that `docs/NODE.md` holds "The Worker has no sentinel intake yet." and not "the Worker and its sentinel intake are not built either"
+    - Add a test that `session-brief.mjs` on the real tree reports field-kit as 102 minus the open tasks 19 and 20 and their subtasks, and that task 28 of `detection-engine/tasks.md` is `- [x]`
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code ("17/102")
+    - _Bug_Condition: X.kind = "task-list" OR X.kind = "node-doc"_
+    - _Requirements: 1.9, 1.10, 1.11, 2.9, 2.10, 2.11_
+  - [x] 7.2 Write preservation tests
+    - **Property 2: Preservation** - Nothing else changes in the lists and docs
+    - Pin that field-kit tasks 19 and 20 and their subtasks stay `- [ ]`, and that `git diff` of the edited files shows only the lines named in 2.9 to 2.11
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code
+    - _Requirements: 3.7_
+  - [x] 7.3 Implement the fix
+    - `.kiro/specs/field-kit/tasks.md`: for each of the 85 open subtasks under tasks 1 to 18, check by a listing that its code file and its test exist, then change `- [ ]` to `- [x]`; any subtask with a missing file stays open and is reported
+    - `.kiro/specs/detection-engine/tasks.md`: task 28 to `- [x]`
+    - `apps/node/src/node-doc-prose2.ts`: replace the sentence; regenerate with `node apps/node/src/build-node-doc.ts > docs/NODE.md`
+    - _Bug_Condition: isBugCondition(X) with X.kind IN {"task-list", "node-doc"}_
+    - _Expected_Behavior: 85 subtasks and task 28 done, new NODE.md sentence_
+    - _Preservation: tasks 19 and 20 open, other lines unchanged_
+    - _Requirements: 2.9, 2.10, 2.11, 3.7_
+  - [x] 7.4 Verify the tests from 7.1 and 7.2
+    - **Property 1: Expected Behavior** - Done items are marked and the sentence is replaced
+    - **Property 2: Preservation** - Nothing else changes in the lists and docs
+    - Re-run the same tests and `apps/node/src/docs-sync.test.ts`
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.9, 2.10, 2.11, 3.7_
+
+- [x] 8. `LIVE_ORIGIN` in the Worker configuration
+  - [x] 8.1 Write failing test for the bug condition
+    - **Property 1: Bug Condition** - `LIVE_ORIGIN` is the `live` branch URL
+    - Change the existing test that fixes the empty value to expect `https://raw.githubusercontent.com/MoviqLink/flatline/live`
+    - **EXPECTED OUTCOME**: test FAILS on unfixed code
+    - _Bug_Condition: X.kind = "deployment" AND X.LIVE_ORIGIN = ""_
+    - _Requirements: 1.12, 2.12_
+  - [x] 8.2 Write preservation test
+    - **Property 2: Preservation** - Every other setting is unchanged
+    - Assert that all other `[vars]` and top-level keys of `apps/worker/wrangler.toml` equal the previous values
+    - **EXPECTED OUTCOME**: test PASSES on unfixed code
+    - _Requirements: 3.8_
+  - [x] 8.3 Implement the fix
+    - `apps/worker/wrangler.toml`: set `LIVE_ORIGIN`, and change the comment above it to say that the workflow `live-reading` writes that branch every 15 minutes
+    - _Bug_Condition: isBugCondition(X) with X.kind = "deployment"_
+    - _Expected_Behavior: Worker fetches from the `live` branch_
+    - _Preservation: other Worker settings unchanged_
+    - _Requirements: 2.12, 3.8_
+  - [x] 8.4 Verify the tests from 8.1 and 8.2
+    - **Property 1: Expected Behavior** - `LIVE_ORIGIN` is the `live` branch URL
+    - **Property 2: Preservation** - Every other setting is unchanged
+    - Re-run the same tests
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.12, 3.8_
+
+- [x] 9. Control panel wordings
+  - [x] 9.1 Write failing tests for the bug condition
+    - **Property 1: Bug Condition** - Credit, magnitude reason and counter read correctly
+    - `copy/credit.test.ts` (or `SourcesPage.test.tsx` import path): `shownCredit` for `["ree"]` has no `<` and ends in "España."; property test that `shownCredit` never returns a string containing `<` and leaves a string without `<` unchanged
+    - `Figure` and `FactText` tests: the credit of `["ree"]` holds no placeholder
+    - `view-model.test.ts` (around lines 80 to 83) and `RightPanel.test.tsx` (around line 136): `population_missing` gives "Magnitude not available: no population figure for this zone", `zero_dark_share` gives "Magnitude not available: no share of the zone is dark", no reason gives "Magnitude not available", an unknown code gives "Magnitude not available"; record the change against requirement 11.19 of `control-panel`
+    - `FamilyCounterBar` test: no ", " text node between parts
+    - **EXPECTED OUTCOME**: tests FAIL on unfixed code
+    - _Bug_Condition: X.kind = "control-panel-text" AND X.case IN {registry-credit-with-placeholder, magnitude-reason-code, family-counter-comma}_
+    - _Requirements: 1.13, 1.14, 1.15, 2.13, 2.14, 2.15_
+  - [x] 9.2 Write preservation tests
+    - **Property 2: Preservation** - Other renderings are unchanged
+    - Pin the credit of `["ioda"]`, a bundle credit line from `bundle.creditLines`, a numeric magnitude, and a family counter that does not wrap
+    - **EXPECTED OUTCOME**: tests PASS on unfixed code
+    - _Requirements: 3.9_
+  - [x] 9.3 Implement the fix
+    - New `apps/web/src/copy/credit.ts` with `shownCredit` moved from `sources/WitnessRow.tsx`; import it in `WitnessRow.tsx`, `figure/Figure.tsx` (`creditLine`) and `ui/FactText.tsx`; do not pass `bundle.creditLines` through it
+    - `panel/view-model.ts` `magnitudeWording`: reason lookup as in 2.14, unknown code falls back to "Magnitude not available"
+    - `beacons/FamilyCounterBar.tsx`: remove the `", "` separator; in the CSS that styles `.family-counter` add `.family-counter-part { display: inline-block; white-space: nowrap; }` and `.family-counter-part + .family-counter-part { margin-left: 12px; }`
+    - _Bug_Condition: isBugCondition(X) with X.kind = "control-panel-text"_
+    - _Expected_Behavior: no placeholder, reason in words, no line starts with a comma_
+    - _Preservation: other sources, bundle credits, numeric magnitudes, non-wrapping counters unchanged_
+    - _Requirements: 2.13, 2.14, 2.15, 3.9_
+  - [x] 9.4 Verify the tests from 9.1 and 9.2
+    - **Property 1: Expected Behavior** - Credit, magnitude reason and counter read correctly
+    - **Property 2: Preservation** - Other renderings are unchanged
+    - Re-run the touched web test files with `npx vitest --run --config apps/web/vitest.config.ts <files>`
+    - **EXPECTED OUTCOME**: all PASS
+    - _Requirements: 2.13, 2.14, 2.15, 3.9_
+
+- [x] 10. Checkpoint - Ensure all tests pass
+  - Run in this order and stop at the first failure:
+    - `npm run typecheck`
+    - `npm run lint`
+    - `npx tsc -b --clean`, then `npm test` with no `dist/`: expect 215 files and 1,861 tests passing
+    - `npm run build`, then `npm test` again with `dist/` present: same result
+    - `npm run build:catalog` and `git status --short catalog` is empty
+    - Regenerate `docs/RADIO.md` (`node apps/radio/src/build-radio-doc.ts`), `docs/NODE.md` (`node apps/node/src/build-node-doc.ts`) and `docs/API.md` (`npm run live:docs`); `git diff --stat docs` shows only the intended changes and a second regeneration changes nothing
+    - `npm run validate` twice; `git status --short validation packages/engine/src/generated` is empty after the second run, and `git diff README.md` touches only the scoreboard block
+    - Run each touched web test file, then the whole web suite with `npm test --workspace apps/web`
+  - Final report of at most 15 lines: one line per defect (done or not, test name), the counts of files and tests, anything left open (for example field-kit subtasks whose file is missing), and the `OPEN` decision above
+  - Ask the user if questions arise.

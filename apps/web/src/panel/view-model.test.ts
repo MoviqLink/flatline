@@ -76,11 +76,11 @@ describe("kindWording", () => {
 
 describe("magnitudeWording", () => {
   const base = { ...esResult(9), magnitude: null } as ZoneResult;
-  it("passes the engine reason through unchanged", () => {
+  it("prints the engine reason in words, never as a code", () => {
     const a = magnitudeWording({ ...base, magnitudeMissingReason: "population_missing" });
     const b = magnitudeWording({ ...base, magnitudeMissingReason: "zero_dark_share" });
-    expect(a).toBe("Magnitude not available: population_missing");
-    expect(b).toBe("Magnitude not available: zero_dark_share");
+    expect(a).toBe("Magnitude not available: no population figure for this zone");
+    expect(b).toBe("Magnitude not available: no share of the zone is dark");
   });
   it("says only Magnitude not available with no reason", () => {
     expect(magnitudeWording({ ...base, magnitudeMissingReason: null })).toBe(

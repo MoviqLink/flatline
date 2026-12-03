@@ -1,6 +1,7 @@
 import { createContext, useContext, type JSX } from "react";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { Bin, Certainty, Unit } from "@flatline/catalog-types";
+import { shownCredit } from "../copy/credit.js";
 import { formatValue } from "./format.js";
 import { formatUtc, toIso } from "./instant.js";
 
@@ -42,7 +43,8 @@ export function findMissingField(props: FigureProps): string | null {
 }
 
 function creditLine(id: string): string {
-  return WITNESS_REGISTRY.find((entry) => entry.id === id)?.creditLine ?? SOURCE_NOT_ON_RECORD;
+  const line = WITNESS_REGISTRY.find((entry) => entry.id === id)?.creditLine;
+  return line === undefined ? SOURCE_NOT_ON_RECORD : shownCredit(line);
 }
 
 export function Figure(props: FigureProps): JSX.Element {

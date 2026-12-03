@@ -12,5 +12,6 @@ not_found_handling = "single-page-application"
 run_worker_first = ["/live/*", "/api/*", "/lite", "/lite/*", "/mcp"]
 
 [vars]
-# Base URL where the files of live-out/ are published (the `live` branch). Empty until set.
-LIVE_ORIGIN = ""
+# Base URL where the files of live-out/ are published: the `live` branch of the public repository.
+# The workflow `live-reading` writes that branch every 15 minutes.
+LIVE_ORIGIN = "https://raw.githubusercontent.com/MoviqLink/flatline/live"

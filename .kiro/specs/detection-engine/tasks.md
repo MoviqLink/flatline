@@ -207,7 +207,7 @@ Constraints that apply to every task:
   - Property tests: the headline says what the body says, field by field (Property 35); every figure of the Markdown is found in the JSON.
   - _Requirements: 10, 26, 33, 40, 44_
 
-- [ ] 28. `docs/METHOD.md`
+- [x] 28. `docs/METHOD.md`
   - Write `docs/METHOD.md` as prose that cites generated figures by file and field and types no statistical figure. It records each Decision with its reason, lists the assumptions together as in the settings file, and states: that `routesIntactThreshold` of 0.90 was chosen after the fifteen routing ratios of the reference set were seen; that the attribution is uncalibrated while no internet-only Event is in the reference set; the dilution inside a block (Decision 44); the Red Eléctrica handling; what the engine cannot tell (a blackout under backup power in reachable hosts, an internet-only disruption with no grid witness, customer counts, any date of a future blackout).
   - Add a test that fails when the document types a number that the scoreboard computes, and when the word "blackout" appears in a sentence about a non-electrical kind.
   - _Requirements: 29, 33, 35_

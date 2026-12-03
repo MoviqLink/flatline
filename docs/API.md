@@ -859,8 +859,8 @@ The handler is written by hand (`initialize`, `ping`, `tools/list`, `tools/call`
 
 | Tool | Answer |
 | --- | --- |
-| `list_zones` | Every watched zone with its level, probability and kind. |
-| `get_zone` | One zone of `api/v1/state.json`, with its grid entry. |
+| `list_zones` | Every watched zone, one short entry each (`full: true` gives the whole entries). |
+| `get_zone` | One zone in short form (`full: true` gives its whole entry of `api/v1/state.json` and its grid entry). |
 | `get_line` | The long or the short line of one zone. |
 | `list_blackouts` | The catalogue of replayable past events. |
 | `get_scoreboard` | The headline figures of the validation scoreboard. |

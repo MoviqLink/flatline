@@ -20,6 +20,15 @@
   color: var(--ink);
 }
 
+.family-counter-part {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.family-counter-part + .family-counter-part {
+  margin-left: 12px;
+}
+
 .layer-switches {
   display: flex;
   flex-wrap: wrap;

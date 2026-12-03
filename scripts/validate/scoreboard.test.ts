@@ -6,6 +6,7 @@ import { adapterError, judge, notRun, outcomeOf } from "./compare.ts";
 import { rateFigure } from "./control-accounting.ts";
 import type { ControlWindow } from "./control-accounting.ts";
 import { falseAlarmVerdict, calibrationSummary } from "./scoreboard-calibration.ts";
+import { RETRIEVAL_RECORD as RETRIEVAL } from "./retrieval-record.ts";
 import { buildScoreboard, renderJson, renderMarkdown, SCRIPT } from "./scoreboard.ts";
 import { gateReport, makeDetector } from "./scoreboard-testkit.ts";
 import type { EventLite } from "./scoreboard-testkit.ts";
@@ -35,7 +36,7 @@ const events: EventLite[] = [
 ];
 const gate = gateReport();
 const build = (windows: ControlWindow[], ev = events) =>
-  buildScoreboard(gate, "hash-1", "2026-01-01T00:00:00.000Z", makeDetector(ev, windows));
+  buildScoreboard(gate, "hash-1", RETRIEVAL, makeDetector(ev, windows));
 
 describe("headline of a hand-built run", () => {
   const sb = build([
@@ -133,7 +134,7 @@ describe("the exit code and status carried into the files", () => {
   ] as const;
   it.each(cases)("%s with exit code %s", (result, exitCode, comparisons) => {
     const report = { ...gate, outcome: outcomeOf(comparisons, flags) };
-    const sb = buildScoreboard(report, "hash-1", "2026-01-01T00:00:00.000Z");
+    const sb = buildScoreboard(report, "hash-1", RETRIEVAL);
     expect(sb.result).toBe(result);
     expect(sb.exitCode).toBe(exitCode);
     expect(sb.headline.gateStatus).toBe(result);

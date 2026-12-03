@@ -203,7 +203,7 @@
       "reference/expected.json",
       "reference/iberia-witnesses.json"
     ],
-    "generatedAt": "2026-12-03T04:58:40.713Z"
+    "engineVersion": "0.0.0"
   },
   "settingsHash": "059ce654",
   "result": "pass",
@@ -223,7 +223,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-03T05:13:59Z",
       "certainty": "measured"
     },
     "eventsDetectedAtWatch": {
@@ -239,7 +239,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-03T05:13:59Z",
       "certainty": "inferred"
     },
     "eventsDetectedAtConfirmed": {
@@ -255,7 +255,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-03T05:13:59Z",
       "certainty": "inferred"
     },
     "falseAlarmsWatch": {
@@ -269,7 +269,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "upperLimit95": {
@@ -282,7 +282,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "alarms": {
@@ -295,7 +295,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "zoneHours": {
@@ -308,7 +308,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "isUpperBound": false,
@@ -325,7 +325,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "upperLimit95": {
@@ -338,7 +338,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "alarms": {
@@ -351,7 +351,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "zoneHours": {
@@ -364,7 +364,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "isUpperBound": false,
@@ -381,7 +381,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "upperLimit95": {
@@ -394,7 +394,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "alarms": {
@@ -407,7 +407,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "zoneHours": {
@@ -420,7 +420,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "isUpperBound": false,
@@ -436,7 +436,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-02T15:58:50Z",
       "certainty": "measured"
     },
     "medianDelaySecondsToWatch": {
@@ -452,7 +452,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-03T05:13:59Z",
       "certainty": "inferred"
     },
     "medianDelaySecondsToConfirmed": {
@@ -468,7 +468,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-03T05:13:59Z",
       "certainty": "inferred"
     },
     "controlZoneHours": {
@@ -481,7 +481,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-02T15:58:50Z",
       "certainty": "measured"
     },
     "controlZoneHoursTwoOrMoreBlocks": {
@@ -494,7 +494,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-02T15:58:50Z",
       "certainty": "measured"
     },
     "eventsWithGridWitness": {
@@ -505,7 +505,7 @@
         "ree"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-03T04:58:40.713Z",
+      "retrievedAt": "2026-12-03T05:13:59Z",
       "certainty": "measured"
     },
     "calibration": {
@@ -519,7 +519,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "inferred"
       },
       "zoneHours": {
@@ -532,7 +532,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "crossings": {
@@ -545,7 +545,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "crossingBudget": {
@@ -558,7 +558,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-03T04:58:40.713Z",
+        "retrievedAt": "2026-12-02T15:58:50Z",
         "certainty": "measured"
       },
       "baselineKinds": [
@@ -13457,7 +13457,6 @@
       }
     },
     "errors": [],
-    "runtimeSeconds": 388.6,
     "missingFiles": []
   },
   "creditLines": [

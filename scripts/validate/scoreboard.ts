@@ -6,6 +6,7 @@
 import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { DetectorReport } from "./detector-report.ts";
 import type { GateReport } from "./gate.ts";
+import type { RetrievalRecord } from "./retrieval-record.ts";
 import { calibrationSummary, falseAlarmVerdict } from "./scoreboard-calibration.ts";
 import type { CalibrationSummary, FalseAlarmVerdict } from "./scoreboard-calibration.ts";
 import { buildHeadline } from "./scoreboard-headline.ts";
@@ -19,7 +20,8 @@ export interface ScoreboardBody {
   readonly generatedBy: {
     readonly script: string;
     readonly inputs: readonly string[];
-    readonly generatedAt: string;
+    /** The version of the engine package that ran. */
+    readonly engineVersion: string;
   };
   readonly settingsHash: string;
   readonly result: GateReport["outcome"]["result"];
@@ -57,12 +59,12 @@ export function creditLinesFor(inputs: readonly string[]): string[] {
 export function buildBody(
   report: GateReport,
   settingsHash: string,
-  generatedAt: string,
+  engineVersion: string,
   detector?: DetectorReport,
 ): ScoreboardBody {
   const target = detector?.calibration.falseAlarmTarget;
   return {
-    generatedBy: { script: SCRIPT, inputs: report.inputs, generatedAt },
+    generatedBy: { script: SCRIPT, inputs: report.inputs, engineVersion },
     settingsHash,
     result: report.outcome.result,
     exitCode: report.outcome.exitCode,
@@ -93,16 +95,17 @@ export function buildBody(
 export function buildScoreboard(
   report: GateReport,
   settingsHash: string,
-  generatedAt: string,
+  retrieval: RetrievalRecord,
   detector?: DetectorReport,
+  engineVersion = "unknown",
 ): Scoreboard {
-  const body = buildBody(report, settingsHash, generatedAt, detector);
+  const body = buildBody(report, settingsHash, engineVersion, detector);
   const { generatedBy, settingsHash: hash, result, ...rest } = body;
   return {
     generatedBy,
     settingsHash: hash,
     result,
-    headline: buildHeadline(body, generatedAt),
+    headline: buildHeadline(body, retrieval),
     ...rest,
   };
 }

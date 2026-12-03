@@ -23,7 +23,7 @@ export function adapterStatus(): string[] {
   return [
     "## Sentinel adapter status",
     "",
-    "The adapter that turns these reports into engine observations is not yet built. It is gated on the engine session being finished. Until it exists, the receiving URL has nothing behind it in this repository: the Worker and its sentinel intake are not built either. The node can be run against any URL that accepts a JSON body.",
+    "The adapter that turns these reports into engine observations is not yet built. It is gated on the engine session being finished. Until it exists, the receiving URL has nothing behind it in this repository: The Worker has no sentinel intake yet. The node can be run against any URL that accepts a JSON body.",
   ];
 }
 

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { countTasks } from "./session-brief.mjs";
 import { REAL_ROOT, recordedEvent, runHook, tempRepo } from "./testkit.mjs";
@@ -28,6 +30,26 @@ describe("session-brief", () => {
     expect(lines).toContain("Spec alpha: 2/4 tasks done");
     expect(lines).toContain("Spec beta: no tasks.md yet");
     expect(lines).toContain("Scoreboard: 12 of 14 events detected");
+  });
+
+  it("summarises the headline object of the committed scoreboard, every figure from the file", () => {
+    const text = readFileSync(join(REAL_ROOT, "validation", "scoreboard.json"), "utf8");
+    const h = JSON.parse(text).headline;
+    repo = tempRepo({ "validation/scoreboard.json": text });
+    const lines = start(repo.root).stdout.trim().split("\n");
+    expect(lines).toContain(
+      `Scoreboard: gate ${h.gateStatus}, ${h.eventsDetectedAtWatch.value} of ${h.eventsTotal.value} events at watch, ${h.eventsDetectedAtConfirmed.value} at confirmed, false-alarm target: ${h.falseAlarmTarget.verdict}`,
+    );
+  });
+
+  it("gives no summary for a headline object without eventsDetectedAtWatch", () => {
+    const h = JSON.parse(
+      readFileSync(join(REAL_ROOT, "validation", "scoreboard.json"), "utf8"),
+    ).headline;
+    delete h.eventsDetectedAtWatch;
+    repo = tempRepo({ "validation/scoreboard.json": JSON.stringify({ headline: h }) });
+    const lines = start(repo.root).stdout.trim().split("\n");
+    expect(lines).toContain("Scoreboard: validation/scoreboard.json has no headline field");
   });
 
   it("says so when there is no commit, no spec and no scoreboard", () => {

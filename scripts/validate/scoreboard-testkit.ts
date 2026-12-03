@@ -140,7 +140,6 @@ export function makeDetector(
     gridWitnessEvents: evs.filter((e) => e.hasGridWitness).map((e) => e.event),
     blockMap: {},
     errors: [],
-    runtimeSeconds: 0,
     missingFiles: [],
   };
 }

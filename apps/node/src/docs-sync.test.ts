@@ -23,6 +23,11 @@ describe("docs/NODE.md", () => {
     expect(committed()).toBe(buildNodeDoc());
   });
 
+  it("says the Worker has no sentinel intake, not that the Worker is unbuilt", () => {
+    expect(committed()).toContain("The Worker has no sentinel intake yet.");
+    expect(committed()).not.toContain("are not built either");
+  });
+
   it("has the reference-design heading below the title", () => {
     const top = committed().split("\n").slice(0, 12).join("\n");
     expect(top).toMatch(/^## Reference design, not built$/m);

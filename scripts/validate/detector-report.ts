@@ -91,7 +91,6 @@ export interface DetectorReport {
   readonly gridWitnessEvents: readonly string[];
   readonly blockMap: ReturnType<typeof blockMap>;
   readonly errors: readonly string[];
-  readonly runtimeSeconds: number;
   readonly missingFiles: readonly string[];
 }
 
@@ -141,8 +140,7 @@ function magnitudeOf(zones: ReadonlyMap<string, ZoneResults[]>): DetectorReport[
   };
 }
 
-export function runDetector(fs: FixtureFs, clock: () => number): DetectorReport {
-  const started = clock();
+export function runDetector(fs: FixtureFs): DetectorReport {
   const events = readEvents(fs);
   const fixtures = discoverFixtures(fs, events);
   const committed = committedSettings();
@@ -341,7 +339,6 @@ export function runDetector(fs: FixtureFs, clock: () => number): DetectorReport 
     gridWitnessEvents: gridEvents,
     blockMap: blockMap(),
     errors,
-    runtimeSeconds: Math.round((clock() - started) / 100) / 10,
     missingFiles: [...new Set(missing)].sort(),
   };
 }

@@ -1,19 +1,27 @@
 /**
- * API_Client: reads the JSON API of a deployment through an injected transport.
+ * API_Client: reads the small state file of the live reading through an injected transport.
  *
- * Wire shape (an assumption: the Worker does not exist yet): `GET <url>/api/zones` answers
- * `{ "zones": ZoneResult[] }`. Credit lines are the ones written in each result. Results that carry
- * `hindsight: true` are ignored, so a hindsight figure is never served as a live one.
+ * Wire shape: `GET <url>/api/v1/state.json` answers a `StateFile`, the file `npm run live:snapshot`
+ * publishes (about 110 KB, 8 KB compressed). Nothing else is read: the live bundle is far too
+ * heavy for a thin link. The body is accepted only through `validateStateFile`.
  *
- * Any network error, any status outside 200 to 299 and any body of the wrong shape is the
- * unreachable state. A source that cannot be reached is not evidence of a quiet zone.
+ * A zone query relays the `line` the reading already published (`lineShort` for SHORT); the
+ * gateway never rebuilds a line. OPEN lists the zones at watch or confirmed, as replay mode lists
+ * the zones with an open episode. Credit lines come from `sources` in the file.
+ *
+ * One valid copy is kept in memory and asked for again when it is older than `stateRefreshSeconds`.
+ * Any network error, any status outside 200 to 299, any body that fails validation and any
+ * reading older than its own `staleAfterSeconds` is the unreachable state, with the age of the
+ * reading when there is one. A source that cannot be reached is not evidence of a quiet zone, and
+ * a stale reading is never written as a live line.
  */
+import { validateStateFile } from "@flatline/catalog-types";
+import type { StateFile } from "@flatline/catalog-types";
 import type { Lookup } from "@flatline/compact";
-import type { ZoneResult } from "@flatline/engine";
 import { RADIO_SETTINGS } from "./settings.ts";
 import type { SourceClient, SourceState, Transport, TransportResponse } from "./source-client.ts";
 
-const ZONES_PATH = "/api/zones";
+const STATE_PATH = "/api/v1/state.json";
 
 /** The built-in `fetch`, with the timeout from the settings. A body that is not JSON is undefined. */
 export const fetchTransport: Transport = async (url): Promise<TransportResponse> => {
@@ -24,43 +32,31 @@ export const fetchTransport: Transport = async (url): Promise<TransportResponse>
   return { status: res.status, body };
 };
 
-function isRecord(x: unknown): x is Record<string, unknown> {
-  return typeof x === "object" && x !== null && !Array.isArray(x);
-}
-
-/** The fields this client reads, checked at the trust boundary. */
-function isZoneResult(x: unknown): x is ZoneResult {
-  if (!isRecord(x) || typeof x["zone"] !== "string") return false;
-  const episode = x["episode"];
-  if (!isRecord(episode) || typeof episode["open"] !== "boolean") return false;
-  const credits = x["creditLines"];
-  return Array.isArray(credits) && credits.every((c) => typeof c === "string");
-}
-
-/** The live results of a body, or null when the body has the wrong shape. */
-function readZones(body: unknown): ZoneResult[] | null {
-  if (!isRecord(body) || !Array.isArray(body["zones"])) return null;
-  const zones: unknown[] = body["zones"];
-  if (!zones.every(isZoneResult)) return null;
-  return zones.filter((z) => !z.hindsight);
-}
-
-function lookupOver(results: readonly ZoneResult[]): Lookup {
-  const byZone = new Map(results.map((r) => [r.zone, r]));
+function lookupOver(file: StateFile): Lookup {
+  const credits = [...new Set(Object.values(file.sources).map((s) => s.creditLine))];
   return {
-    resultFor: (zone) => {
-      const result = byZone.get(zone);
-      return result === undefined ? null : { result, origin: "live" };
+    resultFor: () => null,
+    publishedLines: (zone) => {
+      if (!Object.hasOwn(file.zones, zone)) return null;
+      const z = file.zones[zone];
+      return z === undefined ? null : { line: z.line, lineShort: z.lineShort };
     },
-    openZones: () => results.filter((r) => r.episode.open).map((r) => r.zone),
-    creditLinesFor: (zone) => byZone.get(zone)?.creditLines ?? [],
+    openZones: () =>
+      Object.entries(file.zones)
+        .filter(([, z]) => z.level === "watch" || z.level === "confirmed")
+        .map(([zone]) => zone),
+    creditLinesFor: (zone) => (Object.hasOwn(file.zones, zone) ? credits : []),
   };
 }
+
+const EMPTY: Lookup = { resultFor: () => null, openZones: () => [], creditLinesFor: () => [] };
 
 export class ApiClient implements SourceClient {
   private readonly url: string;
   private readonly transport: Transport;
   private readonly clock: () => number;
+  private file: StateFile | null = null;
+  private fetchedAt = 0;
   private lastAnswerAt: number | null = null;
   private state: SourceState = { reachable: true };
 
@@ -72,29 +68,46 @@ export class ApiClient implements SourceClient {
   }
 
   async lookupFor(): Promise<Lookup> {
-    const zones = await this.fetchZones();
-    if (zones === null) {
-      this.state = {
-        reachable: false,
-        lastAnswerAgeSeconds:
-          this.lastAnswerAt === null ? null : Math.max(0, this.clock() - this.lastAnswerAt),
-      };
-      return lookupOver([]);
+    const now = this.clock();
+    if (this.file === null || now - this.fetchedAt >= RADIO_SETTINGS.stateRefreshSeconds.value) {
+      const fresh = await this.fetchState();
+      if (fresh === null) {
+        this.file = null;
+        return this.fail(now, null);
+      }
+      this.file = fresh;
+      this.fetchedAt = now;
     }
-    this.lastAnswerAt = this.clock();
+    const generatedAt = Date.parse(this.file.reading.generatedAt) / 1000;
+    if (Number.isNaN(generatedAt)) return this.fail(now, null);
+    if (now - generatedAt > this.file.reading.staleAfterSeconds) {
+      return this.fail(now, generatedAt);
+    }
+    this.lastAnswerAt = now;
     this.state = { reachable: true };
-    return lookupOver(zones);
+    return lookupOver(this.file);
   }
 
   unreachable(): SourceState {
     return this.state;
   }
 
-  private async fetchZones(): Promise<ZoneResult[] | null> {
+  /** Unreachable; the age is that of the stale reading, else of the last good answer. */
+  private fail(now: number, readingAt: number | null): Lookup {
+    const since = readingAt ?? this.lastAnswerAt;
+    this.state = {
+      reachable: false,
+      lastAnswerAgeSeconds: since === null ? null : Math.max(0, now - since),
+    };
+    return EMPTY;
+  }
+
+  private async fetchState(): Promise<StateFile | null> {
     try {
-      const res = await this.transport(this.url.replace(/\/+$/, "") + ZONES_PATH);
+      const res = await this.transport(this.url.replace(/\/+$/, "") + STATE_PATH);
       if (res.status < 200 || res.status > 299) return null;
-      return readZones(res.body);
+      const checked = validateStateFile(res.body);
+      return checked.ok ? checked.value : null;
     } catch {
       return null;
     }

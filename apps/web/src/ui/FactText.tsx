@@ -1,11 +1,14 @@
 import type { ReactElement } from "react";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { Fact } from "@flatline/catalog-types";
+import { shownCredit } from "../copy/credit.js";
 import { formatRate } from "./format.js";
 import { utcStamp } from "./time.js";
 
-const credit = (id: string): string =>
-  WITNESS_REGISTRY.find((w) => w.id === id)?.creditLine ?? "Source not on record";
+const credit = (id: string): string => {
+  const line = WITNESS_REGISTRY.find((w) => w.id === id)?.creditLine;
+  return line === undefined ? "Source not on record" : shownCredit(line);
+};
 
 /** A value in a row of a list: rounded, with its unit and certainty. Its source opens on demand. */
 export function FactText(props: { readonly fact: Fact; readonly digits?: number }): ReactElement {

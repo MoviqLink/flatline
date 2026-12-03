@@ -96,7 +96,7 @@ describe("mcp: fidelity", () => {
         async (r, i, size) => {
           const codes = Object.keys(r.state.zones);
           const code = codes[i % codes.length] as string;
-          const z = await structured(r, "get_zone", { zone: code.toLowerCase() });
+          const z = await structured(r, "get_zone", { zone: code.toLowerCase(), full: true });
           expect(z.structuredContent["entry"]).toEqual(r.state.zones[code]);
           expect(z.structuredContent["grid"]).toEqual(r.state.grid[code]);
           const l = await structured(r, "get_line", { zone: code, size });

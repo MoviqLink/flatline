@@ -2,7 +2,7 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
-import { shownCredit } from "../sources/WitnessRow.js";
+import { shownCredit } from "../copy/credit.js";
 import { SourcesList, SourcesPage, ISC_NOTICE, NATURAL_EARTH_CREDIT } from "./SourcesPage.js";
 
 const fixture = {

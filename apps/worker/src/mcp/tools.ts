@@ -1,9 +1,12 @@
 // The five read-only tools. Each answers from the files of the live reading and the built site,
 // and each result says when the reading was made and whether it is stale. No model is called and
 // nothing is stored.
-import { code, stamp, zoneOf } from "./context.js";
+import { code, stamp } from "./context.js";
 import type { ToolContext } from "./context.js";
 import { isRecord } from "./rpc.js";
+import { NONE, zoneArg } from "./tool-types.js";
+import type { Tool } from "./tool-types.js";
+import { ZONE_TOOLS } from "./zone-tools.js";
 
 export type { ToolContext } from "./context.js";
 
@@ -13,64 +16,8 @@ export interface ToolResult {
   readonly isError?: boolean;
 }
 
-interface Tool {
-  readonly name: string;
-  readonly description: string;
-  readonly inputSchema: Record<string, unknown>;
-  readonly run: (
-    args: Record<string, unknown>,
-    c: ToolContext,
-  ) => Promise<Record<string, unknown> | string>;
-}
-
-const zoneArg = {
-  type: "string",
-  pattern: "^[A-Za-z]{2}$",
-  description: "ISO 3166-1 alpha-2 country code",
-};
-const NONE = { type: "object", properties: {}, additionalProperties: false };
-
 export const TOOLS: readonly Tool[] = [
-  {
-    name: "list_zones",
-    description: "Every watched zone with its level, probability and kind, from the live reading.",
-    inputSchema: NONE,
-    run: async (_a, c) => {
-      const s = await c.state();
-      if (s === null) return "The live reading is not available right now.";
-      return {
-        ...(await stamp(c)),
-        zones: Object.entries(s.zones).map(([zone, z]) => ({
-          zone,
-          name: z.name,
-          level: z.level,
-          probability: z.probability,
-          kind: z.kind,
-        })),
-      };
-    },
-  },
-  {
-    name: "get_zone",
-    description:
-      "One zone of the live reading: level, probability, dark share, kind, since when, witnesses, and its line.",
-    inputSchema: {
-      type: "object",
-      properties: { zone: zoneArg },
-      required: ["zone"],
-      additionalProperties: false,
-    },
-    run: async (a, c) => {
-      const z = await zoneOf(a, c);
-      if (typeof z === "string") return z;
-      return {
-        ...(await stamp(c)),
-        zone: z.zone,
-        entry: z.s.zones[z.zone],
-        grid: z.s.grid[z.zone],
-      };
-    },
-  },
+  ...ZONE_TOOLS,
   {
     name: "get_line",
     description:

@@ -53,11 +53,8 @@ export function FamilyCounterBar(): ReactElement {
         {rows.map(({ family, parts }) => (
           <li key={family} className="family-counter" data-family={family}>
             <span className="family-counter-name">{familyName(family)}</span>{" "}
-            {parts.map((p, i) => (
-              <span key={p.label}>
-                {i > 0 ? ", " : ""}
-                <Part fact={p.fact} label={p.label} mode={mode} />
-              </span>
+            {parts.map((p) => (
+              <Part key={p.label} fact={p.fact} label={p.label} mode={mode} />
             ))}
           </li>
         ))}

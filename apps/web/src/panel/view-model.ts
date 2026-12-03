@@ -34,15 +34,23 @@ export function kindWording(result: ZoneResult): KindWording | null {
 
 export const MAGNITUDE_NOT_AVAILABLE = "Magnitude not available";
 
+/** The engine reason codes in words. */
+const MAGNITUDE_REASON_WORDS: Readonly<Record<string, string>> = {
+  population_missing: "no population figure for this zone",
+  zero_dark_share: "no share of the zone is dark",
+};
+
 /**
  * Null when a magnitude exists. Otherwise "Magnitude not available", then ": "
- * and the engine's `magnitudeMissingReason` exactly as given (Requirement 11.19).
- * With no reason there is no separator.
+ * and the engine's `magnitudeMissingReason` in words (a code is never shown; this replaces
+ * "exactly as given" of Requirement 11.19). With no reason there is no separator.
  */
 export function magnitudeWording(result: ZoneResult): string | null {
   if (result.magnitude !== null) return null;
   const reason = result.magnitudeMissingReason;
-  return reason === null ? MAGNITUDE_NOT_AVAILABLE : `${MAGNITUDE_NOT_AVAILABLE}: ${reason}`;
+  return reason === null
+    ? MAGNITUDE_NOT_AVAILABLE
+    : `${MAGNITUDE_NOT_AVAILABLE}: ${MAGNITUDE_REASON_WORDS[reason] ?? reason}`;
 }
 
 export type AttributionView =

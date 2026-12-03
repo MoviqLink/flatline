@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { ScoreboardFact } from "@flatline/catalog-types";
 import { Figure, FIGURE_WITHHELD, toInstant, type FigureProps } from "./Figure.js";
 import { formatCount, formatInterval, formatProbability } from "./format.js";
@@ -82,5 +83,22 @@ describe("format", () => {
     expect(formatCount(6294)).toBe("6,294");
     expect(formatCount(812)).toBe("812");
     expect(formatCount(1234567)).toBe("1,234,567");
+  });
+});
+
+describe("Figure credit line", () => {
+  const source = (ids: string[]): string =>
+    render(<Figure {...base} sourceId={ids} />).container.querySelector(".figure-source")
+      ?.textContent ?? "";
+
+  it("cuts the placeholder of a registry credit line", () => {
+    const text = source(["ree"]);
+    expect(text).not.toContain("<");
+    expect(text.endsWith("España.")).toBe(true);
+  });
+
+  it("leaves a credit line without a placeholder as it is", () => {
+    const line = WITNESS_REGISTRY.find((e) => e.id === "ioda")?.creditLine;
+    expect(source(["ioda"])).toBe(line);
   });
 });

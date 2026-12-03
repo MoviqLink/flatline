@@ -133,7 +133,7 @@ describe("RightPanel", () => {
   it("gives the reason when the magnitude is missing and the calibration when it exists", () => {
     mount("ES", 9);
     expect(document.querySelector('[data-panel="magnitude"]')?.textContent).toBe(
-      "Magnitude not available: population_missing",
+      "Magnitude not available: no population figure for this zone",
     );
     cleanup();
     const base = iberiaTestBundle.results.ES?.[String(BINS[9])] as ZoneResult;

@@ -55,6 +55,12 @@ export const RADIO_SETTINGS = {
     kind: "assumption",
     meaning: "How long the API client waits for the deployment before it counts as unreachable.",
   },
+  stateRefreshSeconds: {
+    value: 60,
+    kind: "derived",
+    // The live reading changes every 15 minutes, so a copy a minute old is as good as a new one.
+    meaning: "Age at which the API client asks for the state file again.",
+  },
 } as const satisfies Record<string, Setting<number>>;
 
 /** The four numbers the Rate_Limiter reads. */

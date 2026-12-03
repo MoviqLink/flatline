@@ -68,7 +68,8 @@ describe("mcp json-rpc", () => {
   });
 
   it("tools/call answers each tool", async () => {
-    const zone = (await call("get_zone", { zone: "es" })).body?.["result"].structuredContent;
+    const zone = (await call("get_zone", { zone: "es", full: true })).body?.["result"]
+      .structuredContent;
     expect(zone).toMatchObject({
       zone: "ES",
       stale: false,

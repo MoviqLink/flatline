@@ -6,7 +6,9 @@ import { gunzipSync } from "node:zlib";
 import { committedSettingsFile, hashSettings } from "@flatline/engine";
 import type { FixtureFs } from "./fixture-discovery.ts";
 import { runDetector } from "./detector-report.ts";
+import { RETRIEVAL_RECORD } from "./retrieval-record.ts";
 import { OUTPUT_FILES, validate } from "./run.ts";
+import { README_FILE } from "./readme-block.ts";
 import { TABLE_FILE } from "./statistics-table-writer.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -28,21 +30,30 @@ const fs: FixtureFs = {
   },
 };
 
+const started = performance.now();
+const engineVersion = (
+  JSON.parse(readFileSync(at("packages/engine/package.json"), "utf8")) as { version: string }
+).version;
+
 const summary = validate({
   fs,
   write: (path, text) => {
-    // The two scoreboard files and the engine statistics table are the only files written.
-    if (![...OUTPUT_FILES, TABLE_FILE].includes(path)) {
+    // The two scoreboard files, the engine statistics table and the README block are the only writes.
+    if (![...OUTPUT_FILES, TABLE_FILE, README_FILE].includes(path)) {
       throw new Error(`refusing to write ${path}`);
     }
     mkdirSync(dirname(at(path)), { recursive: true });
     writeFileSync(at(path), text);
   },
-  now: () => new Date().toISOString(),
+  readText: (path) => readFileSync(at(path), "utf8"),
+  retrieval: RETRIEVAL_RECORD,
+  engineVersion,
   settingsHash: () => hashSettings(committedSettingsFile),
-  detector: (f) => runDetector(f, () => performance.now()),
+  detector: (f) => runDetector(f),
 });
 
 for (const line of summary.stdout) console.log(line);
+// The run time is for the console only: no versioned file holds a clock value.
+console.log(`run time ${((performance.now() - started) / 1000).toFixed(1)} s`);
 for (const line of summary.stderr) console.error(line);
 process.exitCode = summary.exitCode;

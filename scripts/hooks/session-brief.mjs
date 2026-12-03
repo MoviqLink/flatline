@@ -45,6 +45,20 @@ function specLines(root) {
   });
 }
 
+const finite = (x) => typeof x === "number" && Number.isFinite(x);
+
+/** The summary of the headline object `npm run validate` writes, or null when a field is missing. */
+function headlineSummary(h) {
+  if (typeof h !== "object" || h === null) return null;
+  const watch = h.eventsDetectedAtWatch?.value;
+  const total = h.eventsTotal?.value;
+  const confirmed = h.eventsDetectedAtConfirmed?.value;
+  const verdict = h.falseAlarmTarget?.verdict;
+  if (![watch, total, confirmed].every(finite)) return null;
+  if (typeof h.gateStatus !== "string" || typeof verdict !== "string") return null;
+  return `Scoreboard: gate ${h.gateStatus}, ${watch} of ${total} events at watch, ${confirmed} at confirmed, false-alarm target: ${verdict}`;
+}
+
 function scoreboardLine(root) {
   const file = join(root, "validation", "scoreboard.json");
   if (!existsSync(file)) return "Scoreboard: not generated yet (npm run validate)";
@@ -52,6 +66,8 @@ function scoreboardLine(root) {
     const data = JSON.parse(readFileSync(file, "utf8"));
     const headline = data?.headline;
     if (typeof headline === "string" && headline) return `Scoreboard: ${headline}`;
+    const summary = headlineSummary(headline);
+    if (summary !== null) return summary;
     return "Scoreboard: validation/scoreboard.json has no headline field";
   } catch {
     return "Scoreboard: validation/scoreboard.json is not valid JSON";

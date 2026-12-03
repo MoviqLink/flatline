@@ -7,12 +7,16 @@ import { readFileSync } from "node:fs";
 import { PassThrough } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { validateReplayBundle } from "@flatline/catalog-types";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { parseAt, runCli, USAGE } from "./cli.ts";
 import type { CliIO } from "./cli.ts";
 
 const BUNDLE_PATH = fileURLToPath(new URL("../examples/hand-made-bundle.json", import.meta.url));
 const MAIN_PATH = fileURLToPath(new URL("./main.ts", import.meta.url));
+const REPO_ROOT = fileURLToPath(new URL("../../..", import.meta.url));
+const TSC_PATH = fileURLToPath(
+  new URL("../../../node_modules/typescript/bin/tsc", import.meta.url),
+);
 const AT = "2025-04-28T10:45:00Z";
 const LONG_ES =
   "FL1.REC ES 20250428T1045Z CONFIRMED KIND=ELECTRICAL P0.93 D0.15 I0.11-0.19 B3 SINCE=20250428T1030Z";
@@ -110,6 +114,19 @@ describe("gateway command line, invocation errors", () => {
 });
 
 describe("gateway as a child process", () => {
+  // The child process loads the two libraries from dist/, which the vitest aliases do not reach.
+  beforeAll(() => {
+    const built = spawnSync(
+      process.execPath,
+      [TSC_PATH, "-b", "packages/catalog-types", "packages/compact"],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+      },
+    );
+    expect(built.status, built.stdout + built.stderr).toBe(0);
+  }, 120_000);
+
   it("answers on stdout and exits 0 at end of input", () => {
     const r = spawnSync("node", [MAIN_PATH, "--replay", BUNDLE_PATH, "--at", AT], {
       input: "ES SHORT\n",

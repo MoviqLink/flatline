@@ -68,6 +68,15 @@ describe("FamilyCounterBar", () => {
     expect(el.querySelectorAll(".figure-certainty").length).toBe(2);
   });
 
+  it("joins the two parts with no text separator, so a wrapped line never starts with a comma", () => {
+    mount(withCounts({ radio: { expected: fact(6294), silent: fact(812) } }));
+    const el = counter("radio");
+    const parts = el.querySelectorAll(".family-counter-part");
+    expect(parts).toHaveLength(2);
+    // No text node between the parts: the space between them is the margin of the CSS.
+    expect(parts[0]?.nextSibling).toBe(parts[1]);
+  });
+
   it("leaves out a missing silent part instead of showing zero", () => {
     mount(withCounts({ radio: { expected: fact(10), silent: null } }));
     const el = counter("radio");
