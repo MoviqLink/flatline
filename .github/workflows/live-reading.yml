@@ -5,7 +5,8 @@ name: live-reading
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Away from the top of the hour, when the scheduler of GitHub is busiest.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 # Pushing the `live` branch needs write access to contents. No other permission is granted.
