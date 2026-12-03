@@ -2,11 +2,13 @@ import {
   useCallback,
   useMemo,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
 } from "react";
 import { useBundle } from "../data/BundleContext.js";
+import { PLAY_RATE_MS } from "../settings.js";
 import { buildRailSnapshot, orderRail } from "../rail/order.js";
 import { zoneLabel } from "../time/labels.js";
 import { OnsetList, OnsetTicks, onsetMarks } from "./OnsetMarks.js";
@@ -57,6 +59,12 @@ export function TimeBar(): ReactElement {
     (z) => bundle.results[z]?.[String(selectedBin)]?.provisional === true,
   );
 
+  // While it plays, the thumb crosses one step in the time the step lasts, at a constant speed.
+  const thumb = {
+    left: `${binToPosition(index, bins, 100)}%`,
+    ...(playing ? { "--thumb-ms": `${PLAY_RATE_MS / speed}ms`, "--thumb-ease": "linear" } : {}),
+  } as CSSProperties;
+
   const onKey = (e: KeyboardEvent<HTMLDivElement>): void => {
     const key = KEYS[e.key];
     if (key === undefined) return;
@@ -98,7 +106,7 @@ export function TimeBar(): ReactElement {
             <span key={b} data-level={binLevel(bundle, b)} />
           ))}
         </span>
-        <span className="timebar-thumb" style={{ left: `${binToPosition(index, bins, 100)}%` }} />
+        <span className="timebar-thumb" style={thumb} />
         <OnsetTicks bundle={bundle} marks={marks} />
       </div>
       <p className="timebar-now">

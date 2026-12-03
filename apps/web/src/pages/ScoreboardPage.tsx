@@ -63,16 +63,16 @@ export function ScoreboardPage(props: { readonly fetchImpl?: FetchLike }): React
     <FigureSourcesContext.Provider value="on-demand">
       <div className="page scoreboard-page">
         {head}
-        {typeof statement === "string" && (
-          <Notice tone={unmet ? "alert" : undefined}>
-            <Words text={statement} />
-          </Notice>
-        )}
         <AccuracyCounters file={file} />
         {sentence !== null && (
           <p data-accuracy="false-alarms">
             <Words text={sentence} />
           </p>
+        )}
+        {typeof statement === "string" && (
+          <Notice tone={unmet ? "alert" : undefined}>
+            <Words text={statement} />
+          </Notice>
         )}
         {events.length > 0 && (
           <>

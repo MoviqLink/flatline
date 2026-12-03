@@ -45,7 +45,7 @@ function EventCard(props: {
             data-level={summary.level === "none" ? "no_reading" : summary.level}
           >
             {summary.level === "none"
-              ? "missed"
+              ? "not detected"
               : summary.level === "watch"
                 ? "watch only"
                 : "confirmed"}

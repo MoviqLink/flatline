@@ -10,7 +10,8 @@ const code = lines.join("\n");
 
 describe(".github/workflows/live-reading.yml", () => {
   it("runs every 15 minutes and on demand", () => {
-    expect(code).toMatch(/schedule:\s*\n\s*- cron: "\*\/15 \* \* \* \*"/);
+    // Four times an hour, away from the top of the hour, when the scheduler is busiest.
+    expect(code).toMatch(/schedule:\s*\n\s*- cron: "7,22,37,52 \* \* \* \*"/);
     expect(code).toContain("workflow_dispatch:");
   });
 

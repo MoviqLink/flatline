@@ -33,7 +33,9 @@ export function feedsOf(state: StateFile): { feeds: Feed[]; without: string[] } 
   return { feeds, without: without.sort() };
 }
 
-export const NO_REFERENCE = "No reference yet: not enough history to compare with.";
+export const NO_REFERENCE = "No usual level yet: not enough hours to compare with.";
+export const HOW_TO_READ =
+  "One card per zone, the largest fall first. The usual level is the middle value of the hours before. The bar is the use now as a share of it.";
 
 function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): ReactElement {
   const { grid, name } = props.feed;
@@ -43,7 +45,7 @@ function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): Reac
     <article className="card" data-stale={props.stale}>
       <h3>{name}</h3>
       <p>
-        <span className="label">Latest demand</span> <FactText fact={grid.demand} />
+        <span className="label">Using now</span> <FactText fact={grid.demand} digits={0} />
       </p>
       {grid.reference === null || ratio === null ? (
         <p className="small" data-no-reference>
@@ -52,21 +54,30 @@ function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): Reac
       ) : (
         <>
           <p>
-            <span className="label">Reference</span> <FactText fact={grid.reference} />
+            <span className="label">Usual level</span> <FactText fact={grid.reference} digits={0} />
           </p>
           <p className="zone-share">
-            <Bar share={Math.min(1, ratio)} label="Demand against reference" />
-            <span className="mono">{formatPercent(ratio)}</span>
+            <Bar share={Math.min(1, ratio)} label="Use now against the usual level" />
+            <span className="mono small">{formatPercent(ratio)} of usual</span>
           </p>
         </>
       )}
       <Sparkline
         values={values}
         reference={grid.reference?.value ?? null}
-        summary={`Demand in ${name} over the last eight hours, with the reference as a dashed line.`}
+        summary={`Electricity use in ${name} over the last eight hours, with the usual level as a dashed line.`}
       />
+      <p className="spark-ends small" aria-hidden="true">
+        <span>8 hours ago</span>
+        <span>now</span>
+      </p>
+      <p className="spark-key small" aria-hidden="true">
+        <span data-key="use">Use</span>
+        <span data-key="usual">Usual level</span>
+      </p>
       <p className="small">
-        As of {utcClock(Number(grid.demand.observedAt))} · {grid.demand.sourceId.join(", ")}
+        Last figure at {utcClock(Number(grid.demand.observedAt))} · source:{" "}
+        {grid.demand.sourceId.join(", ")}
       </p>
     </article>
   );
@@ -79,6 +90,7 @@ export function GridPage(): ReactElement {
     <div className="page">
       <PageHead page="grid" />
       <LiveGate what="Demand from grid operators will appear here as cards, the largest shortfall first." />
+      {state !== null && <p className="small grid-how">{HOW_TO_READ}</p>}
       {state !== null && (
         <>
           <ShowAll
@@ -88,7 +100,7 @@ export function GridPage(): ReactElement {
             render={(f) => <FeedCard feed={f} stale={view.freshness === "stale"} />}
           />
           <details className="fold">
-            <summary>Zones with no operator feed ({without.length})</summary>
+            <summary>Zones whose operator publishes no open figure ({without.length})</summary>
             <p>Here Flatline relies on devices alone.</p>
             <p className="small">{without.join(", ")}</p>
           </details>

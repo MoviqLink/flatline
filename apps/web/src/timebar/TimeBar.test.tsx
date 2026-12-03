@@ -58,6 +58,20 @@ describe("playback", () => {
     expect(idx()).toBe(2);
   });
 
+  it("moves the thumb at a constant speed for the length of a step, only while it plays", () => {
+    mount();
+    const thumb = (): HTMLElement => document.querySelector(".timebar-thumb") as HTMLElement;
+    expect(thumb().style.getPropertyValue("--thumb-ms")).toBe("");
+    fireEvent.click(play());
+    expect(thumb().style.getPropertyValue("--thumb-ms")).toBe(`${PLAY_RATE_MS}ms`);
+    expect(thumb().style.getPropertyValue("--thumb-ease")).toBe("linear");
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "2" } });
+    expect(thumb().style.getPropertyValue("--thumb-ms")).toBe(`${PLAY_RATE_MS / 2}ms`);
+    fireEvent.click(play());
+    expect(thumb().style.getPropertyValue("--thumb-ms")).toBe("");
+    expect(thumb().style.getPropertyValue("--thumb-ease")).toBe("");
+  });
+
   it("stops at the last bin, turns off and does not loop", () => {
     mount();
     goTo(LAST - 1);

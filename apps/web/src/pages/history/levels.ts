@@ -32,7 +32,7 @@ export const FILTERS: readonly { readonly key: HistoryFilter; readonly label: st
   { key: "all", label: "All" },
   { key: "confirmed", label: "Confirmed" },
   { key: "watch", label: "Watch only" },
-  { key: "missed", label: "Missed" },
+  { key: "missed", label: "Not detected" },
   { key: "simulation", label: "Simulation" },
 ];
 

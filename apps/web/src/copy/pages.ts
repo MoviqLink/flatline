@@ -87,9 +87,9 @@ export const PAGE_TEXT: Readonly<
   },
   grid: {
     title: "Power grid",
-    description: "Demand published by grid operators, against what is normal for the hour.",
+    description: "Electricity use published by grid operators, against its usual level.",
     opening:
-      "Where a grid operator publishes its demand, a sudden fall is the most direct witness.",
+      "How much electricity each zone is using now, by its grid operator's own figures. A sudden fall is the most direct sign of a blackout.",
   },
   devices: {
     title: "Connected devices",

@@ -92,7 +92,7 @@ describe("the overview", () => {
     await waitFor(() => expect(container.querySelector('[data-zone="PT"]')).not.toBeNull());
     expect(container.querySelector('[data-zone="PT"]')?.textContent).toContain("No reading");
     expect(container.querySelector('[data-zone="PT"]')?.textContent).not.toContain("Normal");
-    expect(container.textContent).toContain("Not a live picture.");
+    expect(container.textContent).toContain("Real positions of public devices on the night Earth.");
   });
   it("shows eight of twenty zones and the control", async () => {
     const { container, getByRole } = mountAt(
@@ -101,5 +101,65 @@ describe("the overview", () => {
     );
     await waitFor(() => expect(container.querySelectorAll(".zone-list li")).toHaveLength(8));
     expect(getByRole("button", { name: "Show all 20" })).toBeInTheDocument();
+  });
+});
+
+describe("what a first-time visitor reads", () => {
+  it("offers the hero picture in three widths for each kind of screen", async () => {
+    const { container } = mountAt("/", stateWith(["none"]));
+    await waitFor(() => expect(container.querySelector(".hero-image")).not.toBeNull());
+    const img = container.querySelector(".hero-image");
+    const source = container.querySelector(".hero-picture source");
+    for (const w of ["1920", "3840", "5760"])
+      expect(img?.getAttribute("srcset")).toContain(`/hero/earth-${w}.webp ${w}w`);
+    for (const w of ["808", "1616", "2424"])
+      expect(source?.getAttribute("srcset")).toContain(`/hero/earth-${w}.webp ${w}w`);
+    expect(img?.getAttribute("sizes")).toContain("vh");
+    expect(source?.getAttribute("sizes")).toContain("vh");
+  });
+  it("draws each term of the key as its mark, its word and its meaning", async () => {
+    const { container } = mountAt("/", stateWith(["none"]));
+    await waitFor(() => expect(container.querySelector(".glossary")).not.toBeNull());
+    const entries = [...container.querySelectorAll(".glossary > div")];
+    expect(entries.map((e) => e.getAttribute("data-term"))).toEqual([
+      "watch",
+      "confirmed",
+      "darkShare",
+    ]);
+    for (const e of entries) {
+      expect(e.querySelector("dt .glossary-mark")).not.toBeNull();
+      expect(e.querySelector("dd")?.textContent).not.toBe("");
+    }
+    expect(entries[0]?.querySelector("dt")?.textContent).toBe("Watch");
+  });
+  it("lists the three kinds of devices and says which the live reading has", async () => {
+    const { container } = mountAt("/devices", stateWith(["none"]));
+    await waitFor(() => expect(container.querySelector(".family-notes")).not.toBeNull());
+    const rows = [...container.querySelectorAll(".family-notes > li")];
+    const each = (pick: (row: Element) => string | null | undefined) => rows.map(pick);
+    expect(each((r) => r.querySelector(".zone-name")?.textContent)).toEqual([
+      "Internet probes",
+      "Air sensors",
+      "Radio receivers",
+    ]);
+    expect(each((r) => r.querySelector(".chip")?.textContent)).toEqual([
+      "Live",
+      "Replay only",
+      "Replay only",
+    ]);
+    expect(each((r) => r.querySelector("a")?.getAttribute("href") ?? null)).toEqual([
+      null,
+      "/history/iberia",
+      "/history/iberia",
+    ]);
+  });
+  it("reads a grid card in plain words and whole megawatts", async () => {
+    const { container } = mountAt("/grid", stateWith(["none"]));
+    await waitFor(() => expect(container.querySelector(".card")).not.toBeNull());
+    const card = container.querySelector(".card")?.textContent ?? "";
+    for (const words of ["Using now", "20,000", "Usual level", "25,000", "80 % of usual"])
+      expect(card).toContain(words);
+    expect(container.querySelector(".spark-ends")?.textContent).toBe("8 hours agonow");
+    expect(container.querySelector(".spark-key")?.textContent).toBe("UseUsual level");
   });
 });

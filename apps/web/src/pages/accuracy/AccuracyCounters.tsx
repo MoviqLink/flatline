@@ -26,7 +26,12 @@ export function AccuracyCounters(props: { readonly file: ScoreboardFile }): Reac
         unit="events"
         certainty="inferred"
       />
-      <Counter label="Missed" value={show(sub(total, watch))} unit="events" certainty="inferred" />
+      <Counter
+        label="Not detected"
+        value={show(sub(total, watch))}
+        unit="events"
+        certainty="inferred"
+      />
       <Counter
         label="Median delay to confirmed"
         value={delay === null ? NOT_RECORDED : String(Math.round(delay))}

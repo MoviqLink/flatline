@@ -13,6 +13,7 @@ import "./styles/frame.css";
 import "./styles/menu.css";
 import "./styles/footer.css";
 import "./styles/hero.css";
+import "./styles/keys.css";
 import "./styles/map.css";
 import "./styles/pages.css";
 

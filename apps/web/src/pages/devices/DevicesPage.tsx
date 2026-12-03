@@ -1,6 +1,7 @@
 import { useEffect, type ReactElement } from "react";
 import type { DeviceFamily, StateFile } from "@flatline/catalog-types";
 import { BundleProvider, useBundle } from "../../data/BundleContext.js";
+import { formatCount } from "../../figure/format.js";
 import { useLive } from "../../live/LiveContext.js";
 import { MapSlot } from "../../map/MapSlot.js";
 import { Bar } from "../../ui/Bar.js";
@@ -12,6 +13,7 @@ import { Section } from "../../ui/Section.js";
 import { ShowAll } from "../../ui/ShowAll.js";
 import { formatPercent } from "../../ui/format.js";
 import { useLiveBundle } from "../overview/useLiveBundle.js";
+import { FamilyNotes } from "./FamilyNotes.js";
 
 const MAX_COUNTERS = 6;
 
@@ -71,7 +73,9 @@ function ZoneBars(props: {
                 <span className="small">{f.label}</span>
                 <Bar share={share} label={`${f.label} reporting in ${code}`} />
                 <span className="mono small">
-                  {share === null ? "not in the live reading yet" : formatPercent(share)}
+                  {share === null
+                    ? "not in the live reading yet"
+                    : `${formatPercent(share)} reporting`}
                 </span>
               </p>
             );
@@ -101,9 +105,9 @@ export function DevicesPage(): ReactElement {
                 value={
                   f.worldwide === null
                     ? "n/a"
-                    : `${f.worldwide.reported.value} of ${f.worldwide.expected.value}`
+                    : `${formatCount(f.worldwide.reported.value)} of ${formatCount(f.worldwide.expected.value)}`
                 }
-                unit="reporting now of expected"
+                unit="reporting now, of those expected"
                 certainty={f.worldwide?.reported.certainty ?? "not in the live reading yet"}
               />
             ))}
@@ -123,14 +127,15 @@ export function DevicesPage(): ReactElement {
               </ul>
             </details>
           )}
+          <FamilyNotes state={state} />
           <Section
-            title="Beacons"
+            title="Where they are"
             level={2}
-            lede="Where the devices are, in cells. Dot size follows the square root of the count."
+            lede="Each dot is an area with devices in it, never one device. A bigger dot has more devices."
           >
             <BeaconMap />
           </Section>
-          <Section title="By zone" level={2} lede="The reporting share of each family, per zone.">
+          <Section title="By zone" level={2} lede="Reporting now in each zone, the lowest first.">
             <ZoneBars state={state} families={families} />
           </Section>
         </>

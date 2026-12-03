@@ -13,8 +13,10 @@
     "EC": "America/Guayaquil",
     "ES": "Europe/Madrid",
     "FR": "Europe/Paris",
+    "GB": "Europe/London",
     "HR": "Europe/Zagreb",
     "IR": "Asia/Tehran",
+    "JP": "Asia/Tokyo",
     "KE": "Africa/Nairobi",
     "KZ": "Asia/Almaty",
     "LK": "Asia/Colombo",
@@ -28,6 +30,7 @@
     "PT": "Europe/Lisbon",
     "TH": "Asia/Bangkok",
     "TJ": "Asia/Dushanbe",
+    "US": "America/New_York",
     "UY": "America/Montevideo",
     "UZ": "Asia/Tashkent"
   }

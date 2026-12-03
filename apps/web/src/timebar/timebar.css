@@ -24,7 +24,7 @@
   bottom: 0;
   width: 2px;
   background: var(--ink);
-  transition: left 200ms;
+  transition: left var(--thumb-ms, 200ms) var(--thumb-ease, ease);
 }
 .timebar-mark {
   position: absolute;

@@ -69,6 +69,7 @@ The calm state is the normal state and must look finished: "All quiet in N zones
 - Nothing loops. No pulsing, no spinners that run for more than a moment, no animated backgrounds.
 - A change of state transitions once, in 200 ms or less.
 - A replay starts only when the user presses play, advances one bin per step at a stated rate, and stops at the end. It never starts by itself.
+- While a replay plays, the thumb of the time bar crosses one step in the time the step lasts, at a constant speed, so that it does not jump. It is the one transition that may last longer than 200 ms after a change of state.
 - `prefers-reduced-motion` removes every transition.
 
 ## Words

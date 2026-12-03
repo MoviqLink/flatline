@@ -1,0 +1,98 @@
+/* The key of the terms: the mark as it is drawn, the word, its meaning. */
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px 32px;
+  margin: 0 0 24px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.glossary dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.glossary dd {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.glossary dd::first-letter {
+  text-transform: uppercase;
+}
+
+.glossary-mark {
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 14px;
+  border: 1.5px solid var(--signal);
+}
+
+.glossary [data-term="watch"] .glossary-mark {
+  border: 1.5px dashed var(--watch);
+}
+
+.glossary [data-term="confirmed"] .glossary-mark {
+  border-color: var(--confirmed);
+}
+
+.glossary [data-term="darkShare"] .glossary-mark {
+  height: 4px;
+  border: 0;
+  border-left: 10px solid var(--light);
+  background: var(--hairline);
+}
+
+/* The grid cards: what the two lines of the small chart are. */
+.spark-ends,
+.spark-key {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 4px 0 0;
+}
+
+.spark-key {
+  justify-content: flex-start;
+  margin: 8px 0 12px;
+}
+
+.spark-key span::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 1.5px solid var(--light);
+}
+
+.spark-key [data-key="usual"]::before {
+  border-top: 1.5px dashed var(--signal);
+}
+
+/* The three kinds of devices, and which of them the live reading has. */
+.family-notes > li {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 16px;
+}
+
+@media (max-width: 700px) {
+  .family-notes > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .family-notes > li > :last-child {
+    grid-column: 1 / -1;
+  }
+}
