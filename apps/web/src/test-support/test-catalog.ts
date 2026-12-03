@@ -16,6 +16,9 @@ function entryOf(id: string, file: string, b: ReplayBundle): CatalogEntry {
     verifiedOnsetUtc: b.verifiedAccount.verifiedOnsetUtc,
     timeZone: b.timeZone,
     verdict: b.verifiedAccount.verdict,
+    missingWitnesses: b.missingWitnesses,
+    // The recorded fixtures reach 3 h after the onset; the simulation reaches 13 h.
+    hoursAfterOnset: b.kind === "simulation" ? 13 : 3,
   };
 }
 

@@ -47,5 +47,6 @@ export function makeBundle(kind: "recorded" | "simulation" = "recorded"): Replay
       verifiedOnsetUtc: null,
       assumedOnsetUtc: "2025-04-28T10:33:00Z",
     },
+    missingWitnesses: [],
   };
 }

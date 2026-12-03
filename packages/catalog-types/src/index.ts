@@ -20,6 +20,7 @@ export type {
   ZoneResult,
 } from "./types.js";
 export { validateReplayBundle, validateCatalogIndex } from "./validate.js";
+export { checkProvenance, SIMULATION_PREFIX } from "./provenance.js";
 export type { ValidationResult } from "./validate.js";
 export { readScoreboardFile } from "./scoreboard.js";
 export type {

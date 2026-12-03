@@ -6,6 +6,7 @@ import {
   iberiaTestBundle as b,
   iberiaTestBundleDiffers,
 } from "./iberia-test-bundle.js";
+import { asSimulation } from "./as-simulation.js";
 import { iberiaTestBundleSimulation as sim } from "./iberia-test-bundle.simulation.js";
 import { testCatalog } from "./test-catalog.js";
 import { testScoreboard } from "./test-scoreboard.js";
@@ -63,11 +64,14 @@ describe("Test_Bundle", () => {
     expect(b.results["ES"]?.[String(last)]?.fusedDarkShare.value).toBeCloseTo(0.86, 2);
   });
 
-  it("differs in the simulation variant only by kind and name", () => {
+  it("differs in the simulation variant by kind, name and Fact provenance only", () => {
     const strip = (x: ReplayBundle) => ({ ...x, kind: "", name: "" });
     expect(sim.kind).toBe("simulation");
     expect(sim.name).toContain("test data");
-    expect(strip(sim)).toEqual(strip(b));
+    expect(strip(sim)).toEqual(strip(asSimulation(b)));
+    expect(JSON.stringify(b)).not.toContain("simulation:");
+    expect(JSON.stringify(sim)).not.toContain('"measured"');
+    expect(validateReplayBundle(sim).ok).toBe(true);
   });
 
   it("keeps the word rule outside the Kind_Label and the quote", () => {

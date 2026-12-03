@@ -25,6 +25,7 @@ const BUNDLE_ORDER = [
   "familyCounts",
   "creditLines",
   "verifiedAccount",
+  "missingWitnesses",
 ] as const;
 
 const INDEX_ORDER = ["generatedBy", "events"] as const;
@@ -75,6 +76,7 @@ function validBundle(): Loose {
       verifiedOnsetUtc: "2025-04-28T10:33:00Z",
       assumedOnsetUtc: "2025-04-28T10:33:00Z",
     },
+    missingWitnesses: [],
   };
 }
 

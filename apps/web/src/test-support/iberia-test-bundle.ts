@@ -213,6 +213,7 @@ export const iberiaTestBundle: ReplayBundle = {
   familyCounts: byBin(countsAt),
   creditLines: [CREDIT_SENSOR, CREDIT_WSPR, CREDIT_REE],
   verifiedAccount: ACCOUNT,
+  missingWitnesses: [],
 };
 
 /** The same bundle with the `differs` account. */

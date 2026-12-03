@@ -8,6 +8,7 @@ import type {
   DetectorSettings,
   Kind,
   ZoneEngineState,
+  ZoneResult,
 } from "@flatline/engine";
 import { BIN_SECONDS, WINDOW_BINS } from "./detector-bins.ts";
 import type { ZoneWindowInput } from "./detector-window.ts";
@@ -64,6 +65,10 @@ export interface RunOptions {
   readonly keepStateAt?: ReadonlySet<number>;
   /** The onset used for the figures that read only the bins from the onset on. */
   readonly onset?: number;
+  /** Called with every bin and its ZoneResult after a successful update (the replay catalogue). */
+  readonly onBin?: (bin: number, result: ZoneResult) => void;
+  /** Number of bins to run; the validation window of WINDOW_BINS when absent. */
+  readonly bins?: number;
 }
 
 export function runZoneWindow(
@@ -92,7 +97,7 @@ export function runZoneWindow(
   let fromWatch: number | null = null;
   let fromConfirmed: number | null = null;
   let fromKind: Kind | null = null;
-  for (let i = 0; i < WINDOW_BINS; i += 1) {
+  for (let i = 0; i < (options.bins ?? WINDOW_BINS); i += 1) {
     const bin = input.start + i * BIN_SECONDS;
     const r = updateZone({
       zone: input.zone,
@@ -112,6 +117,7 @@ export function runZoneWindow(
     }
     state = r.value.state;
     const res = r.value.result;
+    options.onBin?.(bin, res);
     if (options.keepStateAt?.has(i) === true) states.set(i, state);
     statistic.push(state.core.view?.zoneStatistic ?? 0);
     for (const f of res.witnesses.used) {

@@ -1,6 +1,9 @@
 // Validators for the replay bundle and the catalogue index.
-// They check the envelope and the fields the interface reads, not the inside of a ZoneResult.
+// They check the envelope and the fields the interface reads. Inside a ZoneResult only the
+// provenance of Facts is checked (provenance.ts).
 // Neither function throws: every failure becomes `{ ok: false, path }`.
+import { badHours, badStringList } from "./lists.js";
+import { checkProvenance } from "./provenance.js";
 import type { CatalogIndex, ReplayBundle } from "./types.js";
 
 export type ValidationResult<T> =
@@ -186,7 +189,8 @@ function checkVerifiedAccount(x: unknown, path: string): void {
 // Check order, first failure wins: input is an object; id; kind; name (also the word rule);
 // zones; zoneTimeZones (one valid IANA name per zone, in zone order); timeZone; bins; results;
 // hindsight; series (sourceId, retrievedAt, certainty per series); beaconCells (family, then
-// cellSizeKm per cell); familyCounts; creditLines; verifiedAccount. The path names the field,
+// cellSizeKm per cell); familyCounts; creditLines; verifiedAccount; missingWitnesses; provenance
+// (every Fact matches the kind, see provenance.ts). The path names the field,
 // for example "zoneTimeZones.PT" or "beaconCells.1745836800[0].cellSizeKm".
 export function validateReplayBundle(input: unknown): ValidationResult<ReplayBundle> {
   try {
@@ -205,6 +209,10 @@ export function validateReplayBundle(input: unknown): ValidationResult<ReplayBun
     checkFamilyCounts(b["familyCounts"], bins, "familyCounts");
     strArray(b["creditLines"], "creditLines");
     checkVerifiedAccount(b["verifiedAccount"], "verifiedAccount");
+    const missing = badStringList(b["missingWitnesses"], "missingWitnesses");
+    if (missing !== null) fail(missing);
+    const bad = checkProvenance(b, b["kind"] as "recorded" | "simulation");
+    if (bad !== null) fail(bad);
     return { ok: true, value: b as unknown as ReplayBundle };
   } catch (e) {
     return { ok: false, path: e instanceof Fail ? e.path : "$" };
@@ -224,11 +232,15 @@ function checkEntry(x: unknown, path: string): void {
   if (verified !== null && !isStr(verified)) fail(`${path}.verifiedOnsetUtc`);
   checkTimeZone(e["timeZone"], `${path}.timeZone`);
   if (typeof e["verdict"] !== "string" || !VERDICTS.includes(e["verdict"])) fail(`${path}.verdict`);
+  const missing = badStringList(e["missingWitnesses"], `${path}.missingWitnesses`);
+  if (missing !== null) fail(missing);
+  const hours = badHours(e["hoursAfterOnset"], `${path}.hoursAfterOnset`);
+  if (hours !== null) fail(hours);
 }
 
 // Check order, first failure wins: input is an object; generatedBy (script, inputs, generatedAt);
 // events; then per entry, in list order: id, name (also the word rule), kind, zones,
-// zoneTimeZones, bundlePath, assumedOnsetUtc, verifiedOnsetUtc, timeZone, verdict.
+// zoneTimeZones, bundlePath, assumedOnsetUtc, verifiedOnsetUtc, timeZone, verdict, missingWitnesses, hoursAfterOnset.
 // The path reads like "events[2].name". An empty `events` list is valid.
 export function validateCatalogIndex(input: unknown): ValidationResult<CatalogIndex> {
   try {

@@ -67,6 +67,12 @@ export const URL_ALLOW_LIST: readonly UrlAllow[] = [
       "MapLibre internals: a placeholder base for URL parsing, the attribution link (a plain <a href>), and two help texts in comments and errors; none is requested",
   },
   {
+    path: /^dist\/site\/catalog\/[\w-]+\.json$/,
+    url: /^https:\/\/[^\s"]+$/,
+    reason:
+      "replay bundles: the owner link of each series and the source of the Verified_Account (reference/onsets-verified.json), rendered as plain <a href> text links and never requested",
+  },
+  {
     path: /^src\/pages\/SourcesPage\.test\.tsx$/,
     url: /^https:\/\/example\.org\/[\w$.{}-]+$/,
     reason: "owner link of a fake witness, asserted as an <a href> only",

@@ -53,6 +53,7 @@ function bundle(): Loose {
       verifiedOnsetUtc: "2025-04-28T10:33:00Z",
       assumedOnsetUtc: "2025-04-28T10:33:00Z",
     },
+    missingWitnesses: [],
   };
 }
 
@@ -145,6 +146,8 @@ function entry(): Loose {
     verifiedOnsetUtc: null,
     timeZone: "Europe/Madrid",
     verdict: "no-precise-source",
+    missingWitnesses: [],
+    hoursAfterOnset: 3,
   };
 }
 

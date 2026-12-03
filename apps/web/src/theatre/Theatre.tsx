@@ -41,7 +41,7 @@ export function Theatre(props: {
   readonly eventId: string;
   readonly fetchImpl: FetchLike;
 }): ReactElement {
-  const { selectedZone } = useBundle();
+  const { bundle, selectedZone } = useBundle();
   const shapeCodes = useShapeCodes(props.fetchImpl);
   useEscapeLeavesCinema();
   return (
@@ -54,6 +54,11 @@ export function Theatre(props: {
         <div className="theatre-toolbar">
           <FamilyCounterBar />
           <LayerSwitches />
+          {bundle.missingWitnesses.length > 0 ? (
+            <p className="theatre-missing">
+              Not in this replay: {bundle.missingWitnesses.join(", ")}
+            </p>
+          ) : null}
         </div>
         <div className="theatre-map">
           <MapSlot />

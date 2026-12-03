@@ -1,0 +1,302 @@
+{
+  "about": "Plain data for the one simulated replay. Nothing here is a measurement. A seeded script (scripts/build-catalog/simulate.ts) turns it into synthetic observations that go through the same engine with the same settings as the recorded events. Probe counts are read from the probe archive named in probeCountsFrom where it has the zone; the numbers under devices are used otherwise. Sensor and radio counts are written here. silentShare is the share of devices that fall silent (never all: some run on batteries). In a zone with internetOnly true the internet fails and the grid demand stays normal. Minutes count from the first zone going dark. demandMW is the normal demand of the zone grid witness.",
+  "id": "simulation-europe",
+  "name": "Simulation, Europe, a cascade from Spain over 14 countries",
+  "seed": 20261031,
+  "start": 1773122400,
+  "hoursBefore": 5,
+  "hoursAfter": 13,
+  "timeZone": "Europe/Paris",
+  "probeCountsFrom": "fixtures/ripe-atlas/iberia/probes.json.gz",
+  "families": {
+    "ripe-atlas-probes": {
+      "source": "ripe-atlas",
+      "downPerBin": 0.0005,
+      "upPerBin": 0.25
+    },
+    "citizen-sensors": {
+      "source": "sensor-community",
+      "intervalSeconds": 145,
+      "missShare": 0.02
+    },
+    "radio": {
+      "source": "wspr",
+      "intervalSeconds": 120,
+      "missShare": 0.03
+    },
+    "grid": {
+      "source": "energy-charts",
+      "signal": "Load",
+      "noiseShare": 0.004,
+      "dropPerSilentShare": 0.9
+    }
+  },
+  "zones": [
+    {
+      "zone": "ES",
+      "timeZone": "Europe/Madrid",
+      "lat": 40.2,
+      "lon": -3.6,
+      "spreadDegrees": 1.5,
+      "neighbours": ["PT", "FR"],
+      "darkAtMinute": 0,
+      "silentShare": 0.8,
+      "recoveryStartMinute": 150,
+      "recoveryMinutes": 300,
+      "internetOnly": false,
+      "demandMW": 28000,
+      "devices": {
+        "ripe-atlas-probes": 260,
+        "citizen-sensors": 60,
+        "radio": 14
+      }
+    },
+    {
+      "zone": "PT",
+      "timeZone": "Europe/Lisbon",
+      "lat": 39.6,
+      "lon": -8.1,
+      "spreadDegrees": 1.5,
+      "neighbours": ["ES"],
+      "darkAtMinute": 3,
+      "silentShare": 0.78,
+      "recoveryStartMinute": 180,
+      "recoveryMinutes": 280,
+      "internetOnly": false,
+      "demandMW": 5800,
+      "devices": {
+        "ripe-atlas-probes": 60,
+        "citizen-sensors": 25,
+        "radio": 6
+      }
+    },
+    {
+      "zone": "FR",
+      "timeZone": "Europe/Paris",
+      "lat": 46.6,
+      "lon": 2.4,
+      "spreadDegrees": 1.5,
+      "neighbours": ["ES", "BE", "LU", "DE", "CH", "IT"],
+      "darkAtMinute": 8,
+      "silentShare": 0.7,
+      "recoveryStartMinute": 210,
+      "recoveryMinutes": 300,
+      "internetOnly": false,
+      "demandMW": 52000,
+      "devices": {
+        "ripe-atlas-probes": 700,
+        "citizen-sensors": 80,
+        "radio": 30
+      }
+    },
+    {
+      "zone": "CH",
+      "timeZone": "Europe/Zurich",
+      "lat": 46.8,
+      "lon": 8.2,
+      "spreadDegrees": 1.5,
+      "neighbours": ["FR", "DE", "IT", "AT"],
+      "darkAtMinute": 14,
+      "silentShare": 0.65,
+      "recoveryStartMinute": 240,
+      "recoveryMinutes": 260,
+      "internetOnly": false,
+      "demandMW": 7000,
+      "devices": {
+        "ripe-atlas-probes": 180,
+        "citizen-sensors": 40,
+        "radio": 10
+      }
+    },
+    {
+      "zone": "IT",
+      "timeZone": "Europe/Rome",
+      "lat": 42.8,
+      "lon": 12.6,
+      "spreadDegrees": 1.5,
+      "neighbours": ["FR", "CH", "AT", "SI"],
+      "darkAtMinute": 18,
+      "silentShare": 0.72,
+      "recoveryStartMinute": 250,
+      "recoveryMinutes": 320,
+      "internetOnly": false,
+      "demandMW": 33000,
+      "devices": {
+        "ripe-atlas-probes": 300,
+        "citizen-sensors": 70,
+        "radio": 18
+      }
+    },
+    {
+      "zone": "BE",
+      "timeZone": "Europe/Brussels",
+      "lat": 50.6,
+      "lon": 4.6,
+      "spreadDegrees": 1.5,
+      "neighbours": ["FR", "NL", "LU", "DE"],
+      "darkAtMinute": 22,
+      "silentShare": 0.66,
+      "recoveryStartMinute": 270,
+      "recoveryMinutes": 240,
+      "internetOnly": false,
+      "demandMW": 9500,
+      "devices": {
+        "ripe-atlas-probes": 180,
+        "citizen-sensors": 50,
+        "radio": 10
+      }
+    },
+    {
+      "zone": "LU",
+      "timeZone": "Europe/Luxembourg",
+      "lat": 49.8,
+      "lon": 6.1,
+      "spreadDegrees": 1.5,
+      "neighbours": ["FR", "BE", "DE"],
+      "darkAtMinute": 24,
+      "silentShare": 0.6,
+      "recoveryStartMinute": 280,
+      "recoveryMinutes": 200,
+      "internetOnly": false,
+      "demandMW": 700,
+      "devices": {
+        "ripe-atlas-probes": 40,
+        "citizen-sensors": 15,
+        "radio": 4
+      }
+    },
+    {
+      "zone": "DE",
+      "timeZone": "Europe/Berlin",
+      "lat": 51.1,
+      "lon": 10.4,
+      "spreadDegrees": 1.5,
+      "neighbours": ["FR", "BE", "LU", "CH", "AT", "CZ", "PL", "NL"],
+      "darkAtMinute": 28,
+      "silentShare": 0.68,
+      "recoveryStartMinute": 300,
+      "recoveryMinutes": 330,
+      "internetOnly": false,
+      "demandMW": 55000,
+      "devices": {
+        "ripe-atlas-probes": 900,
+        "citizen-sensors": 90,
+        "radio": 40
+      }
+    },
+    {
+      "zone": "AT",
+      "timeZone": "Europe/Vienna",
+      "lat": 47.6,
+      "lon": 14.1,
+      "spreadDegrees": 1.5,
+      "neighbours": ["DE", "CH", "IT", "SI", "CZ"],
+      "darkAtMinute": 34,
+      "silentShare": 0.64,
+      "recoveryStartMinute": 330,
+      "recoveryMinutes": 260,
+      "internetOnly": false,
+      "demandMW": 7500,
+      "devices": {
+        "ripe-atlas-probes": 150,
+        "citizen-sensors": 40,
+        "radio": 10
+      }
+    },
+    {
+      "zone": "SI",
+      "timeZone": "Europe/Ljubljana",
+      "lat": 46.1,
+      "lon": 14.8,
+      "spreadDegrees": 1.5,
+      "neighbours": ["AT", "IT", "HR"],
+      "darkAtMinute": 40,
+      "silentShare": 0.62,
+      "recoveryStartMinute": 350,
+      "recoveryMinutes": 240,
+      "internetOnly": false,
+      "demandMW": 1500,
+      "devices": {
+        "ripe-atlas-probes": 40,
+        "citizen-sensors": 15,
+        "radio": 4
+      }
+    },
+    {
+      "zone": "HR",
+      "timeZone": "Europe/Zagreb",
+      "lat": 45.1,
+      "lon": 15.6,
+      "spreadDegrees": 1.5,
+      "neighbours": ["SI"],
+      "darkAtMinute": 46,
+      "silentShare": 0.6,
+      "recoveryStartMinute": 370,
+      "recoveryMinutes": 240,
+      "internetOnly": false,
+      "demandMW": 2200,
+      "devices": {
+        "ripe-atlas-probes": 50,
+        "citizen-sensors": 15,
+        "radio": 4
+      }
+    },
+    {
+      "zone": "CZ",
+      "timeZone": "Europe/Prague",
+      "lat": 49.8,
+      "lon": 15.5,
+      "spreadDegrees": 1.5,
+      "neighbours": ["DE", "AT", "PL"],
+      "darkAtMinute": 52,
+      "silentShare": 0.63,
+      "recoveryStartMinute": 390,
+      "recoveryMinutes": 260,
+      "internetOnly": false,
+      "demandMW": 7800,
+      "devices": {
+        "ripe-atlas-probes": 200,
+        "citizen-sensors": 40,
+        "radio": 10
+      }
+    },
+    {
+      "zone": "PL",
+      "timeZone": "Europe/Warsaw",
+      "lat": 52.1,
+      "lon": 19.4,
+      "spreadDegrees": 1.5,
+      "neighbours": ["DE", "CZ"],
+      "darkAtMinute": 60,
+      "silentShare": 0.61,
+      "recoveryStartMinute": 420,
+      "recoveryMinutes": 300,
+      "internetOnly": false,
+      "demandMW": 20000,
+      "devices": {
+        "ripe-atlas-probes": 250,
+        "citizen-sensors": 50,
+        "radio": 14
+      }
+    },
+    {
+      "zone": "NL",
+      "timeZone": "Europe/Amsterdam",
+      "lat": 52.2,
+      "lon": 5.5,
+      "spreadDegrees": 1.2,
+      "neighbours": ["BE", "DE"],
+      "darkAtMinute": 90,
+      "silentShare": 0.7,
+      "recoveryStartMinute": 200,
+      "recoveryMinutes": 180,
+      "internetOnly": true,
+      "demandMW": 13000,
+      "devices": {
+        "ripe-atlas-probes": 400,
+        "citizen-sensors": 60,
+        "radio": 12
+      }
+    }
+  ]
+}

@@ -16,8 +16,13 @@
     "eslint.config.ts",
     "scripts/fixtures-fetch/**/*.ts",
     "scripts/validate/**/*.ts",
+    "scripts/build-catalog/**/*.ts",
     "scripts/mcp-docs.ts",
     "scripts/measure-cadence*.ts"
   ],
-  "references": [{ "path": "mcp/outage-lab" }, { "path": "packages/adapters" }]
+  "references": [
+    { "path": "mcp/outage-lab" },
+    { "path": "packages/adapters" },
+    { "path": "packages/catalog-types" }
+  ]
 }

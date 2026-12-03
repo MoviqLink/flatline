@@ -92,6 +92,8 @@ export interface ReplayBundle {
   readonly familyCounts: Readonly<Record<string, Readonly<Record<FamilyId, FamilyCounterBin>>>>;
   readonly creditLines: readonly string[];
   readonly verifiedAccount: VerifiedAccount;
+  /** Registry ids of witnesses with no data in this build, ascending. Empty when none. */
+  readonly missingWitnesses: readonly string[];
 }
 
 export interface CatalogEntry {
@@ -106,6 +108,10 @@ export interface CatalogEntry {
   readonly verifiedOnsetUtc: string | null;
   readonly timeZone: string;
   readonly verdict: "match" | "differs" | "no-precise-source";
+  /** Same list as the bundle `missingWitnesses`. */
+  readonly missingWitnesses: readonly string[];
+  /** Hours from the assumed onset to the end of the recording. */
+  readonly hoursAfterOnset: number;
 }
 
 export interface CatalogIndex {
