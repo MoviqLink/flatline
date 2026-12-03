@@ -4,6 +4,8 @@ An open observatory that detects electrical blackouts from the outside, by fusin
 
 Built with Kiro for Kiroween 2026, category Frankenstein.
 
+**Live site:** <https://flatline-observatory.nycrec-7k2.workers.dev>. A scheduled workflow refreshes the live reading every 15 minutes at best. The text page for a weak signal is at [`/lite/`](https://flatline-observatory.nycrec-7k2.workers.dev/lite/) and the reading as JSON at [`/api/v1/state.json`](https://flatline-observatory.nycrec-7k2.workers.dev/api/v1/state.json).
+
 ## What it does today
 
 - **Replays** 13 recorded events in 17 countries, five minutes at a time, on a night map with every witness, its source and its certainty.
