@@ -4,10 +4,14 @@
 import type { Fact, GridZone, NoGridFeed } from "@flatline/catalog-types";
 import type { LevelObservation } from "@flatline/engine";
 import type { ZoneInput } from "../build-catalog/types.ts";
-import { median } from "./stats.ts";
+import { OBSERVATORY_WINDOW, sameDayBaseline } from "@flatline/engine";
+import type { DetectorSettings } from "@flatline/engine";
+import { BIN_SECONDS } from "./fetch-window.ts";
+import type { SourceResult } from "./http.ts";
 
-/** Bins of the same-day window of the reference method: 5 h before the onset, up to 30 min before. */
-export const REFERENCE_BINS = 54;
+/** The reasons the sources gave for the zones they have no data for, by zone. */
+const absentOf = (results: readonly SourceResult[]): Record<string, string> =>
+  Object.assign({}, ...results.map((r) => r.absent ?? {})) as Record<string, string>;
 
 const NO_FEED: NoGridFeed = {
   operatorFeed: false,
@@ -31,23 +35,38 @@ function demandSeries(z: ZoneInput): { signal: string; values: (number | null)[]
   return pick === null ? null : { signal: pick, values: bySignal.get(pick) ?? [] };
 }
 
+/** What the grid part reads of the snapshot (a StateArgs fits). */
+export interface GridArgs {
+  readonly input: { readonly start: number; readonly settings: DetectorSettings };
+  readonly now: number;
+  readonly results: readonly SourceResult[];
+}
+
 export function gridOf(
   z: ZoneInput,
-  start: number,
-  binSeconds: number,
-  retrievedAt: number,
+  a: GridArgs,
   baseline: { kind: string; weeks: number } | null,
 ): GridZone | NoGridFeed {
+  const { start, settings } = a.input;
+  const binSeconds = BIN_SECONDS;
+  const retrievedAt = a.now;
+  const absentReason = absentOf(a.results)[z.zone];
   const s = demandSeries(z);
   const d = z.descriptors.find((x) => x.family === "grid");
-  if (s === null || d === undefined) return NO_FEED;
+  if (s === null || d === undefined)
+    return absentReason === undefined ? NO_FEED : { ...NO_FEED, note: absentReason };
   let last = -1;
   s.values.forEach((v, i) => {
     if (v !== null) last = i;
   });
-  const ref = median(s.values.slice(0, REFERENCE_BINS).filter((v): v is number => v !== null));
-  const latest = last < 0 ? null : (s.values[last] as number);
-  if (latest === null || ref === null || ref === 0) return NO_FEED;
+  if (last < 0) return NO_FEED;
+  const latest = s.values[last] as number;
+  const at = start + last * binSeconds;
+  // The reference is the baseline the engine itself holds for this bin; where it has none, none is shown.
+  const points = s.values.map((v, i) => ({ t: start + i * binSeconds, v }));
+  const outcome = sameDayBaseline(points, at, OBSERVATORY_WINDOW, settings);
+  const ref =
+    outcome.status === "ok" && outcome.baseline.median !== 0 ? outcome.baseline.median : null;
   const fact = (
     value: number,
     unit: Fact["unit"],
@@ -56,19 +75,18 @@ export function gridOf(
   ): Fact => ({
     value,
     unit,
-    sourceId: d.sourceIds,
+    sourceId: s.signal === "real" ? ["ree"] : ["energy-charts"],
     observedAt: at,
     retrievedAt,
     certainty,
   });
-  const at = start + last * binSeconds;
   return {
     operatorFeed: true,
     family: "grid",
     demand: fact(latest, "megawatts", "official", at),
-    reference: fact(ref, "megawatts", "inferred", start + (REFERENCE_BINS - 1) * binSeconds),
-    baseline,
-    ratio: fact(latest / ref, "ratio", "inferred", at),
+    reference: ref === null ? null : fact(ref, "megawatts", "inferred", at),
+    baseline: ref === null ? null : baseline,
+    ratio: ref === null ? null : fact(latest / ref, "ratio", "inferred", at),
     series: s.values.map((value, i) => ({ t: start + i * binSeconds, value })),
   };
 }

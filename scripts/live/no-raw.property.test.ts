@@ -7,6 +7,7 @@ import { START, makeInput } from "../build-catalog/testkit.ts";
 import { descriptorFor } from "../validate/detector-descriptors.ts";
 import { buildFiles } from "./build-files.ts";
 import { liveWindow } from "./fetch-window.ts";
+import type { BuildInput } from "../build-catalog/types.ts";
 import { findRestricted, restrictedValues } from "./no-raw.ts";
 
 const ioda = descriptorFor("ioda-active-probing", ["ioda"]);
@@ -94,5 +95,55 @@ describe("no raw value of a witness that may not be stored", () => {
       ),
       { numRuns: 40 },
     );
+  });
+
+  it("a date, a font size or a colour is not a figure; the same value as data is found", () => {
+    const restricted = [2053, 1.75, 7381];
+    const noFigure = new Map([
+      [
+        "a.json",
+        String.raw`{"generatedAt":"2053-12-03T10:00:00Z","d":"2053-12-03 10:00","t":"10:00:53"}`,
+      ],
+      ["b.html", "<style>h1{font-size:1.75rem;color:#5B7381}</style><p>ok</p>"],
+    ]);
+    expect(findRestricted(noFigure, restricted)).toBeNull();
+    for (const v of restricted) {
+      expect(findRestricted(new Map([["j.json", '{"x":' + String(v) + "}"]]), [v])).toBe("j.json");
+      expect(findRestricted(new Map([["h.html", "<p>" + String(v) + " MW</p>"]]), [v])).toBe(
+        "h.html",
+      );
+    }
+  });
+
+  it("a value that a storable witness also produced is not restricted", () => {
+    const level = (family: string, value: number) => ({
+      kind: "level" as const,
+      family,
+      bin: 0,
+      value,
+    });
+    const input = {
+      zones: [
+        {
+          observations: [
+            [
+              level("ioda-active-probing", 41234),
+              level("ioda-active-probing", 3017),
+              level("ioda-active-probing", 51234.5),
+              level("grid", 41234),
+              {
+                kind: "device" as const,
+                family: "ripe-atlas-probes",
+                zone: "XX",
+                bin: 0,
+                n: 3017,
+                silentDeviceIds: [],
+              },
+            ],
+          ],
+        },
+      ],
+    } as unknown as BuildInput;
+    expect(restrictedValues(input)).toEqual([51234.5]);
   });
 });

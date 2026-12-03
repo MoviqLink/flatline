@@ -1,8 +1,9 @@
 // /live/*, /api/* and /lite*: the same path, fetched from LIVE_ORIGIN, cached for 60 seconds.
 // The origin is a static host of plain files. One subrequest per request, no parsing, no storage.
-import { CORS, PROXY_TTL_SECONDS, UNAVAILABLE, plain } from "./env.js";
+import { CORS, ORIGIN_TIMEOUT_MS, PROXY_TTL_SECONDS, UNAVAILABLE, plain } from "./env.js";
 import type { Env, FetchImpl } from "./env.js";
 
+const NOT_FOUND = "There is no such file in the live reading.";
 const SAFE = /^\/[A-Za-z0-9._/-]*$/;
 const TYPES: Readonly<Record<string, string>> = {
   json: "application/json; charset=utf-8",
@@ -26,14 +27,20 @@ export function originPath(path: string): string {
 export const typeOf = (path: string): string =>
   TYPES[path.split(".").pop() ?? ""] ?? "application/octet-stream";
 
-/** The origin's answer for one path, or null when it is not a success. */
-async function openOrigin(path: string, env: Env, fetchImpl: FetchImpl): Promise<Response | null> {
+/** The origin's answer for one path: the response, "missing" for a 404, null for any other failure. */
+async function openOrigin(
+  path: string,
+  env: Env,
+  fetchImpl: FetchImpl,
+): Promise<Response | "missing" | null> {
   const base = (env.LIVE_ORIGIN ?? "").trim().replace(/\/+$/, "");
   if (base === "" || !SAFE.test(path) || path.includes("..")) return null;
   try {
     const res = await fetchImpl(`${base}${path}`, {
       cf: { cacheTtl: PROXY_TTL_SECONDS, cacheEverything: true },
+      signal: AbortSignal.timeout(ORIGIN_TIMEOUT_MS),
     } as RequestInit);
+    if (res.status === 404) return "missing";
     return res.ok ? res : null;
   } catch {
     return null;
@@ -48,7 +55,7 @@ export async function readOrigin(
 ): Promise<string | null> {
   const res = await openOrigin(path, env, fetchImpl);
   try {
-    return res === null ? null : await res.text();
+    return res === null || res === "missing" ? null : await res.text();
   } catch {
     return null;
   }
@@ -63,6 +70,7 @@ export async function proxy(request: Request, env: Env, fetchImpl: FetchImpl): P
   }
   const path = originPath(new URL(request.url).pathname);
   const res = await openOrigin(path, env, fetchImpl);
+  if (res === "missing") return plain(NOT_FOUND, 404);
   if (res === null) return plain(UNAVAILABLE, 503);
   // The body is passed through as a stream: the live bundle is large and is never parsed here.
   return new Response(request.method === "HEAD" ? null : res.body, {

@@ -16,9 +16,8 @@ interface Probe {
   id: number;
   country_code: string;
   asn_v4: number;
-  status: { name: string };
-  latitude: number;
-  longitude: number;
+  status: { id: number; name: string; since: string };
+  geometry: { type: "Point"; coordinates: [number, number] };
   is_anchor: boolean;
 }
 
@@ -28,9 +27,11 @@ export function probesOf(zones: readonly string[]): Probe[] {
       id: (zi + 1) * 1000 + i,
       country_code: z,
       asn_v4: 3000 + (i % 4),
-      status: { name: "Connected" },
-      latitude: 40 + zi + (i % 5) * 0.3,
-      longitude: -3 + zi + (i % 7) * 0.3,
+      status: { id: 1, name: "Connected", since: "2026-11-30T08:00:00Z" },
+      geometry: {
+        type: "Point" as const,
+        coordinates: [-3 + zi + (i % 7) * 0.3, 40 + zi + (i % 5) * 0.3] as [number, number],
+      },
       is_anchor: false,
     })),
   );
@@ -63,6 +64,8 @@ export interface FakeOptions {
   readonly noProbes?: readonly string[];
   /** Zones for which energy-charts publishes the load (one point every 15 minutes). */
   readonly grid?: readonly string[];
+  /** Red Eléctrica: its JSON:API reply, or a reply of a shape nobody reads. */
+  readonly ree?: "ok" | "unreadable";
   readonly zones: readonly string[];
 }
 
@@ -75,6 +78,36 @@ export function publicPower(now: number, dipFromBin: number | null): unknown {
     return dipFromBin !== null && i * 3 >= dipFromBin ? Math.round(base * 0.55) : Math.round(base);
   });
   return { unix_seconds: t, production_types: [{ name: "Load", data: load }] };
+}
+
+/** The Red Eléctrica reply in its real shape: every 300 s over the window, in Madrid winter time. */
+export function reeReply(now: number): unknown {
+  const w = liveWindow(now);
+  const at = (t: number): string =>
+    new Date((t + 3600) * 1000).toISOString().slice(0, 19) + ".000+01:00";
+  const times = Array.from({ length: 97 }, (_, i) => w.start + i * 300);
+  const part = (title: string, base: number): unknown => ({
+    type: title,
+    id: "1",
+    attributes: {
+      title,
+      "last-update": "2026-12-03T04:42:05.000+01:00",
+      values: times.map((t, i) => ({ value: base + (i % 9) * 10, percentage: 1, datetime: at(t) })),
+    },
+  });
+  return {
+    data: {
+      type: "Demanda nacional en tiempo real",
+      id: "dem15",
+      attributes: { title: "Demanda", "last-update": "2026-12-03T04:42:05.000+01:00" },
+    },
+    included: [
+      part("Real", 25_100),
+      part("Prevista", 25_300),
+      part("Programada", 25_200),
+      part("Programada total", 1),
+    ],
+  };
 }
 
 export function fakeDeps(o: FakeOptions, now: number = NOW): FetchDeps & { calls: string[] } {
@@ -92,6 +125,8 @@ export function fakeDeps(o: FakeOptions, now: number = NOW): FetchDeps & { calls
       const d = o.dark?.[grid];
       return Promise.resolve(json(publicPower(now, d === undefined ? null : d.fromBin)));
     }
+    if (host === "apidatos.ree.es" && o.ree !== undefined)
+      return Promise.resolve(json(o.ree === "ok" ? reeReply(now) : { unexpected: true }));
     const cc = /country_code=([A-Z]{2})/.exec(url)?.[1];
     if (cc !== undefined && o.noProbes?.includes(cc) === true)
       return Promise.resolve(json({}, 404));

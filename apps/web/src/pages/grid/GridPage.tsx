@@ -25,13 +25,18 @@ export function feedsOf(state: StateFile): { feeds: Feed[]; without: string[] } 
     if (g.operatorFeed) feeds.push({ code, name, grid: g });
     else without.push(name);
   }
-  feeds.sort((a, b) => a.grid.ratio.value - b.grid.ratio.value || a.name.localeCompare(b.name));
+  feeds.sort(
+    (a, b) =>
+      (a.grid.ratio?.value ?? Infinity) - (b.grid.ratio?.value ?? Infinity) ||
+      a.name.localeCompare(b.name),
+  );
   return { feeds, without: without.sort() };
 }
 
 function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): ReactElement {
   const { grid, name } = props.feed;
   const values = grid.series.map((p) => p.value);
+  const ratio = grid.ratio?.value ?? null;
   return (
     <article className="card" data-stale={props.stale}>
       <h3>{name}</h3>
@@ -39,19 +44,20 @@ function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): Reac
         <span className="label">Demand now</span> <FactText fact={grid.demand} />
       </p>
       <p>
-        <span className="label">Reference</span> <FactText fact={grid.reference} />
+        <span className="label">Reference</span>{" "}
+        {grid.reference === null ? "none yet" : <FactText fact={grid.reference} />}
       </p>
       <p className="zone-share">
         <Bar
-          share={Math.min(1, grid.ratio.value)}
+          share={Math.min(1, ratio ?? 0)}
           label="Demand against reference"
-          alert={grid.ratio.value < 0.9 && !props.stale}
+          alert={ratio !== null && ratio < 0.9 && !props.stale}
         />
-        <span className="mono">{formatPercent(grid.ratio.value)}</span>
+        <span className="mono">{ratio === null ? "no ratio" : formatPercent(ratio)}</span>
       </p>
       <Sparkline
         values={values}
-        reference={grid.reference.value}
+        reference={grid.reference?.value ?? null}
         summary={`Demand in ${name} over the last eight hours, with the reference as a dashed line.`}
       />
       <p className="small">

@@ -15,9 +15,15 @@ interface LiveProbe {
   country_code?: unknown;
   asn_v4?: unknown;
   status?: { name?: unknown } | null;
-  latitude?: unknown;
-  longitude?: unknown;
+  geometry?: { type?: unknown; coordinates?: unknown } | null;
   is_anchor?: unknown;
+}
+
+/** [longitude, latitude] of a GeoJSON point; nothing for any other geometry. */
+function positionOf(p: LiveProbe): { latitude?: unknown; longitude?: unknown } {
+  const c = p.geometry?.coordinates;
+  if (p.geometry?.type !== "Point" || !Array.isArray(c)) return {};
+  return { latitude: c[1], longitude: c[0] };
 }
 
 const asArchiveObject = (p: LiveProbe): Record<string, unknown> => ({
@@ -25,8 +31,7 @@ const asArchiveObject = (p: LiveProbe): Record<string, unknown> => ({
   country_code: p.country_code,
   asn_v4: p.asn_v4,
   status_name: p.status?.name,
-  latitude: p.latitude,
-  longitude: p.longitude,
+  ...positionOf(p),
   is_anchor: p.is_anchor,
 });
 

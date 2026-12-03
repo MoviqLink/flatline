@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import type { ReplayBundle } from "@flatline/catalog-types";
 import type { BuildInput, ZoneInput } from "../build-catalog/types.ts";
 import { descriptorFor } from "../validate/detector-descriptors.ts";
+import { committedSettings } from "../validate/detector-inputs.ts";
+import type { SourceResult } from "./http.ts";
 import { gridOf } from "./to-state-grid.ts";
 import { devicesOf } from "./to-state-devices.ts";
 
+const settings = committedSettings();
 const START = 1_796_271_000;
 const BINS = 96;
 const grid = descriptorFor("grid", ["energy-charts"]);
@@ -17,53 +20,77 @@ const empty: never[][] = Array.from({ length: BINS }, () => []);
 // Feature: live-reading, Property 7: the grid part is one of two explicit shapes
 // **Validates: Requirements 5.3**
 describe("grid part", () => {
-  const value = fc.option(fc.double({ min: 100, max: 90_000, noNaN: true }), { nil: null });
-  it("is a full entry or the explicit no-feed marker, and never turns a gap into zero", () => {
+  const value = fc.option(
+    fc.oneof(fc.double({ min: 100, max: 90_000, noNaN: true }), fc.constant(0)),
+    { nil: null },
+  );
+  const args = (results: SourceResult[] = []) => ({
+    input: { start: START, settings },
+    now: START + 99999,
+    results,
+  });
+  const median = (xs: number[]): number => {
+    const v = [...xs].sort((x, y) => x - y);
+    const m = Math.floor(v.length / 2);
+    return v.length % 2 === 1 ? (v[m] as number) : ((v[m - 1] as number) + (v[m] as number)) / 2;
+  };
+  const feed = (signal: string, values: (number | null)[]): ZoneInput => ({
+    zone: "ES",
+    descriptors: [grid],
+    observations: values.map((v, i) => [
+      { kind: "level", family: "grid", signal, zone: "ES", bin: START + i * 300, value: v },
+    ]),
+    reports: empty,
+  });
+
+  it("holds the engine reference at the latest demand, or null, and never turns a gap into zero", () => {
     fc.assert(
       fc.property(
-        fc.boolean(),
         fc.constantFrom("Load", "real"),
         fc.array(value, { minLength: BINS, maxLength: BINS }),
-        (withFeed, signal, values) => {
-          const z: ZoneInput = {
-            zone: "ES",
-            descriptors: withFeed ? [grid] : [],
-            observations: withFeed
-              ? values.map((v, i) => [
-                  {
-                    kind: "level",
-                    family: "grid",
-                    signal,
-                    zone: "ES",
-                    bin: START + i * 300,
-                    value: v,
-                  },
-                ])
-              : empty,
-            reports: empty,
-          };
-          const g = gridOf(z, START, 300, START + 99999, null);
-          if (g.operatorFeed === false) {
-            expect(g.note.length).toBeGreaterThan(0);
-            return;
-          }
-          expect(withFeed).toBe(true);
+        (signal, values) => {
+          const g = gridOf(feed(signal, values), args(), null);
+          const last = values.reduce<number>((k, v, i) => (v !== null ? i : k), -1);
+          if (last < 0) return expect(g.operatorFeed).toBe(false);
+          if (g.operatorFeed === false) throw new Error("no feed");
+          const t = START + last * 300;
           expect(g.series).toHaveLength(BINS);
           g.series.forEach((p, i) => expect(p.value).toBe(values[i]));
-          expect(g.demand.unit).toBe("megawatts");
-          expect(g.demand.certainty).toBe("official");
-          expect(g.demand.sourceId).toEqual(["energy-charts"]);
-          expect(g.ratio.value).toBeCloseTo(g.demand.value / g.reference.value, 9);
-          expect(g.series.filter((p) => p.value !== null).at(-1)?.value).toBe(g.demand.value);
+          expect(g.demand.sourceId).toEqual(signal === "real" ? ["ree"] : ["energy-charts"]);
+          expect(g.demand.observedAt).toBe(t);
+          const inside = values.filter(
+            (v, i): v is number =>
+              v !== null && START + i * 300 >= t - 5 * 3600 && START + i * 300 < t - 1800,
+          );
+          const m = inside.length >= settings.sameDayMinBins ? median(inside) : null;
+          if (m === null || m === 0) {
+            expect([g.reference, g.ratio, g.baseline]).toEqual([null, null, null]);
+            return;
+          }
+          expect(g.reference?.value).toBe(m);
+          expect(g.reference?.observedAt).toBe(g.demand.observedAt);
+          expect(g.ratio?.value).toBeCloseTo(g.demand.value / m, 9);
         },
       ),
       { numRuns: 150 },
     );
   });
 
-  it("is the no-feed marker for a zone without an operator feed", () => {
+  it("is the no-feed marker for a zone without an operator feed, with the reason when given", () => {
     const z: ZoneInput = { zone: "BD", descriptors: [], observations: empty, reports: empty };
-    expect(gridOf(z, START, 300, 0, null)).toMatchObject({ operatorFeed: false });
+    expect(gridOf(z, args(), null)).toMatchObject({ operatorFeed: false });
+    const reason = "energy-charts has no data for this zone (HTTP 400).";
+    const absent = {
+      id: "energy-charts",
+      answered: true,
+      files: {},
+      note: null,
+      absent: { BD: reason },
+    };
+    expect(gridOf(z, args([absent]), null)).toEqual({
+      operatorFeed: false,
+      note: reason,
+    });
   });
 });
 

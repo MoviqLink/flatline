@@ -1,8 +1,11 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { UNAVAILABLE } from "./env.js";
+import type { FetchImpl } from "./env.js";
 import { makeHandler } from "./index.js";
 import { ORIGIN, fakeEnv, fakeOrigin, throwingOrigin } from "./test-support.js";
+
+const serverError: FetchImpl = () => Promise.resolve(new Response("no", { status: 500 }));
 
 const paths = fc.oneof(
   fc.stringMatching(/^\/live\/[a-z0-9-]{1,12}\.json$/),
@@ -42,7 +45,7 @@ describe("worker proxy", () => {
 
   it("answers 503 with one plain sentence when the origin fails or LIVE_ORIGIN is empty", async () => {
     const cases = [
-      { origin: fakeOrigin({}), env: fakeEnv() },
+      { origin: serverError, env: fakeEnv() },
       { origin: throwingOrigin, env: fakeEnv() },
       { origin: fakeOrigin({}), env: fakeEnv({}, "") },
       { origin: fakeOrigin({}), env: { ...fakeEnv(), LIVE_ORIGIN: undefined } },

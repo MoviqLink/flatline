@@ -37,9 +37,10 @@ export interface GridZone {
   readonly operatorFeed: true;
   readonly family: string;
   readonly demand: Fact;
-  readonly reference: Fact;
+  /** The baseline the engine holds for the latest demand; null where it has none. */
+  readonly reference: Fact | null;
   readonly baseline: { readonly kind: string; readonly weeks: number } | null;
-  readonly ratio: Fact;
+  readonly ratio: Fact | null;
   /** The last eight hours, one point per bin; null where the source did not publish. */
   readonly series: readonly { readonly t: Bin; readonly value: number | null }[];
 }

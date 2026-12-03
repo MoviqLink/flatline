@@ -21,7 +21,7 @@
 | --- | --- |
 | `reading` | `generatedAt`, the window, the age after which the reading is stale (2,700 s), and counts: zones watched, zones at each level, zones with no reading. |
 | `zones` | Per zone: name, level (`none`, `watch`, `confirmed` or `no_reading`), probability, kind (`power` or `network` with the two figures behind it), dark share with its interval, `since` (first bin of the current level), supporting blocks, missing witnesses, and the two lines. |
-| `grid` | Per zone where an operator publishes demand through an adapter: latest demand, the reference it is compared with, their ratio and the last eight hours. Otherwise `operatorFeed: false` and a sentence. |
+| `grid` | Per zone where an operator publishes demand through an adapter: latest demand, the reference it is compared with (the engine's own baseline at that bin), their ratio and the last eight hours. Where the engine has no baseline there, for example an hourly series, `reference`, `ratio` and `baseline` are null. Otherwise `operatorFeed: false` and a sentence. |
 | `devices` | Per family of devices: how many reported in the last bin and how many are expected, over the watch list and per zone, and the reporting share per zone for eight hours. |
 | `sources` | Per source: the time of its last observation, whether it answered in this snapshot, its credit line. |
 
@@ -190,7 +190,7 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
   "grid": {
     "DE": {
       "operatorFeed": false,
-      "note": "No grid operator publishes demand for this zone through a source we read."
+      "note": "energy-charts has no data for this zone (HTTP 404)."
     },
     "ES": {
       "operatorFeed": true,
@@ -206,12 +206,12 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
         "certainty": "official"
       },
       "reference": {
-        "value": 30960,
+        "value": 31612,
         "unit": "megawatts",
         "sourceId": [
           "energy-charts"
         ],
-        "observedAt": 1796286900,
+        "observedAt": 1796298900,
         "retrievedAt": 1796300000,
         "certainty": "inferred"
       },
@@ -220,7 +220,7 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
         "weeks": 0
       },
       "ratio": {
-        "value": 0.5043927648578811,
+        "value": 0.4939896241933443,
         "unit": "ratio",
         "sourceId": [
           "energy-charts"
@@ -564,7 +564,7 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
       "lastObservationAt": 1796298900,
       "answered": true,
       "creditLine": "Data: energy-charts.info",
-      "note": "DE: HTTP 404; frequency: HTTP 404"
+      "note": "frequency: HTTP 404"
     },
     "ree": {
       "lastObservationAt": null,

@@ -126,7 +126,7 @@ export function toState(a: StateArgs): StateFile {
     zones[z.zone] = s;
     if (s.level === "no_reading") noReading += 1;
     else tally[s.level] += 1;
-    gridOut[z.zone] = gridOf(z, a.input.start, BIN_SECONDS, a.now, r.baselines["grid"] ?? null);
+    gridOut[z.zone] = gridOf(z, a, r.baselines["grid"] ?? null);
   }
   return {
     reading: {

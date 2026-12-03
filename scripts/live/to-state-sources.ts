@@ -49,8 +49,10 @@ export function sourcesOf(
     const seen = answered
       ? lastObserved(input, families, input.start)
       : (previous?.sources[e.id]?.lastObservationAt ?? null);
-    const why =
-      r?.note ?? (NOT_READ_IDS.includes(e.id) ? NOT_READ : "No payload in this snapshot.");
+    const unread = r?.answered === true && missing.has(e.id);
+    const why = unread
+      ? "It answered, but its reply could not be read."
+      : (r?.note ?? (NOT_READ_IDS.includes(e.id) ? NOT_READ : "No payload in this snapshot."));
     out[e.id] = {
       lastObservationAt: seen,
       answered,

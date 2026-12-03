@@ -73,7 +73,8 @@ function gridZone(x: unknown, p: string): void {
   const g = rec(x, p);
   if (g["operatorFeed"] === false) return str(g["note"], `${p}.note`);
   if (g["operatorFeed"] !== true) fail(`${p}.operatorFeed`);
-  for (const k of ["demand", "reference", "ratio"]) fact(g[k], `${p}.${k}`);
+  fact(g["demand"], `${p}.demand`);
+  for (const k of ["reference", "ratio"]) orNull(g[k], `${p}.${k}`, fact);
   list(g["series"], `${p}.series`);
 }
 

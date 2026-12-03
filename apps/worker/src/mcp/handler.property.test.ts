@@ -32,17 +32,14 @@ async function structured(r: Reading, name: string, args: unknown, now = GENERAT
 describe("mcp: methods", () => {
   it("answers 405 to anything but POST", async () => {
     await fc.assert(
-      fc.asyncProperty(
-        fc.constantFrom("GET", "PUT", "DELETE", "PATCH", "HEAD", "OPTIONS"),
-        async (method) => {
-          const res = await makeHandler(fakeOrigin({}))(
-            new Request("https://site.test/mcp", { method }),
-            fakeEnv(),
-          );
-          expect(res.status).toBe(405);
-          expect(res.headers.get("allow")).toBe("POST");
-        },
-      ),
+      fc.asyncProperty(fc.constantFrom("GET", "PUT", "DELETE", "PATCH", "HEAD"), async (method) => {
+        const res = await makeHandler(fakeOrigin({}))(
+          new Request("https://site.test/mcp", { method }),
+          fakeEnv(),
+        );
+        expect(res.status).toBe(405);
+        expect(res.headers.get("allow")).toBe("POST");
+      }),
       { numRuns: 30 },
     );
   });

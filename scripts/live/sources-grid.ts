@@ -6,6 +6,7 @@ import { WITNESS_REGISTRY } from "@flatline/adapters";
 import { Collector } from "./http.ts";
 import type { FetchDeps, SourceResult } from "./http.ts";
 import type { LiveWindow } from "./fetch-window.ts";
+import { madridWallClock, reshapeRee } from "./ree-reshape.ts";
 import { LIVE_EVENT } from "./to-build-input.ts";
 
 export const ENERGY_CHARTS_PAUSE_MS = 30_000;
@@ -36,6 +37,7 @@ export async function fetchEnergyCharts(
       `${base}/public_power?country=${cc.toLowerCase()}&${range}`,
       `${dir}/public_power.${cc.toLowerCase()}.json`,
       cc,
+      { absentStatuses: [400, 404] },
     );
   }
   if (!first) await deps.pause(ENERGY_CHARTS_PAUSE_MS);
@@ -55,8 +57,10 @@ export async function fetchRee(
 ): Promise<SourceResult> {
   const c = new Collector("ree");
   if (!zones.includes("ES")) return c.result();
-  const q = `start_date=${minutes(window.start)}&end_date=${minutes(window.end)}&time_trunc=hour`;
+  const q = `start_date=${madridWallClock(window.start)}&end_date=${madridWallClock(window.end)}&time_trunc=hour`;
   const url = `https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?${q}`;
-  await c.take(deps, url, `fixtures/ree/${LIVE_EVENT}/demand.json`, "ES demand");
+  await c.take(deps, url, `fixtures/ree/${LIVE_EVENT}/demand.json`, "ES demand", {
+    reshape: reshapeRee,
+  });
   return c.result();
 }
