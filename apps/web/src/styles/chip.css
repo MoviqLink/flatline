@@ -35,18 +35,21 @@ button.chip {
   height: 32px;
 }
 
-button.chip[aria-pressed="true"] {
+button.chip[aria-pressed="true"],
+button.chip[aria-checked="true"] {
   border-color: var(--light);
   color: var(--light);
 }
 
 .button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
+  display: inline-block;
+  box-sizing: border-box;
+  align-self: flex-start;
+  min-height: 44px;
   min-width: 44px;
-  padding: 0 24px;
+  padding: 11px 24px;
+  line-height: 20px;
+  text-align: center;
   border: 1px solid var(--light);
   background: transparent;
   color: var(--light);

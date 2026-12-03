@@ -14,6 +14,7 @@ import { CinemaReadout } from "./CinemaReadout.js";
 import { useShapeCodes } from "./use-shape-codes.js";
 import type { FetchLike } from "../data/loaders.js";
 import "./theatre.css";
+import "./theatre-parts.css";
 
 /** Escape leaves cinema mode by dropping `cinema=1` from the address. Nothing else changes. */
 function useEscapeLeavesCinema(): void {
@@ -50,6 +51,7 @@ export function Theatre(props: {
       <section
         className="theatre"
         data-event-id={props.eventId}
+        data-kind={bundle.kind}
         data-panel-open={selectedZone !== null}
       >
         <div className="theatre-toolbar">
@@ -61,9 +63,9 @@ export function Theatre(props: {
             </p>
           ) : null}
         </div>
+        <ReplayOverlay />
         <div className="theatre-map">
           <MapSlot />
-          <ReplayOverlay />
         </div>
         <div className="theatre-sheet">
           <Rail {...(shapeCodes === null ? {} : { countryCodes: shapeCodes })} />

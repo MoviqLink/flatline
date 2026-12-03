@@ -1,0 +1,201 @@
+# Implementation Plan
+
+Run the six tasks in order, without pausing. Constraints for every task: no commit; change nothing in `scripts/`; no catalogue rebuild; no `npm run validate`; every file at most 150 lines; no new dependency. Each task runs only the tests of the files it touches, with `cd apps/web && npx vitest run --config vitest.config.ts <files>`. Within each task, write the tests first and run them on the unfixed code (the bug condition tests fail, the preservation tests pass), then fix and rerun the same tests.
+
+- [x] 1. Reading: grid zone with no reference (defect A, rules 2 and 3; rule 1 is done and only gets regression tests)
+  - [x] 1.1 Write the exploration test for the grid card
+    - **Property 1: Bug Condition** - Grid card with no reference
+    - **GOAL**: Surface the defect: a zone with `ratio: null` prints "none yet" and "no ratio", and cards are not ordered by ratio
+    - Test in `pages/grid/` (existing GridPage test file): `NO_REFERENCE` text shown, no bar, no percentage, no "0"; order is lowest ratio first and a null ratio last
+    - Run on UNFIXED code: expect FAILURE (`NO_REFERENCE` is not exported)
+    - _Requirements: 1.2, 2.2_
+  - [x] 1.2 Write the preservation tests (before the fix)
+    - **Property 2: Preservation** - Zones with a reference, and the validator
+    - Observe on unfixed code: a zone with a ratio keeps its bar and percentage
+    - Property test next to the validator in `packages/catalog-types` (existing test file, no source change): any grid zone with a null or numeric `reference` and `ratio` and a present `demand` is accepted; with `demand` removed it is rejected
+    - Run on UNFIXED code: expect PASS
+    - _Requirements: 2.1, 3.1_
+  - [x] 1.3 Implement the fix
+    - `copy/pages.ts` and `pages/grid/GridPage.tsx`: export `NO_REFERENCE` = "No reference yet: not enough history to compare with."; no bar, no percentage and no 0 when `ratio` is null; sort by ratio ascending, nulls last
+    - Do not touch `packages/catalog-types` sources
+    - _Bug_Condition: isBugCondition(X) where X.kind = "grid card" and ratio = null_
+    - _Expected_Behavior: NO_REFERENCE shown, no bar, ordered by lowest ratio, null last_
+    - _Preservation: zones with a ratio keep bar and percentage; validator unchanged_
+    - _Requirements: 2.2, 3.1_
+  - [x] 1.4 Run the tests of the touched files and confirm 1.1 and 1.2 pass
+    - `cd apps/web && npx vitest run --config vitest.config.ts <GridPage test file>`
+    - Run the catalog-types test file from its own package only if it was touched (it is not expected to be)
+    - _Requirements: 2.1, 2.2, 3.1_
+
+- [x] 2. Live evidence arrives (defect B)
+  - [x] 2.1 Write the exploration test for the hook
+    - **Property 1: Bug Condition** - Live evidence loads once
+    - **GOAL**: `useLiveBundle(true)` under StrictMode and after ten re-renders calls fetch exactly once and reaches "ready"
+    - Scoped to the concrete case: fetch mock that resolves, StrictMode wrapper
+    - Run on UNFIXED code: expect FAILURE (status stays "loading"). Record the counterexample
+    - _Requirements: 1.3, 2.3_
+  - [x] 2.2 Write the preservation tests (before the fix)
+    - **Property 2: Preservation** - Disabled hook, finished load and failed load
+    - Observe on unfixed code: `enabled` false gives no fetch; a failed load reports its error
+    - Add a test for the loading text in `role="status"` and for `scrollIntoView` on zone select (these fail before the fix and are part of 2.4)
+    - _Requirements: 3.2_
+  - [x] 2.3 Implement the fix
+    - `pages/overview/useLiveBundle.ts`: effect dependencies `[enabled, fetchImpl]` only; a ref guards one load per mount; cleanup sets `live = false` only on real unmount; keep the error path
+    - `pages/overview/LiveSheet.tsx` and `OverviewPage.tsx`: wrapper class `live-sheet` with `scroll-margin-top: 80px` (CSS in an existing overview stylesheet), call `scrollIntoView` when a zone is selected; export `LOADING_EVIDENCE` = "Loading the evidence: the last eight hours of every witness. It is a large file." in `role="status"` above the skeleton
+    - Keep every file at 150 lines or fewer
+    - _Bug_Condition: isBugCondition(X) where X.kind = "hookMount" and X.enabled_
+    - _Expected_Behavior: one fetch, status "ready" or "failed"_
+    - _Preservation: no fetch when disabled; no extra fetch after a finished load_
+    - _Requirements: 2.3, 2.4, 3.2_
+  - [x] 2.4 Run the tests of the touched files
+    - `cd apps/web && npx vitest run --config vitest.config.ts <useLiveBundle test> <OverviewPage test> <LiveSheet test>`
+    - Confirm 2.1 and 2.2 pass
+    - Record the `useLiveBundle` rule (file:line of the dependency list) and the fetch call count for the report
+    - _Requirements: 2.3, 2.4, 3.2_
+
+- [x] 3. Replay page in shape (defect C; rule 6, the family names of 2.10, is dropped first if the session is cut)
+  - [x] 3.1 Write the exploration tests
+    - **Property 1: Bug Condition** - Replay page out of shape
+    - **GOAL**: `fitPadding` (width, overlay, map height) is missing; the overlay of a simulation shows the opening line; static CSS shows no desktop grid `height` and `pointer-events: none` under `.replay-overlay`
+    - Property test `map/view.property.test.ts`: for any width and overlay flag, 48 on every side with no overlay, width under 640 or height under 640; 488 left and 48 elsewhere from width 960; 368 top and 48 elsewhere between; no side under 48
+    - Example test for widths 390, 700, 1120 and 1440 with and without overlay, and a resize that refits only when the padding changed
+    - Overlay test: a simulation bundle shows `SIMULATION_LABEL` and not the opening line, `data-kind` set; a replay bundle keeps the opening line
+    - Static CSS tests with `styles/read-source.ts`: desktop grid declares `height`, overlay takes pointer events, `button.timebar-play` and `chip layer-switch` classes, no file over 150 lines
+    - Run on UNFIXED code: expect FAILURE
+    - _Requirements: 1.5, 1.6, 1.7, 1.9, 2.5, 2.6, 2.7, 2.8, 2.11, 2.13, 2.14_
+  - [x] 3.2 Write the preservation tests (before the fix)
+    - **Property 2: Preservation** - Narrow or overlay-less map and replay bundle
+    - Observe on unfixed code: 48px on every side under 640px or with no overlay; a replay bundle shows the replay legend and the opening line
+    - _Requirements: 3.3, 3.5_
+  - [x] 3.3 Implement the fit and the overlay
+    - `map/view.ts`: export `OVERLAY_WIDTH_PX` 440, `OVERLAY_HEIGHT_PX` 320, `fitPadding(mapWidth, overlay, mapHeight)` and `fitMap(map, bounds, overlay)`
+    - `map/Map.tsx`: call `fitMap` on load; on resize refit only when the padding changed; the file stays under 150 lines
+    - `theatre/ReplayOverlay.tsx`: `SIMULATION_LABEL` when `bundle.kind` is "simulation", else the opening line; "Probability" uses "value-only" (the mode is added in task 6; until then pass the existing mode and switch in task 6.3)
+    - Theatre section carries `data-kind`
+    - _Bug_Condition: isBugCondition(X) where X.kind = "mapFit" and X.overlay and X.padding = 48 and X.width >= 640_
+    - _Expected_Behavior: fitPadding cases of rule 2.7_
+    - _Preservation: 48px padding under 640px or with no overlay; replay opening line_
+    - _Requirements: 2.6, 2.7, 2.13, 3.3, 3.5_
+  - [x] 3.4 Implement the layout CSS
+    - `theatre/theatre.css` and new `theatre/theatre-parts.css`: from 900px grid height `calc(100vh - 64px)` (min 560px), 24px margin, rows auto / minmax(0,1fr) / auto / auto; rail and sheet `overflow: auto`; under 900px no fixed height, order overlay, map, rail, time bar, sheet, map `45vh` (min 320px), overlay in flow; solid overlay 440px, `max-width: calc(100% - 32px)`, padding 12px 16px, `--night`, 1px `--hairline`, pointer events on; toolbar row (gap 8px 24px, padding 8px 16px, `--panel`, `--hairline` line below); simulation label 36px `box-sizing: border-box`, grid `calc(100vh - 100px)` from 900px
+    - `beacons/LayerSwitches.tsx` classes `chip layer-switch`; play button `button timebar-play`; `rail/RailRow.tsx` 2-column grid with source, time and trace words visually hidden; counters in `beacons/FamilyCounterBar.tsx` use "on-demand"
+    - _Requirements: 2.5, 2.6, 2.8, 2.9, 2.11, 2.12, 2.14_
+  - [x] 3.5 Implement the family names (droppable first)
+    - `copy/copy.ts`, `beacons/FamilyCounterBar.tsx`, `beacons/LayerSwitches.tsx`: "Internet probes", "Air sensors", "Radio receivers"; unknown id as is; `data-family` keeps the id
+    - Test: no visible text "ripe-atlas"; unknown id shown as is
+    - If dropped, say so in the report
+    - _Requirements: 2.10_
+  - [x] 3.6 Run the tests of the touched files
+    - `cd apps/web && npx vitest run --config vitest.config.ts <view tests> <Map tests> <ReplayOverlay test> <theatre and rail tests> <static-checks CSS test>`
+    - Confirm 3.1 and 3.2 pass and record the `fitPadding` values for widths 390, 700, 1120 and 1440 with overlay
+    - _Requirements: 2.5 to 2.14, 3.3, 3.5_
+
+- [x] 4. Maps (defect D)
+  - [x] 4.1 Write the exploration tests
+    - **Property 1: Bug Condition** - No band across the antimeridian
+    - **GOAL**: rings crossing the antimeridian are copied as is
+    - Property test in `build/countries.property.test.ts`: for any ring, point count is equal; a ring with 0 or 1 jump over 180 is unchanged; a ring with an even count of 2 or more has no remaining jump
+    - Example: a Fiji-like ring with 179.9 and -179.9 gives 180.1; Antarctica is unchanged
+    - `build/countries.test.ts`: built `countries.geo.json` has no jump over 180 for RU and FJ
+    - Legend test: `Map` with no bundle or a "live" bundle shows `LIVE_LEGEND_LINE`; `/devices` lists zones by lowest reporting share first
+    - Run on UNFIXED code: expect FAILURE (`unwrapRing` missing)
+    - _Requirements: 1.10, 1.11, 2.15, 2.16_
+  - [x] 4.2 Write the preservation tests (before the fix)
+    - **Property 2: Preservation** - Rings with 0 or 1 jump and replay legend
+    - Observe: Antarctica's ring and rings without jumps are unchanged; a "replay" bundle keeps the replay legend
+    - _Requirements: 3.4, 3.5_
+  - [x] 4.3 Implement the fix
+    - `build/countries.ts`: export `unwrapRing(ring)`, count jumps over 180 between consecutive points, add 360 to negative longitudes for an even count of 2 or more; call it in `roundPolygon` before rounding, for outer ring and holes
+    - `map/Map.tsx` and `pages/devices/DevicesPage.tsx`: legend `LIVE_LEGEND_LINE` when `bundle === null` or `bundle.kind === "live"`; sort zones by reporting share ascending
+    - Rebuild only the web static `countries.geo.json` by the existing countries build script of `apps/web`; do not touch `scripts/` or the catalogue
+    - Count the rings changed by `unwrapRing` per country in the built file for the report (expected Fiji 1, Russia 2)
+    - _Bug_Condition: isBugCondition(X) where X.kind = "ring" and evenJumpCount(X.ring, 180) >= 2 and hasNegativeLongitude(X.ring)_
+    - _Expected_Behavior: no consecutive jump over 180 after unwrapRing_
+    - _Preservation: rings with 0 or 1 jump unchanged; point counts equal_
+    - _Requirements: 2.15, 2.16, 3.4, 3.5_
+  - [x] 4.4 Run the tests of the touched files
+    - `cd apps/web && npx vitest run --config vitest.config.ts build/countries.test.ts build/countries.property.test.ts <Map test> <DevicesPage test>`
+    - Confirm 4.1 and 4.2 pass
+    - _Requirements: 2.15, 2.16, 3.4, 3.5_
+
+- [x] 5. Controls and navigation (defect E)
+  - [x] 5.1 Write the exploration tests
+    - **Property 1: Bug Condition** - Readable controls and navigation
+    - **GOAL**: `.button` is inline-flex, controls do not inherit the font, `navigate` keeps the scroll, the hindsight switch has no class
+    - Static CSS tests: `.button` is not inline-flex, min-height 44px, padding 11px 24px; `base.css` has `button, input, select, textarea { font: inherit; }`; `.counters` minimum 150px; hero veils, credit background and `text-wrap: balance`; `button.chip[aria-checked="true"]` rule
+    - `router/Router.test.tsx`: scroll to top on a path change, kept when only the query changes
+    - `HindsightSwitch` test: classes `chip hindsight-switch`
+    - Run on UNFIXED code: expect FAILURE
+    - _Requirements: 1.12, 1.13, 1.14, 1.15, 2.17, 2.18, 2.19, 2.20_
+  - [x] 5.2 Write the preservation tests (before the fix)
+    - **Property 2: Preservation** - Page order and tokens
+    - Observe: tokens, fonts and page order are unchanged; the query-only change keeps scroll
+    - _Requirements: 3.6_
+  - [x] 5.3 Implement the fix
+    - `styles/chip.css`: `.button` inline-block, min 44px, padding 11px 24px, line-height 20px, centred, not stretched in a column; pressed look for `button.chip[aria-checked="true"]`
+    - `styles/base.css`: controls inherit the font
+    - `styles/hero.css`: top veil `--night` to transparent over 128px, bottom veil solid to 40% and transparent at 85%, from 900px the top veil over the left veil, credit `--night` with padding 2px 8px, `text-wrap: balance`
+    - `styles/card.css`: `.counters` minimum 150px
+    - `router/Router.tsx`: `navigate` calls `window.scrollTo` to top when the pathname changes only
+    - `panel/HindsightSwitch.tsx`: classes `chip hindsight-switch`
+    - Change no token and no type scale
+    - _Bug_Condition: isBugCondition(X) where X.kind = "button" or X.kind = "navigate"_
+    - _Expected_Behavior: label reads with a space; scroll to top on a path change_
+    - _Preservation: tokens, fonts, page order, query-only navigation_
+    - _Requirements: 2.17, 2.18, 2.19, 2.20, 3.6_
+  - [x] 5.4 Run the tests of the touched files
+    - `cd apps/web && npx vitest run --config vitest.config.ts <static-checks CSS tests> router/Router.test.tsx <HindsightSwitch test>`
+    - Confirm 5.1 and 5.2 pass
+    - _Requirements: 2.17 to 2.20, 3.6_
+
+- [x] 6. Figures and grid cards (defect F; rules 7 and 8, the Accuracy items 2.27 and 2.28, are dropped first if the session is cut), then the final checks and the report
+  - [x] 6.1 Write the exploration tests
+    - **Property 1: Bug Condition** - Readable figures and cards
+    - **GOAL**: five figures each carry certainty and source; a bin with no used witness is a point at 0; the Sparkline lifts at every null; `/sources` logs early; `ree` credit shows angle brackets; the grid card label and bar are wrong
+    - Figure: property test that "value-only" output has no certainty or source for any valid fact
+    - Headline test (update `RightPanel.test.tsx`): one sentence, first four figures value-only, one certainty and one source, no full stop at the end, interval bounds to two decimals
+    - Sparkline property test: moves equal one plus the number of gaps over twice the smallest distance; examples `1,null,null,null,2,null,null,null,3` gives one move and two lines, and `1,2,null x9,3` gives a second move
+    - Bin with no used witness: no trace point, no "Figure withheld", `NO_FIGURES` shown
+    - `/sources`: no log before the request ends; log after it ends with a missing line
+    - Credit lines: `ree` card has no "<" and ends "España."
+    - Grid card: label "Latest demand", foot "As of HH:MM UTC" plus source ids, bar never uses `--confirmed`
+    - Accuracy (rules 7 and 8): names from the catalogue index with `data-event` id; "120 s after the onset", "246 min before the onset", "Not detected"; sentence of 2.28 built from the committed `validation/scoreboard.json` headline, second sentence replaced when the false-blackout figure is not 0
+    - Run on UNFIXED code: expect FAILURE
+    - _Requirements: 1.16 to 1.23, 2.21 to 2.28_
+  - [x] 6.2 Write the preservation tests (before the fix)
+    - **Property 2: Preservation** - Figures outside the two named places
+    - Observe: a figure outside the headline and the overlay shows certainty and source; a bin with a used witness keeps its trace point and two figures; a series with no null draws one line; the two `/sources` tests where `sources.json` never arrives still log; the registry test is unchanged; Accuracy text other than the events table and the new sentence is unchanged
+    - _Requirements: 3.7, 3.8, 3.9, 3.10_
+  - [x] 6.3 Implement the fix
+    - `figure/Figure.tsx`: `SourcesMode` gains `"value-only"`
+    - `panel/HeadlineSentence.tsx`: first four figures value-only, bounds `toFixed(2)`, last figure keeps certainty and source, no final full stop; `theatre/ReplayOverlay.tsx`: "Probability" value-only, "Dark share" keeps certainty and source
+    - `panel/EngineReadingSection.tsx` and `charts/FusedTraceChart.tsx`: bin with no result or no used witness is no point; export `NO_FIGURES` = "No figures here: no witness is used at this time."
+    - `ui/Sparkline.tsx`: new gap rule; `rail/MiniTrace.tsx` unchanged
+    - `pages/SourcesPage.tsx`: log a missing credit line only after the request has ended
+    - `panel/CreditLines.tsx`: cut the line before "Last updated <" and any other `<...>` placeholder; the registry is unchanged
+    - `pages/grid/GridPage.tsx`: label "Latest demand", foot "As of HH:MM UTC" plus source ids, bar in `--light`
+    - Accuracy (droppable first): `pages/ScoreboardPage.tsx` and `pages/accuracy/AccuracyCounters.tsx` as in 2.27 and 2.28; no figure typed by hand
+    - _Bug_Condition: isBugCondition(X) where X.kind is "headline", "bin", "sparkline", "sourcesPage" or "creditLine"_
+    - _Expected_Behavior: value-only figures, no point for an empty bin, gap rule, late log, no placeholder_
+    - _Preservation: certainty and source elsewhere; bins with a used witness; series with no null_
+    - _Requirements: 2.21 to 2.28, 3.7 to 3.10_
+  - [x] 6.4 Run the tests of the touched files
+    - `cd apps/web && npx vitest run --config vitest.config.ts <Figure test> <RightPanel test> <Sparkline tests> <SourcesPage test> <CreditLines test> <GridPage test> <ScoreboardPage and accuracy tests>`
+    - Confirm 6.1 and 6.2 pass
+    - _Requirements: 2.21 to 2.28, 3.7 to 3.10_
+  - [x] 6.5 Final checks, run once, in this order
+    - `npm run -s typecheck`
+    - `npm run -s lint`
+    - `npm test`
+    - `cd apps/web && npx vitest run --config vitest.config.ts`
+    - If one fails, fix the cause in the files this spec touched and rerun that command, then the ones after it. Do not edit `scripts/`, do not run `npm run validate`, do not rebuild the catalogue, do not commit
+    - _Requirements: 3.6_
+  - [x] 6.6 Produce the final report
+    - Per task 1 to 6: done or not done, the rules left out (for example 2.10 and 2.27 and 2.28), and the tests added
+    - The `useLiveBundle` rule with file:line and the fetch call count in the test
+    - `fitPadding` values for widths 390, 700, 1120 and 1440 with overlay
+    - Rings changed by `unwrapRing` in the built `countries.geo.json`, by country (expected Fiji 1, Russia 2)
+    - The Iberia headline sentence at the last bin
+    - Files over 140 lines, with their line counts
+    - Contradictions with the brief. Known one: the brief's "rules 2 and 3" for task 1 map to 2.2 only, and the grid card label, foot and bar (2.24) are done in task 6 as the brief lists them under F
+    - _Requirements: 2.1 to 2.28, 3.1 to 3.10_

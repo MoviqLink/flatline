@@ -1,8 +1,7 @@
 import type { ReactElement } from "react";
 import type { ZoneResult } from "@flatline/catalog-types";
-import { DARK_SHARE_WORDING } from "../copy/copy.js";
 import { KindLabel } from "../copy/word-rule.js";
-import { Figure, type FigureProps } from "../figure/Figure.js";
+import { Figure, FigureSourcesContext, type FigureProps } from "../figure/Figure.js";
 import { levelWord } from "../rail/order.js";
 import { kindWording } from "./view-model.js";
 
@@ -27,21 +26,18 @@ export function HeadlineSentence(props: {
           <KindLabel text={kind.text} />.{" "}
         </>
       )}
-      {level}. Probability <Figure {...result.pOutage} provisional={prov} mode={mode} />. Dark share{" "}
-      <Figure
-        {...result.fusedDarkShare}
-        unitLabel={DARK_SHARE_WORDING}
-        provisional={prov}
-        mode={mode}
-      />{" "}
-      (
-      {interval.lower === null ? (
-        "unbounded below"
-      ) : (
-        <Figure {...interval.lower} provisional={prov} mode={mode} />
-      )}{" "}
-      to <Figure {...interval.upper} provisional={prov} mode={mode} />
-      ).{" "}
+      {level}. Probability{" "}
+      <FigureSourcesContext.Provider value="value-only">
+        <Figure {...result.pOutage} provisional={prov} mode={mode} />. Dark share{" "}
+        <Figure {...result.fusedDarkShare} provisional={prov} mode={mode} /> (
+        {interval.lower === null ? (
+          "unbounded below"
+        ) : (
+          <Figure {...interval.lower} provisional={prov} mode={mode} />
+        )}{" "}
+        to <Figure {...interval.upper} provisional={prov} mode={mode} />
+        ).{" "}
+      </FigureSourcesContext.Provider>
       <Figure
         value={blocks}
         unit="count"
@@ -53,7 +49,6 @@ export function HeadlineSentence(props: {
         provisional={prov}
         mode={mode}
       />
-      .
     </p>
   );
 }

@@ -10,6 +10,14 @@ export function lacksTerms(entry: WitnessEntryView, info: SourceInfo | undefined
   return !entry.creditLine || !info?.terms;
 }
 
+/** A credit line never shows a placeholder: "Last updated <date>" is cut, any other <...> is dropped. */
+export function shownCredit(line: string): string {
+  return line
+    .replace(/\s*Last updated\s*<[^>]*>/i, "")
+    .replace(/<[^>]*>/g, "")
+    .trim();
+}
+
 function safeHref(url: string): string | null {
   return /^https:\/\//.test(url) ? url : null;
 }
@@ -25,7 +33,9 @@ export function WitnessRow({
   return (
     <li data-witness={entry.id} className="card">
       <h3>{info?.name || entry.id}</h3>
-      <p data-field="credit">{entry.creditLine ? entry.creditLine : TERMS_NOT_ON_RECORD}</p>
+      <p data-field="credit">
+        {entry.creditLine ? shownCredit(entry.creditLine) : TERMS_NOT_ON_RECORD}
+      </p>
       <p data-field="terms">{info?.terms ? info.terms : TERMS_NOT_ON_RECORD}</p>
       {href ? (
         <p>

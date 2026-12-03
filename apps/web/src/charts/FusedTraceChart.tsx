@@ -19,9 +19,15 @@ export interface FusedTraceChartProps {
 
 type ResultMap = Readonly<Record<string, ZoneResult>> | undefined;
 
-/** A Bin with no ZoneResult is a null point: a gap. */
+/** A Bin with no ZoneResult, or with no used witness, is a null point: a gap, never a zero. */
 function pointsOf(bins: readonly number[], results: ResultMap): LinePoint[] {
-  return bins.map((t) => ({ t, value: results?.[String(t)]?.fusedDarkShare.value ?? null }));
+  return bins.map((t) => {
+    const r = results?.[String(t)];
+    return {
+      t,
+      value: r === undefined || r.witnesses.used.length === 0 ? null : r.fusedDarkShare.value,
+    };
+  });
 }
 
 /**

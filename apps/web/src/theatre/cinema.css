@@ -12,6 +12,10 @@
   grid-template-areas: "tool" "map" "cin" "bar";
 }
 
+.cinema .replay-overlay {
+  grid-area: map;
+}
+
 .cinema .page-main {
   padding-top: 0;
 }
@@ -24,7 +28,6 @@
 
 .simulation-label {
   margin: 0;
-  padding: 8px 16px;
   border-bottom: 1px solid var(--confirmed);
   color: var(--ink);
   font-size: var(--size-label);

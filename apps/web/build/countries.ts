@@ -32,6 +32,26 @@ export interface CountryCollection {
 }
 export type Lookup = Record<string, string>;
 
+/**
+ * A ring that crosses the antimeridian jumps from +180 to -180 and back, which draws a band across
+ * the map. With an even number of jumps (2 or more) every negative longitude gets 360 added. A ring
+ * with one jump goes round a pole and is left as it is.
+ */
+export function unwrapRing(ring: Ring): Ring {
+  let jumps = 0;
+  for (let i = 1; i < ring.length; i++) {
+    if (Math.abs((ring[i]?.[0] ?? 0) - (ring[i - 1]?.[0] ?? 0)) > 180) jumps++;
+  }
+  if (jumps < 2 || jumps % 2 === 1) return ring;
+  return ring.map((p) => [(p[0] ?? 0) < 0 ? (p[0] ?? 0) + 360 : (p[0] ?? 0), ...p.slice(1)]);
+}
+
+function unwrapGeometry(g: CountryGeometry): CountryGeometry {
+  return g.type === "Polygon"
+    ? { type: "Polygon", coordinates: g.coordinates.map(unwrapRing) }
+    : { type: "MultiPolygon", coordinates: g.coordinates.map((p) => p.map(unwrapRing)) };
+}
+
 /** Round to `decimals`, drop consecutive duplicates, drop rings that cannot enclose area. */
 export function roundRing(ring: Ring, decimals: number): Ring | null {
   const k = 10 ** decimals;
@@ -95,7 +115,7 @@ export function convert(
     features.push({
       type: "Feature",
       properties: { iso2, name },
-      geometry: g as CountryGeometry,
+      geometry: unwrapGeometry(g as CountryGeometry),
     });
   }
   return { type: "FeatureCollection", features };

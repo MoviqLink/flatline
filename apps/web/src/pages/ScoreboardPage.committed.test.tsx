@@ -1,8 +1,11 @@
 // @vitest-environment jsdom
 import committed from "../../../../validation/scoreboard.json?raw";
+import catalogRaw from "../../../../catalog/index.json?raw";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { readScoreboardFile } from "@flatline/catalog-types";
+import type { CatalogIndex } from "@flatline/catalog-types";
+import { CatalogProvider } from "../data/CatalogContext.js";
 import { ScoreboardProvider } from "../data/ScoreboardContext.js";
 import type { FetchLike } from "../data/loaders.js";
 import { ScoreboardPage } from "./ScoreboardPage.js";
@@ -13,6 +16,7 @@ const raw = JSON.parse(committed) as {
   detector: { detector: { events: { event: string; zones: { highestLevel: string }[] }[] } };
   falseAlarmVerdict: { statement: string };
 };
+const catalog = JSON.parse(catalogRaw) as CatalogIndex;
 const noMethod: FetchLike = async () =>
   ({ ok: false, status: 404, json: async () => ({}) }) as Response;
 
@@ -20,9 +24,11 @@ function page() {
   const r = readScoreboardFile(raw);
   if (!r.ok) throw new Error(`rejected at ${r.path}`);
   return render(
-    <ScoreboardProvider state={{ status: "ready", value: r.value }}>
-      <ScoreboardPage fetchImpl={noMethod} />
-    </ScoreboardProvider>,
+    <CatalogProvider state={{ status: "ready", value: catalog }}>
+      <ScoreboardProvider state={{ status: "ready", value: r.value }}>
+        <ScoreboardPage fetchImpl={noMethod} />
+      </ScoreboardProvider>
+    </CatalogProvider>,
   );
 }
 
@@ -61,8 +67,37 @@ describe("ScoreboardPage with the committed file", () => {
   it("shows a missed delay as absent text, never as a zero", () => {
     const { container } = page();
     const row = container.querySelector("tr[data-event=puertorico]")!;
-    expect(row.children[3]?.textContent).toBe("not defined");
+    expect(row.children[3]?.textContent).toBe("Not detected");
     expect(container.textContent).toContain("Ablation");
     expect(container.textContent).toContain("Control accounting");
+  });
+
+  it("shows the name of each event, keeps the id in data-event and writes delays without a sign", () => {
+    const { container } = page();
+    for (const e of catalog.events) {
+      const row = container.querySelector(`tr[data-event="${e.id}"]`);
+      if (row === null) continue;
+      expect(row.children[0]?.textContent).toBe(e.name);
+      for (const cell of row.querySelectorAll("td")) expect(cell.textContent).not.toBe(e.id);
+    }
+    const iberia = container.querySelector("tr[data-event=iberia]") as Element;
+    expect(iberia.children[0]?.textContent).toBe("Iberian Peninsula, 28 April 2025");
+    for (const cell of container.querySelectorAll("tr[data-event] td")) {
+      expect(cell.textContent).not.toMatch(/^-/);
+    }
+  });
+
+  it("joins the false-alarm figures of the headline in one sentence", () => {
+    const { container } = page();
+    const text = container.querySelector("[data-accuracy=false-alarms]")?.textContent ?? "";
+    const h = (
+      JSON.parse(committed) as {
+        headline: Record<string, { alarms?: { value: number }; value?: number }>;
+      }
+    ).headline;
+    expect(text).toContain(`${String(h["falseAlarmsWatch"]?.alarms?.value)} watches`);
+    expect(text).toContain(`${String(h["falseAlarmsConfirmed"]?.alarms?.value)} confirmed alarms`);
+    expect(text).toContain(`${String(h["controlZoneHours"]?.value)} zone-hours`);
+    expect(text).toContain("None of them was called a power blackout.");
   });
 });

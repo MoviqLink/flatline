@@ -33,6 +33,8 @@ export function feedsOf(state: StateFile): { feeds: Feed[]; without: string[] } 
   return { feeds, without: without.sort() };
 }
 
+export const NO_REFERENCE = "No reference yet: not enough history to compare with.";
+
 function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): ReactElement {
   const { grid, name } = props.feed;
   const values = grid.series.map((p) => p.value);
@@ -41,27 +43,30 @@ function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): Reac
     <article className="card" data-stale={props.stale}>
       <h3>{name}</h3>
       <p>
-        <span className="label">Demand now</span> <FactText fact={grid.demand} />
+        <span className="label">Latest demand</span> <FactText fact={grid.demand} />
       </p>
-      <p>
-        <span className="label">Reference</span>{" "}
-        {grid.reference === null ? "none yet" : <FactText fact={grid.reference} />}
-      </p>
-      <p className="zone-share">
-        <Bar
-          share={Math.min(1, ratio ?? 0)}
-          label="Demand against reference"
-          alert={ratio !== null && ratio < 0.9 && !props.stale}
-        />
-        <span className="mono">{ratio === null ? "no ratio" : formatPercent(ratio)}</span>
-      </p>
+      {grid.reference === null || ratio === null ? (
+        <p className="small" data-no-reference>
+          {NO_REFERENCE}
+        </p>
+      ) : (
+        <>
+          <p>
+            <span className="label">Reference</span> <FactText fact={grid.reference} />
+          </p>
+          <p className="zone-share">
+            <Bar share={Math.min(1, ratio)} label="Demand against reference" />
+            <span className="mono">{formatPercent(ratio)}</span>
+          </p>
+        </>
+      )}
       <Sparkline
         values={values}
         reference={grid.reference?.value ?? null}
         summary={`Demand in ${name} over the last eight hours, with the reference as a dashed line.`}
       />
       <p className="small">
-        {utcClock(Number(grid.demand.observedAt))} · {grid.demand.sourceId.join(", ")}
+        As of {utcClock(Number(grid.demand.observedAt))} · {grid.demand.sourceId.join(", ")}
       </p>
     </article>
   );

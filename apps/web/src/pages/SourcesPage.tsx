@@ -14,9 +14,12 @@ export const ISC_NOTICE =
 export function SourcesList({
   entries,
   sources,
+  settled = true,
 }: {
   entries: readonly WitnessEntryView[];
   sources: SourcesFile | null;
+  /** False until the request for sources.json has ended: nothing is logged before that. */
+  settled?: boolean;
 }): ReactElement {
   const byId = new Map((sources?.witnesses ?? []).map((w) => [w.id, w]));
   const rows = entries.map((entry, i) => ({
@@ -24,7 +27,7 @@ export function SourcesList({
     info: byId.get(entry.id),
     key: `${entry.id}#${i}`,
   }));
-  const logged = rows
+  const logged = (settled ? rows : [])
     .filter((r) => lacksTerms(r.entry, r.info))
     .map((r) => r.entry.id)
     .join("\n");
@@ -44,16 +47,23 @@ export function SourcesList({
 
 export function SourcesPage({ fetchImpl }: { fetchImpl?: typeof fetch }): ReactElement {
   const [sources, setSources] = useState<SourcesFile | null>(null);
+  const [settled, setSettled] = useState(false);
   useEffect(() => {
     const doFetch = fetchImpl ?? globalThis.fetch?.bind(globalThis);
-    if (!doFetch) return;
+    if (!doFetch) {
+      setSettled(true);
+      return;
+    }
     let live = true;
     doFetch("/sources.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((j: unknown) => {
         if (live) setSources(readSourcesFile(j));
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (live) setSettled(true);
+      });
     return () => {
       live = false;
     };
@@ -67,7 +77,7 @@ export function SourcesPage({ fetchImpl }: { fetchImpl?: typeof fetch }): ReactE
         level={2}
         lede="One card per source: its credit line, its terms and where it comes from."
       >
-        <SourcesList entries={WITNESS_REGISTRY} sources={sources} />
+        <SourcesList entries={WITNESS_REGISTRY} sources={sources} settled={settled} />
         <p data-field="natural-earth" className="small">
           {NATURAL_EARTH_CREDIT}
         </p>

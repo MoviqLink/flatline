@@ -5,6 +5,8 @@ import { Figure, type FigureProps } from "../figure/Figure.js";
 import { levelWord } from "../rail/order.js";
 import { kindWording } from "./view-model.js";
 
+export const NO_FIGURES = "No figures here: no witness is used at this time.";
+
 /** What the engine inferred. Never merged with the verified account. */
 export function EngineReadingSection(props: {
   readonly result: ZoneResult | undefined;
@@ -29,18 +31,24 @@ export function EngineReadingSection(props: {
         {kind === null ? "none assigned" : <KindLabel text={kind.text} />}. Alert:{" "}
         {result.alert ? "raised" : "not raised"}.
       </p>
-      <p>
-        Probability <Figure {...result.pOutage} provisional={prov} mode={mode} />
-      </p>
-      <p>
-        Dark share{" "}
-        <Figure
-          {...result.fusedDarkShare}
-          unitLabel="share of witnesses dark"
-          provisional={prov}
-          mode={mode}
-        />
-      </p>
+      {result.witnesses.used.length === 0 ? (
+        <p data-panel="no-figures">{NO_FIGURES}</p>
+      ) : (
+        <>
+          <p>
+            Probability <Figure {...result.pOutage} provisional={prov} mode={mode} />
+          </p>
+          <p>
+            Dark share{" "}
+            <Figure
+              {...result.fusedDarkShare}
+              unitLabel="share of witnesses dark"
+              provisional={prov}
+              mode={mode}
+            />
+          </p>
+        </>
+      )}
     </section>
   );
 }

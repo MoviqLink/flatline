@@ -70,7 +70,7 @@ export function TimeBar(): ReactElement {
 
   return (
     <section className="timebar" aria-label="Time bar">
-      <button type="button" className="timebar-play" aria-pressed={playing} onClick={toggle}>
+      <button type="button" className="button timebar-play" aria-pressed={playing} onClick={toggle}>
         {playing ? "Pause" : "Play"}
       </button>
       <label className="small">

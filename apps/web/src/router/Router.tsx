@@ -46,7 +46,9 @@ export function Router(props: {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   const navigate = useCallback((path: string): void => {
+    const changed = (path.split(/[?#]/)[0] ?? path) !== window.location.pathname;
     window.history.pushState(null, "", path);
+    if (changed) window.scrollTo(0, 0);
     setLocation(readLocation());
   }, []);
   const catalogIndex = props.catalogIndex ?? null;

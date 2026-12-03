@@ -1,7 +1,7 @@
 import { useMemo, type ReactElement } from "react";
 import { useBundle } from "../data/BundleContext.js";
 import { Figure, FigureSourcesContext } from "../figure/Figure.js";
-import { DARK_SHARE_WORDING } from "../copy/copy.js";
+import { DARK_SHARE_WORDING, SIMULATION_LABEL } from "../copy/copy.js";
 import { zoneName } from "../copy/zone-name.js";
 import { PAGE_TEXT } from "../copy/pages.js";
 import { Words } from "../copy/word-rule.js";
@@ -32,7 +32,7 @@ export function ReplayOverlay(): ReactElement | null {
         <Words text={bundle.name} />
       </h1>
       <p className="small" data-opening>
-        {PAGE_TEXT.replay.opening}
+        {bundle.kind === "simulation" ? SIMULATION_LABEL : PAGE_TEXT.replay.opening}
       </p>
       <p className="display replay-place">{zoneName(zone)}</p>
       <p className="replay-level level-word" data-level={shown ? result.level : "no_reading"}>
@@ -46,7 +46,9 @@ export function ReplayOverlay(): ReactElement | null {
             )}
             <p>
               Probability{" "}
-              <Figure {...result.pOutage} provisional={result.provisional} mode={mode} />
+              <FigureSourcesContext.Provider value="value-only">
+                <Figure {...result.pOutage} provisional={result.provisional} mode={mode} />
+              </FigureSourcesContext.Provider>
             </p>
             <p>
               Dark share{" "}

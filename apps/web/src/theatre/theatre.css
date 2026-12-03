@@ -2,20 +2,25 @@
 .theatre {
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
   grid-template-areas:
     "tool tool tool"
     "rail map sheet"
     "cin cin cin"
     "bar bar bar";
-  min-height: calc(100vh - 64px);
+  height: calc(100vh - 64px);
+  min-height: 560px;
+  margin-bottom: 24px;
 }
 
 .theatre-toolbar {
   grid-area: tool;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 8px 24px;
   padding: 8px 16px;
+  font-size: var(--size-label);
+  color: var(--ink-soft);
   background: var(--panel);
   border-bottom: 1px solid var(--hairline);
 }
@@ -23,7 +28,7 @@
 .theatre-map {
   grid-area: map;
   position: relative;
-  min-height: 60vh;
+  min-height: 0;
   min-width: 0;
 }
 
@@ -54,12 +59,17 @@
 }
 
 .replay-overlay {
-  position: absolute;
-  top: 16px;
-  left: 16px;
+  grid-area: map;
+  align-self: start;
+  justify-self: start;
+  margin: 16px;
   z-index: 2;
-  max-width: 60%;
-  pointer-events: none;
+  box-sizing: border-box;
+  width: 440px;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  background: var(--night);
+  border: 1px solid var(--hairline);
 }
 
 .replay-overlay p {
@@ -91,19 +101,6 @@
   font-size: var(--size-headline);
 }
 
-.rail-row .rail-button {
-  background: transparent;
-  color: var(--ink);
-  border: 0;
-  border-bottom: 1px solid var(--hairline);
-  cursor: pointer;
-  padding: 8px 16px;
-}
-
-.rail-button[aria-pressed="true"] {
-  border-left: 2px solid var(--light);
-}
-
 .theatre .timebar {
   grid-area: bar;
 }
@@ -117,11 +114,23 @@
 @media (max-width: 899px) {
   .theatre {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "tool" "map" "rail" "sheet" "cin" "bar";
+    grid-template-rows: none;
+    grid-template-areas: "tool" "ovl" "map" "rail" "bar" "sheet" "cin";
+    height: auto;
+    min-height: 0;
   }
 
   .theatre-map {
-    min-height: 45vh;
+    height: 45vh;
+    min-height: 320px;
+  }
+
+  .replay-overlay {
+    grid-area: ovl;
+    margin: 0;
+    width: auto;
+    max-width: none;
+    border-width: 0 0 1px;
   }
 
   .theatre-sheet .right-panel {

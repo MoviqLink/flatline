@@ -10,7 +10,7 @@ export function HindsightSwitch(props: {
       type="button"
       role="switch"
       aria-checked={props.on}
-      className="hindsight-switch"
+      className="chip hindsight-switch"
       onClick={() => props.onChange(!props.on)}
     >
       Hindsight curve: {props.on ? "on" : "off"}

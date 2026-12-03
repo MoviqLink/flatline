@@ -37,6 +37,7 @@ describe("Theatre", () => {
     );
     expect(parts).toEqual([
       "theatre-toolbar",
+      "replay-overlay",
       "theatre-map",
       "theatre-sheet",
       "cinema-readout",

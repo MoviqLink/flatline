@@ -72,8 +72,11 @@ describe("RightPanel", () => {
     mount("ES", 9);
     expect(screen.getByText("Spain")).toBeInTheDocument();
     expect(document.querySelector('[data-panel="sentence"]')?.textContent).toMatch(
-      /^Power outage\. Confirmed\. Probability 0\.98 .*Dark share 0\.89 .*share of witnesses dark.*\(0\.\d\d .* to 0\.\d\d .*\)\. 3 .*independent blocks/,
+      /^Power outage\. Confirmed\. Probability 0\.98\. Dark share 0\.89 \(0\.\d\d to 0\.\d\d\)\. 3 .*independent blocks/,
     );
+    const sentence = document.querySelector('[data-panel="sentence"]') as Element;
+    expect(sentence.querySelectorAll(".figure-certainty")).toHaveLength(1);
+    expect(sentence.querySelectorAll(".figure-source")).toHaveLength(1);
     expect(document.querySelector('[data-verbatim="kind-label"]')?.textContent).toBe(
       "Power outage",
     );

@@ -2,6 +2,7 @@
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
+import { shownCredit } from "../sources/WitnessRow.js";
 import { SourcesList, SourcesPage, ISC_NOTICE, NATURAL_EARTH_CREDIT } from "./SourcesPage.js";
 
 const fixture = {
@@ -29,7 +30,9 @@ describe("SourcesPage", () => {
     expect(container.querySelectorAll("li[data-witness]")).toHaveLength(WITNESS_REGISTRY.length);
     for (const e of WITNESS_REGISTRY) {
       const row = container.querySelector(`li[data-witness="${e.id}"]`)!;
-      expect(row.querySelector('[data-field="credit"]')?.textContent).toBe(e.creditLine);
+      expect(row.querySelector('[data-field="credit"]')?.textContent).toBe(
+        shownCredit(e.creditLine),
+      );
       expect(row.querySelector('[data-field="storage"]')?.textContent).toBe(
         e.storable ? "Stored here" : "Not stored here",
       );
@@ -55,6 +58,28 @@ describe("SourcesPage", () => {
     await waitFor(() => expect(spy).toHaveBeenCalledTimes(WITNESS_REGISTRY.length));
     const first = WITNESS_REGISTRY[0]!.id;
     expect(spy.mock.calls.some((c) => String(c[0]).includes(first))).toBe(true);
+  });
+
+  it("shows the credit line of ree with no placeholder", async () => {
+    const { container } = render(<SourcesPage fetchImpl={okFetch(fixture)} />);
+    await screen.findByText("Name of ree");
+    const credit = container.querySelector('li[data-witness="ree"] [data-field="credit"]');
+    expect(credit?.textContent).not.toContain("<");
+    expect(credit?.textContent?.endsWith("España.")).toBe(true);
+  });
+
+  it("logs nothing before the request for sources.json has ended", async () => {
+    const spy = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    let end: () => void = () => undefined;
+    const slow = (() =>
+      new Promise((resolve) => {
+        end = () => resolve({ ok: false, json: () => Promise.resolve(null) });
+      })) as unknown as typeof fetch;
+    render(<SourcesPage fetchImpl={slow} />);
+    await new Promise((r) => setTimeout(r, 10));
+    expect(spy).not.toHaveBeenCalled();
+    end();
+    await waitFor(() => expect(spy).toHaveBeenCalledTimes(WITNESS_REGISTRY.length));
   });
 
   it("shows the fallback for an entry without a credit line", () => {

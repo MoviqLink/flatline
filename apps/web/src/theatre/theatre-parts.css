@@ -1,0 +1,108 @@
+/* Parts of the replay page: toolbar, switches, rail rows. The layout is in theatre.css. */
+.family-counter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.family-counter-name {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--signal);
+}
+
+.family-counter-part,
+.family-counter-part .figure {
+  color: var(--ink);
+}
+
+.layer-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.timebar-play {
+  font-family: var(--font-display);
+}
+
+.rail-row {
+  list-style: none;
+}
+
+.rail-row .rail-button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: baseline;
+  box-sizing: border-box;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  padding: 12px 16px;
+}
+
+.rail-row .rail-button[aria-pressed="true"] {
+  border-left-color: var(--light);
+}
+
+.rail-button > * {
+  grid-column: 1 / -1;
+}
+
+.rail-button > .rail-name {
+  grid-column: 1;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: var(--size-zone);
+  color: var(--ink);
+}
+
+.rail-button > .rail-word {
+  grid-column: 2;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--light);
+}
+
+.rail-word[data-level="confirmed"] {
+  color: var(--confirmed);
+}
+
+.rail-word[data-level="hatched"] {
+  color: var(--ink-soft);
+}
+
+.rail-row .figure-source,
+.rail-row .figure-time,
+.rail-row .rail-summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.simulation-label {
+  box-sizing: border-box;
+  height: 36px;
+  padding: 0 16px;
+  line-height: 35px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .theatre[data-kind="simulation"] {
+    height: calc(100vh - 100px);
+  }
+}

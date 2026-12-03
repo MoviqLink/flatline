@@ -101,9 +101,9 @@ describe("FamilyCounterBar", () => {
   it("keeps the counters unchanged when a layer is toggled", () => {
     mount(withCounts({ radio: { expected: fact(6294), silent: fact(812) } }));
     const before = counter("radio").textContent;
-    fireEvent.click(screen.getByRole("switch", { name: /radio/ }));
+    fireEvent.click(screen.getByRole("switch", { name: /radio receivers/i }));
     expect(counter("radio").textContent).toBe(before);
-    fireEvent.click(screen.getByRole("switch", { name: /radio/ }));
+    fireEvent.click(screen.getByRole("switch", { name: /radio receivers/i }));
     expect(counter("radio").textContent).toBe(before);
   });
 });

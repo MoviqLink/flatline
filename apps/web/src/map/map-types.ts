@@ -19,9 +19,16 @@ export interface MapLike {
   hasImage(id: string): boolean;
   fitBounds(
     bounds: readonly [readonly [number, number], readonly [number, number]],
-    options: { padding: number; maxZoom: number; duration: number },
+    options: { padding: number | FitPadding; maxZoom: number; duration: number },
   ): void;
   remove?(): void;
+}
+
+export interface FitPadding {
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+  readonly left: number;
 }
 
 export interface MapOptions {

@@ -1,7 +1,8 @@
 import type { ReactElement } from "react";
 import type { Fact } from "@flatline/catalog-types";
 import { useBundle } from "../data/BundleContext.js";
-import { Figure } from "../figure/Figure.js";
+import { familyName } from "../copy/families.js";
+import { Figure, FigureSourcesContext } from "../figure/Figure.js";
 import { useFigureMode, type FigureMode } from "../shell/figure-mode.js";
 
 function Part(props: {
@@ -47,18 +48,20 @@ export function FamilyCounterBar(): ReactElement {
       return parts.length === 0 ? [] : [{ family, parts }];
     });
   return (
-    <ul className="family-counter-bar" aria-label="Devices per witness family">
-      {rows.map(({ family, parts }) => (
-        <li key={family} className="family-counter" data-family={family}>
-          <span className="family-counter-name">{family}</span>{" "}
-          {parts.map((p, i) => (
-            <span key={p.label}>
-              {i > 0 ? ", " : ""}
-              <Part fact={p.fact} label={p.label} mode={mode} />
-            </span>
-          ))}
-        </li>
-      ))}
-    </ul>
+    <FigureSourcesContext.Provider value="on-demand">
+      <ul className="family-counter-bar" aria-label="Devices per witness family">
+        {rows.map(({ family, parts }) => (
+          <li key={family} className="family-counter" data-family={family}>
+            <span className="family-counter-name">{familyName(family)}</span>{" "}
+            {parts.map((p, i) => (
+              <span key={p.label}>
+                {i > 0 ? ", " : ""}
+                <Part fact={p.fact} label={p.label} mode={mode} />
+              </span>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </FigureSourcesContext.Provider>
   );
 }

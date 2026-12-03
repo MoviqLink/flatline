@@ -45,11 +45,18 @@ const shareOf = (f: DeviceFamily, zone: string): number | null => {
   return c === undefined || c.expected.value <= 0 ? null : c.reported.value / c.expected.value;
 };
 
+/** Lowest reporting share first. A zone with no share in any family goes last. */
+export function zonesByShare(state: StateFile, families: [string, DeviceFamily][]): string[] {
+  const low = (code: string): number =>
+    Math.min(Infinity, ...families.map(([, f]) => shareOf(f, code) ?? Infinity));
+  return Object.keys(state.zones).sort((a, b) => low(a) - low(b) || a.localeCompare(b));
+}
+
 function ZoneBars(props: {
   readonly state: StateFile;
   readonly families: [string, DeviceFamily][];
 }): ReactElement {
-  const zones = Object.keys(props.state.zones);
+  const zones = zonesByShare(props.state, props.families);
   return (
     <ShowAll
       label="Reporting share by zone"

@@ -21,8 +21,8 @@ export interface FigureProps {
   readonly mode: "development" | "production";
 }
 
-/** Where a figure prints its source: next to it, or in a closed "Source" fold that opens on demand. */
-export type SourcesMode = "inline" | "on-demand";
+/** Where a figure prints its source: next to it, in a closed "Source" fold, or not at all (value only). */
+export type SourcesMode = "inline" | "on-demand" | "value-only";
 export const FigureSourcesContext = createContext<SourcesMode>("inline");
 
 export const FIGURE_WITHHELD = "Figure withheld: source missing";
@@ -56,6 +56,13 @@ export function Figure(props: FigureProps): JSX.Element {
       <span className="figure" data-figure="withheld">
         <span className="figure-value">{FIGURE_WITHHELD}</span>{" "}
         <span className="figure-unit">{props.unit}</span>
+      </span>
+    );
+  }
+  if (sources === "value-only") {
+    return (
+      <span className="figure" data-figure="ok">
+        <span className="figure-value">{formatValue(props.value, props.unit)}</span>
       </span>
     );
   }

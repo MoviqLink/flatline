@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { useBundle } from "../data/BundleContext.js";
+import { familyName } from "../copy/families.js";
 import { bundleFamilies, useBeaconLayers } from "./layers.js";
 
 /**
@@ -26,10 +27,10 @@ export function LayerSwitches(): ReactElement | null {
             type="button"
             role="switch"
             aria-checked={on}
-            className="layer-switch"
+            className="chip layer-switch"
             onClick={() => toggle(family)}
           >
-            {family}: {on ? "shown" : "hidden"}
+            {familyName(family)}: {on ? "shown" : "hidden"}
           </button>
         );
       })}

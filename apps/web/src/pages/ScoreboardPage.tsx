@@ -5,7 +5,7 @@ import type { FetchLike } from "../data/loaders.js";
 import { NO_SCOREBOARD_BUILT, SCOREBOARD_NOT_BUILT } from "../copy/copy.js";
 import { Words } from "../copy/word-rule.js";
 import { FigureSourcesContext } from "../figure/Figure.js";
-import { EventRows, isEventRow } from "../scoreboard/EventRows.js";
+import { isEventRow } from "../scoreboard/EventRows.js";
 import { flatten } from "../scoreboard/flatten.js";
 import { MissedEvents } from "../scoreboard/MissedEvents.js";
 import { HeadlineFigures } from "../scoreboard/HeadlineFigures.js";
@@ -17,6 +17,8 @@ import { Notice, Skeleton } from "../ui/Notice.js";
 import { PageHead } from "../ui/PageHead.js";
 import { AblationBars } from "./accuracy/AblationBars.js";
 import { AccuracyCounters } from "./accuracy/AccuracyCounters.js";
+import { AccuracyEvents } from "./accuracy/AccuracyEvents.js";
+import { falseAlarmSentence } from "./accuracy/events-words.js";
 
 /** Accuracy. Every figure comes from validation/scoreboard.json, with the certainty it carries. */
 export function ScoreboardPage(props: { readonly fetchImpl?: FetchLike }): ReactElement {
@@ -55,6 +57,7 @@ export function ScoreboardPage(props: { readonly fetchImpl?: FetchLike }): React
   const file = state.value;
   const events = file.detection.rows.filter(isEventRow);
   const statement = file.verdict?.["statement"];
+  const sentence = falseAlarmSentence(file);
   const unmet = file.verdict?.["verdict"] === "does not meet";
   return (
     <FigureSourcesContext.Provider value="on-demand">
@@ -66,9 +69,14 @@ export function ScoreboardPage(props: { readonly fetchImpl?: FetchLike }): React
           </Notice>
         )}
         <AccuracyCounters file={file} />
+        {sentence !== null && (
+          <p data-accuracy="false-alarms">
+            <Words text={sentence} />
+          </p>
+        )}
         {events.length > 0 && (
           <>
-            <EventRows events={events} mode={mode} />
+            <AccuracyEvents events={events} mode={mode} />
             <MissedEvents events={events} />
           </>
         )}

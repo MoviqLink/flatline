@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
-import { LEGEND_LINE, LIVE_LEGEND_LINE } from "../copy/copy.js";
 import { BeaconLayer, beaconFamilies } from "./BeaconLayer.js";
 import {
   anchorsFor,
@@ -13,7 +12,7 @@ import type { LiveMapProps } from "./live-zones.js";
 import { buildMapStyle } from "./map-style.js";
 import { defaultMapFactory, type MapFactory, type MapLike } from "./map-types.js";
 import { useMapBundle } from "./use-map-bundle.js";
-import { FIT_OPTIONS, boundsOfZones } from "./view.js";
+import { boundsOfZones, fitter, legendLine } from "./view.js";
 import {
   MAX_ZOOM,
   applyZoneStates,
@@ -63,12 +62,14 @@ export default function MapView(props: MapProps = {}): ReactElement {
     let cancelled = false;
     let created: MapLike | null = null;
     let kind: string | null = null;
+    let fit: (() => void) | null = null;
     const setProjection = (): void => {
       const next = projectionFor(el.getBoundingClientRect().width);
       if (created !== null && next !== kind) {
         kind = next;
         created.setProjection({ type: next });
       }
+      fit?.();
     };
     void (async () => {
       const countries: CountryCollection = await fetchCountries(
@@ -90,9 +91,9 @@ export default function MapView(props: MapProps = {}): ReactElement {
       const covered = new Set(codes);
       m.on("load", () => {
         ensureHatch(m, hatch);
-        setProjection();
         const bounds = boundsOfZones(countries, codes);
-        if (bounds !== null) m.fitBounds(bounds, FIT_OPTIONS);
+        fit = bounds === null ? null : fitter(m, bounds, el, bundle !== null);
+        setProjection();
         setShapes(new Set(countries.features.map((f) => f.properties.iso2)));
         setAnchors(anchorsFor(countries, codes));
         setReady(true);
@@ -142,7 +143,7 @@ export default function MapView(props: MapProps = {}): ReactElement {
       {map !== null && ready && ctx !== null && (
         <BeaconLayer map={map} bundle={ctx.bundle} bin={ctx.selectedBin} on={ctx.beaconLayersOn} />
       )}
-      {covering && <p className="map-legend">{bundle === null ? LIVE_LEGEND_LINE : LEGEND_LINE}</p>}
+      {covering && <p className="map-legend">{legendLine(bundle)}</p>}
       <p className="map-credit">Made with Natural Earth</p>
     </div>
   );

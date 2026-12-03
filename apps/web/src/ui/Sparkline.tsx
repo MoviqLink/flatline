@@ -3,7 +3,7 @@ import type { ReactElement } from "react";
 const W = 240;
 const H = 48;
 
-/** A line over time with an optional dashed reference. Null values are gaps. Inline SVG. */
+/** A line over time with an optional dashed reference. Nulls between published values are joined; a long gap lifts the pen. Inline SVG. */
 export function Sparkline(props: {
   readonly values: readonly (number | null)[];
   readonly reference?: number | null;
@@ -17,15 +17,14 @@ export function Sparkline(props: {
   const x = (i: number): number =>
     props.values.length <= 1 ? 0 : (i / (props.values.length - 1)) * W;
   const y = (v: number): number => H - 2 - ((v - lo) / (hi - lo || 1)) * (H - 4);
+  // Consecutive published values are joined. The pen lifts only across a gap more than twice
+  // the smallest distance between two values: a series of one value every 15 minutes is one line.
+  const at = props.values.flatMap((v, i) => (v === null ? [] : [i]));
+  const step = Math.min(...at.slice(1).map((i, k) => i - (at[k] as number)));
   let d = "";
-  let pen = false;
-  props.values.forEach((v, i) => {
-    if (v === null) {
-      pen = false;
-      return;
-    }
-    d += `${pen ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`;
-    pen = true;
+  at.forEach((i, k) => {
+    const lift = k === 0 || i - (at[k - 1] as number) > 2 * step;
+    d += `${lift ? "M" : "L"}${x(i).toFixed(1)} ${y(props.values[i] as number).toFixed(1)}`;
   });
   return (
     <svg

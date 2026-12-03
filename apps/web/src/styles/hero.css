@@ -24,7 +24,9 @@
 .hero-fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, var(--night) 0%, transparent 70%);
+  background:
+    linear-gradient(180deg, var(--night) 0, transparent 128px),
+    linear-gradient(0deg, var(--night) 40%, transparent 85%);
 }
 
 .hero-credit {
@@ -36,6 +38,8 @@
   color: var(--ink-soft);
   max-width: 40ch;
   text-align: right;
+  padding: 2px 8px;
+  background: var(--night);
 }
 
 .hero-text {
@@ -48,6 +52,7 @@
   font-size: calc(var(--size-hero) * 0.55);
   margin: 12px 0;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .hero-sub {
@@ -62,7 +67,9 @@
   }
 
   .hero-fade {
-    background: linear-gradient(90deg, var(--night) 0%, var(--night) 25%, transparent 75%);
+    background:
+      linear-gradient(180deg, var(--night) 0, transparent 128px),
+      linear-gradient(90deg, var(--night) 0%, var(--night) 25%, transparent 75%);
   }
 
   .hero-text {

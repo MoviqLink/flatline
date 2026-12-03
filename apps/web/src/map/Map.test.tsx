@@ -59,7 +59,10 @@ describe("Map defects of a real browser", () => {
     act(() => map.fire("styleimagemissing"));
     expect(map.images).toEqual(["stale-hatch"]);
     expect(map.fits).toHaveLength(1);
-    expect(map.fits[0]?.options).toMatchObject({ maxZoom: expect.any(Number), padding: 48 });
+    expect(map.fits[0]?.options).toMatchObject({
+      maxZoom: expect.any(Number),
+      padding: { top: 48, right: 48, bottom: 48, left: 48 },
+    });
   });
 });
 
