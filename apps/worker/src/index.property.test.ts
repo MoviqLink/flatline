@@ -12,7 +12,7 @@ const paths = fc.oneof(
   fc.stringMatching(/^\/api\/v1\/[a-z0-9-]{1,12}\.json$/),
   fc.stringMatching(/^\/api\/v1\/line\/[A-Z]{2}\.(short\.)?txt$/),
   fc.stringMatching(/^\/lite\/[A-Z]{2}\.html$/),
-  fc.constantFrom("/lite", "/lite/", "/lite/index.html"),
+  fc.constantFrom("/lite/", "/lite/index.html"),
 );
 const get = (path: string): Request => new Request(`https://site.test${path}`);
 
@@ -22,7 +22,7 @@ describe("worker proxy", () => {
   it("forwards the same path to LIVE_ORIGIN and returns its body with type, CORS and a 60 s cache", async () => {
     await fc.assert(
       fc.asyncProperty(paths, fc.string({ maxLength: 200 }), async (path, body) => {
-        const target = path === "/lite" || path === "/lite/" ? "/lite/index.html" : path;
+        const target = path === "/lite/" ? "/lite/index.html" : path;
         const origin = fakeOrigin({ [target]: body });
         const res = await makeHandler(origin)(get(path), fakeEnv());
         expect(origin.asked).toEqual([`${ORIGIN}${target}`]);

@@ -1,6 +1,9 @@
 // A raw value of a witness that may not be stored (IODA, RIPEstat) never reaches a written file.
-// The check collects the raw values the engine was fed and looks for them in the text to write.
-// Only values that no engine figure can equal by chance count: not a share, a count or a time.
+// The check looks for the raw values the engine was fed in the text to write; a match is a leak
+// unless a second build, with every IODA level value times SCALE_CHECK, holds the same number at
+// the same place: such a number (a megawatt median, a constant) is there whatever IODA said, while
+// a leaked raw value moves with the factor. A failed second build or a missing place is a leak.
+import type { Observation } from "@flatline/engine";
 import type { BuildInput } from "../build-catalog/types.ts";
 
 const distinctive = (v: number): boolean =>
@@ -64,10 +67,12 @@ const NO_FIGURE = [
   /#[0-9a-fA-F]{3,8}\b/g,
 ];
 
-const numbersIn = (text: string): Set<number> => {
+const tokensIn = (text: string): number[] => {
   const clean = NO_FIGURE.reduce((t, re) => t.replace(re, " "), text);
-  return new Set([...clean.matchAll(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)].map((m) => Number(m[0])));
+  return [...clean.matchAll(/-?\d+(?:\.\d+)?(?:e[-+]?\d+)?/gi)].map((m) => Number(m[0]));
 };
+
+const numbersIn = (text: string): Set<number> => new Set(tokensIn(text));
 
 /** The path of the first file that holds a restricted value, or null. */
 export function findRestricted(
@@ -78,6 +83,68 @@ export function findRestricted(
   for (const [path, text] of files) {
     const found = numbersIn(text);
     if (restricted.some((v) => found.has(v))) return path;
+  }
+  return null;
+}
+
+/** The fixed factor of the second build: every IODA level value is multiplied by it. */
+export const SCALE_CHECK = 1.37;
+
+/** The same input with every level value of an IODA family multiplied by SCALE_CHECK. */
+export function scaledRestricted(input: BuildInput): BuildInput {
+  const scaled = (o: Observation): Observation =>
+    o.kind === "level" && o.family.startsWith("ioda-") && o.value !== null
+      ? { ...o, value: o.value * SCALE_CHECK }
+      : o;
+  const zones = input.zones.map((z) => ({
+    ...z,
+    observations: z.observations.map((l) => l.map(scaled)),
+  }));
+  return { ...input, zones };
+}
+
+/** Every number of a file by its place: its JSON path and its order inside a string, or its order. */
+function placesIn(text: string): Map<string, number> {
+  const out = new Map<string, number>();
+  const inText = (t: string, at: string): void => {
+    tokensIn(t).forEach((v, i) => out.set(`${at}#${String(i)}`, v));
+  };
+  const walk = (node: unknown, at: string): void => {
+    if (typeof node === "number") out.set(at, node);
+    else if (typeof node === "string") inText(node, at);
+    else if (Array.isArray(node)) node.forEach((x, i) => walk(x, `${at}[${String(i)}]`));
+    else if (node !== null && typeof node === "object")
+      for (const [k, x] of Object.entries(node)) {
+        inText(k, `${at}[${JSON.stringify(k)}]:key`);
+        walk(x, `${at}[${JSON.stringify(k)}]`);
+      }
+  };
+  try {
+    walk(JSON.parse(text), "");
+  } catch {
+    inText(text, "");
+  }
+  return out;
+}
+
+/**
+ * The path of the first file of the first build with a restricted value that the second build
+ * (null when it failed) does not hold at the same place, or null. A missing file or place is a
+ * leak, and so is a match whose place cannot be named.
+ */
+export function findLeak(
+  first: ReadonlyMap<string, string>,
+  second: ReadonlyMap<string, string> | null,
+  restricted: readonly number[],
+): string | null {
+  const watched = new Set(restricted);
+  for (const [path, text] of first) {
+    if (![...numbersIn(text)].some((v) => watched.has(v))) continue;
+    const other = second?.get(path);
+    const hits = [...placesIn(text)].filter(([, v]) => watched.has(v));
+    if (other === undefined || hits.length === 0) return path;
+    const theirs = placesIn(other);
+    if (hits.some(([at, v]) => theirs.get(at) !== v)) return path;
   }
   return null;
 }

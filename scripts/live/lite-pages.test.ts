@@ -22,6 +22,16 @@ describe("lite pages of a reading built from recorded-looking observations", () 
     expect(r.files.get("lite/ES.html")).toContain(r.state.zones["ES"]?.line);
   });
 
+  it("says 'Since: not applicable.' for a quiet zone and gives the time for a zone with a start", async () => {
+    const r = await ran({ zones: ZONES, dark: { ES: { share: 0.9, fromBin: 70 } } });
+    expect(r.state.zones["DE"]?.since).toBeNull();
+    expect(r.files.get("lite/DE.html")).toContain("Since: not applicable.</p>");
+    expect(r.files.get("lite/DE.html")).not.toContain("not applicable UTC");
+    const since = r.state.zones["ES"]?.since;
+    expect(typeof since).toBe("number");
+    expect(r.files.get("lite/ES.html")).toMatch(/Since: [^<]+ UTC\.<\/p>/);
+  });
+
   it("carries a five-minute refresh tag only when the refresh option is on", async () => {
     const on = await ran({ zones: ZONES });
     expect(on.files.get("lite/index.html")).toContain('<meta http-equiv="refresh" content="300">');

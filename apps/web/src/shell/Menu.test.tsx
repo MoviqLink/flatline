@@ -28,7 +28,7 @@ describe("menu", () => {
       "/radio",
       "/agents",
       "/sources",
-      "/lite",
+      "/lite/",
     ]);
     expect(document.activeElement).toBe(links[0]);
     const user = userEvent.setup();

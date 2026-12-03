@@ -58,7 +58,7 @@ export const NAV: readonly NavEntry[] = [
     line: "How it knows, and whose data it is.",
   },
 ];
-export const LITE_PATH = "/lite";
+export const LITE_PATH = "/lite/";
 export const LITE_LABEL = "Text version for a weak signal";
 export const FOOTER_LINE =
   "Open source. Public data only. Every figure carries its source and its certainty.";

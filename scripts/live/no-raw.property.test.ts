@@ -1,17 +1,19 @@
 import fc from "fast-check";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
-import type { Observation } from "@flatline/engine";
-import { buildBundle } from "../build-catalog/bundle.ts";
-import { START, makeInput } from "../build-catalog/testkit.ts";
-import { descriptorFor } from "../validate/detector-descriptors.ts";
-import { buildFiles } from "./build-files.ts";
-import { liveWindow } from "./fetch-window.ts";
 import type { BuildInput } from "../build-catalog/types.ts";
-import { findRestricted, restrictedValues } from "./no-raw.ts";
+import { SCALE_CHECK, findLeak, findRestricted, restrictedValues } from "./no-raw.ts";
+import { filesOf, liveInput } from "./run-testkit.ts";
 
-const ioda = descriptorFor("ioda-active-probing", ["ioda"]);
-if (ioda === null) throw new Error("no IODA descriptor");
+// Test only: `firstOnly` hides every match, so that buildFiles returns its first build alone.
+const sw = vi.hoisted(() => ({ firstOnly: false }));
+vi.mock("./no-raw.ts", async (actual) => {
+  const m = await actual<typeof import("./no-raw.ts")>();
+  const findRestricted: typeof m.findRestricted = (f, r) =>
+    sw.firstOnly ? null : m.findRestricted(f, r);
+  return { ...m, findRestricted };
+});
+const IODA_RUN = Array.from({ length: 12 }, (_, i) => 5000 + i);
 
 // Feature: live-reading, Property 9: no restricted value ever reaches a written file
 // **Validates: Requirements 5.7, 5.8**
@@ -41,52 +43,8 @@ describe("no raw value of a witness that may not be stored", () => {
       fc.property(
         fc.array(fc.double({ min: 1000, max: 1e6, noNaN: true }), { minLength: 12, maxLength: 12 }),
         (vs) => {
-          const base = makeInput({ bins: 12, probes: 4, darkFrom: 20, dark: 0, sensors: 0 });
-          const zones = base.zones.map((z, zi) =>
-            zi !== 0
-              ? z
-              : {
-                  ...z,
-                  descriptors: [...z.descriptors, ioda],
-                  observations: z.observations.map((list, i): Observation[] => [
-                    ...list,
-                    {
-                      kind: "level",
-                      family: ioda.family,
-                      signal: "ping-slash24",
-                      zone: z.zone,
-                      bin: START + i * 300,
-                      value: vs[i] as number,
-                    },
-                  ]),
-                },
-          );
-          const lastBin = START + 11 * 300;
-          const input = {
-            ...base,
-            zones,
-            kind: "live" as const,
-            name: "Live reading, test",
-            generatedAt: "2026-12-03T10:00:00Z",
-            ownerUrls: { ...base.ownerUrls, ioda: "https://ioda.inetintel.cc.gatech.edu/" },
-          };
-          const b = buildBundle(input);
-          if (!b.ok) throw new Error(b.error);
-          const window = {
-            ...liveWindow(lastBin + 300),
-            start: START,
-            end: lastBin + 300,
-            lastBin,
-          };
-          const r = buildFiles({
-            bundle: b.value,
-            input,
-            window,
-            now: lastBin + 400,
-            results: [],
-            previous: null,
-            refresh: false,
-          });
+          const input = liveInput(vs);
+          const r = filesOf(input);
           if (!r.ok) throw new Error(r.error);
           const restricted = restrictedValues(input);
           expect(restricted.length).toBeGreaterThan(0);
@@ -145,5 +103,42 @@ describe("no raw value of a witness that may not be stored", () => {
       ],
     } as unknown as BuildInput;
     expect(restrictedValues(input)).toEqual([51234.5]);
+  });
+
+  it("an IODA value equal to a constant of the file builds, to the bytes of a first build alone", () => {
+    const input = liveInput(IODA_RUN.map((v, i) => (i === 5 ? 2700 : v)));
+    const r = filesOf(input);
+    if (!r.ok) throw new Error(r.error);
+    expect(findRestricted(r.value.files, restrictedValues(input))).toBe("api/v1/state.json");
+    sw.firstOnly = true;
+    try {
+      expect(filesOf(input)).toEqual(r);
+    } finally {
+      sw.firstOnly = false;
+    }
+  });
+
+  it("a value that moves with the factor, or whose place is missing, is a leak", () => {
+    const quiet = fc.string({ maxLength: 40 }).map((s) => s.replace(/[\d#]/g, ""));
+    const cases = fc.tuple(
+      fc.double({ min: 2000, max: 1e6, noNaN: true }),
+      quiet,
+      quiet,
+      fc.boolean(),
+    );
+    fc.assert(
+      fc.property(cases, ([v, pre, post, json]) => {
+        const file = (x: number): string =>
+          json ? JSON.stringify({ a: pre, z: [{ x }], b: post }) : `${pre} ${String(x)} ${post}`;
+        const first = new Map([["f", file(v)]]);
+        expect(findRestricted(first, [v])).toBe("f");
+        expect(findLeak(first, new Map([["f", file(v)]]), [v])).toBeNull();
+        expect(findLeak(first, new Map([["f", file(v * SCALE_CHECK)]]), [v])).toBe("f");
+        expect(findLeak(first, new Map([["f", json ? "{}" : pre]]), [v])).toBe("f");
+        expect(findLeak(first, new Map([["g", file(v)]]), [v])).toBe("f");
+        expect(findLeak(first, null, [v])).toBe("f");
+      }),
+      { numRuns: 200 },
+    );
   });
 });

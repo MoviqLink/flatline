@@ -17,7 +17,7 @@ export const isProxied = (path: string): boolean =>
   path === "/lite" ||
   path.startsWith("/lite/");
 
-/** `/lite` and `/lite/` are the index; `/lite/ES` is `/lite/ES.html`. */
+/** `/lite/` is the index (`/lite` is redirected to it); `/lite/ES` is `/lite/ES.html`. */
 export function originPath(path: string): string {
   if (path === "/lite" || path === "/lite/") return "/lite/index.html";
   if (path.startsWith("/lite/") && !/\.[A-Za-z0-9]+$/.test(path)) return `${path}.html`;
@@ -68,7 +68,14 @@ export async function proxy(request: Request, env: Env, fetchImpl: FetchImpl): P
       headers: { allow: "GET, HEAD", ...CORS },
     });
   }
-  const path = originPath(new URL(request.url).pathname);
+  const url = new URL(request.url);
+  // The pages of /lite/ link to each other with relative paths, which only work below /lite/.
+  if (url.pathname === "/lite")
+    return new Response(null, {
+      status: 308,
+      headers: { location: `/lite/${url.search}`, ...CORS },
+    });
+  const path = originPath(url.pathname);
   const res = await openOrigin(path, env, fetchImpl);
   if (res === "missing") return plain(NOT_FOUND, 404);
   if (res === null) return plain(UNAVAILABLE, 503);

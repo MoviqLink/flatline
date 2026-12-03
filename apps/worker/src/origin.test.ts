@@ -47,6 +47,54 @@ describe("the answers of the origin", () => {
   });
 });
 
+describe("/lite without the final slash", () => {
+  const counting = (): { fetchImpl: FetchImpl; calls: () => number } => {
+    let n = 0;
+    return {
+      fetchImpl: () => {
+        n += 1;
+        return Promise.resolve(new Response("x"));
+      },
+      calls: () => n,
+    };
+  };
+
+  it.each(["GET", "HEAD"])(
+    "redirects %s to /lite/ with the query, CORS and no origin call",
+    async (method) => {
+      for (const [path, location] of [
+        ["/lite", "/lite/"],
+        ["/lite?a=1&b=2", "/lite/?a=1&b=2"],
+      ] as const) {
+        const o = counting();
+        const res = await makeHandler(o.fetchImpl)(
+          new Request("https://site.test" + path, { method }),
+          fakeEnv(),
+        );
+        expect(res.status).toBe(308);
+        expect(res.headers.get("location")).toBe(location);
+        expect(res.headers.get("access-control-allow-origin")).toBe("*");
+        expect(await res.text()).toBe("");
+        expect(o.calls()).toBe(0);
+      }
+    },
+  );
+
+  it("answers /lite/ from the origin and refuses other methods with 405", async () => {
+    const origin = fakeOrigin({ "/lite/index.html": "<p>index</p>" });
+    const ok = await makeHandler(origin)(get("/lite/"), fakeEnv());
+    expect(ok.status).toBe(200);
+    expect(await ok.text()).toBe("<p>index</p>");
+    const o = counting();
+    const post = await makeHandler(o.fetchImpl)(
+      new Request("https://site.test/lite", { method: "POST", body: "x" }),
+      fakeEnv(),
+    );
+    expect(post.status).toBe(405);
+    expect(o.calls()).toBe(0);
+  });
+});
+
 describe("the CORS preflight", () => {
   it.each(["/mcp", "/api/v1/state.json", "/lite", "/live/state.json"])(
     "answers 204 on %s",

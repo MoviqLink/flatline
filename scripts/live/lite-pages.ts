@@ -50,7 +50,7 @@ function zonePage(code: string, z: StateZone, s: StateFile, refresh: boolean): s
     `</div>` +
     `<p>Probability of an outage: ${esc(fig(z.probability))}.<br>` +
     `Dark share: ${esc(fig(z.darkShare))}.${esc(interval(z))}<br>` +
-    `Since: ${z.since === null ? "not applicable" : esc(iso(z.since))} UTC.</p>` +
+    `Since: ${z.since === null ? "not applicable." : `${esc(iso(z.since))} UTC.`}</p>` +
     `<h2>Witnesses</h2><p>Supporting blocks:</p>${items(z.supportingBlocks)}` +
     `<p>Missing witnesses:</p>${items(z.missingWitnesses)}` +
     `<h2>Reading</h2><p>Time of the reading: ${esc(iso(z.bin))} UTC. Generated ${esc(s.reading.generatedAt)}.<br>${STALE}</p>` +
