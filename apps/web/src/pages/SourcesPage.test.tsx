@@ -31,7 +31,7 @@ describe("SourcesPage", () => {
       const row = container.querySelector(`li[data-witness="${e.id}"]`)!;
       expect(row.querySelector('[data-field="credit"]')?.textContent).toBe(e.creditLine);
       expect(row.querySelector('[data-field="storage"]')?.textContent).toBe(
-        e.storable ? "Recorded here" : "Not stored here",
+        e.storable ? "Stored here" : "Not stored here",
       );
       expect(row.querySelector("a")?.getAttribute("href")).toBe(`https://example.org/${e.id}`);
     }

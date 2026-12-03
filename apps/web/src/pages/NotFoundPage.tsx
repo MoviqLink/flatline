@@ -1,28 +1,36 @@
 import type { ReactElement } from "react";
 import { NO_SUCH_REPLAY, PAGE_NOT_FOUND } from "../copy/copy.js";
 import { Link } from "../router/Router.js";
+import { Notice } from "../ui/Notice.js";
+import { PageHead } from "../ui/PageHead.js";
 
 export function NotFoundPage(): ReactElement {
   return (
-    <section>
-      <h1>{PAGE_NOT_FOUND}</h1>
+    <div className="page">
+      <PageHead page="not-found" title={PAGE_NOT_FOUND} />
       <p>
-        <Link href="/">Home</Link>
+        <Link href="/" className="button" data-main="true">
+          Overview
+        </Link>
       </p>
-      <p>
-        <Link href="/replay">Replay catalogue</Link>
-      </p>
-    </section>
+    </div>
   );
 }
 
 export function NoReplayPage(): ReactElement {
   return (
-    <section>
-      <h1>{NO_SUCH_REPLAY}</h1>
+    <div className="page">
+      <PageHead
+        page="not-found"
+        title={NO_SUCH_REPLAY}
+        lede="This replay is not in the catalogue."
+      />
+      <Notice>Pick one from the list.</Notice>
       <p>
-        <Link href="/replay">Replay catalogue</Link>
+        <Link href="/history" className="button" data-main="true">
+          Replay catalogue
+        </Link>
       </p>
-    </section>
+    </div>
   );
 }

@@ -19,12 +19,20 @@ describe("tokens.css", () => {
     });
   }
 
-  it("declares fonts and the four sizes", () => {
+  it("declares fonts and the scale", () => {
     expect(cssValue("--font-sans")).toContain("IBM Plex Sans");
     expect(cssValue("--font-mono")).toContain("IBM Plex Mono");
-    expect(["--size-label", "--size-body", "--size-zone", "--size-headline"].map(cssValue)).toEqual(
-      ["13px", "15px", "20px", "32px"],
-    );
+    expect(cssValue("--font-display")).toContain("Barlow Condensed");
+    const names = ["label", "body", "zone", "headline", "title", "hero", "level"];
+    expect(names.map((n) => cssValue(`--size-${n}`))).toEqual([
+      "12px",
+      "16px",
+      "20px",
+      "32px",
+      "56px",
+      "72px",
+      "96px",
+    ]);
   });
 });
 

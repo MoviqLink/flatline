@@ -1,0 +1,148 @@
+/* Section header, counter, card, notice, skeleton, bars, tables. */
+.section-head {
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.counter {
+  border-left: 2px solid var(--light);
+  padding: 4px 0 4px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.counter-figure {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: var(--size-headline);
+  color: var(--light);
+  line-height: 1.1;
+}
+
+.counter-meta {
+  font-size: var(--size-label);
+  color: var(--ink-soft);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.card:hover {
+  border-top-color: var(--light);
+}
+
+.card[data-simulation="true"] {
+  border-style: dashed;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.notice {
+  border: 1px solid var(--hairline);
+  padding: 16px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.notice[data-tone="alert"] {
+  border-color: var(--confirmed);
+}
+
+.skeleton-row {
+  height: 16px;
+  margin: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.bar {
+  display: block;
+  height: 4px;
+  background: var(--hairline);
+  position: relative;
+  min-width: 48px;
+}
+
+.bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--light);
+}
+
+.bar[data-tone="alert"] > span {
+  background: var(--confirmed);
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows > li {
+  border-bottom: 1px solid var(--hairline);
+  padding: 12px 0;
+}
+
+details.fold {
+  border-top: 1px solid var(--hairline);
+  padding: 12px 0;
+}
+
+details.fold > summary {
+  cursor: pointer;
+  min-height: 44px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--signal);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+@media (max-width: 700px) {
+  .table thead {
+    display: none;
+  }
+
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    border-bottom: 1px solid var(--hairline);
+    padding: 8px 0;
+  }
+
+  .table td {
+    border: 0;
+    padding: 2px 8px;
+  }
+}

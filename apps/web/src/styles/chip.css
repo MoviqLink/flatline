@@ -1,0 +1,90 @@
+/* Chips, buttons and level words. State is a word plus an outline style, never colour alone. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--hairline);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: var(--size-label);
+  color: var(--ink);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.chip[data-level="watch"] {
+  border: 1px dashed var(--watch);
+  color: var(--watch);
+}
+
+.chip[data-level="confirmed"] {
+  border: 1px solid var(--confirmed);
+  color: var(--confirmed);
+}
+
+.chip[data-level="no_reading"],
+.chip[data-grey="true"] {
+  border: 1px dashed var(--stale);
+  color: var(--ink-soft);
+}
+
+button.chip {
+  cursor: pointer;
+  height: 32px;
+}
+
+button.chip[aria-pressed="true"] {
+  border-color: var(--light);
+  color: var(--light);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--light);
+  background: transparent;
+  color: var(--light);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: var(--size-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button[data-main="true"] {
+  background: var(--light);
+  color: var(--night);
+}
+
+.button:hover {
+  border-color: var(--ink);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.level-word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.level-word[data-level="confirmed"] {
+  color: var(--confirmed);
+}
+
+.level-word[data-level="watch"] {
+  color: var(--watch);
+}

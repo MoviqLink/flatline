@@ -8,6 +8,8 @@ export default defineConfig({
     alias: {
       "@flatline/engine": src("../../packages/engine/src/index.ts"),
       "@flatline/catalog-types": src("../../packages/catalog-types/src/index.ts"),
+      "@flatline/compact": src("../../packages/compact/src/index.ts"),
+      "@flatline/radio/desk": src("../radio/src/query-reply.ts"),
     },
   },
   test: {

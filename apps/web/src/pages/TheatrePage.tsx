@@ -10,6 +10,13 @@ import { BundleProvider } from "../data/BundleContext.js";
 import { defaultFetch, toState, useCatalog, type LoadState } from "../data/CatalogContext.js";
 import { loadBundle, type FetchLike } from "../data/loaders.js";
 import { Theatre } from "../theatre/Theatre.js";
+import { Notice, Skeleton } from "../ui/Notice.js";
+
+const Failed = (props: { readonly text: string }): ReactElement => (
+  <div className="page">
+    <Notice>{props.text}</Notice>
+  </div>
+);
 
 /** Brief loading state: plain text, no spinner. The empty rail is already on screen. */
 function Loading(props: { readonly eventId: string }): ReactElement {
@@ -17,7 +24,7 @@ function Loading(props: { readonly eventId: string }): ReactElement {
     <section className="theatre" data-event-id={props.eventId}>
       <nav className="rail" aria-label="Zones">
         <h2>Zones</h2>
-        <p>Loading</p>
+        <Skeleton rows={4} />
       </nav>
     </section>
   );
@@ -51,11 +58,11 @@ export function TheatrePage(props: {
   const fetchImpl = props.fetchImpl ?? defaultFetch;
   const bundle = useBundleLoad(entry?.bundlePath ?? null, fetchImpl);
 
-  if (catalog.status === "missing") return <p>{NO_REPLAY_BUILT}</p>;
+  if (catalog.status === "missing") return <Failed text={NO_REPLAY_BUILT} />;
   if (catalog.status === "invalid" || catalog.status === "unreachable") {
-    return <p>{`${CATALOGUE_UNAVAILABLE}: ${catalog.reason}`}</p>;
+    return <Failed text={`${CATALOGUE_UNAVAILABLE}: ${catalog.reason}`} />;
   }
-  if (catalog.status === "ready" && entry === null) return <p>{NO_SUCH_REPLAY}</p>;
+  if (catalog.status === "ready" && entry === null) return <Failed text={NO_SUCH_REPLAY} />;
   if (bundle.status === "ready") {
     return (
       <BundleProvider key={props.eventId} bundle={bundle.value}>
@@ -63,9 +70,10 @@ export function TheatrePage(props: {
       </BundleProvider>
     );
   }
-  if (bundle.status === "invalid") return <p>{`${BUNDLE_INVALID}: ${bundle.reason}`}</p>;
-  if (bundle.status === "missing") return <p>{NO_REPLAY_BUILT}</p>;
-  if (bundle.status === "unreachable") return <p>{`${CATALOGUE_UNAVAILABLE}: ${bundle.reason}`}</p>;
+  if (bundle.status === "invalid") return <Failed text={`${BUNDLE_INVALID}: ${bundle.reason}`} />;
+  if (bundle.status === "missing") return <Failed text={NO_REPLAY_BUILT} />;
+  if (bundle.status === "unreachable")
+    return <Failed text={`${CATALOGUE_UNAVAILABLE}: ${bundle.reason}`} />;
   // Still loading: show the page shell, so the rail is present.
   return <Loading eventId={props.eventId} />;
 }

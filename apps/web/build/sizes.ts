@@ -7,11 +7,14 @@ export const gzipBytes = (data: Uint8Array): number => gzipSync(data, { level: 9
 export const kb = (bytes: number): string => `${(bytes / 1024).toFixed(1)} KB`;
 
 /** Chunks loaded on demand with the map. Excluded from first load by file-name prefix. */
-export const LAZY_PREFIXES = ["vendor-maplibre", "Map-"];
+export const LAZY_PREFIXES = ["vendor-maplibre", "maplibre-gl-worker", "Map-"];
 const FOLD_FONTS = [
   /ibm-plex-sans-latin-400-normal-.*\.woff2$/,
   /ibm-plex-mono-latin-400-normal-.*\.woff2$/,
+  /barlow-condensed-latin-(?:500|600)-normal-.*\.woff2$/,
 ];
+/** The hero image of a wide window counts in the first load (the phone image is smaller). */
+const HERO_FIRST_LOAD = /^hero\/earth-1920\.webp$/;
 
 export function listFiles(dir: string): string[] {
   const out: string[] = [];
@@ -35,7 +38,8 @@ export function firstLoadFiles(files: readonly string[]): string[] {
     (f) =>
       f === "index.html" ||
       ((f.endsWith(".js") || f.endsWith(".css")) && f.startsWith("assets/") && !isLazy(f)) ||
-      FOLD_FONTS.some((r) => r.test(f)),
+      FOLD_FONTS.some((r) => r.test(f)) ||
+      HERO_FIRST_LOAD.test(f),
   );
 }
 

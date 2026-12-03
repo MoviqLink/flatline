@@ -1,0 +1,147 @@
+/* Layout of the pages. */
+.overview-body {
+  padding-top: 24px;
+}
+
+.overview-panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.overview-map {
+  position: relative;
+  min-height: 480px;
+  border: 1px solid var(--hairline);
+}
+
+.zone-list .map-zone-row {
+  width: 100%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.zone-list .map-zone-row[aria-pressed="true"] {
+  border-left-color: var(--light);
+}
+
+.zone-share {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.zone-share .bar {
+  flex: 1;
+}
+
+.chip-row {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sheet {
+  border: 1px solid var(--hairline);
+  background: var(--panel);
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+
+.next-step {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .overview-body {
+    padding-top: 56px;
+  }
+
+  .overview-panel {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+
+  .overview-map {
+    min-height: 560px;
+  }
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  align-items: flex-start;
+}
+
+.event-card .zone-share {
+  align-self: stretch;
+}
+
+.card-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fact {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+
+.figure-sources {
+  display: inline;
+  font-size: var(--size-label);
+  color: var(--ink-soft);
+}
+
+.figure-sources summary {
+  display: inline;
+  cursor: pointer;
+  color: var(--signal);
+}
+
+@media (max-width: 700px) {
+  .table td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: var(--signal);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: var(--size-label);
+  }
+}
+
+.scoreboard-page dl {
+  margin: 0;
+}
+
+.scoreboard-headline-item {
+  border-bottom: 1px solid var(--hairline);
+  padding: 8px 0;
+}
+
+.scoreboard-page dt {
+  color: var(--signal);
+}
+
+.page-next {
+  padding-top: 0;
+  padding-bottom: 0;
+}

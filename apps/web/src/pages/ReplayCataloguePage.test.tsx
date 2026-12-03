@@ -47,7 +47,7 @@ describe("ReplayCataloguePage", () => {
     await act(async () => {
       await userEvent.click(screen.getAllByRole("link")[0]!);
     });
-    expect(screen.getByTestId("path").textContent).toBe("/replay/iberia-test");
+    expect(screen.getByTestId("path").textContent).toBe("/history/iberia-test");
   });
 
   it("says plainly that no replay is built for an empty or missing catalogue", () => {

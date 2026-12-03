@@ -10,6 +10,7 @@ import {
 } from "react";
 import type { Bin, ReplayBundle, Zone } from "@flatline/catalog-types";
 import { useReportSimulation } from "../shell/simulation.js";
+import { replayStart } from "../timebar/replay-start.js";
 
 export interface BundleValue {
   readonly bundle: ReplayBundle;
@@ -37,11 +38,19 @@ const readReducedMotion = (): boolean =>
 export function BundleProvider(props: {
   readonly bundle: ReplayBundle;
   readonly children: ReactNode;
+  /** Where to open. A replay opens one hour before the onset, a live reading at its last bin. */
+  readonly initialBin?: Bin;
+  readonly initialZone?: Zone | null;
 }): ReactElement {
   const { bundle } = props;
   useReportSimulation(bundle.kind === "simulation");
-  const [selectedBin, setSelectedBin] = useState<Bin>(bundle.bins[0] as Bin);
-  const [selectedZone, setSelectedZone] = useState<Zone | null>(null);
+  const [selectedBin, setSelectedBin] = useState<Bin>(
+    props.initialBin ??
+      (bundle.kind === "live"
+        ? (bundle.bins[bundle.bins.length - 1] as Bin)
+        : replayStart(bundle).bin),
+  );
+  const [selectedZone, setSelectedZone] = useState<Zone | null>(props.initialZone ?? null);
   const [beaconLayersOn, setBeaconLayer] = useState(false);
   const [hindsightOn, setHindsight] = useState(false);
   const [reducedMotion] = useState(readReducedMotion);

@@ -50,6 +50,19 @@ async function mount(map: FakeMap, withBundle = true, urls: string[] = []) {
   return out;
 }
 
+describe("Map defects of a real browser", () => {
+  it("adds the hatch before the layers, again when missing, draws land and fits the view", async () => {
+    const map = fakeMap();
+    await mount(map);
+    expect(map.images).toEqual(["stale-hatch"]);
+    map.images.length = 0;
+    act(() => map.fire("styleimagemissing"));
+    expect(map.images).toEqual(["stale-hatch"]);
+    expect(map.fits).toHaveLength(1);
+    expect(map.fits[0]?.options).toMatchObject({ maxZoom: expect.any(Number), padding: 48 });
+  });
+});
+
 describe("Map", () => {
   it("writes feature state for covered zones with a shape and leaves bare land alone", async () => {
     const map = fakeMap();

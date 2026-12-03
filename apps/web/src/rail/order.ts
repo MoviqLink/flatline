@@ -1,5 +1,6 @@
 // Pure rail logic: Hatched_Zone predicate, Level words, snapshot and ordering.
 import type { ReplayBundle, Zone, ZoneResult } from "@flatline/catalog-types";
+import { WARMING_UP_TEXT, isWarmingUp } from "../timebar/replay-start.js";
 
 export type Level = ZoneResult["level"];
 
@@ -19,8 +20,9 @@ export function levelWord(level: Level): string {
   return "Quiet";
 }
 
-export function hatchedText(note: string | null | undefined): string {
-  return note === "No witnesses here" ? "No witnesses here" : "No data";
+export function hatchedText(note: string | null | undefined, warmingUp = false): string {
+  if (note === "No witnesses here") return warmingUp ? WARMING_UP_TEXT : "No witnesses here";
+  return "No data";
 }
 
 export interface TracePoint {
@@ -77,7 +79,7 @@ export function buildRailSnapshot(bundle: ReplayBundle, bin: number): RailSnapsh
         hatched: true,
         level: null,
         probability: null,
-        word: hatchedText(result?.note),
+        word: hatchedText(result?.note, isWarmingUp(bundle, zone, bin)),
         trace: EMPTY_TRACE,
       };
     }

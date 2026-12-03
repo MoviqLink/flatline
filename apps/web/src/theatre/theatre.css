@@ -1,30 +1,33 @@
-/* Desktop: the map fills the window, the rail (320 px) and the panel (420 px) sit over it. */
+/* Desktop: rail 320 px, map, sheet 420 px. Phone: one column, in reading order. */
 .theatre {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 70vh;
-  overflow-x: hidden;
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "tool tool tool"
+    "rail map sheet"
+    "cin cin cin"
+    "bar bar bar";
+  min-height: calc(100vh - 64px);
 }
 
 .theatre-toolbar {
+  grid-area: tool;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
-  padding: 8px 12px;
+  padding: 8px 16px;
   background: var(--panel);
   border-bottom: 1px solid var(--hairline);
 }
 
 .theatre-map {
+  grid-area: map;
   position: relative;
-  flex: 1;
   min-height: 60vh;
   min-width: 0;
 }
 
-.theatre-map .map-slot,
-.theatre-map .map {
+.theatre-map .map-slot {
   position: absolute;
   inset: 0;
 }
@@ -33,64 +36,96 @@
   display: contents;
 }
 
-.theatre-sheet .rail,
-.theatre-sheet .right-panel {
-  position: absolute;
-  top: 0;
-  bottom: 0;
+.theatre-sheet .rail {
+  grid-area: rail;
   overflow-y: auto;
   background: var(--panel);
-  border: 1px solid var(--hairline);
-  box-sizing: border-box;
-}
-
-.theatre-sheet .rail {
-  left: 0;
-  width: 320px;
+  border-right: 1px solid var(--hairline);
 }
 
 .theatre-sheet .right-panel {
-  right: 0;
+  grid-area: sheet;
   width: 420px;
-}
-
-.cinema-readout {
-  display: none;
-}
-
-.cinema .cinema-readout {
-  display: block;
-  padding: 8px 16px;
+  max-width: 100%;
+  overflow-y: auto;
   background: var(--panel);
-  font-size: var(--size-body);
+  border-left: 1px solid var(--hairline);
+  padding: 16px;
 }
 
-.cinema-credits {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--size-label);
+.replay-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  max-width: 60%;
+  pointer-events: none;
+}
+
+.replay-overlay p {
+  margin: 0 0 4px;
+}
+
+.replay-title {
+  font-size: var(--size-zone);
+  color: var(--light);
+}
+
+.replay-place {
+  font-size: var(--size-headline);
   color: var(--ink);
 }
 
-/* Phone: map on top, then a sheet with the rail and the panel in the same order. No sideways scroll. */
-@media (max-width: 700px) {
+.replay-level {
+  font-size: calc(var(--size-level) * 0.58);
+  line-height: 1;
+  color: var(--light);
+}
+
+.replay-level[data-level="confirmed"] {
+  color: var(--confirmed);
+}
+
+.replay-level[data-level="no_reading"] {
+  color: var(--ink-soft);
+  font-size: var(--size-headline);
+}
+
+.rail-row .rail-button {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  cursor: pointer;
+  padding: 8px 16px;
+}
+
+.rail-button[aria-pressed="true"] {
+  border-left: 2px solid var(--light);
+}
+
+.theatre .timebar {
+  grid-area: bar;
+}
+
+@media (min-width: 900px) {
+  .replay-level {
+    font-size: var(--size-level);
+  }
+}
+
+@media (max-width: 899px) {
+  .theatre {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "tool" "map" "rail" "sheet" "cin" "bar";
+  }
+
   .theatre-map {
-    flex: none;
-    height: 45vh;
-    min-height: 0;
+    min-height: 45vh;
   }
 
-  .theatre-sheet {
-    display: block;
-    max-width: 100%;
-  }
-
-  .theatre-sheet .rail,
   .theatre-sheet .right-panel {
-    position: static;
     width: auto;
-    max-width: 100%;
-    overflow-x: hidden;
+    border-left: 0;
   }
 }

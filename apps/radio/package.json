@@ -9,6 +9,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./desk": {
+      "types": "./src/query-reply.ts",
+      "import": "./src/query-reply.ts"
     }
   },
   "scripts": {

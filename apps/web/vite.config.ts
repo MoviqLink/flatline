@@ -4,6 +4,8 @@ import { countriesPlugin } from "./build/countries-plugin.ts";
 
 export default defineConfig({
   plugins: [react(), countriesPlugin()],
+  // The map library's worker is built as an ES module, so that its address can be given to the library.
+  worker: { format: "es" },
   build: {
     outDir: "dist/site",
     emptyOutDir: true,

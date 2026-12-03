@@ -49,8 +49,10 @@ function boxOf(ring: Ring): { w: number; e: number; s: number; n: number } {
   return { w, e, s, n };
 }
 
-/** Centre of the bounding box of the largest outer ring. Enough for a label. */
-export function anchorOf(feature: CountryFeature): { lng: number; lat: number } | null {
+/** Bounding box of the largest outer ring: the mainland, not far islands. */
+export function mainBoxOf(
+  feature: CountryFeature,
+): { w: number; e: number; s: number; n: number } | null {
   const g = feature.geometry;
   const polygons = (
     g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []
@@ -67,6 +69,12 @@ export function anchorOf(feature: CountryFeature): { lng: number; lat: number } 
       best = box;
     }
   }
+  return best;
+}
+
+/** Centre of the main bounding box. Enough for a label. */
+export function anchorOf(feature: CountryFeature): { lng: number; lat: number } | null {
+  const best = mainBoxOf(feature);
   return best === null ? null : { lng: (best.w + best.e) / 2, lat: (best.s + best.n) / 2 };
 }
 

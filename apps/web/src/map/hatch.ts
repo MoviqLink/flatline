@@ -56,3 +56,14 @@ export function drawHatchPattern(canvasFactory: CanvasFactory): HatchImage {
   const out = ctx.getImageData(0, 0, HATCH_SIZE, HATCH_SIZE);
   return { width: out.width, height: out.height, data: new Uint8ClampedArray(out.data) };
 }
+
+export interface ImageHost {
+  hasImage(id: string): boolean;
+  addImage(id: string, image: HatchImage): void;
+  on(type: string, handler: () => void): void;
+}
+
+/** Adds the image once. Called before any layer uses it, and again when the library reports it missing. */
+export function ensureHatch(map: ImageHost, image: HatchImage): void {
+  if (!map.hasImage(HATCH_IMAGE_ID)) map.addImage(HATCH_IMAGE_ID, image);
+}

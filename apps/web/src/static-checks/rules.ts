@@ -67,6 +67,12 @@ export const URL_ALLOW_LIST: readonly UrlAllow[] = [
       "MapLibre internals: a placeholder base for URL parsing, the attribution link (a plain <a href>), and two help texts in comments and errors; none is requested",
   },
   {
+    path: /^dist\/site\/assets\/maplibre-gl-worker-[\w-]+\.js$/,
+    url: /^https:\/\/github\.com\/(?:maplibre\/maplibre-gl-js\/blob\/v[\d.]+\/LICENSE\.txt|mapbox\/mapbox-gl-js\/issues\/2907)$/,
+    reason:
+      "the map library's worker: its licence link in a comment and a help text in an error; neither is requested",
+  },
+  {
     path: /^dist\/site\/catalog\/[\w-]+\.json$/,
     url: /^https:\/\/[^\s"]+$/,
     reason:
@@ -134,15 +140,21 @@ export function hexColourFindings(files: readonly SourceFile[]): Finding[] {
 const FORBIDDEN_STYLE =
   /gradient|\bglow\b|box-shadow|text-shadow|drop-shadow|backdrop-filter|\banimation(?:-[a-z]+)?\s*:/gi;
 
-/** The design steering: no gradients, no glow, no glass, no animation property. */
+/** The one place a gradient is allowed: the dark fade over the hero image keeps its text readable. */
+export const GRADIENT_FILE = "src/styles/hero.css";
+const FORBIDDEN_NO_GRADIENT = new RegExp(FORBIDDEN_STYLE.source.replace("gradient|", ""), "gi");
+
+/** The design steering: no gradients (but the hero fade), no glow, no glass, no animation property. */
 export function effectFindings(files: readonly SourceFile[]): Finding[] {
   return files
     .filter((f) => (isCode(f.path) || isCss(f.path)) && inCode(f))
-    .flatMap((f) => findAll(f, FORBIDDEN_STYLE, noComments(f)));
+    .flatMap((f) =>
+      findAll(f, f.path === GRADIENT_FILE ? FORBIDDEN_NO_GRADIENT : FORBIDDEN_STYLE, noComments(f)),
+    );
 }
 
 const ALLOWED_PACKAGES =
-  /^(?:react|react-dom|maplibre-gl|topojson-client|world-atlas|@flatline\/(?:engine|catalog-types|adapters)|@fontsource\/ibm-plex-(?:sans|mono)|vitest|fast-check|@testing-library\/[\w-]+|node:[a-z]+)(?:\/.*)?$/;
+  /^(?:react|react-dom|maplibre-gl|topojson-client|world-atlas|@flatline\/(?:engine|catalog-types|adapters|compact|radio)(?:\/desk)?|@fontsource\/(?:ibm-plex-(?:sans|mono)|barlow-condensed)|vitest|fast-check|@testing-library\/[\w-]+|node:[a-z]+)(?:\/.*)?$/;
 // An import statement starts its line; `} from "x"` ends a multi-line one; `import("x")` is dynamic.
 const IMPORT_SPECIFIER =
   /^[ \t]*import\s+(?:[^"'\n=]*?\bfrom\s*)?["'][^"'\n]+["']|^[ \t]*export\s[^"'\n=]*?\bfrom\s*["'][^"'\n]+["']|^[ \t]*\}\s*from\s*["'][^"'\n]+["']|\bimport\(\s*["'][^"'\n]+["']/gm;

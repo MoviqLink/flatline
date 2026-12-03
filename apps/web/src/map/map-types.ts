@@ -16,6 +16,11 @@ export interface MapLike {
   off?(type: string, handler: MapHandler): void;
   getSource(id: string): { setData(data: unknown): void } | undefined;
   setLayoutProperty(layer: string, name: string, value: unknown): void;
+  hasImage(id: string): boolean;
+  fitBounds(
+    bounds: readonly [readonly [number, number], readonly [number, number]],
+    options: { padding: number; maxZoom: number; duration: number },
+  ): void;
   remove?(): void;
 }
 
@@ -29,7 +34,12 @@ export interface MapOptions {
 export type MapFactory = (options: MapOptions) => Promise<MapLike>;
 
 export const defaultMapFactory: MapFactory = async (options) => {
-  const maplibre = await import("maplibre-gl");
+  // After bundling, the worker file is not where the library looks for it: the bundler gives its address.
+  const [maplibre, worker] = await Promise.all([
+    import("maplibre-gl"),
+    import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url"),
+  ]);
+  maplibre.setWorkerUrl(worker.default);
   return new maplibre.Map({
     container: options.container,
     style: options.style as never,

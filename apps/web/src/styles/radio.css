@@ -1,0 +1,38 @@
+/* The radio desk: the query, the reply line exactly as sent, and its fields. */
+.desk-input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--night);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  padding: 0 12px;
+  margin: 4px 0 12px;
+}
+
+.radio-desk select {
+  display: block;
+  min-height: 44px;
+  background: var(--night);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  margin: 4px 0 12px;
+  max-width: 100%;
+}
+
+.desk-line {
+  margin: 8px 0 0;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--night);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.desk-fields dt {
+  color: var(--light);
+}
+
+.desk-fields dd {
+  margin: 0 0 8px;
+}

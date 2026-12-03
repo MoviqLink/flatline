@@ -18,26 +18,38 @@ Nothing else is decoration. This is an instrument, and people may open it during
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--night` | `#0B0E14` | Page and map background |
-| `--panel` | `#121722` | Panels and sheets |
-| `--hairline` | `#222A38` | Borders, axes, grid lines |
-| `--ink` | `#E8EAF0` | Text |
-| `--ink-soft` | `#8D96A8` | Secondary text, units |
-| `--light` | `#F2B84B` | Lit zones, normal traces |
-| `--watch` | `#F2B84B` | "Watch" outline, dashed |
-| `--confirmed` | `#FF4D6D` | "Confirmed" outline, solid, and the fused trace while the level is confirmed |
+| `--night` | `#070A10` | Page and map background |
+| `--panel` | `#0E131C` | Panels and sheets |
+| `--hairline` | `#1E2633` | Borders, axes, grid lines |
+| `--ink` | `#ECF0F4` | Text |
+| `--ink-soft` | `#8D98A8` | Secondary text, units |
+| `--light` | `#FFB05C` | Lit zones, normal traces, display titles |
+| `--watch` | `#FFB05C` | "Watch" outline, dashed |
+| `--confirmed` | `#FF5C3C` | "Confirmed" outline, solid, and the fused trace while the level is confirmed |
 | `--stale` | `#5B6475` | A covered zone with no usable witness now, always with a hatch pattern |
+| `--signal` | `#7EB0C4` | Labels, axes and secondary marks (cool blue) |
+| `--land` | `#0E141E` | Land that is not covered: no name, no state |
 
 - A lit zone is filled with `--light` at an opacity that follows its reporting share. A dark zone has no fill.
-- A covered zone (one the replay or the feed has data for) always has a hairline outline and its name. Its fill is `--light` at an opacity of 0.15 + 0.85 × lit share while the level is none or watch, and it has no fill while the level is confirmed: the hole in the light. A zone that is not covered is bare land, with no fill, no outline and no name, and one legend line says so.
-- State is never carried by colour alone. Watch is a dashed outline plus the word. Confirmed is a solid outline plus the word. Stale is hatched plus the word.
-- Text contrast is at least 4.5:1. No gradients, no glow effects, no glass.
+- A covered zone (one the replay or the feed has data for) always has a hairline outline and its name. Its fill is `--light` at an opacity of 0.15 + 0.85 x lit share while the level is none or watch, and it has no fill while the level is confirmed: the hole in the light. Land that is not covered is drawn in `--land` with hairline borders, no name and no state, and one legend line says so.
+- State is never carried by colour alone. Watch is a dashed outline plus the word. Confirmed is a solid outline plus the word. Stale is hatched plus the word. `--light` and `--watch` are the same amber, and `--confirmed` is a close warm red, so the word and the outline style always carry the state.
+- Text contrast is at least 4.5:1. No glow effects, no glass. The only gradient is the dark fade over the hero image (`hero.css`). The only blur is the soft halo of beacon cells on the map.
 
 ## Type
 
-- IBM Plex Sans for text and IBM Plex Mono for every number, time and code. Self-hosted through `@fontsource`. No request to a font service.
-- Numbers use tabular figures. A figure never appears without its unit, its source chip and its certainty label (see `data-truth.md`).
-- Sizes: 13 px for labels, 15 px for body, 20 px for a zone name, 32 px for the one headline figure of a panel. Nothing larger.
+- Display: Barlow Condensed 500 and 600, in capitals, letter-spacing 0.14em for labels and 0.04em for large words and figures. Text: IBM Plex Sans. Numbers, times and codes: IBM Plex Mono, tabular. Self-hosted through `@fontsource`. No request to a font service.
+- A figure never appears without its unit, its source and its certainty label (see `data-truth.md`).
+- Scale: 12 label, 16 body, 20 zone name, 32 counter figure, 56 page title, 72 hero sentence (40 on a phone), 96 the level word of a replay (56 on a phone).
+
+## Graphic language of the film
+
+- Section header: a display title in `--light`, one line in `--ink-soft`, a hairline under both.
+- Counter: a 2 px `--light` bar at the left, the label in display capitals in `--signal`, the figure in display numerals in `--light`, its unit and certainty small beside it.
+- Chip: outlined, display capitals, 24 px high. Button: outlined in `--light`, display capitals, 44 px high. The main one of a page is filled `--light` with `--night` text.
+- Card: `--panel`, 1 px `--hairline`, radius at most 2 px, no shadow. On hover the top border turns `--light`.
+- Spacing: 24 px between blocks on a phone, 56 px on a desktop. Outside a map, content is at most 1200 px wide.
+- Top bar: 64 px, fixed, menu button, wordmark FLATLINE, status pill and age. A 1 px `--light` line under it is the flat line.
+- Motion: a section fades and rises 12 px once, in 400 ms, on first view. The hero image settles from 1.04 to 1 once, in 1.2 s. Nothing loops. Transitions only, no keyframes.
 
 ## Layout
 

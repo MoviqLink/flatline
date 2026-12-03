@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { TERMS_NOT_ON_RECORD } from "../copy/copy.js";
 import type { SourceInfo, WitnessEntryView } from "./types.js";
 
-export const RECORDED_HERE = "Recorded here";
+export const RECORDED_HERE = "Stored here";
 export const NOT_STORED_HERE = "Not stored here";
 
 /** True when the row must show the fallback and the entry id must be logged. */
@@ -23,8 +23,8 @@ export function WitnessRow({
 }): ReactElement {
   const href = info?.ownerUrl ? safeHref(info.ownerUrl) : null;
   return (
-    <li data-witness={entry.id}>
-      <h2>{info?.name || entry.id}</h2>
+    <li data-witness={entry.id} className="card">
+      <h3>{info?.name || entry.id}</h3>
       <p data-field="credit">{entry.creditLine ? entry.creditLine : TERMS_NOT_ON_RECORD}</p>
       <p data-field="terms">{info?.terms ? info.terms : TERMS_NOT_ON_RECORD}</p>
       {href ? (
@@ -34,7 +34,9 @@ export function WitnessRow({
           </a>
         </p>
       ) : null}
-      <p data-field="storage">{entry.storable ? RECORDED_HERE : NOT_STORED_HERE}</p>
+      <p data-field="storage" className="chip">
+        {entry.storable ? RECORDED_HERE : NOT_STORED_HERE}
+      </p>
     </li>
   );
 }

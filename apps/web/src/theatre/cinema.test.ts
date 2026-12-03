@@ -5,10 +5,11 @@ import { describe, expect, it } from "vitest";
 const css = readFileSync(new URL("./cinema.css", import.meta.url), "utf8");
 
 describe("cinema.css", () => {
-  it("hides nav, rail and panel with display none under the cinema class", () => {
-    const block =
-      /\.cinema \.nav-bar,\s*\.cinema \.rail,\s*\.cinema \.right-panel\s*\{([^}]*)\}/.exec(css);
-    expect(block?.[1]).toMatch(/display:\s*none/);
+  it("hides the top bar, rail and panel with display none under the cinema class", () => {
+    const block = /((?:\.cinema \.[\w-]+,\s*)*\.cinema \.[\w-]+)\s*\{([^}]*)\}/.exec(css);
+    expect(block?.[2]).toMatch(/display:\s*none/);
+    for (const part of ["top-bar", "rail", "right-panel"])
+      expect(block?.[1]).toContain(`.cinema .${part}`);
   });
 
   it("never hides the simulation label", () => {

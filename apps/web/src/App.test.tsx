@@ -19,12 +19,12 @@ describe("App shell", () => {
     expect(again.container.querySelector(".page-root")).not.toHaveClass("cinema");
   });
 
-  it("shows the not-found page with links to / and /replay", () => {
+  it("shows the not-found page with links to / and /history", () => {
     window.history.replaceState(null, "", "/nowhere");
     render(<App />);
     expect(screen.getByRole("heading", { name: PAGE_NOT_FOUND })).toBeInTheDocument();
     const hrefs = screen.getAllByRole("link").map((l) => l.getAttribute("href"));
-    expect(hrefs).toContain("/replay");
+    expect(hrefs).toContain("/history");
   });
 
   it("renders the rail before the map chunk has loaded", async () => {

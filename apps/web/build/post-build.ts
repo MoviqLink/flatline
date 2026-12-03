@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
 import { MAX_BUNDLE_KB_COMPRESSED, MAX_FIRST_LOAD_KB_COMPRESSED } from "../src/settings.ts";
+import { checkBuiltAssets } from "./built-assets.ts";
 import { checkDist } from "./check-dist.ts";
 import { copyInputs } from "./copy-inputs.ts";
 import { writeGeneratedText } from "./generated-text.ts";
@@ -24,6 +25,7 @@ function main(): number {
   const fails = [
     ...budgetFailures(weights, MAX_FIRST_LOAD_KB_COMPRESSED, MAX_BUNDLE_KB_COMPRESSED),
     ...checkDist(siteDir),
+    ...checkBuiltAssets(siteDir),
   ];
   fails.forEach((f) => console.error(`FAIL: ${f}`));
   return fails.length === 0 ? 0 : 1;

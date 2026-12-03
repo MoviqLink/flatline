@@ -1,40 +1,25 @@
 /* Cinema_Class: a class on the page root. It holds no state. The Simulation_Label is never hidden here. */
-.cinema .nav-bar,
+.cinema .top-bar,
+.cinema .site-footer,
+.cinema .page-next,
 .cinema .rail,
 .cinema .right-panel {
   display: none;
+}
+
+.cinema .theatre {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "tool" "map" "cin" "bar";
+}
+
+.cinema .page-main {
+  padding-top: 0;
 }
 
 .page-root {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-}
-
-.nav-bar {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  padding: 8px 16px;
-  border-bottom: 1px solid var(--hairline);
-  background: var(--panel);
-  font-size: var(--size-label);
-}
-
-.nav-bar ul {
-  display: flex;
-  gap: 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.nav-bar a {
-  color: var(--ink);
-}
-
-.nav-bar a[aria-current="page"] {
-  border-bottom: 2px solid var(--ink);
 }
 
 .simulation-label {
@@ -45,7 +30,22 @@
   font-size: var(--size-label);
 }
 
-.page-main {
-  flex: 1;
-  padding: 16px;
+.cinema-readout {
+  grid-area: cin;
+  display: none;
+}
+
+.cinema .cinema-readout {
+  display: block;
+  padding: 8px 16px;
+  background: var(--panel);
+  font-size: var(--size-body);
+}
+
+.cinema-credits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--size-label);
+  color: var(--ink);
 }

@@ -44,6 +44,8 @@ describe("base.css", () => {
       "@fontsource/ibm-plex-sans/400.css",
       "@fontsource/ibm-plex-sans/600.css",
       "@fontsource/ibm-plex-mono/400.css",
+      "@fontsource/barlow-condensed/500.css",
+      "@fontsource/barlow-condensed/600.css",
     ]);
   });
 });

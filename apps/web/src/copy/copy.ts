@@ -20,3 +20,4 @@ export const LEGEND_LINE = "Zones with no outline are not in this replay";
 export const MAGNITUDE_NOT_AVAILABLE = "Magnitude not available";
 export const NOT_DECIDED_YET = "Not decided yet";
 export const DARK_SHARE_WORDING = "share of witnesses dark";
+export const LIVE_LEGEND_LINE = "Land with no outline is not watched: it has no name and no state";

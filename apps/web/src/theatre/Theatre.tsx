@@ -4,11 +4,12 @@ import { FamilyCounterBar } from "../beacons/FamilyCounterBar.js";
 import { LayerSwitches } from "../beacons/LayerSwitches.js";
 import { useBundle } from "../data/BundleContext.js";
 import { MapSlot } from "../map/MapSlot.js";
-import { RightPanel } from "../panel/RightPanel.js";
+import { ZoneSheet } from "../sheet/ZoneSheet.js";
 import { Rail } from "../rail/Rail.js";
 import { isCinema } from "../router/cinema.js";
 import { useRouter } from "../router/Router.js";
 import { TimeBar } from "../timebar/TimeBar.js";
+import { ReplayOverlay } from "./ReplayOverlay.js";
 import { CinemaReadout } from "./CinemaReadout.js";
 import { useShapeCodes } from "./use-shape-codes.js";
 import type { FetchLike } from "../data/loaders.js";
@@ -62,10 +63,11 @@ export function Theatre(props: {
         </div>
         <div className="theatre-map">
           <MapSlot />
+          <ReplayOverlay />
         </div>
         <div className="theatre-sheet">
           <Rail {...(shapeCodes === null ? {} : { countryCodes: shapeCodes })} />
-          <RightPanel {...(shapeCodes === null ? {} : { shapeCodes })} />
+          <ZoneSheet {...(shapeCodes === null ? {} : { shapeCodes })} />
         </div>
         <CinemaReadout />
         <TimeBar />

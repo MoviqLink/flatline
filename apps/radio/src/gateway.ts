@@ -8,9 +8,8 @@
  */
 import { createInterface } from "node:readline";
 import type { Readable, Writable } from "node:stream";
-import { answerQuery } from "@flatline/compact";
-import type { Lookup } from "@flatline/compact";
 import { applyLimits, chooseLines } from "./gateway-reply.ts";
+import { inputTooLong, notUnderstoodLines, replyLines } from "./query-reply.ts";
 import type { CachedAnswer } from "./gateway-reply.ts";
 import type { RateLimiter } from "./rate-limiter.ts";
 import { RADIO_SETTINGS } from "./settings.ts";
@@ -24,9 +23,6 @@ export interface GatewayOptions {
   /** UTC epoch seconds. */
   readonly clock: () => number;
 }
-
-/** A lookup with no zones, used to get the not-understood line without parsing the text. */
-const EMPTY: Lookup = { resultFor: () => null, openZones: () => [], creditLinesFor: () => [] };
 
 /** Text before the first tab is the sender address, the rest is the query. */
 export function splitLine(line: string): { sender: string | null; query: string } {
@@ -50,7 +46,7 @@ export async function runGateway(options: GatewayOptions): Promise<void> {
     try {
       const lookup = await source.lookupFor();
       if (!source.unreachable().reachable) return null;
-      return answerQuery(query, lookup);
+      return replyLines(query, query, lookup);
     } catch {
       return null;
     }
@@ -67,9 +63,7 @@ export async function runGateway(options: GatewayOptions): Promise<void> {
 
   const reply = async (raw: string): Promise<string[]> => {
     const { sender, query } = splitLine(raw);
-    if (Buffer.byteLength(raw, "utf8") > RADIO_SETTINGS.maxInputBytes.value) {
-      return applyLimits(answerQuery("", EMPTY), sender, limiter);
-    }
+    if (inputTooLong(raw)) return applyLimits(notUnderstoodLines(), sender, limiter);
     const lines = await answer(query);
     if (lines !== null) remember(query, lines);
     const stored = cache.get(query);

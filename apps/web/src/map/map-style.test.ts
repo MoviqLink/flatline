@@ -41,6 +41,12 @@ describe("buildMapStyle", () => {
     for (const f of FAMILIES) expect(layer(`beacon-${f}`)?.type).toBe("circle");
     expect(style.layers.filter((l) => l.id.startsWith("beacon-"))).toHaveLength(FAMILIES.length);
   });
+  it("draws every country as land under the zones", () => {
+    const ids = style.layers.map((l) => l.id);
+    expect(layer("land")?.paint?.["fill-color"]).toBe(TOKENS["--land"]);
+    expect(layer("land-outline")?.paint?.["line-color"]).toBe(TOKENS["--hairline"]);
+    expect(ids.indexOf("land")).toBeLessThan(ids.indexOf("countries-fill"));
+  });
   it("only the watch outline is dashed, and confirmed is solid in --confirmed", () => {
     expect(layer("countries-outline-watch")?.paint?.["line-dasharray"]).toBeDefined();
     expect(layer("countries-outline-confirmed")?.paint?.["line-dasharray"]).toBeUndefined();

@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import type { FigureMode } from "../shell/figure-mode.js";
 import { Cell } from "./Cell.js";
-import { ABSENT, EVENTS_TITLE, SECONDS_UNIT, humanize } from "./words.js";
+import { ABSENT, EVENTS_TITLE, NOT_RECORDED, SECONDS_UNIT, humanize } from "./words.js";
 
 export interface EventRow {
   readonly event: string;
@@ -28,6 +28,17 @@ export function highestLevel(e: EventRow): string | null {
   return best;
 }
 
+/** The level as an outlined chip. Missed and watch-only rows weigh the same as confirmed ones. */
+function LevelCell(props: { readonly level: string | null }): ReactElement {
+  const { level } = props;
+  if (level === null) return <span>{NOT_RECORDED}</span>;
+  return (
+    <span className="chip" data-level={level === "none" ? "no_reading" : level}>
+      {level}
+    </span>
+  );
+}
+
 function Delay(props: { readonly value: unknown }): ReactElement {
   const v = props.value;
   if (typeof v === "number") return <span className="mono">{`${String(v)} ${SECONDS_UNIT}`}</span>;
@@ -44,7 +55,7 @@ export function EventRows(props: {
   return (
     <section className="scoreboard-table" aria-label={EVENTS_TITLE}>
       <h2>{EVENTS_TITLE}</h2>
-      <table>
+      <table className="table">
         <thead>
           <tr>
             {heads.map((h) => (
@@ -57,18 +68,20 @@ export function EventRows(props: {
         <tbody>
           {props.events.map((e) => (
             <tr key={e.event} data-event={e.event}>
-              <td>{e.event}</td>
-              <td>{e.zones.map((z) => String(z["zone"] ?? ABSENT)).join(", ")}</td>
-              <td>
-                <Cell value={highestLevel(e)} mode={props.mode} />
+              <td data-label="Event">{e.event}</td>
+              <td data-label="Zones">
+                {e.zones.map((z) => String(z["zone"] ?? ABSENT)).join(", ")}
               </td>
-              <td>
+              <td data-label="Highest level">
+                <LevelCell level={highestLevel(e)} />
+              </td>
+              <td data-label="Delay to watch">
                 <Delay value={e["delaySecondsToWatch"]} />
               </td>
-              <td>
+              <td data-label="Delay to confirmed">
                 <Delay value={e["delaySecondsToConfirmed"]} />
               </td>
-              <td>
+              <td data-label="Kind">
                 <Cell value={e["kind"]} mode={props.mode} />
               </td>
             </tr>

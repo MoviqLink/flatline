@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { createContext, useContext, type JSX } from "react";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { Bin, Certainty, Unit } from "@flatline/catalog-types";
 import { formatValue } from "./format.js";
@@ -21,6 +21,10 @@ export interface FigureProps {
   readonly mode: "development" | "production";
 }
 
+/** Where a figure prints its source: next to it, or in a closed "Source" fold that opens on demand. */
+export type SourcesMode = "inline" | "on-demand";
+export const FigureSourcesContext = createContext<SourcesMode>("inline");
+
 export const FIGURE_WITHHELD = "Figure withheld: source missing";
 const SOURCE_NOT_ON_RECORD = "Source not on record";
 const CERTAINTIES: readonly string[] = ["official", "measured", "inferred", "reference"];
@@ -42,6 +46,7 @@ function creditLine(id: string): string {
 }
 
 export function Figure(props: FigureProps): JSX.Element {
+  const sources = useContext(FigureSourcesContext);
   const missing = findMissingField(props);
   if (missing !== null) {
     const message = `Figure is missing required field: ${missing}`;
@@ -57,15 +62,32 @@ export function Figure(props: FigureProps): JSX.Element {
   const flags: string[] = [];
   if (props.provisional === true) flags.push("provisional");
   if (props.hindsight === true) flags.push("hindsight");
+  const source = <span className="figure-source">{props.sourceId.map(creditLine).join("; ")}</span>;
+  const time = (
+    <time className="figure-time" dateTime={toIso(props.observedAt)}>
+      {formatUtc(props.observedAt)}
+    </time>
+  );
+  const certainty = (
+    <span className="figure-certainty">{[props.certainty, ...flags].join(" ")}</span>
+  );
   return (
     <span className="figure" data-figure="ok">
       <span className="figure-value">{formatValue(props.value, props.unit)}</span>{" "}
       <span className="figure-unit">{props.unitLabel ?? props.unit}</span>{" "}
-      <span className="figure-source">{props.sourceId.map(creditLine).join("; ")}</span>{" "}
-      <time className="figure-time" dateTime={toIso(props.observedAt)}>
-        {formatUtc(props.observedAt)}
-      </time>{" "}
-      <span className="figure-certainty">{[props.certainty, ...flags].join(" ")}</span>
+      {sources === "inline" ? (
+        <>
+          {source} {time} {certainty}
+        </>
+      ) : (
+        <>
+          {certainty}{" "}
+          <details className="figure-sources">
+            <summary>Source</summary>
+            {source} {time}
+          </details>
+        </>
+      )}
     </span>
   );
 }

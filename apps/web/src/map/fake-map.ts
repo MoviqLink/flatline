@@ -6,6 +6,7 @@ import type { MapHandler, MapLike } from "./map-types.js";
 export interface FakeMap extends MapLike {
   readonly states: { id: string; state: Record<string, unknown> }[];
   readonly images: string[];
+  readonly fits: { bounds: unknown; options: unknown }[];
   readonly projections: string[];
   readonly layout: { layer: string; value: unknown }[];
   readonly data: unknown[];
@@ -26,6 +27,7 @@ export function fakeMap(): FakeMap {
   return {
     states,
     images: [],
+    fits: [],
     projections: [],
     layout: [],
     data,
@@ -33,6 +35,12 @@ export function fakeMap(): FakeMap {
     setFeatureState: (f, state) => void states.push({ id: f.id, state }),
     addImage(id) {
       this.images.push(id);
+    },
+    hasImage(id) {
+      return this.images.includes(id);
+    },
+    fitBounds(bounds, options) {
+      this.fits.push({ bounds, options });
     },
     setProjection(spec) {
       this.projections.push(spec.type);

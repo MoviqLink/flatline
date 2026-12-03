@@ -1,0 +1,105 @@
+/* The frame: top bar, menu, footer, page widths. */
+.top-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 64px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 200ms;
+}
+
+.top-bar[data-solid="true"] {
+  background: var(--night);
+  border-bottom: 1px solid var(--light);
+}
+
+.top-left,
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-button {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.status-pill {
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  border: 1px solid var(--light);
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  font-size: var(--size-label);
+  color: var(--light);
+  background: var(--night);
+}
+
+.status-pill[data-kind="confirmed"] {
+  border-color: var(--confirmed);
+  color: var(--confirmed);
+}
+
+.status-pill[data-kind="watch"] {
+  border-style: dashed;
+}
+
+.status-pill[data-kind="stale"],
+.status-pill[data-kind="not_live"] {
+  border: 1px dashed var(--stale);
+  color: var(--ink-soft);
+}
+
+.top-age {
+  font-size: var(--size-label);
+  color: var(--ink-soft);
+  display: none;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-main {
+  flex: 1;
+  padding: 64px 0 0;
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding: 56px 24px;
+    gap: 56px;
+  }
+
+  .top-age {
+    display: inline;
+  }
+}

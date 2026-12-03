@@ -7,6 +7,12 @@ export const TEXT_PAIRS: ReadonlyArray<readonly [text: TokenName, background: To
   ["--ink-soft", "--night"],
   ["--ink-soft", "--panel"],
   ["--light", "--night"],
+  ["--light", "--panel"],
   ["--confirmed", "--night"],
+  ["--confirmed", "--panel"],
   ["--watch", "--night"],
+  ["--watch", "--panel"],
+  ["--signal", "--night"],
+  ["--signal", "--panel"],
+  ["--night", "--light"],
 ];

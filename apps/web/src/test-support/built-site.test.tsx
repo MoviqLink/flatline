@@ -52,7 +52,9 @@ describe.skipIf(!built)("the built site", () => {
   const index = built ? (JSON.parse(read("catalog/index.json")) as CatalogIndex) : null;
 
   it("lists every bundle of the catalogue on the replay page", async () => {
-    mount("/replay");
+    mount("/history");
+    const more = await screen.findAllByRole("button", { name: /^Show all/ }).catch(() => []);
+    more[0]?.click();
     for (const e of index?.events ?? [])
       expect(await screen.findByText(e.name)).toBeInTheDocument();
     console.log(`replay page lists: ${(index?.events ?? []).map((e) => e.id).join(", ")}`);
@@ -61,7 +63,7 @@ describe.skipIf(!built)("the built site", () => {
   it.each((index?.events ?? []).map((e) => [e.id, e] as const))(
     "plays the theatre of %s",
     async (_id, e) => {
-      const { container } = mount(`/replay/${e.id}`);
+      const { container } = mount(`/history/${e.id}`);
       await screen.findByTestId("fake-map", {}, { timeout: 10_000 });
       expect(container.textContent).not.toContain(BUNDLE_INVALID);
       expect(screen.getByRole("navigation", { name: "Zones" })).toBeInTheDocument();

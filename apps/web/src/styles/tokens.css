@@ -1,19 +1,25 @@
 :root {
-  --night: #0b0e14;
-  --panel: #121722;
-  --hairline: #222a38;
-  --ink: #e8eaf0;
-  --ink-soft: #8d96a8;
-  --light: #f2b84b;
-  --watch: #f2b84b;
-  --confirmed: #ff4d6d;
+  --night: #070a10;
+  --panel: #0e131c;
+  --hairline: #1e2633;
+  --ink: #ecf0f4;
+  --ink-soft: #8d98a8;
+  --light: #ffb05c;
+  --watch: #ffb05c;
+  --confirmed: #ff5c3c;
   --stale: #5b6475;
+  --signal: #7eb0c4;
+  --land: #0e141e;
 
+  --font-display: "Barlow Condensed", "IBM Plex Sans", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  --size-label: 13px;
-  --size-body: 15px;
+  --size-label: 12px;
+  --size-body: 16px;
   --size-zone: 20px;
   --size-headline: 32px;
+  --size-title: 56px;
+  --size-hero: 72px;
+  --size-level: 96px;
 }

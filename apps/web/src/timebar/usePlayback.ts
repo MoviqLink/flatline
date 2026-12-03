@@ -13,6 +13,7 @@ export function usePlayback(
   index: number,
   binCount: number,
   goTo: (index: number) => void,
+  speed = 1,
 ): Playback {
   const [playing, setPlaying] = useState(false);
   const last = binCount - 1;
@@ -22,9 +23,9 @@ export function usePlayback(
       setPlaying(false);
       return undefined;
     }
-    const timer = setTimeout(() => goTo(index + 1), PLAY_RATE_MS);
+    const timer = setTimeout(() => goTo(index + 1), PLAY_RATE_MS / speed);
     return () => clearTimeout(timer);
-  }, [playing, index, last, goTo]);
+  }, [playing, index, last, goTo, speed]);
   const toggle = useCallback(() => {
     // Play at the last Bin stays there: it does not start and does not restart.
     setPlaying((on) => (on ? false : index < last));

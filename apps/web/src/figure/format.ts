@@ -19,8 +19,19 @@ export function formatCount(n: number): string {
   return rounded < 0 ? `-${grouped}` : grouped;
 }
 
+/**
+ * A number for reading: whole numbers as they are, otherwise two decimals. Below 0.1 two significant
+ * digits are kept, so that a small rate is never printed as zero. Never fifteen decimals.
+ */
+export function formatRounded(value: number): string {
+  if (!Number.isFinite(value)) return String(value);
+  if (Number.isInteger(value)) return String(value);
+  if (Math.abs(value) < 0.1) return String(Number(value.toPrecision(2)));
+  return String(Math.round(value * 100) / 100);
+}
+
 export function formatValue(value: number, unit: Unit): string {
   if (unit === "probability" || unit === "share") return formatProbability(value);
   if (unit === "count") return formatCount(value);
-  return String(value);
+  return formatRounded(value);
 }

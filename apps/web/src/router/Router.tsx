@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import type { CatalogIndex } from "@flatline/catalog-types";
-import { matchRoute, type Route } from "./match-route.js";
+import { matchRoute, redirectFor, type Route } from "./match-route.js";
 
 interface Location {
   readonly pathname: string;
@@ -27,10 +27,12 @@ export interface RouterValue {
 
 const RouterContext = createContext<RouterValue | null>(null);
 
-const readLocation = (): Location => ({
-  pathname: window.location.pathname,
-  search: window.location.search,
-});
+/** Old addresses are replaced in the history before the first render, so they never flash. */
+const readLocation = (): Location => {
+  const to = redirectFor(window.location.pathname);
+  if (to !== null) window.history.replaceState(null, "", `${to}${window.location.search}`);
+  return { pathname: window.location.pathname, search: window.location.search };
+};
 
 /** Holds the location in state, follows popstate, navigates with pushState. */
 export function Router(props: {

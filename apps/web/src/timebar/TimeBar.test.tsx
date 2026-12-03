@@ -25,7 +25,7 @@ function mount(bundle: ReplayBundle = iberiaTestBundle): void {
 const idx = (): number => BINS.indexOf(ctx.selectedBin);
 const goTo = (i: number): void => act(() => ctx.setSelectedBin(BINS[i] as number));
 const slider = (): HTMLElement => screen.getByRole("slider");
-const play = (): HTMLElement => screen.getByRole("button", { name: "Play" });
+const play = (): HTMLElement => screen.getByRole("button", { name: /^(Play|Pause)$/ });
 const advance = (ms: number): void => void act(() => vi.advanceTimersByTime(ms));
 
 beforeEach(() => vi.useFakeTimers());

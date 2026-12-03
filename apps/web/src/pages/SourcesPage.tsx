@@ -1,5 +1,8 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
+import { PageHead } from "../ui/PageHead.js";
+import { Section } from "../ui/Section.js";
+import { HowItKnows } from "./method/HowItKnows.js";
 import { WitnessRow, lacksTerms } from "../sources/WitnessRow.js";
 import { readSourcesFile, type SourcesFile, type WitnessEntryView } from "../sources/types.js";
 
@@ -31,7 +34,7 @@ export function SourcesList({
     }
   }, [logged]);
   return (
-    <ul aria-label="Witnesses">
+    <ul aria-label="Witnesses" className="card-grid">
       {rows.map((r) => (
         <WitnessRow key={r.key} entry={r.entry} info={r.info} />
       ))}
@@ -45,7 +48,7 @@ export function SourcesPage({ fetchImpl }: { fetchImpl?: typeof fetch }): ReactE
     const doFetch = fetchImpl ?? globalThis.fetch?.bind(globalThis);
     if (!doFetch) return;
     let live = true;
-    doFetch("sources.json")
+    doFetch("/sources.json")
       .then((r) => (r.ok ? r.json() : null))
       .then((j: unknown) => {
         if (live) setSources(readSourcesFile(j));
@@ -56,11 +59,22 @@ export function SourcesPage({ fetchImpl }: { fetchImpl?: typeof fetch }): ReactE
     };
   }, [fetchImpl]);
   return (
-    <section>
-      <h1>Sources</h1>
-      <SourcesList entries={WITNESS_REGISTRY} sources={sources} />
-      <p data-field="natural-earth">{NATURAL_EARTH_CREDIT}</p>
-      <p data-field="isc">{ISC_NOTICE}</p>
-    </section>
+    <div className="page">
+      <PageHead page="sources" />
+      <HowItKnows />
+      <Section
+        title="Whose data it is"
+        level={2}
+        lede="One card per source: its credit line, its terms and where it comes from."
+      >
+        <SourcesList entries={WITNESS_REGISTRY} sources={sources} />
+        <p data-field="natural-earth" className="small">
+          {NATURAL_EARTH_CREDIT}
+        </p>
+        <p data-field="isc" className="small">
+          {ISC_NOTICE}
+        </p>
+      </Section>
+    </div>
   );
 }

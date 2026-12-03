@@ -60,3 +60,33 @@
     transition: none;
   }
 }
+
+.timebar-bins {
+  position: absolute;
+  inset: 8px 0 0 0;
+  display: flex;
+}
+
+.timebar-bins > span {
+  flex: 1;
+  align-self: flex-end;
+  height: 8px;
+  background: var(--hairline);
+}
+
+.timebar-bins > span[data-level="watch"] {
+  height: 16px;
+  background: var(--watch);
+}
+
+.timebar-bins > span[data-level="confirmed"] {
+  height: 28px;
+  background: var(--confirmed);
+}
+
+.timebar select {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  min-height: 32px;
+}

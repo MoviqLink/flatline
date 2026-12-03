@@ -1,6 +1,7 @@
 import {
   useCallback,
   useMemo,
+  useState,
   type KeyboardEvent,
   type MouseEvent,
   type ReactElement,
@@ -20,6 +21,19 @@ const KEYS: Readonly<Record<string, StepKey>> = {
   End: "end",
 };
 
+const RANK: Readonly<Record<string, number>> = { none: 0, watch: 1, confirmed: 2 };
+
+/** The highest level over the zones at one bin. A bin with no result is "none". */
+function binLevel(bundle: ReturnType<typeof useBundle>["bundle"], bin: number): string {
+  let best = "none";
+  for (const z of bundle.zones) {
+    const r = bundle.results[z]?.[String(bin)];
+    if (r !== undefined && r.witnesses.used.length > 0 && (RANK[r.level] ?? 0) > (RANK[best] ?? 0))
+      best = r.level;
+  }
+  return best;
+}
+
 export function TimeBar(): ReactElement {
   const { bundle, selectedBin, selectedZone, setSelectedBin } = useBundle();
   const { bins } = bundle;
@@ -28,7 +42,8 @@ export function TimeBar(): ReactElement {
     (i: number) => setSelectedBin(bins[i] as number),
     [bins, setSelectedBin],
   );
-  const { playing, toggle } = usePlayback(index, bins.length, goTo);
+  const [speed, setSpeed] = useState(1);
+  const { playing, toggle } = usePlayback(index, bins.length, goTo, speed);
 
   const zone = useMemo(
     () =>
@@ -56,8 +71,16 @@ export function TimeBar(): ReactElement {
   return (
     <section className="timebar" aria-label="Time bar">
       <button type="button" className="timebar-play" aria-pressed={playing} onClick={toggle}>
-        Play
+        {playing ? "Pause" : "Play"}
       </button>
+      <label className="small">
+        Speed{" "}
+        <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+          {[1, 2, 4].map((n) => (
+            <option key={n} value={n}>{`${n}x`}</option>
+          ))}
+        </select>
+      </label>
       <div
         className="timebar-track"
         role="slider"
@@ -70,6 +93,11 @@ export function TimeBar(): ReactElement {
         onKeyDown={onKey}
         onClick={onClick}
       >
+        <span className="timebar-bins" aria-hidden="true">
+          {bins.map((b) => (
+            <span key={b} data-level={binLevel(bundle, b)} />
+          ))}
+        </span>
         <span className="timebar-thumb" style={{ left: `${binToPosition(index, bins, 100)}%` }} />
         <OnsetTicks bundle={bundle} marks={marks} />
       </div>

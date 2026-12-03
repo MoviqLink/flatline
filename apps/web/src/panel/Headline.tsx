@@ -16,6 +16,9 @@ export interface HeadlineProps {
   readonly result: ZoneResult | undefined;
   readonly noShape: boolean;
   readonly mode: FigureProps["mode"];
+  readonly warmingUp?: boolean;
+  /** Inside the sheet: the probability and the magnitude are in the sentence and in Evidence. */
+  readonly compact?: boolean;
 }
 
 export const PROVISIONAL_NOTE = "These figures are provisional and may change as late data arrive.";
@@ -32,7 +35,7 @@ export function Headline(props: HeadlineProps): ReactElement {
     return (
       <header data-panel="headline">
         {title}
-        <p data-panel="hatched">{hatchedText(result?.note)}</p>
+        <p data-panel="hatched">{hatchedText(result?.note, props.warmingUp === true)}</p>
         {shape}
       </header>
     );
@@ -53,12 +56,14 @@ export function Headline(props: HeadlineProps): ReactElement {
           </span>
         )}
       </p>
-      <p className="headline-figure" data-panel="probability">
-        <Figure {...result.pOutage} provisional={result.provisional} mode={mode} />
-      </p>
+      {props.compact === true ? null : (
+        <p className="headline-figure" data-panel="probability">
+          <Figure {...result.pOutage} provisional={result.provisional} mode={mode} />
+        </p>
+      )}
       <HeadlineSentence result={result} mode={mode} />
       {since !== null && <p data-panel="open-since">Open since {zoneLabel(since, tz)}</p>}
-      <MagnitudeLine result={result} mode={mode} />
+      {props.compact === true ? null : <MagnitudeLine result={result} mode={mode} />}
       {result.provisional && <p data-panel="provisional">{PROVISIONAL_NOTE}</p>}
       {shape}
     </header>

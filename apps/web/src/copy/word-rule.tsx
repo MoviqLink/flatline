@@ -3,9 +3,11 @@ import type { ReactElement } from "react";
 /** Verbatim markers. Text inside these may hold the restricted words. */
 export const VERBATIM_KIND_LABEL = "kind-label";
 export const VERBATIM_QUOTE = "quote";
+/** Fixed copy that names the subject of the site ("Blackout history"), never a claim about a zone. */
+export const VERBATIM_TOPIC = "topic";
 
 const FORBIDDEN = /blackout|power outage/gi;
-const MARKER_SELECTOR = `[data-verbatim="${VERBATIM_KIND_LABEL}"], [data-verbatim="${VERBATIM_QUOTE}"]`;
+const MARKER_SELECTOR = `[data-verbatim="${VERBATIM_KIND_LABEL}"], [data-verbatim="${VERBATIM_QUOTE}"], [data-verbatim="${VERBATIM_TOPIC}"]`;
 
 /**
  * Every occurrence of "blackout" or "power outage" (any letter case) that is not
@@ -36,4 +38,27 @@ export function KindLabel({ text }: { readonly text: string }): ReactElement {
 /** Renders a quoted source exactly as given. */
 export function Quote({ text }: { readonly text: string }): ReactElement {
   return <q data-verbatim={VERBATIM_QUOTE}>{text}</q>;
+}
+
+const TOPIC_WORDS = /(blackouts?|power outages?)/gi;
+
+/**
+ * Fixed copy that may name the subject of the site. The two restricted words are marked as topic
+ * words. A claim about a zone never goes through here: it uses KindLabel, for an electrical kind.
+ */
+export function Words({ text }: { readonly text: string }): ReactElement {
+  const parts = text.split(TOPIC_WORDS);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} data-verbatim={VERBATIM_TOPIC}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
 }

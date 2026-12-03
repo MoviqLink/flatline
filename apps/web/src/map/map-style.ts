@@ -48,7 +48,12 @@ export function buildMapStyle(
     paint: {
       "circle-color": TOKENS["--light"],
       "circle-opacity": ["+", 0.2, ["*", 0.6, ["number", ["get", "fade"], 1]]],
-      "circle-radius": 6,
+      // Round dots sized by the square root of their count, with a soft halo: the one blur allowed.
+      "circle-radius": ["+", 3, ["*", 1.5, ["sqrt", ["number", ["get", "count"], 1]]]],
+      "circle-blur": 0.35,
+      "circle-stroke-width": 5,
+      "circle-stroke-color": TOKENS["--light"],
+      "circle-stroke-opacity": 0.18,
     },
   }));
   const style = {
@@ -65,6 +70,14 @@ export function buildMapStyle(
     },
     layers: [
       { id: "background", type: "background", paint: { "background-color": TOKENS["--night"] } },
+      // Every country is land. Land that is not covered has no name and no state.
+      { id: "land", type: "fill", source: "countries", paint: { "fill-color": TOKENS["--land"] } },
+      {
+        id: "land-outline",
+        type: "line",
+        source: "countries",
+        paint: { "line-color": TOKENS["--hairline"], "line-width": 0.5 },
+      },
       {
         id: "countries-fill",
         type: "fill",
