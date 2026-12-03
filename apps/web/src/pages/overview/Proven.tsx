@@ -30,7 +30,7 @@ export function Proven(): ReactElement {
           />
           <Counter label="Confirmed" value={String(confirmed)} unit="events" certainty="inferred" />
           <Counter
-            label="Missed"
+            label="Not detected"
             value={String(total - watch)}
             unit="events"
             certainty="inferred"

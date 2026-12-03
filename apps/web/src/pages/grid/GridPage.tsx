@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { GridZone, StateFile } from "@flatline/catalog-types";
 import { useLive } from "../../live/LiveContext.js";
 import { Bar } from "../../ui/Bar.js";
@@ -14,20 +15,33 @@ interface Feed {
   readonly code: string;
   readonly name: string;
   readonly grid: GridZone;
+  /** Seconds from the last figure to the reading. */
+  readonly age: number;
+  /** Past the maximum age of its source: stale, and the engine does not count it. */
+  readonly late: boolean;
 }
 
-/** Zones with an operator feed, the largest shortfall (lowest ratio) first. */
+/** How old the last figure was at the reading, and whether its source allows that age. */
+export function ageOf(grid: GridZone): { age: number; late: boolean } {
+  const age = Number(grid.demand.retrievedAt) - Number(grid.demand.observedAt);
+  const limit = WITNESS_REGISTRY.find((e) => e.id === grid.demand.sourceId[0])?.maxAgeSeconds;
+  return { age, late: limit !== undefined && age > limit };
+}
+
+/** Zones with an operator feed: the figures that count, the lowest ratio first; then the late ones, the newest first. */
 export function feedsOf(state: StateFile): { feeds: Feed[]; without: string[] } {
   const feeds: Feed[] = [];
   const without: string[] = [];
   for (const [code, g] of Object.entries(state.grid)) {
     const name = state.zones[code]?.name ?? code;
-    if (g.operatorFeed) feeds.push({ code, name, grid: g });
+    if (g.operatorFeed) feeds.push({ code, name, grid: g, ...ageOf(g) });
     else without.push(name);
   }
+  const ratio = (f: Feed): number => f.grid.ratio?.value ?? Infinity;
   feeds.sort(
     (a, b) =>
-      (a.grid.ratio?.value ?? Infinity) - (b.grid.ratio?.value ?? Infinity) ||
+      Number(a.late) - Number(b.late) ||
+      (a.late ? a.age - b.age : ratio(a) - ratio(b)) ||
       a.name.localeCompare(b.name),
   );
   return { feeds, without: without.sort() };
@@ -35,19 +49,35 @@ export function feedsOf(state: StateFile): { feeds: Feed[]; without: string[] } 
 
 export const NO_REFERENCE = "No usual level yet: not enough hours to compare with.";
 export const HOW_TO_READ =
-  "One card per zone, the largest fall first. The usual level is the middle value of the hours before. The bar is the use now as a share of it.";
+  "One card per zone, the largest fall first. The usual level is the middle value of the hours before. The bar is the use now as a share of it. Operators publish with a delay: a figure too old to count is marked late and comes last.";
+export const LATE = "Late figure";
+/** "25 min", "2 h 43 min". */
+const span = (seconds: number): string => {
+  const m = Math.round(seconds / 60);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`;
+};
+export const lateNote = (age: number): string =>
+  `Published ${span(age)} before this reading: too old to count.`;
 
 function FeedCard(props: { readonly feed: Feed; readonly stale: boolean }): ReactElement {
-  const { grid, name } = props.feed;
+  const { grid, name, age, late } = props.feed;
   const values = grid.series.map((p) => p.value);
   const ratio = grid.ratio?.value ?? null;
   return (
-    <article className="card" data-stale={props.stale}>
+    <article className="card" data-stale={props.stale || late} data-late={late}>
       <h3>{name}</h3>
       <p>
-        <span className="label">Using now</span> <FactText fact={grid.demand} digits={0} />
+        <span className="label">{late ? "Last figure" : "Using now"}</span>{" "}
+        <FactText fact={grid.demand} digits={0} />
       </p>
-      {grid.reference === null || ratio === null ? (
+      {late ? (
+        <p className="small">
+          <span className="chip" data-grey="true">
+            {LATE}
+          </span>{" "}
+          {lateNote(age)}
+        </p>
+      ) : grid.reference === null || ratio === null ? (
         <p className="small" data-no-reference>
           {NO_REFERENCE}
         </p>

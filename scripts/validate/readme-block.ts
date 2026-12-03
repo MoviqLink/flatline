@@ -128,7 +128,7 @@ export function renderReadmeBlock(sb: Scoreboard, names: Readonly<Record<string,
   const watchOnly = events
     .filter((e) => e.watchDetected && !e.confirmedDetected)
     .map((e) => nameOf(e.event));
-  const sentences = [`Missed: ${missed.length > 0 ? list(missed) : "none"}.`];
+  const sentences = [`Not detected: ${missed.length > 0 ? list(missed) : "none"}.`];
   if (watchOnly.length > 0) sentences.push(`${list(watchOnly)} reached watch only.`);
   sentences.push("Full tables, ablation and controls: `validation/SCOREBOARD.md`.");
   return [

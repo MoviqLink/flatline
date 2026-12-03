@@ -1,9 +1,20 @@
 import type { ReactElement } from "react";
+import { catalogOrNull, useCatalog } from "../data/CatalogContext.js";
 import { highestLevel, type EventRow } from "./EventRows.js";
-import { LEVEL_MISSED, LEVEL_WATCH_ONLY, MISSED_NONE, MISSED_TITLE } from "./words.js";
+import {
+  LEVEL_MISSED,
+  LEVEL_WATCH_ONLY,
+  MISSED_LEDE,
+  MISSED_NONE,
+  MISSED_TITLE,
+  evidenceWords,
+} from "./words.js";
 
-/** Events that did not reach confirmed, as plain in the page as the ones that did. */
+/** Events that did not reach confirmed, as plain in the page as the ones that did, each with what
+ * the detector had to go on. */
 export function MissedEvents(props: { readonly events: readonly EventRow[] }): ReactElement {
+  const index = catalogOrNull(useCatalog());
+  const nameOf = (id: string): string => index?.events.find((x) => x.id === id)?.name ?? id;
   const short = props.events.filter((e) => highestLevel(e) !== "confirmed");
   return (
     <section className="scoreboard-table" aria-label={MISSED_TITLE}>
@@ -11,14 +22,17 @@ export function MissedEvents(props: { readonly events: readonly EventRow[] }): R
       {short.length === 0 ? (
         <p>{MISSED_NONE}</p>
       ) : (
-        <ul>
-          {short.map((e) => (
-            <li key={e.event} data-missed={e.event}>
-              <strong>{e.event}</strong>:{" "}
-              {highestLevel(e) === "watch" ? LEVEL_WATCH_ONLY : LEVEL_MISSED}
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="small">{MISSED_LEDE}</p>
+          <ul>
+            {short.map((e) => (
+              <li key={e.event} data-missed={e.event}>
+                <strong>{nameOf(e.event)}</strong>:{" "}
+                {highestLevel(e) === "watch" ? LEVEL_WATCH_ONLY : LEVEL_MISSED}. {evidenceWords(e)}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   );

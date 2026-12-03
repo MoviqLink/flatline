@@ -44,7 +44,7 @@ describe("README scoreboard block", () => {
       .filter((e) => e.watchDetected && !e.confirmedDetected)
       .map((e) => names[e.event]);
     for (const n of [...missed, ...watchOnly]) expect(block).toContain(n);
-    expect(block).toMatch(/Missed: .+\. .+ reached watch only\./);
+    expect(block).toMatch(/Not detected: .+\. .+ reached watch only\./);
   });
 
   it("gives every figure from the headline", () => {

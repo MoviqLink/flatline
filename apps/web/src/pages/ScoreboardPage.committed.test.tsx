@@ -8,6 +8,7 @@ import type { CatalogIndex } from "@flatline/catalog-types";
 import { CatalogProvider } from "../data/CatalogContext.js";
 import { ScoreboardProvider } from "../data/ScoreboardContext.js";
 import type { FetchLike } from "../data/loaders.js";
+import { evidenceWords } from "../scoreboard/words.js";
 import { ScoreboardPage } from "./ScoreboardPage.js";
 
 afterEach(cleanup);
@@ -61,6 +62,14 @@ describe("ScoreboardPage with the committed file", () => {
         ),
     );
     expect(missed).toEqual(expect.arrayContaining(["puertorico", "bangladesh"]));
+    // Each one says what the detector had to go on, in the words built from its own row.
+    for (const item of container.querySelectorAll("[data-missed]")) {
+      const row = events.find((e) => e.event === item.getAttribute("data-missed"));
+      expect(row).toBeDefined();
+      const words = evidenceWords(row as unknown as Parameters<typeof evidenceWords>[0]);
+      expect(words).toMatch(/internet probes? there, no grid figure\./);
+      expect(item.textContent).toContain(words);
+    }
     expect(container.textContent).toContain(raw.falseAlarmVerdict.statement);
   });
 

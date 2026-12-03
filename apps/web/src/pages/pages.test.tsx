@@ -3,7 +3,7 @@ import { act, cleanup, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { NEXT_STEP, PAGE_TEXT, type PageKey } from "../copy/pages.js";
 import { findForbiddenWords } from "../copy/word-rule.js";
-import { mountAt, stateWith } from "../test-support/live-state.js";
+import { mountAt, stateWith, T } from "../test-support/live-state.js";
 
 vi.mock("../map/Map.js", () => ({ default: () => <div data-testid="fake-map" /> }));
 afterEach(cleanup);
@@ -161,5 +161,48 @@ describe("what a first-time visitor reads", () => {
       expect(card).toContain(words);
     expect(container.querySelector(".spark-ends")?.textContent).toBe("8 hours agonow");
     expect(container.querySelector(".spark-key")?.textContent).toBe("UseUsual level");
+  });
+  it("marks a grid figure older than its source allows as late, after the ones that count", async () => {
+    // ree is trusted for 15 minutes and energy-charts for 30 (the witness registry).
+    const feed = (source: string, age: number, ratio: number) => {
+      const fact = (value: number, unit: string) => ({
+        value,
+        unit,
+        sourceId: [source],
+        observedAt: T - age,
+        retrievedAt: T,
+        certainty: "official" as const,
+      });
+      return {
+        operatorFeed: true,
+        family: "grid",
+        demand: fact(25000 * ratio, "megawatts"),
+        reference: fact(25000, "megawatts"),
+        baseline: null,
+        ratio: fact(ratio, "ratio"),
+        series: [{ t: T - age, value: 25000 * ratio }],
+      };
+    };
+    const state = stateWith(["none", "none", "none"]);
+    const grid = state.grid as Record<string, unknown>;
+    grid["ES"] = feed("ree", 600, 0.97);
+    grid["PT"] = feed("energy-charts", 9900, 0.3);
+    grid["FR"] = feed("energy-charts", 1800, 0.9);
+    const { container } = mountAt("/grid", state);
+    await waitFor(() => expect(container.querySelectorAll(".card").length).toBe(3));
+    const cards = [...container.querySelectorAll(".card")];
+    expect(cards.map((c) => c.querySelector("h3")?.textContent)).toEqual([
+      "France",
+      "Spain",
+      "Portugal",
+    ]);
+    expect(cards.map((c) => c.getAttribute("data-late"))).toEqual(["false", "false", "true"]);
+    expect(cards[1]?.textContent).toContain("Using now");
+    expect(cards[1]?.textContent).toContain("97 % of usual");
+    const late = cards[2]?.textContent ?? "";
+    for (const words of ["Last figure", "7,500", "Late figure", "Published 2 h 45 min before"])
+      expect(late).toContain(words);
+    expect(late).not.toMatch(/Using now|of usual/);
+    expect(cards[2]?.querySelector(".bar")).toBeNull();
   });
 });
