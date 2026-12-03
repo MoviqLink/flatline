@@ -22,4 +22,9 @@ export type {
 export { validateReplayBundle, validateCatalogIndex } from "./validate.js";
 export type { ValidationResult } from "./validate.js";
 export { readScoreboardFile } from "./scoreboard.js";
-export type { ScoreboardFile, ScoreboardReadResult } from "./scoreboard.js";
+export type {
+  ScoreboardFile,
+  ScoreboardGroup,
+  ScoreboardHeadlineView,
+  ScoreboardReadResult,
+} from "./scoreboard.js";

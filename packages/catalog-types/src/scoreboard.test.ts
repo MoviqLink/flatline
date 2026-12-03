@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { readScoreboardFile } from "./scoreboard";
 
@@ -69,5 +70,45 @@ describe("readScoreboardFile", () => {
 
   it.each([null, 42, "x", []])("rejects %j without throwing", (input) => {
     expect(readScoreboardFile(input).ok).toBe(false);
+  });
+});
+
+describe("engine file", () => {
+  const file = JSON.parse(
+    readFileSync(new URL("../../../validation/scoreboard.json", import.meta.url), "utf8"),
+  ) as Record<string, unknown>;
+
+  it("accepts the committed validation/scoreboard.json", () => {
+    const r = readScoreboardFile(file);
+    if (!r.ok) throw new Error(`rejected at ${r.path}`);
+    expect(r.value.detection.rows).toHaveLength(13);
+    expect(r.value.detection.ablation).toHaveLength(9);
+    for (const k of [
+      "falseAlarmsWatch",
+      "falseAlarmsConfirmed",
+      "falseAlarmsConfirmedTwoOrMoreBlocks",
+    ]) {
+      expect(r.value.headline[k]).toHaveProperty("upperLimit95");
+    }
+    expect(r.value.verdict?.["statement"]).toBeTypeOf("string");
+  });
+
+  it("names the broken field of a group", () => {
+    const h = file["headline"] as Record<string, Record<string, unknown>>;
+    const bad = {
+      ...file,
+      headline: { ...h, falseAlarmsWatch: { ...h["falseAlarmsWatch"], rate: "x" } },
+    };
+    expect(readScoreboardFile(bad)).toEqual({ ok: false, path: "headline.falseAlarmsWatch.rate" });
+  });
+
+  it("names a missing engine part", () => {
+    const d = file["detector"] as Record<string, unknown>;
+    const rest = { ...d };
+    delete rest["ablation"];
+    expect(readScoreboardFile({ ...file, detector: rest })).toEqual({
+      ok: false,
+      path: "detector.ablation",
+    });
   });
 });

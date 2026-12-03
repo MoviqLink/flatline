@@ -22,3 +22,16 @@ export function humanize(key: string): string {
     .toLowerCase();
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
+
+export const ABSENT = "absent from the file";
+export const UPPER_LIMIT_LABEL = "upper limit";
+export const ALARMS_LABEL = "alarms";
+export const ZONE_HOURS_LABEL = "zone-hours";
+export const VERDICT_TITLE = "False-alarm target";
+export const EVENTS_TITLE = "Events";
+export const MISSED_TITLE = "Missed or watch only";
+export const MISSED_NONE = "Every event reached confirmed";
+export const LEVEL_MISSED = "missed";
+export const LEVEL_WATCH_ONLY = "watch only";
+export const SECONDS_UNIT = "s";
+export const ENTRIES_WORD = "entries";
