@@ -1,6 +1,8 @@
 # The live reading: every 15 minutes it fetches the last hours from the public sources, runs the
 # engine and publishes the files of `live-out/` as the only commit of the branch `live`.
 # It never writes to the default branch. The Worker reads the branch through LIVE_ORIGIN.
+# The scheduler of GitHub starts runs late, or not at all, so each run starts the next one itself
+# (the job `next`). To stop the chain, set the repository variable LIVE_CHAIN to `off`.
 name: live-reading
 
 on:
@@ -9,7 +11,8 @@ on:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
-# Pushing the `live` branch needs write access to contents. No other permission is granted.
+# Pushing the `live` branch needs write access to contents. The job `next` gives that up and
+# may only start workflows.
 permissions:
   contents: write
 
@@ -22,7 +25,11 @@ jobs:
   snapshot:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      started: ${{ steps.clock.outputs.started }}
     steps:
+      - id: clock
+        run: echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -52,3 +59,41 @@ jobs:
           git add -A
           git commit -q -m "Live reading $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live:refs/heads/live
+
+  # Starts the next reading 15 minutes after this one started, whatever its result. It runs no
+  # code of the repository. The run it starts waits its turn in the concurrency group.
+  next:
+    needs: snapshot
+    if: ${{ always() && vars.LIVE_CHAIN != 'off' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: write
+    steps:
+      - name: Wait, then start the next reading
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STARTED: ${{ needs.snapshot.outputs.started }}
+        run: |
+          # Without a start time (the reading stopped before its first step), five minutes.
+          wait=300
+          case "$STARTED" in
+            "" | *[!0-9]*) ;;
+            *) wait=$((STARTED + 900 - $(date +%s))) ;;
+          esac
+          if [ "$wait" -gt 900 ]; then wait=900; fi
+          if [ "$wait" -gt 0 ]; then sleep "$wait"; fi
+          workflow="repos/$GITHUB_REPOSITORY/actions/workflows/live-reading.yml"
+          # A run that is already waiting, started by hand or by the schedule, will start its own next one.
+          others=$(gh api "$workflow/runs?per_page=20" \
+            --jq "[.workflow_runs[] | select(.status != \"completed\" and .id != $GITHUB_RUN_ID)] | length" || echo 0)
+          if [ "$others" != "0" ]; then
+            echo "Another run is already waiting: nothing to start."
+            exit 0
+          fi
+          for attempt in 1 2 3; do
+            if gh api --method POST "$workflow/dispatches" -f ref=main; then exit 0; fi
+            sleep 20
+          done
+          echo "The next reading could not be started."
+          exit 1
