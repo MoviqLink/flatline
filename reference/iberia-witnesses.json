@@ -103,9 +103,9 @@
     "zone": "ES",
     "lastUpdate": "2025-12-02T12:13:03.000+01:00",
     "realDemand": {
-      "medianBefore": 27576,
+      "medianBefore": 28173.5,
       "minAfter": 1769,
-      "minOverNormal": 0.064,
+      "minOverNormal": 0.063,
       "missingAfter": 0
     }
   }

@@ -92,6 +92,18 @@ function contributions(fams: readonly FamilyBin[], zone: Zone): BinContribution[
     });
 }
 
+/** The onset statistic of the families that are in the statistics. */
+function onsetOf(stats: readonly FamilyBin[]): ReturnType<typeof onsetStatistic> {
+  return onsetStatistic(
+    stats.map((f) => ({
+      family: f.desc.family,
+      block: f.desc.block,
+      state: { cusum: f.state.cusum, lastZeroBin: f.state.cusumLastZeroBin },
+      devicesExpected: f.n,
+    })),
+  );
+}
+
 /** The zone step of one bin. */
 export function zoneStep(
   ctx: StepContext,
@@ -102,19 +114,12 @@ export function zoneStep(
   const s = ctx.settings;
   const byFamily = new Map<FamilyId, LateObservation<StepValue>[]>();
   for (const o of observations) byFamily.set(o.family, [...(byFamily.get(o.family) ?? []), o]);
-  const fams = ctx.descriptors.map((d) =>
+  let fams = ctx.descriptors.map((d) =>
     stepFamily(d, state, byFamily.get(d.family) ?? [], bin, ctx),
   );
   const stats = fams.filter((f) => f.desc.detects && inStatistics(f));
 
-  const onset = onsetStatistic(
-    stats.map((f) => ({
-      family: f.desc.family,
-      block: f.desc.block,
-      state: { cusum: f.state.cusum, lastZeroBin: f.state.cusumLastZeroBin },
-      devicesExpected: f.n,
-    })),
-  );
+  let onset = onsetOf(stats);
   const evidence = isAblated(ctx.ablate, "hidden-markov")
     ? 0
     : zoneEvidence(
@@ -135,6 +140,13 @@ export function zoneStep(
     { bin, zoneStatistic: onset.zone, pOutage: pOut, fusedDarkShare: shares.fused?.mean ?? null },
     s,
   );
+  if (ep.transition === "closed") {
+    // The onset CUSUM restarts where the episode closes: the closing bin is computed after it.
+    fams = fams.map((f) =>
+      f.desc.detects ? { ...f, state: { ...f.state, cusum: 0, cusumLastZeroBin: bin } } : f,
+    );
+    onset = onsetOf(fams.filter((f) => f.desc.detects && inStatistics(f)));
+  }
   if (ep.transition !== "none") shares = darkShares(fams, state.families, true, s, ctx.ablate);
 
   const freeze = state.episode.open || ep.state.open;

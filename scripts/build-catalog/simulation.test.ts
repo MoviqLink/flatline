@@ -4,7 +4,14 @@ import { attributionCounts, committedSettings } from "../validate/detector-input
 import { FORBIDDEN_WORDS } from "./names.ts";
 import { nodeFs } from "./node-fs.ts";
 import type { Scenario } from "./scenario-types.ts";
-import { SCENARIO_PATH, buildSimulation, expectationLines } from "./simulation.ts";
+import {
+  SCENARIO_PATH,
+  buildSimulation,
+  expectationLines,
+  fixtureProbeCounts,
+} from "./simulation.ts";
+import { runZone } from "./steps.ts";
+import { simulate } from "./simulate.ts";
 
 const fs = nodeFs();
 const settings = committedSettings();
@@ -41,5 +48,53 @@ describe("the simulation bundle", () => {
       /^simulation [A-Z]{2}: a reader expects confirmed \S+; the engine reached \S+, kind \S+$/,
     );
     expect(JSON.stringify(b)).toBe(before);
+  });
+});
+
+describe("the engine state of the simulation after a recovery", () => {
+  const scenario = fs.readJson(SCENARIO_PATH) as Scenario;
+  const sim = simulate(scenario, fixtureProbeCounts(fs, scenario));
+  if (!sim.ok) throw new Error(sim.error);
+  const counts = attributionCounts(fs, settings.routesIntactThreshold);
+  const runs = sim.value.zones.map((z) => {
+    const r = runZone(z, {
+      start: sim.value.start,
+      binCount: sim.value.binCount,
+      settings,
+      counts,
+    } as Parameters<typeof runZone>[1]);
+    if (!r.ok) throw new Error(r.error);
+    return { z, run: r.value };
+  });
+
+  it("opens no episode in a bin where no detecting family CUSUM rose", () => {
+    for (const { z, run } of runs) {
+      const detecting = z.descriptors.filter((d) => d.detects).map((d) => d.family);
+      const cusum = (i: number, f: string): number =>
+        i < 0 ? 0 : (run.states[i]?.core.families[f]?.cusum ?? 0);
+      run.results.forEach((r, i) => {
+        const opened = r.episode.open && !(run.results[i - 1]?.episode.open ?? false);
+        if (!opened) return;
+        expect(
+          detecting.some((f) => cusum(i, f) > cusum(i - 1, f)),
+          `${z.zone} bin ${i}`,
+        ).toBe(true);
+      });
+    }
+  });
+
+  it("has level none in every bin after the first episode closes", () => {
+    for (const { z, run } of runs) {
+      const opened = run.results.findIndex((r) => r.episode.open);
+      const close = run.results.findIndex((r, i) => i > opened && opened >= 0 && !r.episode.open);
+      if (close < 0) continue;
+      for (const r of run.results.slice(close)) expect(r.level, z.zone).toBe("none");
+    }
+  });
+
+  it("gives no level without an open episode", () => {
+    for (const { run } of runs) {
+      for (const r of run.results) if (r.level !== "none") expect(r.episode.open).toBe(true);
+    }
   });
 });

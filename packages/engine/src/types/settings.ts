@@ -37,6 +37,7 @@ export interface DetectorSettings {
   readonly baselineWeeksMax: number;
   readonly baselineMinWeeks: number;
   readonly sameDayMinBins: number;
+  readonly sameDayMinCoverage: number;
   readonly fleetDriftHalfLifeWeeks: number;
   readonly gapRingSize: number;
   readonly knownRhythmMinGaps: number;

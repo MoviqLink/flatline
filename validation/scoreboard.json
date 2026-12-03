@@ -203,13 +203,13 @@
       "reference/expected.json",
       "reference/iberia-witnesses.json"
     ],
-    "generatedAt": "2026-12-02T19:18:56.750Z"
+    "generatedAt": "2026-12-03T04:58:40.713Z"
   },
-  "settingsHash": "a9472404",
+  "settingsHash": "059ce654",
   "result": "pass",
   "headline": {
     "gateStatus": "pass",
-    "settingsHash": "a9472404",
+    "settingsHash": "059ce654",
     "eventsTotal": {
       "value": 13,
       "unit": "events",
@@ -223,7 +223,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "measured"
     },
     "eventsDetectedAtWatch": {
@@ -239,7 +239,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "inferred"
     },
     "eventsDetectedAtConfirmed": {
@@ -255,12 +255,12 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "inferred"
     },
     "falseAlarmsWatch": {
       "rate": {
-        "value": 10.607521697203472,
+        "value": 3.9175506268081,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": [
           "energy-charts",
@@ -269,11 +269,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "upperLimit95": {
-        "value": 12.020067023151627,
+        "value": 4.815982004911939,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": [
           "energy-charts",
@@ -282,11 +282,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "alarms": {
-        "value": 176,
+        "value": 65,
         "unit": "count",
         "sourceId": [
           "energy-charts",
@@ -295,7 +295,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "zoneHours": {
@@ -308,7 +308,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "isUpperBound": false,
@@ -316,7 +316,7 @@
     },
     "falseAlarmsConfirmed": {
       "rate": {
-        "value": 1.5067502410800386,
+        "value": 0.662970106075217,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": [
           "energy-charts",
@@ -325,11 +325,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "upperLimit95": {
-        "value": 2.104392488544122,
+        "value": 1.0973670594806928,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": [
           "energy-charts",
@@ -338,11 +338,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "alarms": {
-        "value": 25,
+        "value": 11,
         "unit": "count",
         "sourceId": [
           "energy-charts",
@@ -351,7 +351,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "zoneHours": {
@@ -364,7 +364,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "isUpperBound": false,
@@ -372,7 +372,7 @@
     },
     "falseAlarmsConfirmedTwoOrMoreBlocks": {
       "rate": {
-        "value": 1.5067502410800386,
+        "value": 0.6632899179932464,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": [
           "energy-charts",
@@ -381,11 +381,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "upperLimit95": {
-        "value": 2.104392488544122,
+        "value": 1.0978964213038866,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": [
           "energy-charts",
@@ -394,11 +394,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "alarms": {
-        "value": 25,
+        "value": 11,
         "unit": "count",
         "sourceId": [
           "energy-charts",
@@ -407,11 +407,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "zoneHours": {
-        "value": 16592,
+        "value": 16584,
         "unit": "zone-hours",
         "sourceId": [
           "energy-charts",
@@ -420,7 +420,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "isUpperBound": false,
@@ -436,11 +436,11 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "measured"
     },
     "medianDelaySecondsToWatch": {
-      "value": 60,
+      "value": 120,
       "unit": "seconds",
       "sourceId": [
         "energy-charts",
@@ -452,7 +452,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "inferred"
     },
     "medianDelaySecondsToConfirmed": {
@@ -468,7 +468,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "inferred"
     },
     "controlZoneHours": {
@@ -481,11 +481,11 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "measured"
     },
     "controlZoneHoursTwoOrMoreBlocks": {
-      "value": 16592,
+      "value": 16584,
       "unit": "zone-hours",
       "sourceId": [
         "energy-charts",
@@ -494,7 +494,7 @@
         "wspr"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "measured"
     },
     "eventsWithGridWitness": {
@@ -505,12 +505,12 @@
         "ree"
       ],
       "observedAt": "2025-07-04T12:51:00.000Z",
-      "retrievedAt": "2026-12-02T19:18:56.750Z",
+      "retrievedAt": "2026-12-03T04:58:40.713Z",
       "certainty": "measured"
     },
     "calibration": {
       "factor": {
-        "value": 4.000000000000001,
+        "value": 3.7469120328392957,
         "unit": "factor",
         "sourceId": [
           "energy-charts",
@@ -519,7 +519,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "inferred"
       },
       "zoneHours": {
@@ -532,11 +532,11 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "crossings": {
-        "value": 7,
+        "value": 2,
         "unit": "crossings",
         "sourceId": [
           "energy-charts",
@@ -545,7 +545,7 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "crossingBudget": {
@@ -558,24 +558,24 @@
           "wspr"
         ],
         "observedAt": "2025-07-04T12:51:00.000Z",
-        "retrievedAt": "2026-12-02T19:18:56.750Z",
+        "retrievedAt": "2026-12-03T04:58:40.713Z",
         "certainty": "measured"
       },
       "baselineKinds": [
         "same_day"
       ],
       "baselineSentence": "Calibration and measurement both used the same-day baseline.",
-      "saturated": true
+      "saturated": false
     },
     "falseAlarmTarget": {
       "verdict": "does not meet",
       "zoneHoursPerAlarm": 10000,
       "targetPer1000": 0.1,
-      "alarms": 25,
+      "alarms": 11,
       "zoneHours": 16592,
-      "estimatePer1000": 1.5067502410800386,
-      "upperLimitPer1000": 2.104392488544122,
-      "statement": "Confirmed false alarms: 25 in 16592 zone-hours, estimate 1.507 per 1,000 zone-hours, 95 % upper limit 2.104 per 1,000. Target: 0.100 per 1,000 (1 per 10000 zone-hours). The detector does not meet the target: the estimate is above it, and no setting was changed after the measurement windows were run."
+      "estimatePer1000": 0.662970106075217,
+      "upperLimitPer1000": 1.0973670594806928,
+      "statement": "Confirmed false alarms: 11 in 16592 zone-hours, estimate 0.663 per 1,000 zone-hours, 95 % upper limit 1.097 per 1,000. Target: 0.100 per 1,000 (1 per 10000 zone-hours). The detector does not meet the target: the estimate is above it, and no setting was changed after the measurement windows were run."
     }
   },
   "exitCode": 0,
@@ -9545,8 +9545,8 @@
       },
       {
         "path": "iberiaWitnesses.ES.redElectrica.realDemand.medianBefore",
-        "expected": 27576,
-        "computed": 27576,
+        "expected": 28173.5,
+        "computed": 28173.5,
         "status": "pass",
         "tolerance": "exact"
       },
@@ -9559,8 +9559,8 @@
       },
       {
         "path": "iberiaWitnesses.ES.redElectrica.realDemand.minOverNormal",
-        "expected": 0.064,
-        "computed": 0.064,
+        "expected": 0.063,
+        "computed": 0.063,
         "status": "pass",
         "tolerance": "ratio_0.02"
       },
@@ -10184,24 +10184,24 @@
   ],
   "calibration": {
     "status": "calibrated",
-    "factor": 4.000000000000001,
-    "committedFactor": 4.000000000000001,
+    "factor": 3.7469120328392957,
+    "committedFactor": 3.7469120328392957,
     "matchesCommitted": true,
     "zoneHours": 16656,
     "windows": 26,
-    "crossingsThatFixedIt": 7,
+    "crossingsThatFixedIt": 2,
     "allowedCrossings": 1,
     "falseAlarmTargetZoneHours": 10000,
     "expectedCrossingsAtTarget": 1.6656,
-    "level": 46.78098808705674,
+    "level": 43.82106179287616,
     "maxBlocksWithData": 2,
     "cap": 23.390494043528367,
     "maxReachable": 46.780988087056734,
-    "maxObservedStatistic": 46.780988087056734,
-    "saturated": true,
+    "maxObservedStatistic": 44.57722575715398,
+    "saturated": false,
     "uncalibratedThreshold": 11.695247021764184,
-    "committedThreshold": 46.78098808705674,
-    "crossingsAtCommittedThreshold": 249,
+    "committedThreshold": 43.82106179287616,
+    "crossingsAtCommittedThreshold": 79,
     "baselineKinds": {
       "hour_of_week": 0,
       "same_day": 2082,
@@ -10213,21 +10213,21 @@
     "verdict": "does not meet",
     "zoneHoursPerAlarm": 10000,
     "targetPer1000": 0.1,
-    "alarms": 25,
+    "alarms": 11,
     "zoneHours": 16592,
-    "estimatePer1000": 1.5067502410800386,
-    "upperLimitPer1000": 2.104392488544122,
-    "statement": "Confirmed false alarms: 25 in 16592 zone-hours, estimate 1.507 per 1,000 zone-hours, 95 % upper limit 2.104 per 1,000. Target: 0.100 per 1,000 (1 per 10000 zone-hours). The detector does not meet the target: the estimate is above it, and no setting was changed after the measurement windows were run."
+    "estimatePer1000": 0.662970106075217,
+    "upperLimitPer1000": 1.0973670594806928,
+    "statement": "Confirmed false alarms: 11 in 16592 zone-hours, estimate 0.663 per 1,000 zone-hours, 95 % upper limit 1.097 per 1,000. Target: 0.100 per 1,000 (1 per 10000 zone-hours). The detector does not meet the target: the estimate is above it, and no setting was changed after the measurement windows were run."
   },
   "detector": {
     "calibration": {
       "result": {
         "status": "calibrated",
-        "factor": 4.000000000000001,
-        "empiricalThreshold": 46.78098808705674,
+        "factor": 3.7469120328392957,
+        "empiricalThreshold": 43.82106179287616,
         "allowedCrossings": 1,
-        "crossingsThatFixedIt": 7,
-        "crossingsAtThreshold": 0,
+        "crossingsThatFixedIt": 2,
+        "crossingsAtThreshold": 1,
         "zoneHours": 16656,
         "windows": [
           {
@@ -10502,14 +10502,14 @@
       "missingFiles": [],
       "threshold": 11.695247021764184,
       "falseAlarmTarget": 10000,
-      "maxObservedStatistic": 46.780988087056734,
+      "maxObservedStatistic": 44.57722575715398,
       "maxBlocksWithData": 2,
-      "committedFactor": 4.000000000000001,
+      "committedFactor": 3.7469120328392957,
       "committedFactorMeasured": true,
       "matchesCommitted": true,
-      "crossingsAtCommittedThreshold": 249,
+      "crossingsAtCommittedThreshold": 79,
       "uncalibratedThreshold": 11.695247021764184,
-      "committedThreshold": 46.78098808705674,
+      "committedThreshold": 43.82106179287616,
       "uncalibratedCap": 23.390494043528367,
       "baselineSentence": "Calibration and measurement both used the same-day baseline."
     },
@@ -11228,9 +11228,9 @@
             {
               "zone": "CZ",
               "highestLevel": "confirmed",
-              "firstWatchUtc": "2025-07-04T05:45Z",
+              "firstWatchUtc": "2025-07-04T10:00Z",
               "firstConfirmedUtc": "2025-07-04T10:00Z",
-              "delaySecondsToWatch": -14760,
+              "delaySecondsToWatch": 540,
               "delaySecondsToConfirmed": 540,
               "kindAtFirstConfirmed": "electrical",
               "firstKind": {
@@ -11260,7 +11260,7 @@
           ],
           "watchDetected": true,
           "confirmedDetected": true,
-          "delaySecondsToWatch": -14760,
+          "delaySecondsToWatch": 540,
           "delaySecondsToConfirmed": 540,
           "kind": "electrical",
           "kindAtUtc": "2025-07-04T10:00Z",
@@ -11627,8 +11627,8 @@
         "earlierWeek1": {
           "total": 8328,
           "zero": 0,
-          "one": 0,
-          "two": 8328,
+          "one": 8,
+          "two": 8320,
           "threeOrMore": 0,
           "withGridWitness": 0
         },
@@ -11643,35 +11643,35 @@
         "measurement": {
           "total": 16592,
           "zero": 0,
-          "one": 0,
-          "two": 16584,
+          "one": 8,
+          "two": 16576,
           "threeOrMore": 8,
           "withGridWitness": 168
         },
         "falseAlarms": {
           "watch": {
-            "alarms": 176,
+            "alarms": 65,
             "zoneHours": 16592,
-            "estimatePer1000": 10.607521697203472,
-            "upperLimitPer1000": 12.020067023151627,
+            "estimatePer1000": 3.9175506268081,
+            "upperLimitPer1000": 4.815982004911939,
             "isUpperBound": false,
             "boundedNotVerified": false,
             "status": "ok"
           },
           "confirmed": {
-            "alarms": 25,
+            "alarms": 11,
             "zoneHours": 16592,
-            "estimatePer1000": 1.5067502410800386,
-            "upperLimitPer1000": 2.104392488544122,
+            "estimatePer1000": 0.662970106075217,
+            "upperLimitPer1000": 1.0973670594806928,
             "isUpperBound": false,
             "boundedNotVerified": false,
             "status": "ok"
           },
           "confirmedTwoOrMoreBlocks": {
-            "alarms": 25,
-            "zoneHours": 16592,
-            "estimatePer1000": 1.5067502410800386,
-            "upperLimitPer1000": 2.104392488544122,
+            "alarms": 11,
+            "zoneHours": 16584,
+            "estimatePer1000": 0.6632899179932464,
+            "upperLimitPer1000": 1.0978964213038866,
             "isUpperBound": false,
             "boundedNotVerified": false,
             "status": "ok"
@@ -11696,10 +11696,10 @@
               "status": "ok"
             },
             "undetermined": {
-              "alarms": 25,
+              "alarms": 11,
               "zoneHours": 16592,
-              "estimatePer1000": 1.5067502410800386,
-              "upperLimitPer1000": 2.104392488544122,
+              "estimatePer1000": 0.662970106075217,
+              "upperLimitPer1000": 1.0973670594806928,
               "isUpperBound": false,
               "boundedNotVerified": false,
               "status": "ok"
@@ -11707,63 +11707,11 @@
           },
           "falseBlackoutAlarms": 0,
           "inAffectedZones": {
-            "watch": 2,
+            "watch": 0,
             "confirmed": 0
           }
         },
         "confirmedList": [
-          {
-            "event": "iberia",
-            "week": 3,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1744008000
-          },
-          {
-            "event": "iberia",
-            "week": 3,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1744029000
-          },
-          {
-            "event": "chile",
-            "week": 2,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1739288100
-          },
-          {
-            "event": "chile",
-            "week": 2,
-            "country": "NZ",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1739296200
-          },
           {
             "event": "ecuador",
             "week": 1,
@@ -11776,45 +11724,6 @@
               "ioda"
             ],
             "firstConfirmedBin": 1718228400
-          },
-          {
-            "event": "ecuador",
-            "week": 1,
-            "country": "IN",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718228400
-          },
-          {
-            "event": "ecuador",
-            "week": 1,
-            "country": "RU",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718228400
-          },
-          {
-            "event": "ecuador",
-            "week": 1,
-            "country": "UA",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718216700
           },
           {
             "event": "ecuador",
@@ -11853,59 +11762,7 @@
               "atlas",
               "ioda"
             ],
-            "firstConfirmedBin": 1718966100
-          },
-          {
-            "event": "balcanes",
-            "week": 1,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718348700
-          },
-          {
-            "event": "balcanes",
-            "week": 1,
-            "country": "NZ",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718345700
-          },
-          {
-            "event": "balcanes",
-            "week": 1,
-            "country": "PA",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718352900
-          },
-          {
-            "event": "balcanes",
-            "week": 1,
-            "country": "PH",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1718346600
+            "firstConfirmedBin": 1718965800
           },
           {
             "event": "balcanes",
@@ -11919,19 +11776,6 @@
               "ioda"
             ],
             "firstConfirmedBin": 1718364000
-          },
-          {
-            "event": "balcanes",
-            "week": 2,
-            "country": "US",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1717748400
           },
           {
             "event": "balcanes",
@@ -11960,32 +11804,6 @@
             "firstConfirmedBin": 1717151400
           },
           {
-            "event": "balcanes",
-            "week": 3,
-            "country": "TR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1717151700
-          },
-          {
-            "event": "balcanes",
-            "week": 3,
-            "country": "US",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1717141500
-          },
-          {
             "event": "puertorico",
             "week": 2,
             "country": "IR",
@@ -11997,19 +11815,6 @@
               "ioda"
             ],
             "firstConfirmedBin": 1734432000
-          },
-          {
-            "event": "puertorico",
-            "week": 3,
-            "country": "AU",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1733830200
           },
           {
             "event": "puertorico",
@@ -12048,33 +11853,7 @@
               "atlas",
               "ioda"
             ],
-            "firstConfirmedBin": 1733823900
-          },
-          {
-            "event": "puertorico",
-            "week": 3,
-            "country": "BR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1733833200
-          },
-          {
-            "event": "puertorico",
-            "week": 3,
-            "country": "CZ",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1733832900
+            "firstConfirmedBin": 1733824500
           },
           {
             "event": "puertorico",
@@ -12113,7 +11892,7 @@
               "atlas",
               "ioda"
             ],
-            "firstConfirmedBin": 1733833500
+            "firstConfirmedBin": 1733829600
           },
           {
             "event": "chequia",
@@ -12126,7 +11905,7 @@
               "atlas",
               "ioda"
             ],
-            "firstConfirmedBin": 1751625600
+            "firstConfirmedBin": 1751625300
           },
           {
             "event": "chequia",
@@ -12140,19 +11919,6 @@
               "ioda"
             ],
             "firstConfirmedBin": 1751627100
-          },
-          {
-            "event": "chequia",
-            "week": 1,
-            "country": "AU",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1751012400
           },
           {
             "event": "chequia",
@@ -12207,45 +11973,6 @@
             "firstConfirmedBin": 1728661200
           },
           {
-            "event": "cuba",
-            "week": 1,
-            "country": "CY",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1728649500
-          },
-          {
-            "event": "cuba",
-            "week": 2,
-            "country": "EC",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1728045300
-          },
-          {
-            "event": "cuba",
-            "week": 3,
-            "country": "IS",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1727443500
-          },
-          {
             "event": "srilanka",
             "week": 0,
             "country": "AU",
@@ -12259,58 +11986,6 @@
             "firstConfirmedBin": 1739086200
           },
           {
-            "event": "srilanka",
-            "week": 0,
-            "country": "NZ",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1739085000
-          },
-          {
-            "event": "srilanka",
-            "week": 0,
-            "country": "UA",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1739088000
-          },
-          {
-            "event": "pakistan",
-            "week": 1,
-            "country": "ID",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1673825400
-          },
-          {
-            "event": "pakistan",
-            "week": 3,
-            "country": "DE",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1672623000
-          },
-          {
             "event": "argentina",
             "week": 0,
             "country": "BR",
@@ -12322,19 +11997,6 @@
               "ioda"
             ],
             "firstConfirmedBin": 1677705000
-          },
-          {
-            "event": "argentina",
-            "week": 1,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1677079200
           },
           {
             "event": "argentina",
@@ -12364,32 +12026,6 @@
           },
           {
             "event": "argentina",
-            "week": 2,
-            "country": "IN",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1676497800
-          },
-          {
-            "event": "argentina",
-            "week": 3,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1675891800
-          },
-          {
-            "event": "argentina",
             "week": 3,
             "country": "KZ",
             "affectedInEvent": false,
@@ -12399,72 +12035,7 @@
               "atlas",
               "ioda"
             ],
-            "firstConfirmedBin": 1675890300
-          },
-          {
-            "event": "kenia",
-            "week": 1,
-            "country": "AU",
-            "affectedInEvent": false,
-            "group": "measurement",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1692370800
-          },
-          {
-            "event": "kenia",
-            "week": 2,
-            "country": "FR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1691765100
-          },
-          {
-            "event": "kenia",
-            "week": 3,
-            "country": "IR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1691163000
-          },
-          {
-            "event": "bangladesh",
-            "week": 2,
-            "country": "PT",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1663647300
-          },
-          {
-            "event": "bangladesh",
-            "week": 3,
-            "country": "BR",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1663052400
+            "firstConfirmedBin": 1675890000
           },
           {
             "event": "bangladesh",
@@ -12478,19 +12049,6 @@
               "ioda"
             ],
             "firstConfirmedBin": 1663060800
-          },
-          {
-            "event": "bangladesh",
-            "week": 3,
-            "country": "UA",
-            "affectedInEvent": false,
-            "group": "calibration",
-            "kind": "undetermined",
-            "blocks": [
-              "atlas",
-              "ioda"
-            ],
-            "firstConfirmedBin": 1663045800
           },
           {
             "event": "panama",
@@ -12516,7 +12074,7 @@
               "atlas",
               "ioda"
             ],
-            "firstConfirmedBin": 1740896100
+            "firstConfirmedBin": 1740895800
           }
         ],
         "confirmedListNote": "Nobody looked up what happened in these weeks, and an entry may be a real disruption. Each entry is a candidate to check by hand; the false-alarm figures are an upper reading.",
@@ -12532,16 +12090,16 @@
         "eventsTotal": 13,
         "eventsDetectedAtWatch": 11,
         "eventsDetectedAtConfirmed": 10,
-        "medianDelaySecondsToWatch": 60,
+        "medianDelaySecondsToWatch": 120,
         "medianDelaySecondsToConfirmed": 90,
         "confirmedKindElectrical": 2,
         "confirmedKindInternetDisruption": 0,
         "confirmedKindUndetermined": 8,
         "eventsWithAKindOtherThanUndetermined": 3,
         "medianPeakFusedDarkShare": 0.458,
-        "falseAlarmsWatch": 176,
-        "falseAlarmsConfirmed": 25,
-        "falseAlarmsConfirmedTwoOrMoreBlocks": 25,
+        "falseAlarmsWatch": 65,
+        "falseAlarmsConfirmed": 11,
+        "falseAlarmsConfirmedTwoOrMoreBlocks": 11,
         "falseBlackoutAlarms": 0,
         "controlZoneHours": 16592
       }
@@ -12553,8 +12111,8 @@
         "eventsDetectedAtWatch": 11,
         "eventsDetectedAtConfirmed": 10,
         "controlZoneHours": 16592,
-        "watchAlarms": 176,
-        "confirmedAlarms": 25
+        "watchAlarms": 65,
+        "confirmedAlarms": 11
       }
     ],
     "ablation": [
@@ -12565,16 +12123,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 10,
           "eventsDetectedAtConfirmed": 5,
-          "medianDelaySecondsToWatch": 750,
+          "medianDelaySecondsToWatch": 660,
           "medianDelaySecondsToConfirmed": 1140,
           "confirmedKindElectrical": 0,
           "confirmedKindInternetDisruption": 2,
           "confirmedKindUndetermined": 3,
           "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.479,
-          "falseAlarmsWatch": 93,
-          "falseAlarmsConfirmed": 3,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 3,
+          "falseAlarmsWatch": 111,
+          "falseAlarmsConfirmed": 1,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 1,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12600,16 +12158,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 11,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 60,
+          "medianDelaySecondsToWatch": 120,
           "medianDelaySecondsToConfirmed": 90,
           "confirmedKindElectrical": 2,
           "confirmedKindInternetDisruption": 0,
           "confirmedKindUndetermined": 8,
           "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.458,
-          "falseAlarmsWatch": 176,
-          "falseAlarmsConfirmed": 25,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 25,
+          "falseAlarmsWatch": 65,
+          "falseAlarmsConfirmed": 11,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 11,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12623,16 +12181,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 10,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 30,
-          "medianDelaySecondsToConfirmed": 180,
+          "medianDelaySecondsToWatch": 210,
+          "medianDelaySecondsToConfirmed": 210,
           "confirmedKindElectrical": 2,
           "confirmedKindInternetDisruption": 0,
           "confirmedKindUndetermined": 8,
           "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.479,
-          "falseAlarmsWatch": 229,
-          "falseAlarmsConfirmed": 36,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 36,
+          "falseAlarmsWatch": 65,
+          "falseAlarmsConfirmed": 14,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 14,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12641,7 +12199,6 @@
           "medianDelaySecondsToWatch",
           "medianDelaySecondsToConfirmed",
           "medianPeakFusedDarkShare",
-          "falseAlarmsWatch",
           "falseAlarmsConfirmed",
           "falseAlarmsConfirmedTwoOrMoreBlocks"
         ],
@@ -12654,16 +12211,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 11,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 60,
+          "medianDelaySecondsToWatch": 120,
           "medianDelaySecondsToConfirmed": 90,
           "confirmedKindElectrical": 2,
           "confirmedKindInternetDisruption": 0,
           "confirmedKindUndetermined": 8,
           "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.019,
-          "falseAlarmsWatch": 176,
-          "falseAlarmsConfirmed": 25,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 25,
+          "falseAlarmsWatch": 65,
+          "falseAlarmsConfirmed": 11,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 11,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12679,16 +12236,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 11,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 60,
+          "medianDelaySecondsToWatch": 120,
           "medianDelaySecondsToConfirmed": 90,
           "confirmedKindElectrical": 2,
           "confirmedKindInternetDisruption": 0,
           "confirmedKindUndetermined": 8,
           "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.458,
-          "falseAlarmsWatch": 176,
-          "falseAlarmsConfirmed": 25,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 25,
+          "falseAlarmsWatch": 65,
+          "falseAlarmsConfirmed": 11,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 11,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12737,23 +12294,20 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 11,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 60,
+          "medianDelaySecondsToWatch": 120,
           "medianDelaySecondsToConfirmed": 90,
-          "confirmedKindElectrical": 1,
+          "confirmedKindElectrical": 2,
           "confirmedKindInternetDisruption": 0,
-          "confirmedKindUndetermined": 9,
-          "eventsWithAKindOtherThanUndetermined": 2,
+          "confirmedKindUndetermined": 8,
+          "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.458,
-          "falseAlarmsWatch": 162,
-          "falseAlarmsConfirmed": 36,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 36,
+          "falseAlarmsWatch": 64,
+          "falseAlarmsConfirmed": 18,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 18,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
         "changedFigures": [
-          "confirmedKindElectrical",
-          "confirmedKindUndetermined",
-          "eventsWithAKindOtherThanUndetermined",
           "falseAlarmsWatch",
           "falseAlarmsConfirmed",
           "falseAlarmsConfirmedTwoOrMoreBlocks"
@@ -12767,16 +12321,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 11,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 60,
+          "medianDelaySecondsToWatch": 120,
           "medianDelaySecondsToConfirmed": 90,
           "confirmedKindElectrical": 0,
           "confirmedKindInternetDisruption": 0,
           "confirmedKindUndetermined": 10,
           "eventsWithAKindOtherThanUndetermined": 0,
           "medianPeakFusedDarkShare": 0.458,
-          "falseAlarmsWatch": 176,
-          "falseAlarmsConfirmed": 25,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 25,
+          "falseAlarmsWatch": 65,
+          "falseAlarmsConfirmed": 11,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 11,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12794,16 +12348,16 @@
           "eventsTotal": 13,
           "eventsDetectedAtWatch": 11,
           "eventsDetectedAtConfirmed": 10,
-          "medianDelaySecondsToWatch": 60,
+          "medianDelaySecondsToWatch": 120,
           "medianDelaySecondsToConfirmed": 90,
           "confirmedKindElectrical": 2,
           "confirmedKindInternetDisruption": 0,
           "confirmedKindUndetermined": 8,
           "eventsWithAKindOtherThanUndetermined": 3,
           "medianPeakFusedDarkShare": 0.458,
-          "falseAlarmsWatch": 176,
-          "falseAlarmsConfirmed": 25,
-          "falseAlarmsConfirmedTwoOrMoreBlocks": 25,
+          "falseAlarmsWatch": 65,
+          "falseAlarmsConfirmed": 11,
+          "falseAlarmsConfirmedTwoOrMoreBlocks": 11,
           "falseBlackoutAlarms": 0,
           "controlZoneHours": 16592
         },
@@ -12955,9 +12509,9 @@
             {
               "zone": "EC",
               "highestLevel": "watch",
-              "firstWatchUtc": "2024-06-19T20:30Z",
+              "firstWatchUtc": "2024-06-19T20:25Z",
               "firstConfirmedUtc": null,
-              "delaySecondsToWatch": 780,
+              "delaySecondsToWatch": 480,
               "delaySecondsToConfirmed": null,
               "kindAtFirstConfirmed": null,
               "firstKind": null,
@@ -12968,7 +12522,7 @@
               ],
               "probes": 12,
               "fromOnset": {
-                "delaySecondsToWatch": 780,
+                "delaySecondsToWatch": 480,
                 "delaySecondsToConfirmed": null,
                 "kind": null
               },
@@ -12978,7 +12532,7 @@
           ],
           "watchDetected": true,
           "confirmedDetected": false,
-          "delaySecondsToWatch": 780,
+          "delaySecondsToWatch": 480,
           "delaySecondsToConfirmed": "not defined",
           "kind": "undetermined",
           "kindAtUtc": null,
@@ -13074,9 +12628,9 @@
             {
               "zone": "ME",
               "highestLevel": "watch",
-              "firstWatchUtc": "2024-06-21T11:10Z",
+              "firstWatchUtc": "2024-06-21T11:05Z",
               "firstConfirmedUtc": null,
-              "delaySecondsToWatch": 2760,
+              "delaySecondsToWatch": 2460,
               "delaySecondsToConfirmed": null,
               "kindAtFirstConfirmed": null,
               "firstKind": null,
@@ -13088,7 +12642,7 @@
               ],
               "probes": 6,
               "fromOnset": {
-                "delaySecondsToWatch": 2760,
+                "delaySecondsToWatch": 2460,
                 "delaySecondsToConfirmed": null,
                 "kind": null
               },
@@ -13238,9 +12792,9 @@
             {
               "zone": "LK",
               "highestLevel": "watch",
-              "firstWatchUtc": "2025-02-09T07:05Z",
+              "firstWatchUtc": "2025-02-09T06:55Z",
               "firstConfirmedUtc": null,
-              "delaySecondsToWatch": 3900,
+              "delaySecondsToWatch": 3300,
               "delaySecondsToConfirmed": null,
               "kindAtFirstConfirmed": null,
               "firstKind": null,
@@ -13251,7 +12805,7 @@
               ],
               "probes": 4,
               "fromOnset": {
-                "delaySecondsToWatch": 3900,
+                "delaySecondsToWatch": 3300,
                 "delaySecondsToConfirmed": null,
                 "kind": null
               },
@@ -13261,7 +12815,7 @@
           ],
           "watchDetected": true,
           "confirmedDetected": false,
-          "delaySecondsToWatch": 3900,
+          "delaySecondsToWatch": 3300,
           "delaySecondsToConfirmed": "not defined",
           "kind": "undetermined",
           "kindAtUtc": null,
@@ -13280,9 +12834,9 @@
             {
               "zone": "PK",
               "highestLevel": "watch",
-              "firstWatchUtc": "2023-01-23T04:30Z",
+              "firstWatchUtc": "2023-01-23T04:15Z",
               "firstConfirmedUtc": null,
-              "delaySecondsToWatch": 6960,
+              "delaySecondsToWatch": 6060,
               "delaySecondsToConfirmed": null,
               "kindAtFirstConfirmed": null,
               "firstKind": null,
@@ -13293,7 +12847,7 @@
               ],
               "probes": 3,
               "fromOnset": {
-                "delaySecondsToWatch": 6960,
+                "delaySecondsToWatch": 6060,
                 "delaySecondsToConfirmed": null,
                 "kind": null
               },
@@ -13303,7 +12857,7 @@
           ],
           "watchDetected": true,
           "confirmedDetected": false,
-          "delaySecondsToWatch": 6960,
+          "delaySecondsToWatch": 6060,
           "delaySecondsToConfirmed": "not defined",
           "kind": "undetermined",
           "kindAtUtc": null,
@@ -13322,9 +12876,9 @@
             {
               "zone": "AR",
               "highestLevel": "watch",
-              "firstWatchUtc": "2023-03-01T19:50Z",
+              "firstWatchUtc": "2023-03-01T19:45Z",
               "firstConfirmedUtc": null,
-              "delaySecondsToWatch": 3060,
+              "delaySecondsToWatch": 2760,
               "delaySecondsToConfirmed": null,
               "kindAtFirstConfirmed": null,
               "firstKind": null,
@@ -13335,7 +12889,7 @@
               ],
               "probes": 35,
               "fromOnset": {
-                "delaySecondsToWatch": 3060,
+                "delaySecondsToWatch": 2760,
                 "delaySecondsToConfirmed": null,
                 "kind": null
               },
@@ -13345,7 +12899,7 @@
           ],
           "watchDetected": true,
           "confirmedDetected": false,
-          "delaySecondsToWatch": 3060,
+          "delaySecondsToWatch": 2760,
           "delaySecondsToConfirmed": "not defined",
           "kind": "undetermined",
           "kindAtUtc": null,
@@ -13364,9 +12918,9 @@
             {
               "zone": "KE",
               "highestLevel": "watch",
-              "firstWatchUtc": "2023-08-25T19:10Z",
+              "firstWatchUtc": "2023-08-25T19:05Z",
               "firstConfirmedUtc": null,
-              "delaySecondsToWatch": 1500,
+              "delaySecondsToWatch": 1200,
               "delaySecondsToConfirmed": null,
               "kindAtFirstConfirmed": null,
               "firstKind": null,
@@ -13377,17 +12931,17 @@
               ],
               "probes": 16,
               "fromOnset": {
-                "delaySecondsToWatch": 1500,
+                "delaySecondsToWatch": 1200,
                 "delaySecondsToConfirmed": null,
                 "kind": null
               },
-              "peakFusedDarkShare": 0.22941176470588234,
+              "peakFusedDarkShare": 0.20588235294117646,
               "error": null
             }
           ],
           "watchDetected": true,
           "confirmedDetected": false,
-          "delaySecondsToWatch": 1500,
+          "delaySecondsToWatch": 1200,
           "delaySecondsToConfirmed": "not defined",
           "kind": "undetermined",
           "kindAtUtc": null,
@@ -13396,7 +12950,7 @@
           "baselineKind": "same_day",
           "hasGridWitness": false,
           "attributionCalibration": "uncalibrated",
-          "peakFusedDarkShare": 0.22941176470588234
+          "peakFusedDarkShare": 0.20588235294117646
         },
         {
           "event": "bangladesh",
@@ -13903,7 +13457,7 @@
       }
     },
     "errors": [],
-    "runtimeSeconds": 354.7,
+    "runtimeSeconds": 388.6,
     "missingFiles": []
   },
   "creditLines": [

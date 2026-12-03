@@ -141,27 +141,25 @@ describe("episode: the quiet close", () => {
 });
 
 describe("episode: re-opening", () => {
-  it("needs the statistic below the threshold in a bin since the close", () => {
+  it("counts the bin of the close as below the threshold: new evidence opens a new Episode", () => {
     const steps = run([
       { stat: HIGH, p: 0.9 },
-      { stat: HIGH, p: 0.1 }, // closes: the bin of the close does not count as below
-      { stat: HIGH, p: 0.1 }, // still above, no new Episode on the same signal
-      { stat: LOW, p: 0.1 }, // below once
-      { stat: HIGH, p: 0.1 }, // may open now
+      { stat: HIGH, p: 0.1 }, // closes: the CUSUMs restart here, the bin counts as below
+      { stat: HIGH, p: 0.1 }, // new evidence crosses the threshold from zero: opens
     ]);
-    expect(transitions(steps)).toEqual(["opened", "closed", "none", "none", "opened"]);
-    expect(steps[4]?.state.openedAt).toBe(5);
+    expect(transitions(steps)).toEqual(["opened", "closed", "opened"]);
+    expect(steps[2]?.state.openedAt).toBe(3);
   });
 
-  it("does not count the bin of the close, even when the statistic is below the threshold", () => {
+  it("a quiet close counts as below too, so the next crossing opens", () => {
     const steps = run([
       { stat: HIGH, p: 0.3 },
       { stat: LOW, p: 0.1 },
       { stat: LOW, p: 0.1 },
       { stat: LOW, p: 0.1 }, // quiet close at bin 4
-      { stat: HIGH, p: 0.1 }, // no bin below since the close yet
+      { stat: HIGH, p: 0.1 }, // the close bin counted as below: opens
     ]);
-    expect(transitions(steps)).toEqual(["opened", "none", "none", "closed", "none"]);
+    expect(transitions(steps)).toEqual(["opened", "none", "none", "closed", "opened"]);
   });
 });
 

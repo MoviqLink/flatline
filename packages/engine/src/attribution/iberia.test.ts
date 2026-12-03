@@ -86,18 +86,18 @@ describe("Iberia, Red Eléctrica real demand", () => {
   if (!w.ok) throw new Error("weights");
   const weights = { routes: w.value, battery: null };
 
-  it("same-day baseline: median 27,576, spread 627.14, 25 rows", () => {
+  it("same-day baseline: median 28,173.5, spread 875.48, 54 rows", () => {
     expect(baseline.kind).toBe("same_day");
-    expect(baseline.median).toBe(27_576);
-    expect(baseline.spread).toBeCloseTo(627.14, 2);
+    expect(baseline.median).toBe(28_173.5);
+    expect(baseline.spread).toBeCloseTo(875.48, 2);
   });
 
-  it("first bin after the onset, filter at rest: z = -41.1, evidence 355.5, crosses at once", () => {
+  it("first bin after the onset, filter at rest: z = -30.1, evidence 246.1, crosses at once", () => {
     const at = rows.find((r) => r.timestamp === FIRST_AFTER);
     expect(at?.real).toBe(1785);
     const s = levelStep(initialLevelState(settings), at?.real ?? null, baseline, settings, true);
-    expect(s.z).toBeCloseTo(-41.125, 2);
-    expect(s.evidence).toBeCloseTo(355.5, 0);
+    expect(s.z).toBeCloseTo(-30.142, 2);
+    expect(s.evidence).toBeCloseTo(246.1, 0);
     const weight = binWeight([{ family: "grid", feedsAttribution: true, weight: s.evidence }]);
     const state = attributionStep(
       INITIAL_ATTRIBUTION,
@@ -111,12 +111,12 @@ describe("Iberia, Red Eléctrica real demand", () => {
     expect(state.routes).toBe("not_intact");
   });
 
-  it("filter run over the earlier rows 08:00 to 10:30: evidence 346.1, same answer, same bin", () => {
+  it("filter run over the earlier rows 22:00 to 10:30: evidence 232.6, same answer, same bin", () => {
     let f: LevelFilterState = initialLevelState(settings);
     for (const r of rows.filter((x) => x.timestamp < FIRST_AFTER)) {
       f = levelStep(f, r.real, baseline, settings, false).state;
     }
-    expect(f.x).toBeCloseTo(-0.943, 2);
+    expect(f.x).toBeCloseTo(-1.358, 2);
     let state: AttributionState = INITIAL_ATTRIBUTION;
     const after = rows.filter((x) => x.timestamp >= FIRST_AFTER).slice(0, 4);
     const evidences: number[] = [];
@@ -132,8 +132,8 @@ describe("Iberia, Red Eléctrica real demand", () => {
         settings,
       );
     }
-    expect(evidences[0]).toBeCloseTo(346.1, 0);
-    expect(evidences.every((e) => e > 300)).toBe(true);
+    expect(evidences[0]).toBeCloseTo(232.6, 0);
+    expect(evidences.every((e) => e > 200)).toBe(true);
     expect(state.decided).toBe("electrical");
     expect(state.decidedAt).toBe(FIRST_AFTER);
     expect(state.statistic).toBe(settings.sprtUpper);

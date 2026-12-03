@@ -12,8 +12,8 @@
  *   (criterion 7).
  *
  * After a close no Episode opens until the zone statistic has been below the threshold in at
- * least one bin since the close (criterion 4). The bin of the close itself does not count: it is
- * not "since" the close.
+ * least one bin since the close (criterion 4). The bin of the close itself counts: the onset CUSUMs
+ * restart there, so its zone statistic is zero, and a new Episode needs new evidence from zero.
  *
  * Pure. One step per bin, a handful of numbers of state. Its opening and closing bins are the ones
  * that the baseline freeze, the memory cut and the attribution start key off (criterion 5).
@@ -81,7 +81,7 @@ function closed(): EpisodeState {
     openedAt: null,
     reachedHalf: false,
     peakFusedDarkShare: 0,
-    belowThresholdSinceClose: false,
+    belowThresholdSinceClose: true,
     quietBins: 0,
   };
 }

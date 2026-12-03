@@ -59,6 +59,8 @@ export function windowPoints(
 /**
  * Baseline from the window before `t`. No non-null value: "no baseline". Fewer than
  * `sameDayMinBins`: "baseline too short". Otherwise the median and `1.4826 × MAD` of the window
+ * A level window (no silent count) also needs its points to cover `sameDayMinCoverage` of the
+ * window, else "baseline too short" (a few consecutive points measure the instrument).
  * (no widening: a same-day baseline has no weeks to widen by), kind `same_day`, weeks 0.
  * When every point carries a silent count it is a device window and `p0` is pooled.
  */
@@ -71,6 +73,12 @@ export function sameDayBaseline(
   const inside = windowPoints(points, t, window);
   if (inside.length === 0) return { status: "no_baseline" };
   if (inside.length < settings.sameDayMinBins) {
+    return { status: "baseline_too_short", bins: inside.length };
+  }
+  if (
+    inside.every((p) => p.silent === undefined) &&
+    coverage(inside, t, window) < settings.sameDayMinCoverage
+  ) {
     return { status: "baseline_too_short", bins: inside.length };
   }
   const values = inside.map((p) => p.v as number);
@@ -88,6 +96,13 @@ export function sameDayBaseline(
     expected: device ? m : null,
   };
   return { status: "ok", baseline };
+}
+
+/** Share of the window from the oldest point to its end, over the window length. */
+function coverage(inside: readonly WindowPoint[], t: number, window: SameDayWindow): number {
+  const end = Math.min(t + window.to, t);
+  const oldest = Math.min(...inside.map((p) => p.t));
+  return (end - oldest) / (end - (t + window.from));
 }
 
 function sum(xs: readonly number[]): number {

@@ -3,6 +3,7 @@
   "assumptions": [
     "baselineWeeksMax",
     "sameDayMinBins",
+    "sameDayMinCoverage",
     "fleetDriftHalfLifeWeeks",
     "gapRingSize",
     "knownRhythmMinGaps",
@@ -44,6 +45,11 @@
       "value": 4,
       "kind": "assumption",
       "meaning": "A same-day baseline needs at least 4 non-null bins, the smallest sample for which the MAD is the mean of two central deviations and not the minimum gap from the median (Decision 18)."
+    },
+    "sameDayMinCoverage": {
+      "value": 0.5,
+      "kind": "assumption",
+      "meaning": "A same-day baseline of a level witness counts only once its points cover at least half of its window, from its oldest point to the end of the window: a few consecutive points of a smooth series measure the noise of the instrument, not the ordinary change over hours."
     },
     "fleetDriftHalfLifeWeeks": {
       "value": 4,
@@ -170,7 +176,7 @@
       "formula": "ln(bins per day x zones / false alarms allowed per day) with the zone count cancelling: ln(288 x falseAlarmTarget / 24) = ln 120,000, before the calibration factor (Requirement 17.3)."
     },
     "onsetCalibrationFactor": {
-      "value": 4.000000000000001,
+      "value": 3.7469120328392957,
       "kind": "measured",
       "measuredFrom": [
         "fixtures/ripe-atlas/<event>/connections.minus2w.json.gz",
@@ -183,7 +189,7 @@
         "fixtures/ioda/<event>/<CC>.minus3w.json"
       ],
       "measuredBy": "scripts/validate/detector-calibration.ts",
-      "note": "max(1, thr_empirical / thr) from the Earlier_Week_Control windows of weeks 2 and 3 only (Requirement 17.4, Decision 45): 2,082 zone windows, 16,656 zone-hours, every one on the same-day baseline (none on hour_of_week). The budget was floor(16,656 / 10,000) = 1 upward crossing. thr_empirical = 46.78098808705674 is the next number above the highest level that more than 1 crossing reached, and that level is twice the Family cap of the factor-1 detector in each of two Blocks: 7 zone windows reached it, so the factor is a ceiling and not a fitted quantile, and it rests on the saturation of the statistic."
+      "note": "max(1, thr_empirical / thr) from the Earlier_Week_Control windows of weeks 2 and 3 only (Requirement 17.4, Decision 45): 2,082 zone windows, 16,656 zone-hours, every one on the same-day baseline (none on hour_of_week). The budget was floor(16,656 / 10,000) = 1 upward crossing. thr_empirical = 43.82106179287616 is the next number above the highest level that more than 1 crossing reached: 2 zone windows reached that level. It is below 46.78098808705674, the highest level the statistic can reach with two Blocks, and the highest level any window reached was 44.57722575715398, so the factor is fitted on a level inside the range and does not rest on the saturation of the statistic. The same-day baseline of a level family needs its points to cover half of its window (sameDayMinCoverage), which is why fewer windows reach the top than before."
     },
     "onsetThresholdCalibrationWindows": {
       "value": [

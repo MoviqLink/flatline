@@ -44,6 +44,7 @@ const ROWS = [
   "outagesPerZoneYear",
   "routesIntactThreshold",
   "sameDayMinBins",
+  "sameDayMinCoverage",
   "silenceMargin",
   "sprtAlpha",
   "sprtBeta",
@@ -73,12 +74,13 @@ const ASSUMPTIONS = [
   "silenceMargin",
   "knownRhythmMinGaps",
   "sameDayMinBins",
+  "sameDayMinCoverage",
   "baselineSlot",
   "falseAlarmTarget",
 ];
 
 /** Stale when a setting changes; regenerate `validation/scoreboard.json` with it (25.10, 25.12). */
-const COMMITTED_HASH = "a9472404";
+const COMMITTED_HASH = "059ce654";
 
 function withEntry(name: string, entry: SettingEntry<unknown>): DetectorSettingsFile {
   const file = committedSettingsFile;

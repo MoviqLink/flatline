@@ -102,7 +102,7 @@ describe("ree contract (recorded fixtures)", () => {
       // Fixture facts (Requirement 11.18), read off the parsed file.
       const real = pts(result, "real");
       expect(real).toHaveLength(raw.values.length);
-      expect(real.length).toBe(61);
+      expect(real.length).toBe(181);
       for (let i = 1; i < real.length; i++) {
         expect((real[i]?.t ?? 0) - (real[i - 1]?.t ?? 0)).toBe(300);
       }

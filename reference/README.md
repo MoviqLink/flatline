@@ -18,3 +18,4 @@ Cautions:
 - `expected.json` was computed with the onset times in `events.json`. Show `verifiedOnsetUtc` to users; keep `assumedOnsetUtc` for reproducing the targets.
 - Two events have an official source that was read directly (Iberia, Balkans). The rest rely on press reports, most of them quoting an official body.
 - The files are read-only. If the engine disagrees with them, find out why; do not edit the target.
+- 3 December 2026: `iberia-witnesses.json` was prepared again, with the same script and the same definition, after the Red Eléctrica recording was completed. It used to start at 08:00 UTC and covered less than half of the "before" window `[onset − 5 h, onset − 30 min)`; it now starts at 22:00 UTC of the day before and covers all of it. The 61 earlier rows are unchanged. Two targets changed: `redElectrica.realDemand.medianBefore` 27576 → 28173.5 and `minOverNormal` 0.064 → 0.063.

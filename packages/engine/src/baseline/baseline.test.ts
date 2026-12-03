@@ -121,17 +121,17 @@ describe("Same_Day_Baseline", () => {
   ) as { values: { timestamp: number; real: number | null }[] };
   const points = ree.values.map((r) => ({ t: r.timestamp, v: r.real }));
 
-  it("Iberian Red Eléctrica: median 27,576 MW, spread 627.14 MW, deviation -41.1 at 10:35", () => {
+  it("Iberian Red Eléctrica: median 28,173.5 MW, spread 875.48 MW, deviation -30.1 at 10:35", () => {
     const out = sameDayBaseline(points, t, OBSERVATORY_WINDOW, settings);
     expect(out.status).toBe("ok");
     const b = (out as { baseline: Baseline }).baseline;
     expect(b.kind).toBe("same_day");
     expect(b.weeks).toBe(0);
-    expect(b.median).toBe(27576);
-    expect(b.spread).toBeCloseTo(627.14, 2);
+    expect(b.median).toBe(28173.5);
+    expect(b.spread).toBeCloseTo(875.48, 2);
     const judged = points.find((p) => p.t === t)?.v as number;
     expect(judged).toBe(1785);
-    expect((judged - b.median) / b.spread).toBeCloseTo(-41.12, 1);
+    expect((judged - b.median) / b.spread).toBeCloseTo(-30.14, 1);
   });
   it("cold start falls back to the same day and says so", () => {
     const out = resolveBaseline(
@@ -169,7 +169,7 @@ describe("Same_Day_Baseline", () => {
     );
   });
   it("a window that never moves has no spread", () => {
-    const flat = [0, 1, 2, 3, 4].map((i) => ({ t: t - 3600 * 3 + i * 300, v: 7 }));
+    const flat = [0, 1, 2, 3, 4].map((i) => ({ t: t - 16_200 + i * 2700, v: 7 }));
     const out = sameDayBaseline(flat, t, OBSERVATORY_WINDOW, settings);
     expect(out.status === "ok" && out.baseline.noSpread).toBe(true);
   });

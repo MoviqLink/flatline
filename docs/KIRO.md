@@ -350,7 +350,7 @@ Answer:
   "status": "ok",
   "headline": {
     "gateStatus": "pass",
-    "settingsHash": "a9472404",
+    "settingsHash": "059ce654",
     "eventsTotal": {
       "value": 13,
       "unit": "events",
@@ -377,7 +377,7 @@ Answer:
     },
     "falseAlarmsWatch": {
       "rate": {
-        "value": 10.607521697203472,
+        "value": 3.9175506268081,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -385,7 +385,7 @@ Answer:
         "certainty": "inferred"
       },
       "upperLimit95": {
-        "value": 12.020067023151627,
+        "value": 4.815982004911939,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -393,7 +393,7 @@ Answer:
         "certainty": "inferred"
       },
       "alarms": {
-        "value": 176,
+        "value": 65,
         "unit": "count",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -413,7 +413,7 @@ Answer:
     },
     "falseAlarmsConfirmed": {
       "rate": {
-        "value": 1.5067502410800386,
+        "value": 0.662970106075217,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -421,7 +421,7 @@ Answer:
         "certainty": "inferred"
       },
       "upperLimit95": {
-        "value": 2.104392488544122,
+        "value": 1.0973670594806928,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -429,7 +429,7 @@ Answer:
         "certainty": "inferred"
       },
       "alarms": {
-        "value": 25,
+        "value": 11,
         "unit": "count",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -449,7 +449,7 @@ Answer:
     },
     "falseAlarmsConfirmedTwoOrMoreBlocks": {
       "rate": {
-        "value": 1.5067502410800386,
+        "value": 0.6632899179932464,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -457,7 +457,7 @@ Answer:
         "certainty": "inferred"
       },
       "upperLimit95": {
-        "value": 2.104392488544122,
+        "value": 1.0978964213038866,
         "unit": "alarms per 1,000 zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -465,7 +465,7 @@ Answer:
         "certainty": "inferred"
       },
       "alarms": {
-        "value": 25,
+        "value": 11,
         "unit": "count",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -473,7 +473,7 @@ Answer:
         "certainty": "measured"
       },
       "zoneHours": {
-        "value": 16592,
+        "value": 16584,
         "unit": "zone-hours",
         "sourceId": ["energy-charts", "ioda", "ripe-atlas", "... 1 more"],
         "observedAt": "2025-07-04T12:51:00.000Z",
@@ -492,7 +492,7 @@ Answer:
       "certainty": "measured"
     },
     "medianDelaySecondsToWatch": {
-      "value": 60,
+      "value": 120,
       "unit": "seconds",
       "sourceId": ["energy-charts", "ioda", "ree", "... 4 more"],
       "observedAt": "2025-07-04T12:51:00.000Z",

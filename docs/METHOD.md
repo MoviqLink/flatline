@@ -219,6 +219,7 @@ The table gives, for each setting, its kind and the reason for its initial value
 | `baselineWeeksMax`                 | assumption | Older weeks are taken as no longer representative.                                                                              |
 | `baselineMinWeeks`                 | derived    | The minimum for a non-degenerate MAD. Below it the same-day window governs.                                                     |
 | `sameDayMinBins`                   | assumption | The smallest sample whose MAD is the mean of two central deviations. It is the same floor as `knownRhythmMinGaps`.              |
+| `sameDayMinCoverage`               | assumption | A level witness counts a same-day baseline only when its points cover half of the window, not a few consecutive points.         |
 | `fleetDriftHalfLifeWeeks`          | assumption | Follows a true change of fleet size within about a month.                                                                       |
 | `gapRingSize`                      | assumption | Enough gaps to track a drifting cadence without over-weighting one recent gap.                                                  |
 | `knownRhythmMinGaps`               | assumption | The same small-sample floor as `sameDayMinBins`.                                                                                |
@@ -263,6 +264,7 @@ The settings file lists the assumptions in its field `assumptions`. They are, in
 
 - `baselineWeeksMax`
 - `sameDayMinBins`
+- `sameDayMinCoverage`
 - `fleetDriftHalfLifeWeeks`
 - `gapRingSize`
 - `knownRhythmMinGaps`
@@ -354,6 +356,7 @@ These are the decisions of the specification, `.kiro/specs/detection-engine/requ
 - **D57. Scoreboard and lab agree where values are equal.** Where the engine value equals the reference value, both give the same pass or fail.
 - **D58. Tests run against the engine source, never against a build.** A stale build can then neither pass nor fail a test.
 - **D59. Exact upper limit, not a rounded one.** The one-sided Poisson limit is computed exactly in `scripts/validate/poisson.ts` for zero, one and any other number of alarms. Reason: a rounded limit for zero alarms said nothing when an alarm was seen. The ablation is a list of pieces passed to the same `updateZone`, not a second detector.
+- **D60. A recovered zone starts again from zero, and a level baseline must cover its window.** At the bin an episode closes every detecting family CUSUM restarts at zero and the bin counts as below the threshold for the next opening; a level needs an open episode. A same-day baseline of a level witness counts only once its points cover `settings.sameDayMinCoverage` of the window. Reason: held CUSUMs reopened alerts that no witness supported, and four consecutive points of a smooth series measure the noise of the instrument.
 
 ## Validation and where the figures are
 
@@ -376,9 +379,9 @@ The detector figures are in these places:
 
 The target is stated before measuring, in `settings.falseAlarmTarget`. The scoreboard compares the confirmed false-alarm rate in the measurement windows with it and writes the verdict in `validation/scoreboard.json#headline.falseAlarmTarget.verdict`, with the full sentence in `validation/scoreboard.json#headline.falseAlarmTarget.statement`. The committed scoreboard says that the detector does not meet the target. No setting was changed after the measurement windows were run, and none will be changed to make this verdict pass, because that would turn the measurement windows into calibration windows.
 
-### The calibration factor rests on saturation
+### The calibration factor does not rest on saturation
 
-The raw threshold is the one derived from the target. Each family sum is capped, and the statistic of a zone with two blocks can reach at most two caps. The factor was fixed by the earlier-week windows of weeks two and three (`validation/scoreboard.json#calibration`). The field `validation/scoreboard.json#calibration.saturated` says whether the highest level that crossed more often than the budget is the highest level the statistic can reach, and `validation/scoreboard.json#calibration.maxReachable` holds that level. When it is saturated, the factor is a ceiling and not a fitted quantile: the empirical threshold sits at the top of what the statistic can reach, so the factor cannot be refined with these windows. The number of windows that reached it is in `validation/scoreboard.json#calibration.crossingsThatFixedIt`, and the crossings at the committed threshold are in `validation/scoreboard.json#calibration.crossingsAtCommittedThreshold`. The budget of crossings is in `validation/scoreboard.json#calibration.allowedCrossings`, from the false-alarm target and the zone-hours of calibration.
+The raw threshold is the one derived from the target. Each family sum is capped, and the statistic of a zone with two blocks can reach at most two caps. The factor was fixed by the earlier-week windows of weeks two and three (`validation/scoreboard.json#calibration`). The field `validation/scoreboard.json#calibration.saturated` says whether the highest level that crossed more often than the budget is the highest level the statistic can reach, and `validation/scoreboard.json#calibration.maxReachable` holds that level. When it is saturated, the factor is a ceiling and not a fitted quantile: the empirical threshold sits at the top of what the statistic can reach, so the factor cannot be refined with these windows. In the committed run it is not saturated: the level that fixed the factor is below the highest level the statistic can reach, and no window reached that highest level (`validation/scoreboard.json#calibration.level`, `maxReachable` and `maxObservedStatistic`). The factor is therefore fitted on a level inside the range, by the few crossings in `crossingsThatFixedIt`, and rests on very few of them. The earlier factor was a ceiling: a level witness judged against a same-day baseline of a few points made several calibration windows reach the top (decision D60). The number of windows that reached it is in `validation/scoreboard.json#calibration.crossingsThatFixedIt`, and the crossings at the committed threshold are in `validation/scoreboard.json#calibration.crossingsAtCommittedThreshold`. The budget of crossings is in `validation/scoreboard.json#calibration.allowedCrossings`, from the false-alarm target and the zone-hours of calibration.
 
 ### One baseline kind everywhere
 

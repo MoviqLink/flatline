@@ -159,3 +159,45 @@ export function run(
   if (!r.ok) throw new Error(`update failed: ${JSON.stringify(r.error)}`);
   return r.value;
 }
+
+/** A device family with no history: its baseline is the same-day window, built bin by bin. */
+export const FRESH_DEVICE: ZoneWitness = {
+  ...base,
+  family: "citizen-sensors",
+  block: "fresh-device",
+  detects: true,
+  feedsAttribution: false,
+  creditLine: "Credit fresh device",
+  type: "device",
+  sourceIds: ["sensors"],
+};
+/** A level family with no history: it needs its same-day window to cover half of its length. */
+export const FRESH_LEVEL: ZoneWitness = {
+  ...base,
+  family: "ioda-bgp",
+  block: "fresh-level",
+  detects: true,
+  feedsAttribution: false,
+  creditLine: "Credit fresh level",
+  type: "level",
+  sourceIds: ["ioda"],
+  signals: [{ signal: "bgp", evidence: true }],
+};
+export const FRESH_WITNESSES: readonly ZoneWitness[] = [...WITNESSES, FRESH_DEVICE, FRESH_LEVEL];
+
+/** What a bin looks like to the test families: calm, dark, or calm with the fresh ones missing. */
+export type Phase = "calm" | "dark" | "calm-no-fresh";
+
+export function phaseObs(bin: number, phase: Phase): Observation[] {
+  const dark = phase === "dark";
+  const obs: Observation[] = [
+    deviceObs(ATLAS.family, bin, 100, dark ? 90 : 0),
+    levelObs(IODA.family, "ping", bin, 5000 + (dark ? -30 : 0) * levelSpread(1000)),
+    levelObs(GRID.family, "Load", bin, 1000 + (dark ? -30 : 0) * levelSpread(1000)),
+  ];
+  if (phase !== "calm-no-fresh") {
+    obs.push(deviceObs(FRESH_DEVICE.family, bin, 100, dark ? 90 : 0));
+    obs.push(levelObs(FRESH_LEVEL.family, "bgp", bin, dark ? 100 : 500 + (bin % 7)));
+  }
+  return obs;
+}

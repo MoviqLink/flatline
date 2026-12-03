@@ -55,7 +55,7 @@ describe("session-brief", () => {
     const { code, stdout } = start(REAL_ROOT);
     expect(performance.now() - t0).toBeLessThan(2000);
     expect(code).toBe(0);
-    expect(stdout).toMatch(/Spec workspace: \d+\/\d+ tasks done/);
+    expect(stdout).toMatch(/Spec [\w-]+: \d+\/\d+ tasks done/);
   });
 
   it("counts done over total", () => {
