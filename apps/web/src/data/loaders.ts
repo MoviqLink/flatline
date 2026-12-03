@@ -2,10 +2,16 @@ import {
   readScoreboardFile,
   validateCatalogIndex,
   validateReplayBundle,
+  validateStateFile,
   type CatalogIndex,
   type ReplayBundle,
   type ScoreboardFile,
+  type StateFile,
 } from "@flatline/catalog-types";
+import { aged } from "./live-age";
+import type { LoadLiveResult } from "./live-age";
+
+export type { LoadLiveResult } from "./live-age";
 
 /**
  * Why a load did not give a value.
@@ -84,3 +90,38 @@ export function loadBundle(path: string, fetchImpl: FetchLike): Promise<LoadResu
 
 export const loadScoreboard = (fetchImpl: FetchLike): Promise<LoadResult<ScoreboardFile>> =>
   load(SCOREBOARD_URL, fetchImpl, readScoreboardFile);
+
+// The live reading. Both files are written by `npm run live:snapshot` and served by the Worker on
+// the same origin as the site. "absent" is a file that is not there (no reading yet), "stale" is a
+// reading older than STATE_STALE_SECONDS: it still carries the value, so that it can be shown as
+// stale and never as current.
+export const LIVE_STATE_URL = "/live/state.json";
+export const API_STATE_URL = "/api/v1/state.json";
+
+const liveBundleCheck = (input: unknown): ReturnType<typeof validateReplayBundle> => {
+  const v = validateReplayBundle(input);
+  return v.ok && v.value.kind !== "live" ? { ok: false, path: "kind" } : v;
+};
+
+/** `now` is UTC epoch seconds, passed in so that the result does not depend on the clock. */
+export async function loadLiveBundle(
+  fetchImpl: FetchLike,
+  now: number,
+): Promise<LoadLiveResult<ReplayBundle>> {
+  return aged(
+    await load(LIVE_STATE_URL, fetchImpl, liveBundleCheck),
+    (b) => b.generatedAt ?? "",
+    now,
+  );
+}
+
+export async function loadApiState(
+  fetchImpl: FetchLike,
+  now: number,
+): Promise<LoadLiveResult<StateFile>> {
+  return aged(
+    await load(API_STATE_URL, fetchImpl, validateStateFile),
+    (s) => s.reading.generatedAt,
+    now,
+  );
+}

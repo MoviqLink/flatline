@@ -7,7 +7,7 @@ import type { Bin, Certainty, FamilyId, Fact, Unit, Zone, ZoneResult } from "@fl
 
 export type { Bin, Certainty, FamilyId, Fact, Unit, Zone, ZoneResult };
 
-export type BundleKind = "recorded" | "simulation";
+export type BundleKind = "recorded" | "simulation" | "live";
 
 export interface VerifiedAccount {
   readonly verdict: "match" | "differs" | "no-precise-source";
@@ -74,6 +74,8 @@ export interface ReplayBundle {
   readonly id: string;
   readonly kind: BundleKind;
   readonly name: string;
+  /** ISO 8601. Present exactly when kind is "live": the `now` the reading was built with. */
+  readonly generatedAt?: string;
   readonly zones: readonly Zone[];
   /** One IANA zone name per Zone. */
   readonly zoneTimeZones: Readonly<Record<Zone, string>>;

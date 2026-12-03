@@ -98,7 +98,7 @@ describe("validateReplayBundle", () => {
 
   it("rejects a missing or unknown kind", () => {
     expect(pathOf((b) => delete b["kind"])).toBe("kind");
-    expect(pathOf((b) => (b["kind"] = "live"))).toBe("kind");
+    expect(pathOf((b) => (b["kind"] = "other"))).toBe("kind");
   });
 
   it("rejects a series without source, retrieval time or certainty", () => {

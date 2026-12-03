@@ -4,7 +4,7 @@ import type { CatalogEntry, Fact, ReplayBundle, WitnessSeries, Zone, ZoneResult 
 describe("catalog-types shapes", () => {
   it("pins the fields of ReplayBundle", () => {
     expectTypeOf<ReplayBundle["id"]>().toEqualTypeOf<string>();
-    expectTypeOf<ReplayBundle["kind"]>().toEqualTypeOf<"recorded" | "simulation">();
+    expectTypeOf<ReplayBundle["kind"]>().toEqualTypeOf<"recorded" | "simulation" | "live">();
     expectTypeOf<ReplayBundle["zones"]>().toEqualTypeOf<readonly Zone[]>();
     expectTypeOf<ReplayBundle["timeZone"]>().toEqualTypeOf<string>();
     expectTypeOf<ReplayBundle["bins"]>().toEqualTypeOf<readonly number[]>();
@@ -29,7 +29,7 @@ describe("catalog-types shapes", () => {
     expectTypeOf<CatalogEntry["bundlePath"]>().toEqualTypeOf<string>();
     expectTypeOf<CatalogEntry["verifiedOnsetUtc"]>().toEqualTypeOf<string | null>();
     expectTypeOf<CatalogEntry["assumedOnsetUtc"]>().toEqualTypeOf<string>();
-    expectTypeOf<CatalogEntry["kind"]>().toEqualTypeOf<"recorded" | "simulation">();
+    expectTypeOf<CatalogEntry["kind"]>().toEqualTypeOf<"recorded" | "simulation" | "live">();
     expectTypeOf<CatalogEntry["verdict"]>().toEqualTypeOf<
       "match" | "differs" | "no-precise-source"
     >();

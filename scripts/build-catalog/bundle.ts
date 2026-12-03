@@ -36,6 +36,7 @@ export function buildBundle(input: BuildInput): Built<ReplayBundle> {
     id: input.id,
     kind: input.kind,
     name: input.name,
+    ...(input.generatedAt === undefined ? {} : { generatedAt: input.generatedAt }),
     zones,
     zoneTimeZones: Object.fromEntries(zones.map((z) => [z, input.zoneTimeZones[z] as string])),
     timeZone: input.timeZone,

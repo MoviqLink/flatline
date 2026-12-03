@@ -17,12 +17,14 @@
     "scripts/fixtures-fetch/**/*.ts",
     "scripts/validate/**/*.ts",
     "scripts/build-catalog/**/*.ts",
+    "scripts/live/**/*.ts",
     "scripts/mcp-docs.ts",
     "scripts/measure-cadence*.ts"
   ],
   "references": [
     { "path": "mcp/outage-lab" },
     { "path": "packages/adapters" },
-    { "path": "packages/catalog-types" }
+    { "path": "packages/catalog-types" },
+    { "path": "packages/compact" }
   ]
 }

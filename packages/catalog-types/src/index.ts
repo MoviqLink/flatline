@@ -29,3 +29,19 @@ export type {
   ScoreboardHeadlineView,
   ScoreboardReadResult,
 } from "./scoreboard.js";
+export type {
+  DeviceCount,
+  DeviceFamily,
+  GridZone,
+  NoGridFeed,
+  SourceStatus,
+  StateFile,
+  StateKind,
+  StateKindName,
+  StateLevel,
+  StateReading,
+  StateZone,
+} from "./state-types.js";
+export { STATE_STALE_SECONDS } from "./state-types.js";
+export { validateStateFile } from "./validate-state.js";
+export { LIVE_NAME_PREFIX } from "./validate-live.js";

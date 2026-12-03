@@ -5,6 +5,7 @@
 import { badHours, badStringList } from "./lists.js";
 import { checkProvenance } from "./provenance.js";
 import type { CatalogIndex, ReplayBundle } from "./types.js";
+import { checkLiveMarks } from "./validate-live.js";
 
 export type ValidationResult<T> =
   { readonly ok: true; readonly value: T } | { readonly ok: false; readonly path: string };
@@ -196,7 +197,7 @@ export function validateReplayBundle(input: unknown): ValidationResult<ReplayBun
   try {
     const b = record(input, "$");
     str(b["id"], "id");
-    checkKind(b["kind"], "kind");
+    if (b["kind"] !== "live") checkKind(b["kind"], "kind");
     checkName(b["name"], "name");
     const zones = strArray(b["zones"], "zones");
     checkZoneTimeZones(b["zoneTimeZones"], zones, "zoneTimeZones");
@@ -211,7 +212,9 @@ export function validateReplayBundle(input: unknown): ValidationResult<ReplayBun
     checkVerifiedAccount(b["verifiedAccount"], "verifiedAccount");
     const missing = badStringList(b["missingWitnesses"], "missingWitnesses");
     if (missing !== null) fail(missing);
-    const bad = checkProvenance(b, b["kind"] as "recorded" | "simulation");
+    const live = checkLiveMarks(b);
+    if (live !== null) fail(live);
+    const bad = checkProvenance(b, b["kind"] === "simulation" ? "simulation" : "recorded");
     if (bad !== null) fail(bad);
     return { ok: true, value: b as unknown as ReplayBundle };
   } catch (e) {

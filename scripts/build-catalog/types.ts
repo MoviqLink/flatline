@@ -32,6 +32,8 @@ export interface BuildInput {
   readonly id: string;
   readonly kind: BundleKind;
   readonly name: string;
+  /** Live readings only: ISO 8601 of the `now` the reading is built with. */
+  readonly generatedAt?: string;
   readonly timeZone: string;
   readonly zoneTimeZones: Readonly<Record<string, string>>;
   /** First Engine_Bin, aligned to 300 s. */

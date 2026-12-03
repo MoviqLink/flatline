@@ -10,6 +10,7 @@ coverage/
 .DS_Store
 .npmrc
 .cache/
+live-out/
 
 # Recorded payloads whose owners do not allow redistribution (see fixtures/README.md)
 fixtures/ioda/*

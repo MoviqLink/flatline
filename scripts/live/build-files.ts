@@ -1,0 +1,43 @@
+// The files of one reading, as text, from a built bundle. Pure: same bundle, same input, same
+// `now` give the same bytes. The restricted-value check runs here, before anything is written.
+import type { ReplayBundle, StateFile } from "@flatline/catalog-types";
+import { validateStateFile } from "@flatline/catalog-types";
+import { serialise } from "../build-catalog/budget.ts";
+import type { BuildInput, Built } from "../build-catalog/types.ts";
+import type { LiveWindow } from "./fetch-window.ts";
+import type { SourceResult } from "./http.ts";
+import { litePages } from "./lite-pages.ts";
+import { findRestricted, restrictedValues } from "./no-raw.ts";
+import { fitLive } from "./thin-bundle.ts";
+import { toState } from "./to-state.ts";
+
+export interface FilesArgs {
+  readonly bundle: ReplayBundle;
+  readonly input: BuildInput;
+  readonly window: LiveWindow;
+  readonly now: number;
+  readonly results: readonly SourceResult[];
+  readonly previous: StateFile | null;
+  readonly refresh: boolean;
+}
+
+export function buildFiles(a: FilesArgs): Built<{ files: Map<string, string>; stride: number }> {
+  const state = toState(a);
+  const checked = validateStateFile(JSON.parse(JSON.stringify(state)));
+  if (!checked.ok) return { ok: false, error: `state file invalid at ${checked.path}` };
+  const fit = fitLive(a.bundle);
+  if (!fit.ok) return fit;
+  const files = new Map<string, string>();
+  files.set("live/state.json", fit.text);
+  files.set("api/v1/state.json", serialise(state));
+  for (const [zone, z] of Object.entries(state.zones)) {
+    if (z.line !== null) files.set(`api/v1/line/${zone}.txt`, `${z.line}\n`);
+    if (z.lineShort !== null) files.set(`api/v1/line/${zone}.short.txt`, `${z.lineShort}\n`);
+  }
+  for (const [name, html] of Object.entries(litePages(state, a.refresh)))
+    files.set(`lite/${name}`, html);
+  const leak = findRestricted(files, restrictedValues(a.input));
+  if (leak !== null)
+    return { ok: false, error: `a raw value of a witness that may not be stored is in ${leak}` };
+  return { ok: true, value: { files, stride: fit.stride } };
+}
