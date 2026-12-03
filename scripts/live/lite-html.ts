@@ -40,12 +40,12 @@ export function layout(title: string, body: string, refreshSeconds: number | nul
   );
 }
 
-export const items = (list: readonly string[]): string =>
+export const items = (list: readonly string[], limit: number = MAX_ITEM_TEXT): string =>
   list.length === 0
     ? "<p>None.</p>"
     : `<ul>${list
         .slice(0, MAX_ITEMS)
-        .map((x) => `<li>${esc(x, MAX_ITEM_TEXT)}</li>`)
+        .map((x) => `<li>${esc(x, limit)}</li>`)
         .join("")}</ul>`;
 
 export const iso = (epoch: number): string =>

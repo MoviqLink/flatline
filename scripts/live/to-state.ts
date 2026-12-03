@@ -9,13 +9,14 @@ import type {
   StateLevel,
   StateZone,
 } from "@flatline/catalog-types";
-import type { Level, ZoneResult } from "@flatline/engine";
+import type { Level, ZoneResult, ZoneWitness } from "@flatline/engine";
 import type { BuildInput } from "../build-catalog/types.ts";
 import { BIN_SECONDS } from "./fetch-window.ts";
 import type { LiveWindow } from "./fetch-window.ts";
 import type { SourceResult } from "./http.ts";
 import { answerLines } from "./lines.ts";
 import { hasNoReading } from "./no-reading.ts";
+import { figuresOf } from "./to-state-figures.ts";
 import { gridOf } from "./to-state-grid.ts";
 import { devicesOf } from "./to-state-devices.ts";
 import { sourcesOf } from "./to-state-sources.ts";
@@ -76,7 +77,12 @@ function kindOf(r: ZoneResult): StateKind | null {
 }
 
 /** One zone of the state file, from the engine's result for it at one bin. */
-export function zoneOf(bundle: ReplayBundle, zone: string, r: ZoneResult): StateZone {
+export function zoneOf(
+  bundle: ReplayBundle,
+  zone: string,
+  r: ZoneResult,
+  descriptors: readonly ZoneWitness[] = [],
+): StateZone {
   const none = hasNoReading(r);
   const lines = answerLines(r, none);
   const missing = bundle.missingWitnesses.filter((id) => couldServe(id, zone));
@@ -95,16 +101,14 @@ export function zoneOf(bundle: ReplayBundle, zone: string, r: ZoneResult): State
       note: "No reading: no witness answered for this zone. This is not a normal reading.",
     };
   }
+  const f = figuresOf(r, descriptors);
   return {
     ...base,
     level: r.level as StateLevel,
-    probability: r.pOutage,
+    probability: f.probability,
     kind: kindOf(r),
-    darkShare: r.fusedDarkShare,
-    darkShareInterval: {
-      lower: r.fusedDarkShareInterval.lower,
-      upper: r.fusedDarkShareInterval.upper,
-    },
+    darkShare: f.darkShare,
+    darkShareInterval: f.darkShareInterval,
     since: sinceOf(bundle, zone, r.level, r.bin),
     recovering: r.episode.open && r.episode.recovering,
     supportingBlocks: r.supportingBlocks,
@@ -122,7 +126,7 @@ export function toState(a: StateArgs): StateFile {
   let noReading = 0;
   for (const z of a.input.zones) {
     const r = a.bundle.results[z.zone]?.[last] as ZoneResult;
-    const s = zoneOf(a.bundle, z.zone, r);
+    const s = zoneOf(a.bundle, z.zone, r, z.descriptors);
     zones[z.zone] = s;
     if (s.level === "no_reading") noReading += 1;
     else tally[s.level] += 1;

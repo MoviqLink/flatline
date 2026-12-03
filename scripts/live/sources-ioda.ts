@@ -1,5 +1,10 @@
 // IODA and RIPEstat. The endpoints, windows and headers are those of `npm run fixtures:fetch`:
 // its `buildJobs` makes the URLs, here for a window that ends now. Their payloads stay in memory.
+// The same hours of the three earlier weeks are not asked for. They were tried as the history of
+// the hour-of-week baseline on the reading of 3 December 2026, a night with no outage. Two or three
+// weeks cannot measure the week-to-week spread, and six zones got a level where the same-day
+// baseline gave two. The live reading keeps the same-day baseline and says so in every result
+// (`baselines`: kind `same_day`, weeks 0).
 import { IODA_HOST, PAUSE_MS, buildJobs } from "../fixtures-fetch/run.ts";
 import { Collector } from "./http.ts";
 import type { FetchDeps, SourceResult } from "./http.ts";

@@ -1,7 +1,7 @@
 // The light pages: one index and one page per zone, for a phone on a weak signal. A page cannot
 // compute its own age without script, so it prints the time in UTC and says when it is stale.
 import type { Fact, StateFile, StateLevel, StateZone } from "@flatline/catalog-types";
-import { esc, iso, items, layout } from "./lite-html.ts";
+import { MAX_TEXT, esc, iso, items, layout } from "./lite-html.ts";
 
 export const REFRESH_SECONDS = 300;
 const STALE = "If this time is more than 45 minutes old, the reading is stale.";
@@ -55,7 +55,7 @@ function zonePage(code: string, z: StateZone, s: StateFile, refresh: boolean): s
     `<p>Missing witnesses:</p>${items(z.missingWitnesses)}` +
     `<h2>Reading</h2><p>Time of the reading: ${esc(iso(z.bin))} UTC. Generated ${esc(s.reading.generatedAt)}.<br>${STALE}</p>` +
     `<h2>Line</h2><pre>${esc(z.line ?? "no line")}</pre><pre>${esc(z.lineShort ?? "")}</pre>` +
-    `<h2>Sources</h2>${items(credits)}`;
+    `<h2>Sources</h2>${items(credits, MAX_TEXT)}`;
   return layout(`${z.name}: ${WORD[z.level]}`, body, refresh ? REFRESH_SECONDS : null);
 }
 

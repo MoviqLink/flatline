@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { findRestricted } from "./no-raw.ts";
 import { ran } from "./run-testkit.ts";
 
 const ZONES = ["DE", "ES", "PT"];
@@ -26,5 +27,16 @@ describe("lite pages of a reading built from recorded-looking observations", () 
     expect(on.files.get("lite/index.html")).toContain('<meta http-equiv="refresh" content="300">');
     const off = await ran({ zones: ZONES }, { refresh: false });
     expect(off.files.get("lite/index.html")).not.toContain("refresh");
+  });
+
+  it("writes the whole Red Eléctrica credit line, so that its date is not cut to a lone year", async () => {
+    const r = await ran({ zones: ZONES, ree: "ok" });
+    const credit = "Source: Red Eléctrica de España. Last updated 2026-12-03T04:42:05.000+01:00";
+    expect(credit).toHaveLength(75);
+    expect(r.state.sources["ree"]?.creditLine).toBe(credit);
+    expect(r.files.get("lite/DE.html")).toContain(credit);
+    const lite = new Map([...r.files].filter(([path]) => path.startsWith("lite/")));
+    expect(findRestricted(lite, [2026])).toBeNull();
+    expect(r.state.reading.zonesByLevel).toEqual({ none: 3, watch: 0, confirmed: 0 });
   });
 });
