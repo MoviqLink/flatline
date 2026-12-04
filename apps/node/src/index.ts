@@ -22,3 +22,13 @@ export { fetchDelivery, outcomeOf } from "./delivery.ts";
 export type { DeliveryClient, Outcome, SendResult } from "./delivery.ts";
 export { Runner } from "./runner.ts";
 export type { RunnerDeps } from "./runner.ts";
+
+export { parseNutEvents, parseNutObservation, parseNutStatus } from "./nut-power.ts";
+export type {
+  KnownNutObservation,
+  NutObservation,
+  NutReason,
+  NutState,
+  NutStatus,
+} from "./nut-power.ts";
+export { nutJournalPath } from "./nut-journal.ts";

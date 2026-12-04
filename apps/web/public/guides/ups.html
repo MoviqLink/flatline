@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Flatline · Local UPS guide</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #111317;
+        --panel: #1a1d23;
+        --card: #21262c;
+        --rule: #34373d;
+        --ink: #f2f1ef;
+        --soft: #aeb2b9;
+        --signal: #7eb0c4;
+        --accent: #ffb05c;
+        --stable: #7fd1a0;
+        --gutter: clamp(16px, 4vw, 48px);
+        --display:
+          "Barlow Condensed", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        color: var(--ink);
+        background: var(--bg);
+        font:
+          16px/1.55 "IBM Plex Sans",
+          system-ui,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      .anchor {
+        display: block;
+        height: 0;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.24em;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1240px;
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+      .site-top {
+        border-bottom: 1px solid var(--rule);
+      }
+      .site-top .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 65px;
+      }
+      .back,
+      .locale a {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+        text-decoration: none;
+      }
+      .back {
+        color: var(--soft);
+        font-size: 0.85rem;
+      }
+      .back strong {
+        color: var(--ink);
+        font: 600 1rem var(--display);
+        letter-spacing: 0.19em;
+      }
+      .locale {
+        display: flex;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--panel);
+      }
+      .locale a {
+        justify-content: center;
+        min-width: 42px;
+        font: 0.8rem var(--mono);
+        color: var(--soft);
+      }
+      body:not(:has(#es:target)) .locale a[href="#en"],
+      body:has(#es:target) .locale a[href="#es"] {
+        color: var(--accent);
+        box-shadow: inset 0 -2px var(--accent);
+      }
+      .es-copy,
+      .guide[lang="es"] {
+        display: none;
+      }
+      body:has(#es:target) :is(.en-copy, .guide[lang="en"]) {
+        display: none;
+      }
+      body:has(#es:target) .es-copy {
+        display: inline;
+      }
+      body:has(#es:target) .guide[lang="es"] {
+        display: block;
+      }
+      main {
+        padding-block: clamp(30px, 5vw, 64px);
+      }
+      .guide {
+        margin-bottom: 12px;
+      }
+      .hero {
+        display: grid;
+        gap: 24px clamp(28px, 5vw, 68px);
+        align-items: center;
+        padding-bottom: clamp(26px, 4vw, 44px);
+        border-bottom: 1px solid var(--rule);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: 0.035em;
+        text-transform: uppercase;
+      }
+      h1 {
+        color: var(--accent);
+        max-width: 19ch;
+        margin: 6px 0 15px;
+        font-size: clamp(2.1rem, 5.4vw, 4rem);
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: clamp(1.55rem, 3.2vw, 2rem);
+      }
+      h3 {
+        font-size: 1.3rem;
+      }
+      .eyebrow,
+      .step-no,
+      .flow-caption {
+        color: var(--signal);
+        font: 0.76rem/1.4 var(--mono);
+        letter-spacing: 0.075em;
+        text-transform: uppercase;
+      }
+      .lede {
+        max-width: 56ch;
+        color: var(--soft);
+        font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+      }
+      .flow {
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        margin: 0;
+        padding: clamp(14px, 2.8vw, 24px);
+        background:
+          linear-gradient(#7eb0c412 1px, transparent 1px) left top / 24px 24px,
+          linear-gradient(90deg, #7eb0c412 1px, transparent 1px) left top / 24px 24px,
+          #121821;
+      }
+      .flow ol {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .flow li {
+        position: relative;
+        padding: 10px 8px;
+        min-width: 0;
+        min-height: 84px;
+        display: grid;
+        align-content: center;
+        gap: 4px;
+        text-align: center;
+        border: 1px solid #536775;
+        border-top: 2px solid var(--signal);
+        background: var(--panel);
+      }
+      .flow li + li::before {
+        position: absolute;
+        inset: 50% auto auto -19px;
+        width: 18px;
+        border-top: 1px solid var(--signal);
+        content: "";
+      }
+      .flow li:last-child {
+        border-top-color: var(--accent);
+      }
+      .flow strong {
+        font: 600 1.15rem/1.05 var(--display);
+        text-transform: uppercase;
+      }
+      .flow small {
+        color: var(--soft);
+        font: 0.68rem/1.3 var(--mono);
+      }
+      .guide-section {
+        padding-top: clamp(26px, 4vw, 42px);
+      }
+      .guide-section h2 {
+        margin-bottom: 14px;
+      }
+      .steps,
+      .states {
+        display: grid;
+        gap: 12px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .step {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        padding: clamp(15px, 2.45vw, 24px);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: var(--card);
+      }
+      .step p,
+      .conditions,
+      .states dd,
+      .evidence p {
+        color: var(--soft);
+      }
+      details {
+        min-width: 0;
+        border-top: 1px solid var(--rule);
+        padding-top: 7px;
+      }
+      .step details {
+        margin-top: auto;
+      }
+      summary {
+        display: list-item;
+        min-height: 36px;
+        align-content: center;
+        cursor: pointer;
+        color: var(--signal);
+      }
+      summary:hover,
+      .back:hover {
+        color: var(--accent);
+      }
+      details p + p {
+        margin-top: 9px;
+      }
+      code,
+      pre {
+        font-family: var(--mono);
+        overflow-wrap: anywhere;
+      }
+      pre {
+        white-space: pre-wrap;
+        margin: 7px 0 10px;
+        padding: 9px;
+        border-radius: 4px;
+        border: 1px solid var(--rule);
+        background: var(--bg);
+        color: var(--ink);
+        font-size: 0.82rem;
+      }
+      .conditions {
+        max-width: 75ch;
+        margin-bottom: 14px;
+      }
+      .states > div {
+        padding: 13px 15px;
+        border-left: 2px solid var(--signal);
+        border-radius: 2px;
+        background: var(--panel);
+      }
+      .states > div[data-state="utility"] {
+        border-color: var(--stable);
+      }
+      .states > div[data-state="battery"] {
+        border-color: var(--accent);
+      }
+      .states dt {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .states dd {
+        margin: 5px 0 0;
+        font-size: 0.93rem;
+      }
+      .evidence {
+        display: grid;
+        gap: 13px;
+        margin-top: 20px;
+        padding: clamp(15px, 2.45vw, 24px);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        background: var(--panel);
+      }
+      .evidence p {
+        max-width: 78ch;
+      }
+      .evidence p strong {
+        color: var(--ink);
+      }
+      @media (min-width: 720px) {
+        .steps,
+        .states {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (min-width: 920px) {
+        .hero {
+          grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <span id="en" class="anchor" aria-hidden="true"></span>
+    <span id="es" class="anchor" aria-hidden="true"></span>
+    <header class="site-top">
+      <div class="wrap">
+        <a class="back" href="/">
+          <span aria-hidden="true">←</span> <strong>FLATLINE</strong>
+          <span class="en-copy">Home</span><span class="es-copy" lang="es">Inicio</span>
+        </a>
+        <nav class="locale" aria-label="Guide language">
+          <a href="#en" title="English" lang="en" aria-label="English">EN</a>
+          <a href="#es" title="Español" lang="es" aria-label="Español">ES</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <article class="guide" lang="en" aria-labelledby="heading-en">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Local power monitoring</p>
+            <h1 id="heading-en">Log power changes with a UPS</h1>
+            <p class="lede">
+              A UPS (uninterruptible power supply) keeps equipment running on battery when mains
+              drops. Flatline records each switch to battery and back to mains with its original
+              time, even while the internet link is down.
+            </p>
+          </div>
+          <figure class="flow">
+            <figcaption class="flow-caption">How the reading is saved</figcaption>
+            <ol>
+              <li><strong>UPS</strong><small>USB or data cable</small></li>
+              <li><strong>Flatline node</strong><small>Reads NUT status</small></li>
+              <li><strong>Local journal</strong><small>Original UTC time</small></li>
+            </ol>
+          </figure>
+        </header>
+        <section class="guide-section" aria-labelledby="setup-en">
+          <h2 id="setup-en">Setup</h2>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-no" aria-hidden="true">01</span>
+              <h3>Connect the UPS</h3>
+              <p>Connect its USB or data cable to the machine running Flatline.</p>
+              <details>
+                <summary>Connections and supported equipment</summary>
+                <p>Follow the UPS manual for power connections, supported loads and testing.</p>
+              </details>
+            </li>
+            <li class="step">
+              <span class="step-no" aria-hidden="true">02</span>
+              <h3>Read the status</h3>
+              <p>
+                Install Network UPS Tools (NUT). While mains is available, check that NUT can read
+                your UPS.
+              </p>
+              <details>
+                <summary>NUT settings and check command</summary>
+                <p>
+                  Install the NUT server, your model’s driver and the <code>upsc</code> client.
+                  Configure the server to listen only on loopback. The example UPS is named
+                  <code>ups</code>.
+                </p>
+                <pre><code>upsc ups ups.status</code></pre>
+                <p>
+                  <code>OL</code> means the UPS sees utility power. <code>OL BOOST</code> and
+                  <code>OL TRIM</code> show that it is correcting the incoming voltage.
+                </p>
+              </details>
+            </li>
+            <li class="step">
+              <span class="step-no" aria-hidden="true">03</span>
+              <h3>Start the local log</h3>
+              <p>Run the Flatline node and check that its private status file updates.</p>
+              <details>
+                <summary>Start command and output fields</summary>
+                <p>Run this from <code>apps/node</code>.</p>
+                <pre><code>node src/main.ts --power-nut ups --nut-status-file ./flatline-nut-status.json</code></pre>
+                <p>
+                  The file contains <code>source</code>, <code>state</code>,
+                  <code>observedAt</code> and sometimes <code>reason</code>. This mode works without
+                  a receiver or a node ID. The node waits ten seconds after each poll and gives each
+                  query up to three seconds.
+                </p>
+              </details>
+            </li>
+          </ol>
+        </section>
+        <section class="guide-section" aria-labelledby="verify-en">
+          <h2 id="verify-en">Verify the reading</h2>
+          <p class="conditions">
+            With mains available, check that the UTC timestamp advances. For a transfer test, use
+            the manufacturer’s approved procedure with noncritical equipment.
+          </p>
+          <dl class="states">
+            <div data-state="utility">
+              <dt><code>utility</code></dt>
+              <dd>
+                The UPS sees mains power. Check for this state again when it returns from battery.
+              </dd>
+            </div>
+            <div data-state="battery">
+              <dt><code>battery</code></dt>
+              <dd>
+                The UPS is running on battery. Check for this state during an approved transfer
+                test.
+              </dd>
+            </div>
+            <div data-state="unknown">
+              <dt><code>unknown</code></dt>
+              <dd>
+                Self-test, calibration, or a status that is missing, conflicting or unreadable.
+              </dd>
+            </div>
+          </dl>
+          <div class="evidence">
+            <p>
+              <strong>Scope of the reading.</strong> The result describes one installation. Input
+              voltage outside the UPS’s accepted range can also trigger a switch to battery.
+            </p>
+            <p>
+              <strong>Verification.</strong> The software was checked with synthetic statuses. The
+              driver, connection and transfer procedure still need to be tested on a real UPS.
+            </p>
+            <details>
+              <summary>Saved events and self-test flags</summary>
+              <p>
+                The local field gateway can read the original utility and battery transitions from
+                <code>flatline-nut-status.json.events.json</code> when the connection returns. The
+                journal keeps the latest 200 entries and survives a restart.
+              </p>
+              <p>
+                Some models omit the self-test flag. Check how your model reports self-tests before
+                using the records as evidence of input power loss.
+              </p>
+            </details>
+          </div>
+        </section>
+      </article>
+      <article class="guide" lang="es" aria-labelledby="heading-es">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Seguimiento eléctrico local</p>
+            <h1 id="heading-es">Registra cambios de suministro con un SAI</h1>
+            <p class="lede">
+              Un SAI (sistema de alimentación ininterrumpida) mantiene el equipo con batería cuando
+              falla la red. Flatline registra el paso a batería y el regreso al suministro con su
+              hora original, incluso sin internet.
+            </p>
+          </div>
+          <figure class="flow">
+            <figcaption class="flow-caption">Cómo se guarda la lectura</figcaption>
+            <ol>
+              <li><strong>SAI</strong><small>USB o cable de datos</small></li>
+              <li><strong>Nodo Flatline</strong><small>Lee el estado de NUT</small></li>
+              <li><strong>Diario local</strong><small>Hora UTC original</small></li>
+            </ol>
+          </figure>
+        </header>
+        <section class="guide-section" aria-labelledby="setup-es">
+          <h2 id="setup-es">Montaje</h2>
+          <ol class="steps">
+            <li class="step">
+              <span class="step-no" aria-hidden="true">01</span>
+              <h3>Conecta el SAI</h3>
+              <p>Conecta su cable USB o de datos al equipo que ejecuta Flatline.</p>
+              <details>
+                <summary>Conexiones y equipos compatibles</summary>
+                <p>
+                  Sigue el manual del SAI para las conexiones eléctricas, las cargas admitidas y las
+                  pruebas.
+                </p>
+              </details>
+            </li>
+            <li class="step">
+              <span class="step-no" aria-hidden="true">02</span>
+              <h3>Comprueba el estado</h3>
+              <p>
+                Instala Network UPS Tools (NUT). Con alimentación de red, comprueba que NUT lee el
+                SAI.
+              </p>
+              <details>
+                <summary>Configuración de NUT y comando de prueba</summary>
+                <p>
+                  Instala el servidor NUT, el controlador del modelo y el cliente <code>upsc</code>.
+                  Configura el servidor para escuchar solo en la interfaz de bucle local. En el
+                  ejemplo, el SAI se llama <code>ups</code>.
+                </p>
+                <pre><code>upsc ups ups.status</code></pre>
+                <p>
+                  <code>OL</code> indica que el SAI detecta suministro de red.
+                  <code>OL BOOST</code> y <code>OL TRIM</code> indican que corrige la tensión de
+                  entrada.
+                </p>
+              </details>
+            </li>
+            <li class="step">
+              <span class="step-no" aria-hidden="true">03</span>
+              <h3>Inicia el registro local</h3>
+              <p>
+                Ejecuta el nodo de Flatline y comprueba que se actualiza su archivo privado de
+                estado.
+              </p>
+              <details>
+                <summary>Comando de arranque y campos del archivo</summary>
+                <p>Ejecuta este comando desde <code>apps/node</code>.</p>
+                <pre><code>node src/main.ts --power-nut ups --nut-status-file ./flatline-nut-status.json</code></pre>
+                <p>
+                  El archivo contiene <code>source</code>, <code>state</code>,
+                  <code>observedAt</code> y a veces <code>reason</code>. Este modo funciona sin
+                  receptor ni identificador de nodo. El nodo espera diez segundos después de cada
+                  sondeo y cada consulta puede durar hasta tres segundos.
+                </p>
+              </details>
+            </li>
+          </ol>
+        </section>
+        <section class="guide-section" aria-labelledby="verify-es">
+          <h2 id="verify-es">Verifica la lectura</h2>
+          <p class="conditions">
+            Con suministro de red, comprueba que avanza la marca de tiempo UTC. Para probar el paso
+            a batería, sigue el procedimiento aprobado por el fabricante y usa equipos no críticos.
+          </p>
+          <dl class="states">
+            <div data-state="utility">
+              <dt><code>utility</code> · Red</dt>
+              <dd>
+                El SAI detecta el suministro de red. Comprueba que vuelve a mostrarlo al salir de
+                batería.
+              </dd>
+            </div>
+            <div data-state="battery">
+              <dt><code>battery</code> · Batería</dt>
+              <dd>
+                El SAI funciona con batería. Comprueba este estado en la prueba de transferencia
+                autorizada.
+              </dd>
+            </div>
+            <div data-state="unknown">
+              <dt><code>unknown</code> · Desconocido</dt>
+              <dd>Autoprueba, calibración o estado ausente, contradictorio o ilegible.</dd>
+            </div>
+          </dl>
+          <div class="evidence">
+            <p>
+              <strong>Alcance de la lectura.</strong> Describe una sola instalación. Una tensión de
+              entrada fuera del rango admitido por el SAI también puede hacer que pase a batería.
+            </p>
+            <p>
+              <strong>Verificación.</strong> El software se verificó con estados sintéticos. Falta
+              probar el controlador, la conexión y la transferencia con un SAI real.
+            </p>
+            <details>
+              <summary>Eventos guardados y marcas de autoprueba</summary>
+              <p>
+                Al volver la conexión, la pasarela de campo local puede consultar las transiciones
+                originales de red y batería en <code>flatline-nut-status.json.events.json</code>. El
+                diario conserva las últimas 200 entradas y sobrevive a reinicios.
+              </p>
+              <p>
+                Algunos modelos omiten la marca de autoprueba. Comprueba cómo la indica tu SAI antes
+                de usar el registro como evidencia de pérdida de alimentación.
+              </p>
+            </details>
+          </div>
+        </section>
+      </article>
+    </main>
+    <script>
+      function setLanguage() {
+        const lang = location.hash === "#es" ? "es" : "en";
+        document.documentElement.lang = lang;
+        document.title =
+          lang === "es" ? "Flatline · Guía del SAI local" : "Flatline · Local UPS guide";
+        const navigation = document.querySelector(".locale");
+        navigation.setAttribute(
+          "aria-label",
+          lang === "es" ? "Idioma de la guía" : "Guide language",
+        );
+        for (const link of navigation.querySelectorAll("a")) {
+          if (link.lang === lang) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      }
+      window.addEventListener("hashchange", setLanguage);
+      setLanguage();
+    </script>
+  </body>
+</html>

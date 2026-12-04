@@ -13,6 +13,10 @@ export function pageKeyOf(route: Route): PageKey {
       return "replay";
     case "not-found":
       return "not-found";
+    case "mesh3d":
+      return "mesh";
+    case "cards":
+      return "devices";
     default:
       return route.page;
   }

@@ -25,6 +25,7 @@
     "build:catalog": "tsc -b packages/engine packages/adapters packages/catalog-types 1>&2 && node scripts/build-catalog/main.ts",
     "fixtures:fetch": "node scripts/fixtures-fetch/main.ts",
     "live:snapshot": "tsc -b packages/engine packages/adapters packages/catalog-types packages/compact 1>&2 && node scripts/live/main.ts",
+    "node:serve": "tsc -b apps/worker && node scripts/field-gateway/main.ts",
     "live:docs": "tsc -b packages/engine packages/adapters packages/catalog-types packages/compact 1>&2 && node scripts/live/build-api-doc.ts",
     "deploy": "npm -w @flatline/web run build && npx --yes wrangler@4 deploy --config apps/worker/wrangler.toml",
     "mcp": "tsc -b packages/engine 1>&2 && node mcp/outage-lab/src/main.ts",

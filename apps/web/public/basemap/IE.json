@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "IE",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Dublin",
+      "kind": "city",
+      "name": "Dublin",
+      "names": { "en": "Dublin", "es": "Dublín" },
+      "lon": -6.25,
+      "lat": 53.3333,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "IRL-77",
+      "kind": "administrative",
+      "name": "Carlow",
+      "names": { "en": "Carlow", "es": "Carlow", "fr": "Carlow" },
+      "lon": -6.7943,
+      "lat": 52.715,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-79",
+      "kind": "administrative",
+      "name": "Cavan",
+      "names": { "en": "Cavan", "es": "Cavan", "fr": "Cavan" },
+      "lon": -7.2718,
+      "lat": 53.9623,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-76",
+      "kind": "administrative",
+      "name": "Clare",
+      "names": { "en": "Clare", "es": "Clare", "fr": "Clare" },
+      "lon": -9.107,
+      "lat": 52.8909,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5569",
+      "kind": "administrative",
+      "name": "Cork",
+      "names": { "en": "Cork", "es": "Cork", "fr": "Cork" },
+      "lon": -8.4735,
+      "lat": 51.8868,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-78",
+      "kind": "administrative",
+      "name": "Cork",
+      "names": { "en": "Cork", "es": "Cork", "fr": "Cork" },
+      "lon": -8.8384,
+      "lat": 51.9396,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-729",
+      "kind": "administrative",
+      "name": "Donegal",
+      "names": { "en": "Donegal", "es": "Donegal", "fr": "Donegal" },
+      "lon": -8.0299,
+      "lat": 54.8924,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5576",
+      "kind": "administrative",
+      "name": "Dún Laoghaire–Rathdown",
+      "names": {
+        "en": "Dún Laoghaire–Rathdown",
+        "es": "Dún Laoghaire-Rathdown",
+        "fr": "Comté de Dun Laoghaire-Rathdown"
+      },
+      "lon": -6.1879,
+      "lat": 53.26,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5574",
+      "kind": "administrative",
+      "name": "Fingal",
+      "names": { "en": "Fingal", "es": "Fingal", "fr": "Fingal" },
+      "lon": -6.2769,
+      "lat": 53.4927,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5568",
+      "kind": "administrative",
+      "name": "Galway",
+      "names": { "en": "Galway", "es": "Galway", "fr": "Galway" },
+      "lon": -9.0327,
+      "lat": 53.302,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-713",
+      "kind": "administrative",
+      "name": "Galway",
+      "names": { "en": "Galway", "es": "Galway", "fr": "Galway" },
+      "lon": -8.616,
+      "lat": 53.4045,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-725",
+      "kind": "administrative",
+      "name": "Kerry",
+      "names": { "en": "Kerry", "es": "Kerry", "fr": "Kerry" },
+      "lon": -9.5547,
+      "lat": 52.1195,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-721",
+      "kind": "administrative",
+      "name": "Kildare",
+      "names": { "en": "Kildare", "es": "Kildare", "fr": "Kildare" },
+      "lon": -6.8,
+      "lat": 53.1364,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-722",
+      "kind": "administrative",
+      "name": "Kilkenny",
+      "names": { "en": "Kilkenny", "es": "Kilkenny", "fr": "Kilkenny" },
+      "lon": -7.2941,
+      "lat": 52.5758,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-723",
+      "kind": "administrative",
+      "name": "Laoighis",
+      "names": { "en": "Laois", "es": "Laois", "fr": "Laois" },
+      "lon": -7.3296,
+      "lat": 53.0116,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-730",
+      "kind": "administrative",
+      "name": "Leitrim",
+      "names": { "en": "Leitrim", "es": "Leitrim", "fr": "Leitrim" },
+      "lon": -7.9947,
+      "lat": 54.0513,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5570",
+      "kind": "administrative",
+      "name": "Limerick",
+      "names": { "en": "Limerick", "es": "Limerick", "fr": "Limerick" },
+      "lon": -8.6028,
+      "lat": 52.6485,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-726",
+      "kind": "administrative",
+      "name": "Limerick",
+      "names": { "en": "Limerick", "es": "Limerick", "fr": "Limerick" },
+      "lon": -8.7589,
+      "lat": 52.5242,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-731",
+      "kind": "administrative",
+      "name": "Longford",
+      "names": { "en": "Longford", "es": "Longford", "fr": "Longford" },
+      "lon": -7.7024,
+      "lat": 53.7166,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-712",
+      "kind": "administrative",
+      "name": "Louth",
+      "names": { "en": "Louth", "es": "Louth", "fr": "Louth" },
+      "lon": -6.4863,
+      "lat": 53.9259,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-714",
+      "kind": "administrative",
+      "name": "Mayo",
+      "names": { "en": "Mayo", "es": "Mayo", "fr": "Mayo" },
+      "lon": -9.2305,
+      "lat": 53.895,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-715",
+      "kind": "administrative",
+      "name": "Meath",
+      "names": { "en": "Meath", "es": "Meath", "fr": "Meath" },
+      "lon": -6.7139,
+      "lat": 53.6324,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-3412",
+      "kind": "administrative",
+      "name": "Monaghan",
+      "names": { "en": "Monaghan", "es": "Monaghan", "fr": "Monaghan" },
+      "lon": -6.9417,
+      "lat": 54.2106,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-724",
+      "kind": "administrative",
+      "name": "North Tipperary",
+      "names": { "en": "Tipperary", "es": "Tipperary", "fr": "Tipperary" },
+      "lon": -7.9763,
+      "lat": 52.7597,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-716",
+      "kind": "administrative",
+      "name": "Offaly",
+      "names": { "en": "Offaly", "es": "Offaly", "fr": "comté d'Offaly" },
+      "lon": -7.5321,
+      "lat": 53.2565,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-727",
+      "kind": "administrative",
+      "name": "Roscommon",
+      "names": { "en": "Roscommon", "es": "Roscommon", "fr": "Roscommon" },
+      "lon": -8.2121,
+      "lat": 53.7738,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-728",
+      "kind": "administrative",
+      "name": "Sligo",
+      "names": { "en": "Sligo", "es": "Sligo", "fr": "Sligo" },
+      "lon": -8.489,
+      "lat": 54.1277,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5573",
+      "kind": "administrative",
+      "name": "South Dublin",
+      "names": { "en": "South Dublin", "es": "Dublín Sur", "fr": "Comté de Dublin Sud" },
+      "lon": -6.4015,
+      "lat": 53.2831,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5572",
+      "kind": "administrative",
+      "name": "South Tipperary",
+      "names": { "en": "Tipperary", "es": "Tipperary", "fr": "Tipperary" },
+      "lon": -7.8315,
+      "lat": 52.4462,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-1444",
+      "kind": "administrative",
+      "name": "Waterford",
+      "names": { "en": "Waterford", "es": "Waterford", "fr": "Waterford" },
+      "lon": -7.5929,
+      "lat": 52.199,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-5571",
+      "kind": "administrative",
+      "name": "Waterford",
+      "names": { "en": "Waterford", "es": "Waterford", "fr": "Waterford" },
+      "lon": -7.0793,
+      "lat": 52.2284,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-717",
+      "kind": "administrative",
+      "name": "Westmeath",
+      "names": { "en": "Westmeath", "es": "Westmeath", "fr": "Westmeath" },
+      "lon": -7.4553,
+      "lat": 53.5252,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-718",
+      "kind": "administrative",
+      "name": "Wexford",
+      "names": { "en": "Wexford", "es": "Wexford", "fr": "Wexford" },
+      "lon": -6.5852,
+      "lat": 52.4423,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "IRL-719",
+      "kind": "administrative",
+      "name": "Wicklow",
+      "names": { "en": "Wicklow", "es": "Wicklow", "fr": "Wicklow" },
+      "lon": -6.3885,
+      "lat": 52.9947,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

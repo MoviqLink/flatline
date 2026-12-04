@@ -1,0 +1,52 @@
+.zone-bars {
+  border-top: 2px solid var(--signal);
+}
+
+.zone-bars-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.zone-bars h3 {
+  margin: 0;
+  color: var(--light);
+}
+
+.zone-country-total {
+  color: var(--ink-soft);
+  margin: 4px 0 0;
+}
+
+.zone-device-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.9fr) minmax(0, 1fr) minmax(13rem, max-content);
+  align-items: center;
+  gap: 12px;
+}
+
+.zone-device-row .mono {
+  grid-column: 3;
+  color: var(--ink-soft);
+  text-align: end;
+}
+
+@media (max-width: 740px) {
+  .zone-device-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .zone-device-row .mono {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .zone-device-row .bar {
+    grid-column: 1 / -1;
+  }
+}

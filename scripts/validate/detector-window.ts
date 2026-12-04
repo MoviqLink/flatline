@@ -137,7 +137,7 @@ export function zoneWindow(
   for (const [signal, points] of d.demand ?? []) {
     if (levelObservations("grid", signal, zone, start, points, obs)) {
       gridWitness = true;
-      sources.add(signal === "real" ? "ree" : "energy-charts");
+      sources.add(signal === "real" ? "ree" : (d.loadSource ?? "energy-charts"));
     }
   }
   const served = descriptorsFor(["energy-charts"]).find(

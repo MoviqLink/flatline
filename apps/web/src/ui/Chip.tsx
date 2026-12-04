@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import type { StateLevel } from "@flatline/catalog-types";
 
 export const LEVEL_WORDS: Readonly<Record<StateLevel, string>> = {
@@ -13,13 +14,16 @@ export function LevelChip(props: {
   readonly level: StateLevel;
   readonly grey?: boolean;
 }): ReactElement {
+  const { t } = useLanguage();
+  const level = t(LEVEL_WORDS[props.level]);
   return (
     <span className="chip" data-level={props.level} data-grey={props.grey === true}>
-      {props.grey === true ? `${LEVEL_WORDS[props.level]} (stale)` : LEVEL_WORDS[props.level]}
+      {props.grey === true ? t("{level} (stale)", { level }) : level}
     </span>
   );
 }
 
 export function Chip(props: { readonly text: string }): ReactElement {
-  return <span className="chip">{props.text}</span>;
+  const { t } = useLanguage();
+  return <span className="chip">{t(props.text)}</span>;
 }

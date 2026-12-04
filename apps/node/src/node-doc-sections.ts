@@ -36,9 +36,14 @@ export function budgetSection(): string[] {
 
 export function optionsSection(): string[] {
   const rows = [
-    ["--power-file <path>", "Read the power state from a file. One of the three sources."],
+    ["--power-file <path>", "Read the power state from a file. Choose one power source."],
     ["--power-command <command>", "Run a command. Exit code 0 is present, 1 is absent."],
     ["--power-stdin", "Read one power state per line on stdin."],
+    ["--power-nut <name>", "Read one status variable from a local UPS via Network UPS Tools."],
+    [
+      "--nut-status-file <path>",
+      "Write the latest UPS observation to a local JSON file. Can run without a receiver or node ID.",
+    ],
     ["--zone <CC[-cell]>", "Zone: a country code, optionally a hyphen and a short cell."],
     ["--deliver <url>", "Address that receives the reports. An http or https URL."],
     ["--id-file <path>", `File that keeps the random id. Default ${code(DEFAULT_ID_FILE)}.`],

@@ -21,7 +21,7 @@ const BLOCKS: readonly { title: string; text: string; drawing: ReactNode }[] = [
   },
   {
     title: "Power or network.",
-    text: "If devices go quiet while demand holds, the fault is in the network, and Flatline says so.",
+    text: "Flatline compares device reports, grid demand and routing. A drop in device reports while demand holds may indicate an internet disruption. Flatline leaves the cause open when the evidence is inconclusive.",
     drawing: <PowerOrNetwork />,
   },
 ];
@@ -33,7 +33,9 @@ export function HowItKnows(): ReactElement {
         {BLOCKS.map((b) => (
           <article className="card" key={b.title}>
             {b.drawing}
-            <h3>{b.title}</h3>
+            <h3>
+              <Words text={b.title} />
+            </h3>
             <p>
               <Words text={b.text} />
             </p>

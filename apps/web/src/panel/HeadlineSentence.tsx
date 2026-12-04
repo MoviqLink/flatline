@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { ZoneResult } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { KindLabel } from "../copy/word-rule.js";
 import { Figure, FigureSourcesContext, type FigureProps } from "../figure/Figure.js";
 import { levelWord } from "../rail/order.js";
@@ -13,6 +14,7 @@ export function HeadlineSentence(props: {
   readonly result: ZoneResult;
   readonly mode: FigureProps["mode"];
 }): ReactElement {
+  const { t } = useLanguage();
   const { result, mode } = props;
   const prov = result.provisional;
   const kind = kindWording(result);
@@ -26,16 +28,17 @@ export function HeadlineSentence(props: {
           <KindLabel text={kind.text} />.{" "}
         </>
       )}
-      {level}. Probability{" "}
+      {t(level)}. {t("Estimated chance of disruption")}{" "}
       <FigureSourcesContext.Provider value="value-only">
-        <Figure {...result.pOutage} provisional={prov} mode={mode} />. Dark share{" "}
+        <Figure {...result.pOutage} provisional={prov} mode={mode} />.{" "}
+        {t("Devices estimated silent")}{" "}
         <Figure {...result.fusedDarkShare} provisional={prov} mode={mode} /> (
         {interval.lower === null ? (
-          "unbounded below"
+          t("unbounded below")
         ) : (
           <Figure {...interval.lower} provisional={prov} mode={mode} />
         )}{" "}
-        to <Figure {...interval.upper} provisional={prov} mode={mode} />
+        {t("to")} <Figure {...interval.upper} provisional={prov} mode={mode} />
         ).{" "}
       </FigureSourcesContext.Provider>
       <Figure

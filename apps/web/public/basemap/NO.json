@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "NO",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Oslo",
+      "kind": "city",
+      "name": "Oslo",
+      "names": { "en": "Oslo", "es": "Oslo" },
+      "lon": 10.75,
+      "lat": 59.9167,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "NOR-917",
+      "kind": "administrative",
+      "name": "Akershus",
+      "names": { "en": "Akershus", "es": "Akershus", "fr": "Akershus" },
+      "lon": 11.2222,
+      "lat": 60.1365,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-912",
+      "kind": "administrative",
+      "name": "Aust-Agder",
+      "names": { "en": "Aust-Agder", "es": "Aust-Agder", "fr": "Aust-Agder" },
+      "lon": 8.1488,
+      "lat": 58.6698,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BVT+00?",
+      "kind": "administrative",
+      "name": "Bouvet Island",
+      "names": { "en": "Bouvet Island", "es": "Isla Bouvet", "fr": "Île Bouvet" },
+      "lon": 3.4168,
+      "lat": -54.4151,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-918",
+      "kind": "administrative",
+      "name": "Buskerud",
+      "names": { "en": "Buskerud", "es": "Buskerud", "fr": "Buskerud" },
+      "lon": 9.0457,
+      "lat": 60.4253,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-1062",
+      "kind": "administrative",
+      "name": "Finnmark",
+      "names": { "en": "Finnmark", "es": "Finnmark", "fr": "Finnmark" },
+      "lon": 24.4789,
+      "lat": 69.5648,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-919",
+      "kind": "administrative",
+      "name": "Hedmark",
+      "names": { "en": "Hedmark", "es": "Hedmark", "fr": "Hedmark" },
+      "lon": 11.2721,
+      "lat": 61.5285,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-913",
+      "kind": "administrative",
+      "name": "Hordaland",
+      "names": { "en": "Hordaland", "es": "Hordaland", "fr": "Hordaland" },
+      "lon": 6.8966,
+      "lat": 60.1134,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-910",
+      "kind": "administrative",
+      "name": "Møre og Romsdal",
+      "names": { "en": "Møre og Romsdal", "es": "Møre og Romsdal", "fr": "Møre og Romsdal" },
+      "lon": 8.3511,
+      "lat": 62.5471,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-925",
+      "kind": "administrative",
+      "name": "Nord-Trøndelag",
+      "names": { "en": "Nord-Trøndelag", "es": "Nord-Trøndelag", "fr": "Nord-Trøndelag" },
+      "lon": 12.2637,
+      "lat": 64.2773,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-75",
+      "kind": "administrative",
+      "name": "Nordland",
+      "names": { "en": "Nordland", "es": "Nordland", "fr": "Nordland" },
+      "lon": 14.7203,
+      "lat": 66.7347,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-920",
+      "kind": "administrative",
+      "name": "Oppland",
+      "names": { "en": "Oppland", "es": "Oppland", "fr": "Oppland" },
+      "lon": 9.2464,
+      "lat": 61.5731,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-914",
+      "kind": "administrative",
+      "name": "Rogaland",
+      "names": { "en": "Rogaland", "es": "Rogaland", "fr": "Rogaland" },
+      "lon": 6.4181,
+      "lat": 59.1585,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-915",
+      "kind": "administrative",
+      "name": "Sogn og Fjordane",
+      "names": { "en": "Sogn og Fjordane", "es": "Sogn og Fjordane", "fr": "Sogn og Fjordane" },
+      "lon": 6.4328,
+      "lat": 61.5538,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-901",
+      "kind": "administrative",
+      "name": "Svalbard",
+      "names": { "en": "Svalbard", "es": "Svalbard", "fr": "Svalbard" },
+      "lon": 18.069,
+      "lat": 78.8124,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-911",
+      "kind": "administrative",
+      "name": "Sør-Trøndelag",
+      "names": { "en": "Sør-Trøndelag", "es": "Sør-Trøndelag", "fr": "Sør-Trøndelag" },
+      "lon": 10.6956,
+      "lat": 62.9613,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-922",
+      "kind": "administrative",
+      "name": "Telemark",
+      "names": { "en": "Telemark", "es": "Telemark", "fr": "Telemark" },
+      "lon": 8.488,
+      "lat": 59.5476,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-900",
+      "kind": "administrative",
+      "name": "Troms",
+      "names": { "en": "Troms", "es": "Troms", "fr": "Troms" },
+      "lon": 19.0835,
+      "lat": 68.9053,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-916",
+      "kind": "administrative",
+      "name": "Vest-Agder",
+      "names": { "en": "Vest-Agder", "es": "Vest-Agder", "fr": "Vest-Agder" },
+      "lon": 7.309,
+      "lat": 58.4481,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-923",
+      "kind": "administrative",
+      "name": "Vestfold",
+      "names": { "en": "Vestfold", "es": "Vestfold", "fr": "Vestfold" },
+      "lon": 10.1269,
+      "lat": 59.3146,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NOR-924",
+      "kind": "administrative",
+      "name": "Østfold",
+      "names": { "en": "Østfold", "es": "Østfold", "fr": "Østfold" },
+      "lon": 11.2074,
+      "lat": 59.4065,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

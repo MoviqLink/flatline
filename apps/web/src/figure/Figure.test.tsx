@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { ScoreboardFact } from "@flatline/catalog-types";
 import { Figure, FIGURE_WITHHELD, toInstant, type FigureProps } from "./Figure.js";
 import { formatCount, formatInterval, formatProbability } from "./format.js";
@@ -21,12 +20,12 @@ const base: FigureProps = {
 afterEach(() => vi.restoreAllMocks());
 
 describe("Figure", () => {
-  it("renders value, unit, source credit, UTC time and certainty", () => {
+  it("renders value, unit, UTC time and certainty", () => {
     const { container } = render(<Figure {...base} />);
     const text = container.textContent ?? "";
     expect(text).toContain("0.93");
     expect(text).toContain("probability");
-    expect(text).toContain("Data: RIPE Atlas (RIPE NCC)");
+    expect(text).not.toContain("Data: RIPE Atlas (RIPE NCC)");
     expect(text).toContain("2025-04-28 10:33 UTC");
     expect(text).toContain("inferred");
     expect(container.querySelector("img")).toBeNull();
@@ -83,22 +82,5 @@ describe("format", () => {
     expect(formatCount(6294)).toBe("6,294");
     expect(formatCount(812)).toBe("812");
     expect(formatCount(1234567)).toBe("1,234,567");
-  });
-});
-
-describe("Figure credit line", () => {
-  const source = (ids: string[]): string =>
-    render(<Figure {...base} sourceId={ids} />).container.querySelector(".figure-source")
-      ?.textContent ?? "";
-
-  it("cuts the placeholder of a registry credit line", () => {
-    const text = source(["ree"]);
-    expect(text).not.toContain("<");
-    expect(text.endsWith("España.")).toBe(true);
-  });
-
-  it("leaves a credit line without a placeholder as it is", () => {
-    const line = WITNESS_REGISTRY.find((e) => e.id === "ioda")?.creditLine;
-    expect(source(["ioda"])).toBe(line);
   });
 });

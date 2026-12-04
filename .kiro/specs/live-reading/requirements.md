@@ -73,6 +73,11 @@ Decisions are fixed by the brief and are not reopened: the live reading calls `b
 2. THE repository `.gitignore` SHALL list `live-out/`.
 3. THE root `package.json` SHALL define `live:snapshot`.
 4. FOR ALL zones in a Reading, THE Line_File SHALL decode with `packages/compact` to the level, kind and figures of that zone in the State_File (property).
+5. WHEN the Snapshot has built the files of the Reading and the Watch_List is valid, THE Snapshot SHALL ask NASA GIBS for the night picture of its zones, at most six requests per run with the fallback requests included, and SHALL write one PNG per zone as `live/satellite/<ZONE>-<date>.png` and the index `live/satellite/index.json`.
+6. THE index SHALL hold the layer, the source name "NASA GIBS", a `retryAfter` time, the last attempt per zone, and per zone the product `date`, `acquiredAt` null, the `retrievedAt` time, the width, the height and the SHA-256 digest of the picture.
+7. WHEN a request returns no valid picture, THE Snapshot SHALL keep the picture of the previous Reading for that zone with its original date and retrieval time, only while its file is present, within the size limits, and its digest equals the one in the previous index.
+8. WHEN the source is unavailable, THE Snapshot SHALL stop the picture requests of that run and set `retryAfter` one hour ahead, and WHEN a zone was tried for a day THE Snapshot SHALL NOT try it again for that day within one hour.
+9. THE Snapshot SHALL NOT fail the Reading when the pictures cannot be collected.
 
 ### Requirement 5: State file content
 
@@ -90,6 +95,8 @@ Decisions are fixed by the brief and are not reopened: the live reading calls `b
 8. FOR ALL readings, THE files SHALL contain no Restricted_Value (property).
 9. THE State_File SHALL NOT state when power returns.
 10. THE docs/API.md file SHALL document the State_File with one example.
+11. WHERE a zone has a notice of its distributor, THE State_File SHALL hold a `distributorOutages` part with, per such zone, `status` ("published", "stale" or "unavailable"), the `updatedAt` time of the dataset, `openUnplanned` as a Fact or null, and the `datasetUrl`, and SHALL leave the part out when no zone has one.
+12. THE `distributorOutages` part SHALL be separate from the level, probability and dark share of the detector, and the validator of the State_File SHALL check it.
 
 ### Requirement 6: Lite pages
 
@@ -105,6 +112,7 @@ Decisions are fixed by the brief and are not reopened: the live reading calls `b
 6. WHERE a refresh is used, THE Lite_Page SHALL use a meta refresh of 5 minutes.
 7. THE Lite_Page SHALL name a zone with No_Reading as "no reading".
 8. FOR ALL readings with up to 30 zones, every Lite_Page SHALL be smaller than 15,000 bytes, contain no `<script` and no `http://` or `https://` resource, and `lite/index.html` SHALL name every zone (property).
+9. THE Snapshot SHALL write `lite/es/index.html` and `lite/es/<ZONE>.html`, the Lite_Pages in Spanish, from the same State_File, with the machine line of a zone kept in English, and THE Worker SHALL serve `/lite/es` and `/lite/es/` as `/lite/es/index.html`.
 
 ### Requirement 7: Worker
 

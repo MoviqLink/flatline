@@ -35,6 +35,13 @@ export const SOURCE_KEYS: Readonly<
   wspr: { prefix: "WSPR", ownerUrl: "https://wspr.live" },
   "energy-charts": { prefix: "energy-charts", ownerUrl: "https://energy-charts.info" },
   ree: { prefix: "Red El", ownerUrl: "https://www.ree.es" },
+  rte: { prefix: "RTE / ODRE", ownerUrl: "https://odre.opendatasoft.com" },
+  elexon: { prefix: "Elexon BMRS", ownerUrl: "https://bmrs.elexon.co.uk" },
+};
+
+export const STREET_SOURCE = {
+  prefix: "OpenStreetMap",
+  ownerUrl: "https://www.openstreetmap.org/copyright",
 };
 
 export function rowFor(id: string, rows: readonly TermsRow[]): TermsRow | undefined {

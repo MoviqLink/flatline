@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "CH",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Zurich",
+      "kind": "city",
+      "name": "Zurich",
+      "names": { "en": "Zurich", "es": "Zúrich" },
+      "lon": 8.5333,
+      "lat": 47.3833,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "CHE-162",
+      "kind": "administrative",
+      "name": "Aargau",
+      "names": { "en": "Aargau", "es": "Argovia", "fr": "canton d'Argovie" },
+      "lon": 8.1999,
+      "lat": 47.4176,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-166",
+      "kind": "administrative",
+      "name": "Appenzell Ausserrhoden",
+      "names": {
+        "en": "Appenzell Ausserrhoden",
+        "es": "Appenzell Rodas Exteriores",
+        "fr": "canton d'Appenzell Rhodes-Extérieures"
+      },
+      "lon": 9.3973,
+      "lat": 47.3911,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3473",
+      "kind": "administrative",
+      "name": "Appenzell Innerrhoden",
+      "names": {
+        "en": "Appenzell Innerrhoden",
+        "es": "Appenzell Rodas Interiores",
+        "fr": "canton d'Appenzell Rhodes-Intérieures"
+      },
+      "lon": 9.3955,
+      "lat": 47.3092,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3423",
+      "kind": "administrative",
+      "name": "Basel-Landschaft",
+      "names": {
+        "en": "Basel-Landschaft",
+        "es": "Basilea-Campiña",
+        "fr": "canton de Bâle-Campagne"
+      },
+      "lon": 7.7266,
+      "lat": 47.5056,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3425",
+      "kind": "administrative",
+      "name": "Basel-Stadt",
+      "names": { "en": "Basel-Stadt", "es": "Basilea-Ciudad", "fr": "canton de Bâle-Ville" },
+      "lon": 7.5898,
+      "lat": 47.5605,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3424",
+      "kind": "administrative",
+      "name": "Bern",
+      "names": { "en": "Bern", "es": "Berna", "fr": "canton de Berne" },
+      "lon": 7.6503,
+      "lat": 46.7988,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3421",
+      "kind": "administrative",
+      "name": "Fribourg",
+      "names": { "en": "Fribourg", "es": "Friburgo", "fr": "canton de Fribourg" },
+      "lon": 6.8522,
+      "lat": 46.8411,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-159",
+      "kind": "administrative",
+      "name": "Genève",
+      "names": { "en": "Geneva", "es": "Ginebra", "fr": "canton de Genève" },
+      "lon": 6.1176,
+      "lat": 46.237,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-169",
+      "kind": "administrative",
+      "name": "Glarus",
+      "names": { "en": "Glarus", "es": "Glaris", "fr": "canton de Glaris" },
+      "lon": 9.0565,
+      "lat": 47.0096,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-170",
+      "kind": "administrative",
+      "name": "Graubünden",
+      "names": { "en": "Grisons", "es": "los Grisones", "fr": "canton des Grisons" },
+      "lon": 9.5595,
+      "lat": 46.6729,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-160",
+      "kind": "administrative",
+      "name": "Jura",
+      "names": { "en": "Jura", "es": "Jura", "fr": "Jura" },
+      "lon": 7.1982,
+      "lat": 47.3636,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-163",
+      "kind": "administrative",
+      "name": "Lucerne",
+      "names": { "en": "Lucerne", "es": "Lucerna", "fr": "canton de Lucerne" },
+      "lon": 8.1722,
+      "lat": 47.096,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-161",
+      "kind": "administrative",
+      "name": "Neuchâtel",
+      "names": { "en": "Neuchâtel", "es": "Neuchâtel", "fr": "canton de Neuchâtel" },
+      "lon": 6.7608,
+      "lat": 46.9893,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-164",
+      "kind": "administrative",
+      "name": "Nidwalden",
+      "names": { "en": "Nidwalden", "es": "Nidwalden", "fr": "canton de Nidwald" },
+      "lon": 8.4034,
+      "lat": 46.934,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3427",
+      "kind": "administrative",
+      "name": "Obwalden",
+      "names": { "en": "Obwalden", "es": "Obwalden", "fr": "canton d'Obwald" },
+      "lon": 8.2059,
+      "lat": 46.8686,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-167",
+      "kind": "administrative",
+      "name": "Sankt Gallen",
+      "names": { "en": "St. Gallen", "es": "San Galo", "fr": "canton de Saint-Gall" },
+      "lon": 9.2127,
+      "lat": 47.1524,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-171",
+      "kind": "administrative",
+      "name": "Schaffhausen",
+      "names": { "en": "Schaffhausen", "es": "Schaffhausen", "fr": "canton de Schaffhouse" },
+      "lon": 8.6232,
+      "lat": 47.7205,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-173",
+      "kind": "administrative",
+      "name": "Schwyz",
+      "names": { "en": "Schwyz", "es": "Schwyz", "fr": "canton de Schwytz" },
+      "lon": 8.6857,
+      "lat": 47.0455,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3426",
+      "kind": "administrative",
+      "name": "Solothurn",
+      "names": { "en": "Solothurn", "es": "Soleura", "fr": "canton de Soleure" },
+      "lon": 7.42,
+      "lat": 47.4325,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-174",
+      "kind": "administrative",
+      "name": "Thurgau",
+      "names": { "en": "Thurgau", "es": "Turgovia", "fr": "canton de Thurgovie" },
+      "lon": 9.1459,
+      "lat": 47.5858,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-168",
+      "kind": "administrative",
+      "name": "Ticino",
+      "names": { "en": "Ticino", "es": "Tesino", "fr": "Tessin" },
+      "lon": 8.7902,
+      "lat": 46.3604,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-175",
+      "kind": "administrative",
+      "name": "Uri",
+      "names": { "en": "Uri", "es": "Uri", "fr": "canton d'Uri" },
+      "lon": 8.633,
+      "lat": 46.809,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-165",
+      "kind": "administrative",
+      "name": "Valais",
+      "names": { "en": "Valais", "es": "Valais", "fr": "Valais" },
+      "lon": 7.6135,
+      "lat": 46.2023,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-3422",
+      "kind": "administrative",
+      "name": "Vaud",
+      "names": { "en": "Vaud", "es": "Vaud", "fr": "canton de Vaud" },
+      "lon": 6.5118,
+      "lat": 46.6204,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-177",
+      "kind": "administrative",
+      "name": "Zug",
+      "names": { "en": "Zug", "es": "Zug", "fr": "canton de Zoug" },
+      "lon": 8.5475,
+      "lat": 47.1578,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CHE-176",
+      "kind": "administrative",
+      "name": "Zürich",
+      "names": { "en": "Zürich", "es": "Zúrich", "fr": "canton de Zurich" },
+      "lon": 8.6609,
+      "lat": 47.4297,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

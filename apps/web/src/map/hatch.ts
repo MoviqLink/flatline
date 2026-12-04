@@ -46,6 +46,14 @@ export function hatchPixels(): Uint8ClampedArray {
   return data;
 }
 
+/** The canvas of the page, for the browser. Tests pass their own factory. */
+export const domCanvas: CanvasFactory = (width, height) => {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  return canvas as unknown as ReturnType<CanvasFactory>;
+};
+
 /** Draws the pattern into a canvas made by `canvasFactory` and returns its pixels. */
 export function drawHatchPattern(canvasFactory: CanvasFactory): HatchImage {
   const ctx = canvasFactory(HATCH_SIZE, HATCH_SIZE).getContext("2d");

@@ -1,13 +1,16 @@
 import type { ReactElement, ReactNode } from "react";
 
+import { useLanguage } from "../i18n/LanguageContext.js";
+
 /** An empty or failed state: one bordered sentence in the page's own layout. */
 export function Notice(props: {
   readonly children: ReactNode;
   readonly tone?: "alert" | undefined;
 }): ReactElement {
+  const { t } = useLanguage();
   return (
     <p className="notice" role="status" data-tone={props.tone}>
-      {props.children}
+      {typeof props.children === "string" ? t(props.children) : props.children}
     </p>
   );
 }

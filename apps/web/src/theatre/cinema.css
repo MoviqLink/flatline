@@ -1,7 +1,5 @@
 /* Cinema_Class: a class on the page root. It holds no state. The Simulation_Label is never hidden here. */
 .cinema .top-bar,
-.cinema .site-footer,
-.cinema .page-next,
 .cinema .rail,
 .cinema .right-panel {
   display: none;

@@ -1,0 +1,99 @@
+.brief-satellite figure {
+  display: grid;
+  grid-template-columns: minmax(0, var(--satellite-frame-max)) minmax(210px, 1fr);
+  align-items: start;
+  gap: 18px;
+  max-width: 930px;
+  margin: 0 0 12px;
+}
+
+.satellite-viewport {
+  position: relative;
+  border: 1px solid var(--hairline);
+  background: var(--land);
+}
+
+.satellite-reticle {
+  position: absolute;
+  inset: 5px;
+  pointer-events: none;
+}
+
+.satellite-reticle > span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 0 solid color-mix(in srgb, var(--signal) 80%, transparent);
+}
+
+.satellite-reticle > :nth-child(1) {
+  inset: 0 auto auto 0;
+  border-width: 1px 0 0 1px;
+}
+
+.satellite-reticle > :nth-child(2) {
+  inset: 0 0 auto auto;
+  border-width: 1px 1px 0 0;
+}
+
+.satellite-reticle > :nth-child(3) {
+  inset: auto auto 0 0;
+  border-width: 0 0 1px 1px;
+}
+
+.satellite-reticle > :nth-child(4) {
+  inset: auto 0 0 auto;
+  border-width: 0 1px 1px 0;
+}
+
+.satellite-viewport :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.satellite-caption {
+  min-width: 0;
+  border-block: 1px solid var(--hairline);
+  padding: 0.7rem 0;
+  color: var(--ink-soft);
+}
+
+.satellite-caption > div > * {
+  display: block;
+}
+
+.satellite-caption strong,
+.satellite-caption dd {
+  color: var(--ink);
+}
+
+.satellite-caption dl {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+}
+
+.satellite-caption dt {
+  color: var(--signal);
+}
+
+.satellite-caption dd {
+  margin: 0;
+  font: 400 0.88em/1.5 var(--font-mono);
+}
+
+.brief-satellite > p {
+  max-width: 68ch;
+}
+
+.brief-satellite [hidden] {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .brief-satellite figure {
+    grid-template-columns: minmax(0, var(--satellite-frame-max));
+    gap: 12px;
+  }
+}

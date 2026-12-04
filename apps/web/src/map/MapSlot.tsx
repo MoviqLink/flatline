@@ -1,5 +1,7 @@
 import { Component, lazy, Suspense, type ReactElement, type ReactNode } from "react";
+import { Words } from "../copy/word-rule.js";
 import { MAP_UNAVAILABLE } from "../copy/copy.js";
+import type { PublicAirport } from "./public-airports.js";
 import type { LiveMapProps } from "./live-zones.js";
 
 // The only import of the map chunk. Rail, nav and text never import maplibre-gl.
@@ -16,18 +18,27 @@ class MapBoundary extends Component<
   }
 
   override render(): ReactNode {
-    if (this.state.failed) return <p className="map-unavailable">{MAP_UNAVAILABLE}</p>;
+    if (this.state.failed)
+      return (
+        <p className="map-unavailable">
+          <Words text={MAP_UNAVAILABLE} />
+        </p>
+      );
     return this.props.children;
   }
 }
 
 /** Lazy map with its own error boundary. The page around it renders without waiting for it. */
-export function MapSlot(props: { readonly live?: LiveMapProps }): ReactElement {
+export function MapSlot(props: {
+  readonly live?: LiveMapProps;
+  readonly replayHeat?: boolean;
+  readonly publicSites?: readonly PublicAirport[];
+}): ReactElement {
   return (
     <div className="map-slot">
       <MapBoundary>
         <Suspense fallback={null}>
-          <LazyMap {...(props.live === undefined ? {} : { live: props.live })} />
+          <LazyMap {...props} />
         </Suspense>
       </MapBoundary>
     </div>

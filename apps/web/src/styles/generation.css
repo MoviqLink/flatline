@@ -1,0 +1,33 @@
+.flow-power-amount {
+  margin-block: 4px;
+  font-size: var(--size-headline);
+  line-height: 1.15;
+}
+
+.flow-power-time {
+  margin: 0 0 10px;
+}
+
+.flow-power-provenance {
+  margin-top: 12px;
+}
+
+.electricity-flow .mix-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 4px 16px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.electricity-flow .mix-rows > li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.electricity-flow .mix-rows .source-key {
+  min-width: 0;
+}

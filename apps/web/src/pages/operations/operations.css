@@ -1,0 +1,75 @@
+.territorial-operations {
+  width: 100%;
+}
+
+.territorial-nav {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 6px 16px 15px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--panel);
+}
+
+.territorial-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+}
+
+.territorial-nav .country-picker-label {
+  text-align: center;
+}
+
+.territorial-nav .country-picker-trigger {
+  font-size: 1.05rem;
+}
+
+.territorial-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.territorial-nav a svg {
+  color: var(--signal);
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.territorial-nav a:hover svg,
+.territorial-nav a[aria-current="page"] svg {
+  color: var(--light);
+}
+
+.territorial-nav a:hover,
+.territorial-nav a[aria-current="page"] {
+  color: var(--light);
+  border-color: var(--light);
+}
+
+.territorial-operations iframe {
+  width: 100%;
+  min-height: 250px;
+  border: 0;
+  display: block;
+}
+
+.territorial-status {
+  min-height: 50vh;
+  margin: 0;
+  padding: 24px clamp(16px, 3.8vw, 60px);
+}

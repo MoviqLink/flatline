@@ -1,0 +1,70 @@
+.atlas-card {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  max-height: calc(100% - 24px);
+  width: min(330px, calc(100% - 24px));
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 20px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+}
+.atlas-card h3 {
+  margin: 0.3em 22px 0.4em 0;
+  line-height: 1.15;
+}
+.atlas-card .atlas-place {
+  font-size: 0.83em;
+  color: var(--signal);
+  padding-right: 36px;
+}
+.atlas-card dl {
+  margin-bottom: 0;
+}
+.atlas-card dt {
+  font-size: 0.78em;
+  color: var(--ink-soft);
+  margin-top: 11px;
+}
+.atlas-card dd {
+  margin: 2px 0;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.atlas-card details {
+  margin-top: 16px;
+}
+.atlas-card details ul {
+  padding-inline-start: 18px;
+  font-size: 0.86em;
+}
+.atlas-card [data-state] b {
+  color: var(--ink-soft);
+}
+.atlas-card [data-state="quiet"] b {
+  color: var(--confirmed);
+}
+.atlas-card [data-state="reporting"] b {
+  color: var(--stable);
+}
+.atlas-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  font-size: 1.3em;
+}
+
+@media (max-width: 600px) {
+  .atlas-card {
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+    max-height: 54%;
+    width: calc(100% - 12px);
+    padding: 14px;
+  }
+}

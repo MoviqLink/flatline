@@ -1,0 +1,53 @@
+.language-select {
+  background: var(--night);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  min-height: 44px;
+  padding-inline: 5px;
+  cursor: pointer;
+}
+
+.top-reading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-pill[data-kind="replay"] {
+  border-color: var(--signal);
+  color: var(--ink);
+}
+
+@media (max-width: 899px) {
+  .top-reading {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  [lang="es"] .top-age {
+    display: inline;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  .top-bar {
+    padding-inline: 8px;
+  }
+
+  .top-bar .top-left,
+  .top-bar .top-right {
+    gap: 8px;
+  }
+
+  .top-bar .wordmark {
+    letter-spacing: 0.14em;
+  }
+
+  .top-bar .status-pill {
+    letter-spacing: 0.06em;
+    text-align: center;
+  }
+}

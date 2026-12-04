@@ -79,11 +79,11 @@ describe("list_events", () => {
 });
 
 describe("list_witnesses", () => {
-  it("lists all seven registry ids with kind, max age, storable flag and credit line", async () => {
+  it("lists all nine registry ids with kind, max age, storable flag and credit line", async () => {
     const { witnesses } = parse<{ witnesses: WitnessAnswer[] }>(
       await harness.call("list_witnesses"),
     );
-    expect(WITNESS_REGISTRY).toHaveLength(7);
+    expect(WITNESS_REGISTRY).toHaveLength(9);
     expect(witnesses.map((w) => w.id).sort()).toEqual(WITNESS_REGISTRY.map((w) => w.id).sort());
     for (const entry of WITNESS_REGISTRY) {
       const answer = witnesses.find((w) => w.id === entry.id);

@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactElement } from "react";
 import type { PageKey } from "../copy/pages.js";
 import { ageText } from "../live/live-words.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
+import { LanguageSelect } from "../i18n/LanguageSelect.js";
+import { utcLabel } from "../time/labels.js";
 import { useLive } from "../live/LiveContext.js";
 import { Link } from "../router/Router.js";
+import { useSimulation } from "./simulation.js";
 import { Menu } from "./Menu.js";
 import "../styles/frame.css";
 
@@ -12,8 +16,12 @@ export const SOLID_AFTER_PX = 40;
 export function TopBar(props: {
   readonly page: PageKey;
   readonly overHero: boolean;
+  readonly historical?: boolean;
+  readonly hideReading?: boolean;
 }): ReactElement {
   const { view, now } = useLive();
+  const { language, t } = useLanguage();
+  const simulation = useSimulation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -29,10 +37,13 @@ export function TopBar(props: {
   }, []);
   const solid = !props.overHero || scrolled;
   const age =
-    view.generatedAt === null
+    props.hideReading || props.historical || view.generatedAt === null
       ? null
       : {
-          text: `Updated ${ageText(now - view.generatedAt)}`,
+          text:
+            language === "es"
+              ? t("Latest reading: {time}", { time: utcLabel(view.generatedAt) })
+              : `Updated ${ageText(now - view.generatedAt)}`,
           utc: new Date(view.generatedAt * 1000).toISOString(),
         };
   return (
@@ -45,7 +56,7 @@ export function TopBar(props: {
             className="menu-button"
             aria-expanded={open}
             aria-controls="site-menu"
-            aria-label="Menu"
+            aria-label={t("Menu")}
             onClick={() => setOpen((o) => !o)}
           >
             <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false">
@@ -57,14 +68,24 @@ export function TopBar(props: {
           </Link>
         </div>
         <div className="top-right">
-          <span className="status-pill" data-kind={view.pill.kind}>
-            {view.pill.text}
-          </span>
-          {age !== null && (
-            <span className="top-age" title={age.utc}>
-              {age.text}
-            </span>
+          {!props.hideReading && (
+            <div className="top-reading">
+              <span
+                className="status-pill"
+                data-kind={props.historical ? "replay" : view.pill.kind}
+              >
+                {props.historical
+                  ? t(simulation ? "Simulation" : "Historical replay")
+                  : view.pill.text}
+              </span>
+              {age !== null && (
+                <span className="top-age" title={age.utc}>
+                  {age.text}
+                </span>
+              )}
+            </div>
           )}
+          <LanguageSelect />
         </div>
       </header>
       {open && <Menu current={props.page} onClose={close} />}

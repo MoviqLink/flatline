@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
+import { LANGUAGE_KEY, LanguageProvider } from "../i18n/LanguageContext.js";
 import { FAKE_COUNTRIES, fakeMap } from "./fake-map.js";
 import { anchorsFor } from "./countries.js";
 import { ZoneLabels } from "./ZoneLabels.js";
@@ -25,6 +26,22 @@ describe("ZoneLabels", () => {
     expect(labels.map((l) => l.textContent)).toEqual(["Spain", "Portugal"]);
     expect(labels[0]?.style.left).toBe("-60px");
     expect(container.textContent).not.toContain("Italy");
+  });
+
+  it("gives visible country labels their Spanish names", () => {
+    window.localStorage.setItem(LANGUAGE_KEY, "es");
+    try {
+      const { container } = render(
+        <LanguageProvider>
+          <ZoneLabels map={fakeMap()} anchors={anchorsFor(FAKE_COUNTRIES, ["ES", "PT"])} />
+        </LanguageProvider>,
+      );
+      const labels = [...container.querySelectorAll<HTMLElement>(".zone-label")];
+      expect(labels.map((label) => label.textContent)).toEqual(["España", "Portugal"]);
+    } finally {
+      window.localStorage.removeItem(LANGUAGE_KEY);
+      document.documentElement.lang = "en";
+    }
   });
 
   it("places labels again on move", () => {

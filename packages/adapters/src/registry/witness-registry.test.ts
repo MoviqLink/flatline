@@ -18,6 +18,8 @@ const REQUIRED_IDS = [
   "wspr",
   "energy-charts",
   "ree",
+  "rte",
+  "elexon",
 ] as const;
 
 const EXPECTED_CREDIT_LINES: Record<(typeof REQUIRED_IDS)[number], string> = {
@@ -28,6 +30,8 @@ const EXPECTED_CREDIT_LINES: Record<(typeof REQUIRED_IDS)[number], string> = {
   wspr: "Data: wspr.live, from WSPRnet reports",
   "energy-charts": "Data: energy-charts.info",
   ree: "Source: Red Eléctrica de España. Last updated <date>",
+  rte: "Source: RTE, ODRE. Last updated <date>",
+  elexon: "Contains BMRS data © Elexon Limited copyright and database right <year>",
 };
 
 const SOURCES_MD = readFileSync(
@@ -154,9 +158,9 @@ describe("family declarations", () => {
 });
 
 describe("signal flags", () => {
-  it("flags only Load of energy-charts and real of ree as evidence", () => {
+  it("flags only the demand of each grid source as evidence", () => {
     const flagged = allSignals.filter((s) => s.evidence).map((s) => `${s.adapter}/${s.signal}`);
-    expect(flagged.sort()).toEqual(["energy-charts/Load", "ree/real"]);
+    expect(flagged.sort()).toEqual(["elexon/Load", "energy-charts/Load", "ree/real", "rte/Load"]);
   });
 
   it("leaves generation by fuel, including the newer production types, display only", () => {

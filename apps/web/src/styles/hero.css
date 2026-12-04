@@ -1,55 +1,115 @@
-/* Hero of the overview. The one gradient of the interface: a dark fade that keeps text at 4.5:1. */
 .hero {
   position: relative;
-  min-height: 88vh;
+  min-height: 78vh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: var(--night);
+  isolation: isolate;
+  background: var(--hero-backdrop);
   margin-top: -64px;
 }
 
-.hero-picture {
-  position: absolute;
+.hero-network {
   inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.hero-network-plane {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: max(100%, calc(100cqh * 2.20355));
+  aspect-ratio: 1862 / 845;
+  transform: translateY(-50%);
 }
 
 .hero-image {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 80% 50%;
+  height: auto;
+}
+
+.hero-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 4.65cqw, 76px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.hero-node:hover,
+.hero-node:focus-visible {
+  z-index: 1;
+  outline: none;
+}
+
+.hero-node-label {
+  position: absolute;
+  bottom: calc(100% + 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 11px;
+  color: var(--ink);
+  background: var(--hero-panel);
+  border: 1px solid var(--hero-outline);
+  border-radius: 5px;
+  font: 0.86rem var(--font-mono);
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.hero-node-label::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 7px;
+  background: var(--hero-divider);
+}
+
+.hero-node:focus-visible .hero-node-label {
+  outline: 2px solid var(--light);
+  outline-offset: 2px;
+}
+
+.hero-node:hover .hero-node-label,
+.hero-node:focus-visible .hero-node-label {
+  visibility: visible;
+}
+
+.hero-network,
+.hero-fade {
+  position: absolute;
+  pointer-events: none;
 }
 
 .hero-fade {
-  position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, var(--night) 0, transparent 128px),
-    linear-gradient(0deg, var(--night) 40%, transparent 85%);
-}
-
-.hero-credit {
-  position: absolute;
-  right: 16px;
-  bottom: 8px;
-  margin: 0;
-  font-size: var(--size-label);
-  color: var(--ink-soft);
-  max-width: 40ch;
-  text-align: right;
-  padding: 2px 8px;
-  background: var(--night);
+    linear-gradient(180deg, var(--hero-backdrop) 0, transparent 125px),
+    linear-gradient(0deg, var(--hero-backdrop) 39%, var(--hero-scrim-low) 56%, transparent 77%);
 }
 
 .hero-text {
   position: relative;
-  padding: 88px 16px 56px;
-  max-width: 720px;
+  z-index: 1;
+  padding: clamp(88px, 12vw, 120px) clamp(16px, 2.4vw, 24px) clamp(70px, 8vw, 80px);
+  max-width: 780px;
+  margin-left: max(0px, calc((100vw - 1200px) / 2));
+  pointer-events: none;
+}
+
+.hero-text a {
+  pointer-events: auto;
 }
 
 .hero-sentence {
-  font-size: calc(var(--size-hero) * 0.55);
+  font-size: clamp(2.475rem, 8vw - 0.8rem, var(--size-hero));
   margin: 12px 0;
   color: var(--ink);
   text-wrap: balance;
@@ -61,24 +121,28 @@
   max-width: 52ch;
 }
 
-@media (min-width: 900px) {
+@container (max-aspect-ratio: 11 / 10) {
+  .hero-node[data-compact="false"] {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
   .hero {
-    min-height: 78vh;
+    min-height: 88vh;
   }
 
+  .hero-network {
+    inset: 64px 0 auto;
+    height: min(52vh, 390px);
+  }
+}
+
+@media (min-width: 900px) {
   .hero-fade {
     background:
-      linear-gradient(180deg, var(--night) 0, transparent 128px),
-      linear-gradient(90deg, var(--night) 0%, var(--night) 25%, transparent 75%);
-  }
-
-  .hero-text {
-    padding: 120px 24px 80px;
-    max-width: 780px;
-    margin-left: max(0px, calc((100vw - 1200px) / 2));
-  }
-
-  .hero-sentence {
-    font-size: var(--size-hero);
+      linear-gradient(180deg, var(--hero-scrim-high) 0, transparent 120px),
+      linear-gradient(90deg, var(--hero-backdrop) 0%, var(--hero-scrim-side) 24%, transparent 66%),
+      linear-gradient(0deg, var(--night) 0, transparent 18%);
   }
 }

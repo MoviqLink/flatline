@@ -1,0 +1,30 @@
+.national-sources summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.national-sources p,
+.national-sources dl {
+  margin: 0.65rem 0 0;
+}
+.national-sources dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.4rem 1rem;
+}
+.national-sources dl > div {
+  border-top: 1px solid var(--hairline);
+  padding: 0.5rem 0;
+}
+.national-sources dt {
+  font-weight: 650;
+}
+.national-sources dd,
+.national-sources ul {
+  margin: 0;
+}
+.national-sources ul {
+  padding: 0 0 0 1rem;
+}
+.national-sources li strong {
+  font-variant-numeric: tabular-nums;
+}

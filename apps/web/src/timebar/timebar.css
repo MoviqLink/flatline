@@ -40,12 +40,12 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--size-label);
   color: var(--ink-soft);
 }
 .timebar-now {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--size-label);
 }
 .timebar-provisional {
   color: var(--ink);
@@ -89,4 +89,16 @@
   color: var(--ink);
   border: 1px solid var(--hairline);
   min-height: 32px;
+}
+
+/* Wide screens: the time keeps a fixed room beside the track and the onsets go under it, so the
+   track does not resize when a label changes. */
+@media (min-width: 1280px) {
+  .timebar {
+    display: grid;
+    grid-template-columns: auto auto minmax(240px, 1fr) 25rem;
+  }
+  .timebar-onsets {
+    grid-column: 3 / -1;
+  }
 }

@@ -1,4 +1,5 @@
 import type { FamilyId, ZoneResult } from "@flatline/engine";
+import { translator, type Language } from "../i18n/translate.js";
 import { NOT_DECIDED_YET } from "../copy/copy.js";
 
 export type WitnessStatus =
@@ -45,12 +46,13 @@ const MAGNITUDE_REASON_WORDS: Readonly<Record<string, string>> = {
  * and the engine's `magnitudeMissingReason` in words (a code is never shown; this replaces
  * "exactly as given" of Requirement 11.19). With no reason there is no separator.
  */
-export function magnitudeWording(result: ZoneResult): string | null {
+export function magnitudeWording(result: ZoneResult, language: Language = "en"): string | null {
   if (result.magnitude !== null) return null;
+  const t = translator(language);
   const reason = result.magnitudeMissingReason;
   return reason === null
-    ? MAGNITUDE_NOT_AVAILABLE
-    : `${MAGNITUDE_NOT_AVAILABLE}: ${MAGNITUDE_REASON_WORDS[reason] ?? reason}`;
+    ? t(MAGNITUDE_NOT_AVAILABLE)
+    : `${t(MAGNITUDE_NOT_AVAILABLE)}: ${t(MAGNITUDE_REASON_WORDS[reason] ?? reason)}`;
 }
 
 export type AttributionView =

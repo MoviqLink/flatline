@@ -3,12 +3,14 @@
 import { CORS, ORIGIN_TIMEOUT_MS, PROXY_TTL_SECONDS, UNAVAILABLE, plain } from "./env.js";
 import type { Env, FetchImpl } from "./env.js";
 
+const SATELLITE_INDEX = "/live/satellite/index.json";
 const NOT_FOUND = "There is no such file in the live reading.";
 const SAFE = /^\/[A-Za-z0-9._/-]*$/;
 const TYPES: Readonly<Record<string, string>> = {
   json: "application/json; charset=utf-8",
   txt: "text/plain; charset=utf-8",
   html: "text/html; charset=utf-8",
+  png: "image/png",
 };
 
 export const isProxied = (path: string): boolean =>
@@ -20,6 +22,7 @@ export const isProxied = (path: string): boolean =>
 /** `/lite/` is the index (`/lite` is redirected to it); `/lite/ES` is `/lite/ES.html`. */
 export function originPath(path: string): string {
   if (path === "/lite" || path === "/lite/") return "/lite/index.html";
+  if (path === "/lite/es" || path === "/lite/es/") return "/lite/es/index.html";
   if (path.startsWith("/lite/") && !/\.[A-Za-z0-9]+$/.test(path)) return `${path}.html`;
   return path;
 }
@@ -69,14 +72,19 @@ export async function proxy(request: Request, env: Env, fetchImpl: FetchImpl): P
     });
   }
   const url = new URL(request.url);
-  // The pages of /lite/ link to each other with relative paths, which only work below /lite/.
-  if (url.pathname === "/lite")
+  // The language indexes link to their country pages with relative paths.
+  if (url.pathname === "/lite" || url.pathname === "/lite/es")
     return new Response(null, {
       status: 308,
-      headers: { location: `/lite/${url.search}`, ...CORS },
+      headers: { location: `${url.pathname}/${url.search}`, ...CORS },
     });
   const path = originPath(url.pathname);
   const res = await openOrigin(path, env, fetchImpl);
+  if (res === "missing" && path === SATELLITE_INDEX) {
+    return new Response(request.method === "HEAD" ? null : "{}", {
+      headers: { "content-type": TYPES.json ?? "application/json", ...CORS },
+    });
+  }
   if (res === "missing") return plain(NOT_FOUND, 404);
   if (res === null) return plain(UNAVAILABLE, 503);
   // The body is passed through as a stream: the live bundle is large and is never parsed here.

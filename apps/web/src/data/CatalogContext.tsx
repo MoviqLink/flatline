@@ -20,7 +20,7 @@ export const LOADING = { status: "loading" } as const;
 export const toState = <T,>(r: LoadResult<T>): LoadState<T> =>
   r.ok ? { status: "ready", value: r.value } : { status: r.status, reason: r.reason };
 
-export const defaultFetch: FetchLike = (url) => fetch(url);
+export const defaultFetch: FetchLike = (url, init) => fetch(url, init);
 
 /** Runs `loader` once at mount. Unmounting before it settles drops the answer. */
 export function useLoadOnce<T>(

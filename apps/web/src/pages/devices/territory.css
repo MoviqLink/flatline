@@ -1,0 +1,149 @@
+.territory-map {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.territory-map :is(p, ul) {
+  margin-block: 0;
+}
+.territory-controls,
+.territory-control,
+.territory-ends {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.territory-controls label,
+.territory-control {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.territory-map :is(select, input) {
+  max-width: 100%;
+}
+.territory-map :is(button, select, input) {
+  accent-color: var(--signal);
+}
+.territory-plot {
+  width: 100%;
+  display: block;
+  background: var(--land);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+.territory-ground,
+.territory-depth {
+  fill: var(--card);
+  stroke: var(--ink-soft);
+  vector-effect: non-scaling-stroke;
+}
+.territory-depth {
+  fill: var(--night);
+  opacity: 0.6;
+}
+.territory-area {
+  fill: var(--signal);
+  fill-opacity: 0.08;
+  stroke: var(--signal);
+  stroke-opacity: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+.territory-area[data-state="lower"] {
+  fill: var(--confirmed);
+  fill-opacity: 0.2;
+  stroke: var(--confirmed);
+}
+.territory-area[data-state="higher"] {
+  fill: var(--stable);
+  stroke: var(--stable);
+}
+.territory-archive,
+.territory-link {
+  stroke-dasharray: 4 3;
+}
+.territory-link,
+.territory-stem {
+  stroke: var(--signal);
+  stroke-opacity: 0.64;
+  vector-effect: non-scaling-stroke;
+}
+.territory-link[data-coincident="true"] {
+  stroke: var(--confirmed);
+  stroke-opacity: 1;
+  stroke-dasharray: none;
+  stroke-width: 2;
+}
+.territory-glyph {
+  font: 15px var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-width: 2px;
+}
+.territory-map [data-state] {
+  --presence: var(--ink-soft);
+}
+.territory-map :is([data-state="reporting"], [data-state="higher"]) {
+  --presence: var(--stable);
+}
+.territory-map :is([data-state="quiet"], [data-state="lower"]) {
+  --presence: var(--confirmed);
+}
+.territory-map :is(.territory-glyph, .territory-timeline circle) {
+  fill: var(--presence);
+}
+.territory-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 0;
+  list-style: none;
+}
+.territory-legend b {
+  color: var(--presence, var(--ink-soft));
+  font-family: var(--font-mono);
+}
+.territory-time {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+}
+.territory-timeline {
+  width: 100%;
+  min-height: 24px;
+  max-height: 35px;
+}
+.territory-timeline line {
+  stroke: var(--hairline);
+}
+.territory-coincident {
+  color: var(--confirmed);
+}
+.territory-link[data-distant="true"] {
+  stroke-opacity: 0.23;
+}
+.territory-archive,
+.territory-mark {
+  cursor: pointer;
+}
+.territory-hit {
+  fill: transparent;
+}
+.territory-focus {
+  fill: none;
+  stroke: var(--ink);
+}
+.territory-map [data-state="inventory"] {
+  --presence: var(--signal);
+}
+.territory-probe {
+  font-size: 7px;
+  stroke-width: 0;
+  pointer-events: none;
+}

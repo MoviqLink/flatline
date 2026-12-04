@@ -65,18 +65,20 @@ describe("RightPanel", () => {
     expect(at("fused-trace")).toBeGreaterThan(at("headline"));
     expect(at("witness-chart")).toBeGreaterThan(at("fused-trace"));
     expect(at("witness-status")).toBeGreaterThan(at("witness-chart"));
-    expect(at("credit-lines")).toBe(kids.length - 1);
+    expect(at("verified-account")).toBe(kids.length - 1);
+    expect(at("credit-lines")).toBe(-1);
   });
 
   it("states a confirmed electrical zone with the kind label verbatim, probability alone and one interval", () => {
     mount("ES", 9);
     expect(screen.getByText("Spain")).toBeInTheDocument();
     expect(document.querySelector('[data-panel="sentence"]')?.textContent).toMatch(
-      /^Power outage\. Confirmed\. Probability 0\.98\. Dark share 0\.89 \(0\.\d\d to 0\.\d\d\)\. 3 .*independent blocks/,
+      /^Power outage\. Confirmed\. Estimated chance of disruption 98 %\. Devices estimated silent 89 % \(\d+ % to \d+ %\)\. 3 .*independent blocks/,
     );
     const sentence = document.querySelector('[data-panel="sentence"]') as Element;
     expect(sentence.querySelectorAll(".figure-certainty")).toHaveLength(1);
-    expect(sentence.querySelectorAll(".figure-source")).toHaveLength(1);
+    expect(sentence.querySelectorAll(".figure-time")).toHaveLength(1);
+    expect(sentence.querySelector(".figure-source")).toBeNull();
     expect(document.querySelector('[data-verbatim="kind-label"]')?.textContent).toBe(
       "Power outage",
     );
@@ -88,7 +90,7 @@ describe("RightPanel", () => {
   it("states a watch zone with the engine's own kind label and a quiet zone with no kind", () => {
     mount("PT", 9);
     expect(document.querySelector('[data-panel="sentence"]')?.textContent).toMatch(
-      /^Disruption, cause undetermined\. Watch\. Probability/,
+      /^Disruption, cause undetermined\. Watch\. Estimated chance/,
     );
     expect(
       document.querySelector('[data-panel="sentence"] [data-verbatim="kind-label"]')?.textContent,
@@ -97,7 +99,7 @@ describe("RightPanel", () => {
     cleanup();
     mount("FR", 3);
     expect(document.querySelector('[data-panel="sentence"]')?.textContent).toMatch(
-      /^Quiet\. Probability/,
+      /^Quiet\. Estimated chance/,
     );
   });
 

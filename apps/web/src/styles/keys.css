@@ -78,21 +78,3 @@
 .spark-key [data-key="usual"]::before {
   border-top: 1.5px dashed var(--signal);
 }
-
-/* The three kinds of devices, and which of them the live reading has. */
-.family-notes > li {
-  display: grid;
-  grid-template-columns: minmax(0, 220px) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 8px 16px;
-}
-
-@media (max-width: 700px) {
-  .family-notes > li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .family-notes > li > :last-child {
-    grid-column: 1 / -1;
-  }
-}

@@ -33,14 +33,14 @@
 }
 
 .card {
-  background: var(--panel);
+  background: var(--card);
   border: 1px solid var(--hairline);
-  border-radius: 2px;
-  padding: 16px;
+  border-radius: 8px;
+  padding: clamp(16px, 2vw, 22px);
   min-width: 0;
 }
 
-.card:hover {
+a.card:hover {
   border-top-color: var(--light);
 }
 
@@ -50,7 +50,7 @@
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
   gap: 16px;
 }
 
@@ -73,8 +73,9 @@
 
 .bar {
   display: block;
-  height: 4px;
-  background: var(--hairline);
+  height: 10px;
+  border-radius: 8px;
+  background: var(--track);
   position: relative;
   min-width: 48px;
 }
@@ -82,6 +83,7 @@
 .bar > span {
   position: absolute;
   inset: 0 auto 0 0;
+  border-radius: inherit;
   background: var(--light);
 }
 

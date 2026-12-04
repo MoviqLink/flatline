@@ -28,7 +28,7 @@ describe("liveView", () => {
       fc.property(levels, (ls) => {
         const v = liveView(stale(stateWith(ls)), T + 9000);
         expect(v.pill.kind).toBe("stale");
-        expect(v.pill.text).toBe("READING STALE");
+        expect(v.pill.text).toBe("Update pending");
         expect(v.heroSentence).toBe("The live reading is stale.");
         expect(v.zones.every((z) => z.greyed)).toBe(true);
       }),
@@ -51,7 +51,9 @@ describe("liveView", () => {
   it("gives the pill and the sentence of each fresh state", () => {
     const at = (ls: StateLevel[], kind: "electrical" | null = "electrical") =>
       liveView(fresh(stateWith(ls, kind)), T + 240);
-    expect(at(["none", "none"]).pill.text).toBe("ALL QUIET");
+    expect(at(["none", "none"]).pill.text).toBe("Grid stable");
+    expect(at(["none", "no_reading"]).pill.kind).toBe("partial");
+    expect(at(["no_reading"]).pill.kind).toBe("not_live");
     expect(at(["none"]).heroSentence).toBe("No blackout detected.");
     expect(at(["none"]).heroLabel).toBe("LIVE READING · UPDATED 4 MIN AGO");
     expect(at(["confirmed", "none"]).pill.text).toBe("1 CONFIRMED");

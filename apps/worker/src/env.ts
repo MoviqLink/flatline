@@ -1,5 +1,8 @@
 /** What the Worker is given. `ASSETS` serves the built site (a static-assets binding). */
 export interface Env {
+  readonly bearerProtected?: boolean;
+  readonly nodeEvents?: () => Promise<unknown>;
+  readonly nodeStatus?: () => Promise<unknown>;
   readonly LIVE_ORIGIN?: string | undefined;
   readonly ASSETS?: { fetch(request: Request): Promise<Response> };
 }

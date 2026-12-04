@@ -48,7 +48,7 @@ describe("mcp: methods", () => {
 // Feature: live-reading, Property 14: results always carry the reading time and the staleness
 // **Validates: Requirements 8.4**
 describe("mcp: reading time", () => {
-  it("every tool's result has generatedAt and a stale flag that is true exactly past 45 minutes", async () => {
+  it("every tool's result has generatedAt and a stale flag for future readings or readings older than 45 minutes", async () => {
     await fc.assert(
       fc.asyncProperty(
         readingArb,
@@ -66,7 +66,7 @@ describe("mcp: reading time", () => {
           const res = await structured(r, tool[0], tool[1], GENERATED_EPOCH + age);
           // list_blackouts and get_scoreboard have no site file in this fake: an error that still carries the time.
           expect(res.structuredContent["generatedAt"]).toBe("2026-12-03T10:03:00Z");
-          expect(res.structuredContent["stale"]).toBe(age > 2700);
+          expect(res.structuredContent["stale"]).toBe(age < 0 || age > 2700);
           expect(JSON.parse(res.content[0]?.text ?? "{}")).toEqual(res.structuredContent);
         },
       ),

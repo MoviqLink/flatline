@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { WITNESS_REGISTRY } from "@flatline/adapters";
 import type { ZoneResult } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { KindLabel } from "../copy/word-rule.js";
 import { Figure, type FigureProps } from "../figure/Figure.js";
 import { zoneLabel } from "../time/labels.js";
@@ -36,6 +37,7 @@ export function AttributionSection(props: {
   readonly timeZone: string;
   readonly mode: FigureProps["mode"];
 }): ReactElement | null {
+  const { t } = useLanguage();
   const { result, timeZone, mode } = props;
   const view = attributionView(result);
   if (view === null) return null;
@@ -45,17 +47,17 @@ export function AttributionSection(props: {
   const grid = result.witnesses.used.filter((f) => GRID_FAMILIES.has(f));
   return (
     <section data-panel="attribution" aria-labelledby="attr-h">
-      <h4 id="attr-h">Attribution</h4>
+      <h4 id="attr-h">{t("Attribution")}</h4>
       <p data-attr="kind">{kind === null ? null : <KindLabel text={kind.text} />}</p>
       <p data-attr="statistic">
         <Figure {...figureOf(result, a.statistic, "statistic")} provisional={prov} mode={mode} />{" "}
-        between{" "}
+        {t("between")}{" "}
         <Figure
           {...figureOf(result, a.lowerThreshold, "lower threshold")}
           provisional={prov}
           mode={mode}
         />{" "}
-        and{" "}
+        {t("and")}{" "}
         <Figure
           {...figureOf(result, a.upperThreshold, "upper threshold")}
           provisional={prov}
@@ -63,11 +65,19 @@ export function AttributionSection(props: {
         />
       </p>
       <p data-attr="decision">
-        {view.decided ? `Decided at ${zoneLabel(view.decidedAt, timeZone)}` : view.decision}
+        {view.decided
+          ? t("Decided at {time}", { time: zoneLabel(view.decidedAt, timeZone) })
+          : t(view.decision)}
       </p>
-      <p data-attr="grid">Grid evidence: {grid.length === 0 ? "none used" : grid.join(", ")}</p>
-      <p data-attr="routes">Routes: {result.witnesses.routesStatus.replace("_", " ")}</p>
-      {a.attributionCalibration === "uncalibrated" && <p data-attr="calibration">uncalibrated</p>}
+      <p data-attr="grid">
+        {t("Grid evidence:")} {grid.length === 0 ? t("none used") : grid.join(", ")}
+      </p>
+      <p data-attr="routes">
+        {t("Routes:")} {t(result.witnesses.routesStatus.replace("_", " "))}
+      </p>
+      {a.attributionCalibration === "uncalibrated" && (
+        <p data-attr="calibration">{t("uncalibrated")}</p>
+      )}
     </section>
   );
 }

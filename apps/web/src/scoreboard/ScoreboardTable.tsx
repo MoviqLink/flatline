@@ -1,7 +1,9 @@
 import type { ReactElement } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import type { FigureMode } from "../shell/figure-mode.js";
 import { Cell } from "./Cell.js";
-import { NO_ROWS, humanize } from "./words.js";
+import { scoreField } from "../pages/accuracy/technical-copy.js";
+import { NO_ROWS } from "./words.js";
 
 const isRecord = (x: unknown): x is Record<string, unknown> =>
   typeof x === "object" && x !== null && !Array.isArray(x);
@@ -20,20 +22,21 @@ export function ScoreboardTable(props: {
   readonly rows: readonly unknown[];
   readonly mode: FigureMode;
 }): ReactElement {
+  const { language, t } = useLanguage();
   const records = props.rows.filter(isRecord);
   const columns = columnsOf(records);
   return (
-    <section className="scoreboard-table" aria-label={props.title}>
-      <h2>{props.title}</h2>
+    <section className="scoreboard-table" aria-label={t(props.title)}>
+      <h2>{t(props.title)}</h2>
       {records.length === 0 ? (
-        <p>{NO_ROWS}</p>
+        <p>{t(NO_ROWS)}</p>
       ) : (
         <table>
           <thead>
             <tr>
               {columns.map((c) => (
                 <th key={c} scope="col">
-                  {humanize(c)}
+                  {scoreField(c, language)}
                 </th>
               ))}
             </tr>
@@ -61,17 +64,18 @@ export function ControlAccounting(props: {
   readonly controls: Readonly<Record<string, unknown>>;
   readonly mode: FigureMode;
 }): ReactElement {
+  const { language, t } = useLanguage();
   const entries = Object.entries(props.controls);
   return (
-    <section className="scoreboard-table" aria-label={props.title}>
-      <h2>{props.title}</h2>
+    <section className="scoreboard-table" aria-label={t(props.title)}>
+      <h2>{t(props.title)}</h2>
       {entries.length === 0 ? (
-        <p>{NO_ROWS}</p>
+        <p>{t(NO_ROWS)}</p>
       ) : (
         <dl>
           {entries.map(([key, value]) => (
             <div key={key}>
-              <dt>{humanize(key)}</dt>
+              <dt>{scoreField(key, language)}</dt>
               <dd>
                 <Cell value={value} mode={props.mode} />
               </dd>

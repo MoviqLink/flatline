@@ -1,7 +1,10 @@
 // The whole map style, built in code. No sprite, no glyphs, no symbol layer, no tile server.
 import type { StyleSpecification } from "maplibre-gl";
+import { AIRPORTS_SOURCE, airportsLayer, airportsSource } from "./public-airports.js";
+import { DROP_LAYER, DROP_SOURCE } from "./drop-areas.js";
 import { TOKENS } from "../styles/tokens.js";
 import { HATCH_IMAGE_ID } from "./hatch.js";
+import { REPLAY_HEAT, replayHeatLayers } from "./replay-heat.js";
 
 /** A relative URL of the country file, or the shapes themselves. */
 export type CountrySource = string | object;
@@ -9,6 +12,8 @@ export type CountrySource = string | object;
 export interface StyleOptions {
   /** Paint transition in ms. 0 when the user prefers reduced motion. Never above 200. */
   readonly transitionMs?: number;
+  readonly replayHeat?: boolean;
+  readonly airports?: boolean;
 }
 
 const covered = ["boolean", ["feature-state", "covered"], false];
@@ -66,7 +71,12 @@ export function buildMapStyle(
     },
     sources: {
       countries: { type: "geojson", data, promoteId: "iso2" },
+      ...(options.replayHeat
+        ? { [REPLAY_HEAT]: { type: "geojson", data: { type: "FeatureCollection", features: [] } } }
+        : {}),
       "beacon-cells": { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      [DROP_SOURCE]: { type: "geojson", data: { type: "FeatureCollection", features: [] } },
+      ...(options.airports ? { [AIRPORTS_SOURCE]: airportsSource } : {}),
     },
     layers: [
       { id: "background", type: "background", paint: { "background-color": TOKENS["--night"] } },
@@ -110,7 +120,22 @@ export function buildMapStyle(
       lineFor("countries-outline-watch", TOKENS["--watch"], ["all", lit, ["==", level, "watch"]], {
         "line-dasharray": [2, 2],
       }),
+      ...(options.replayHeat ? replayHeatLayers : []),
       ...beaconLayers,
+      ...(options.airports ? [airportsLayer] : []),
+      {
+        // A ring per area with drops, sized by the square root of how many: empty until fed.
+        id: DROP_LAYER,
+        type: "circle",
+        source: DROP_SOURCE,
+        paint: {
+          "circle-color": TOKENS["--signal"],
+          "circle-opacity": 0.12,
+          "circle-radius": ["+", 4, ["*", 2.5, ["sqrt", ["number", ["get", "drops"], 1]]]],
+          "circle-stroke-width": 1.5,
+          "circle-stroke-color": TOKENS["--signal"],
+        },
+      },
     ],
   };
   return style as unknown as StyleSpecification;

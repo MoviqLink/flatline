@@ -1,48 +1,130 @@
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
+import { zoneName } from "../../copy/zone-name.js";
+import { formatCount } from "../../figure/format.js";
+import { useLanguage } from "../../i18n/LanguageContext.js";
+import { localNumeral } from "../../i18n/translate.js";
+import type { ZoneRow } from "../../live/live-state.js";
 import { Bar } from "../../ui/Bar.js";
 import { LevelChip } from "../../ui/Chip.js";
-import { ShowAll } from "../../ui/ShowAll.js";
 import { formatPercent } from "../../ui/format.js";
-import type { ZoneRow } from "../../live/live-state.js";
+import { ZonePagination } from "./ZonePagination.js";
+import "./zone-list.css";
 
-/** Zones above normal first. Each row: name, level chip, dark share as a thin bar with its figure. */
+const PAGE_SIZE = 6;
+
+function CountryCard(props: {
+  readonly zone: ZoneRow;
+  readonly selected: boolean;
+  readonly onSelect: () => void;
+}): ReactElement {
+  const { t, language } = useLanguage();
+  const { zone } = props;
+  const hasReading = !zone.greyed && zone.level !== "no_reading";
+  const signal = hasReading ? (zone.level === "none" ? "normal" : "alert") : "unknown";
+  const devices = hasReading ? zone.devices : null;
+  const share =
+    devices !== null && devices.expected > 0
+      ? Math.min(1, Math.max(0, devices.reported / devices.expected))
+      : null;
+  const percent = share === null ? "" : formatPercent(share);
+  const count = (value: number) => localNumeral(language, formatCount(value));
+
+  return (
+    <button
+      type="button"
+      className="zone-card"
+      data-zone={zone.code}
+      data-signal={signal}
+      aria-pressed={props.selected}
+      onClick={props.onSelect}
+    >
+      <span className="zone-card-heading">
+        <span className="zone-card-code" aria-hidden="true">
+          {zone.code}
+        </span>
+        <LevelChip level={zone.level} grey={zone.greyed} />
+      </span>
+      <span className="zone-name">{zone.name}</span>
+      {devices !== null && share !== null ? (
+        <span className="zone-share">
+          <span className="zone-meter-label">
+            <span>
+              {t("{reporting} of {expected} devices reporting", {
+                reporting: count(devices.reported),
+                expected: count(devices.expected),
+              })}
+            </span>
+            <strong>{percent}</strong>
+          </span>
+          <Bar
+            share={share}
+            label="{share} of devices reporting"
+            labelValues={{ share: percent }}
+            alert={signal === "alert"}
+          />
+        </span>
+      ) : (
+        hasReading && (
+          <span className="zone-card-note">
+            {zone.darkShare === null
+              ? t("No device count")
+              : t("{share} dark, estimated", { share: formatPercent(zone.darkShare) })}
+          </span>
+        )
+      )}
+    </button>
+  );
+}
+
 export function ZoneList(props: {
+  readonly codes: readonly string[];
   readonly zones: readonly ZoneRow[];
   readonly selected: string | null;
   readonly onSelect: (zone: string) => void;
 }): ReactElement {
+  const { t, language } = useLanguage();
+  const { selected } = props;
+  const [navigation, setNavigation] = useState({ page: 1, selected });
+  const readings = new Map(props.zones.map((zone) => [zone.code, zone]));
+  const rows = props.codes
+    .map(
+      (code): ZoneRow =>
+        readings.get(code) ?? {
+          code,
+          name: zoneName(code, language),
+          level: "no_reading",
+          darkShare: null,
+          probability: null,
+          devices: null,
+          greyed: false,
+        },
+    )
+    .sort((a, b) => a.name.localeCompare(b.name, language));
+  const total = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  const selectedIndex = rows.findIndex(({ code }) => code === selected);
+  const page =
+    navigation.selected !== selected && selectedIndex >= 0
+      ? Math.floor(selectedIndex / PAGE_SIZE) + 1
+      : Math.min(navigation.page, total);
+  const goTo = (next: number) => setNavigation({ page: next, selected });
+
   return (
-    <nav className="zone-list" aria-label="Zones by level">
-      <ShowAll
-        label="Zones"
-        items={props.zones}
-        render={(z) => (
-          <button
-            type="button"
-            className="map-zone-row"
-            data-zone={z.code}
-            aria-pressed={props.selected === z.code}
-            onClick={() => props.onSelect(z.code)}
-          >
-            <span className="zone-name">{z.name}</span>
-            <LevelChip level={z.level} grey={z.greyed} />
-            {z.level === "no_reading" ? (
-              <span className="small">no reading</span>
-            ) : (
-              <span className="zone-share">
-                <Bar
-                  share={z.darkShare}
-                  label="Dark share"
-                  alert={z.level === "confirmed" && !z.greyed}
-                />
-                <span className="mono small">
-                  {z.darkShare === null ? "n/a" : formatPercent(z.darkShare)} dark
-                </span>
-              </span>
-            )}
-          </button>
-        )}
-      />
-    </nav>
+    <div className="zone-list">
+      <ul className="zone-cards" aria-label={t("Monitored countries")}>
+        {rows.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map((zone) => (
+          <li key={zone.code}>
+            <CountryCard
+              zone={zone}
+              selected={selected === zone.code}
+              onSelect={() => {
+                goTo(page);
+                props.onSelect(zone.code);
+              }}
+            />
+          </li>
+        ))}
+      </ul>
+      {total > 1 && <ZonePagination page={page} total={total} onChange={goTo} />}
+    </div>
   );
 }

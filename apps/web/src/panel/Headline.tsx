@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import type { ReplayBundle, ZoneResult } from "@flatline/catalog-types";
 import { NOT_DRAWN_NO_SHAPE } from "../copy/copy.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { zoneName } from "../copy/zone-name.js";
 import { KindLabel } from "../copy/word-rule.js";
 import { Figure, type FigureProps } from "../figure/Figure.js";
@@ -21,21 +22,22 @@ export interface HeadlineProps {
   readonly compact?: boolean;
 }
 
-export const PROVISIONAL_NOTE = "These figures are provisional and may change as late data arrive.";
+export const PROVISIONAL_NOTE = "This is the first estimate. It may change as late data arrive.";
 
 export function Headline(props: HeadlineProps): ReactElement {
+  const { language, t } = useLanguage();
   const { bundle, zone, result, mode } = props;
   const title = (
     <h3 className="zone-name" data-panel="zone-name">
-      {zoneName(zone)}
+      {zoneName(zone, language)}
     </h3>
   );
-  const shape = props.noShape ? <p data-panel="no-shape">{NOT_DRAWN_NO_SHAPE}</p> : null;
+  const shape = props.noShape ? <p data-panel="no-shape">{t(NOT_DRAWN_NO_SHAPE)}</p> : null;
   if (result === undefined || isHatched(result)) {
     return (
       <header data-panel="headline">
         {title}
-        <p data-panel="hatched">{hatchedText(result?.note, props.warmingUp === true)}</p>
+        <p data-panel="hatched">{t(hatchedText(result?.note, props.warmingUp === true))}</p>
         {shape}
       </header>
     );
@@ -47,8 +49,8 @@ export function Headline(props: HeadlineProps): ReactElement {
     <header data-panel="headline" data-level={result.level}>
       {title}
       <p data-panel="level">
-        <span className="level-word">{levelWord(result.level)}</span>
-        {result.episode.recovering ? <span data-panel="recovering"> Recovering</span> : null}
+        <span className="level-word">{t(levelWord(result.level))}</span>
+        {result.episode.recovering ? <span data-panel="recovering"> {t("Recovering")}</span> : null}
         {kind !== null && (
           <span className="kind-word">
             {" "}
@@ -62,9 +64,11 @@ export function Headline(props: HeadlineProps): ReactElement {
         </p>
       )}
       <HeadlineSentence result={result} mode={mode} />
-      {since !== null && <p data-panel="open-since">Open since {zoneLabel(since, tz)}</p>}
+      {since !== null && (
+        <p data-panel="open-since">{t("Open since {time}", { time: zoneLabel(since, tz) })}</p>
+      )}
       {props.compact === true ? null : <MagnitudeLine result={result} mode={mode} />}
-      {result.provisional && <p data-panel="provisional">{PROVISIONAL_NOTE}</p>}
+      {result.provisional && <p data-panel="provisional">{t(PROVISIONAL_NOTE)}</p>}
       {shape}
     </header>
   );

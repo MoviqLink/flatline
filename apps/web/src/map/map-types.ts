@@ -1,6 +1,20 @@
 // The part of a maplibre-gl Map that the observatory uses. The real Map satisfies it; tests
 // pass a fake, because WebGL does not exist in jsdom.
-import type { HatchImage } from "./hatch.js";
+import type { CanvasFactory, HatchImage } from "./hatch.js";
+import type { FetchLike } from "./countries.js";
+import type { PublicAirport } from "./public-airports.js";
+import type { LiveMapProps } from "./live-zones.js";
+
+/** Test seams. The lazy chunk is rendered with no props and uses the defaults. */
+export interface MapProps {
+  readonly mapFactory?: MapFactory;
+  readonly fetchImpl?: FetchLike;
+  readonly canvasFactory?: CanvasFactory;
+  readonly replayHeat?: boolean;
+  readonly publicSites?: readonly PublicAirport[];
+  /** The live reading, drawn without a bundle: zones, their states and a click handler. */
+  readonly live?: LiveMapProps;
+}
 
 export type MapHandler = (event: {
   features?: { properties?: Record<string, unknown> | null }[];

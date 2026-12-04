@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import type { LoadResult, FetchLike } from "../data/loaders.js";
 import { METHOD_HREF, METHOD_LINK_TEXT, METHOD_UNAVAILABLE } from "./words.js";
 
@@ -37,17 +38,18 @@ export function MethodSection(props: {
   readonly method: MethodText | null;
   readonly title: string;
 }): ReactElement {
+  const { t } = useLanguage();
   const { method } = props;
   return (
-    <section className="scoreboard-method" aria-label={props.title}>
-      <h2>{props.title}</h2>
+    <section className="scoreboard-method" aria-label={t(props.title)}>
+      <h2>{t(props.title)}</h2>
       {method !== null && method.available ? (
-        method.paragraphs.slice(0, 2).map((p, i) => <p key={i}>{p}</p>)
+        method.paragraphs.slice(0, 2).map((p, i) => <p key={i}>{t(p)}</p>)
       ) : (
-        <p>{METHOD_UNAVAILABLE}</p>
+        <p>{t(METHOD_UNAVAILABLE)}</p>
       )}
       <p>
-        <a href={METHOD_HREF}>{METHOD_LINK_TEXT}</a>
+        <a href={METHOD_HREF}>{t(METHOD_LINK_TEXT)}</a>
       </p>
     </section>
   );

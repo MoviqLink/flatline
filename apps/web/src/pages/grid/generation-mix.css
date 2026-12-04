@@ -1,0 +1,55 @@
+.power-source-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(150px, 28vw, 190px)), 1fr));
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.power-source-grid > div {
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid var(--hairline);
+  border-block-start-width: 2px;
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.power-source-grid dt {
+  min-block-size: 2.45em;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.power-source-grid dd {
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.generation-source-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+  color: var(--ink);
+}
+
+.generation-source-share {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--track);
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.power-source-grid dd small {
+  color: var(--ink-soft);
+}
+
+.power-source-grid .fact-footer {
+  margin: 8px 0 0;
+}

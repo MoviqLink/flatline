@@ -1,12 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { fetchSources, filesOf } from "./fetch-sources.ts";
-import type { FetchDeps } from "./http.ts";
+import type { FetchDeps, SourceResult } from "./http.ts";
 import { liveWindow } from "./fetch-window.ts";
+import { SENSOR_DAY_URL, fetchRadio, fetchSensors, radioQuery } from "./sources-devices.ts";
 import { fakeDeps, NOW } from "./testkit.ts";
+import * as kit from "./testkit-devices.ts";
 
 const sourcesDoc = readFileSync(new URL("../../docs/SOURCES.md", import.meta.url), "utf8");
-const ZONES = ["ES", "DE", "PT"];
+const ZONES = ["ES", "DE", "PT", "FR", "GB"];
+const COUNTED = ["sensor-community", "wspr"];
 const w = liveWindow(NOW);
 const answered = (rs: Awaited<ReturnType<typeof fetchSources>>): string[] =>
   rs.filter((r) => r.answered).map((r) => r.id);
@@ -39,8 +42,10 @@ describe("fetchSources", () => {
       ["api.ioda.inetintel.cc.gatech.edu", "stat.ripe.net"],
     ]) {
       const rs = await fetchSources(fakeDeps({ zones: ZONES, down }), ZONES, w);
-      expect(rs).toHaveLength(5);
-      expect(answered(rs)).toEqual(down[0] === "atlas.ripe.net" ? [] : ["ripe-atlas"]);
+      expect(rs).toHaveLength(9);
+      expect(answered(rs)).toEqual(
+        down[0] === "atlas.ripe.net" ? COUNTED : ["ripe-atlas", ...COUNTED],
+      );
       expect(rs.filter((r) => !r.answered).every((r) => r.note !== null)).toBe(true);
     }
   });
@@ -74,7 +79,7 @@ describe("fetchSources", () => {
         throw new Error("sync");
       }) as typeof fetch,
     };
-    expect(await fetchSources(throwing, ZONES, w)).toHaveLength(5);
+    expect(await fetchSources(throwing, ZONES, w)).toHaveLength(9);
   });
 
   it("carries nothing between calls", async () => {
@@ -82,5 +87,56 @@ describe("fetchSources", () => {
     const b = await fetchSources(fakeDeps({ zones: ZONES, down: ["atlas.ripe.net"] }), ZONES, w);
     expect(Object.keys(filesOf(a)).length).toBeGreaterThan(0);
     expect(filesOf(b)).toEqual({});
+  });
+});
+
+describe("air sensors and radio receivers: counted, not weighed", () => {
+  const each = { reported: kit.PLACES_PER_ZONE - kit.PLACES_QUIET, expected: kit.PLACES_PER_ZONE };
+  const serving = (body: (url: string) => unknown): FetchDeps => ({
+    fetch: ((u: string) =>
+      Promise.resolve(new Response(JSON.stringify(body(u))))) as unknown as typeof fetch,
+    pause: () => Promise.resolve(),
+    timeoutMs: 5,
+  });
+  /** Why each source counted nothing; "counted" where one did. */
+  const notes = async (...rs: Promise<SourceResult>[]): Promise<unknown[]> =>
+    (await Promise.all(rs)).map((r) => (r.answered || r.counts ? "counted" : r.note));
+
+  it("count places per watched zone and receivers over the world, and give the engine no file", async () => {
+    const deps = fakeDeps({ zones: [...ZONES, "FR"] });
+    const air = await fetchSensors(deps, ["ES", "PT", "KE"], w);
+    expect(air.counts?.byZone).toEqual({ ES: each, PT: each, KE: { reported: 0, expected: 0 } });
+    expect(air.counts?.total).toEqual({ reported: 2 * each.reported, expected: 2 * each.expected });
+    expect(air.counts?.observedAt).toBe(NOW - 30);
+    const radio = await fetchRadio(deps, w);
+    expect(radio.counts).toMatchObject({ family: "radio", byZone: {}, total: kit.RADIO_COUNTS });
+    expect(radio.counts?.observedAt).toBe(w.end - 120);
+    expect([air.answered, air.files, radio.answered, radio.files]).toEqual([true, {}, true, {}]);
+    expect(deps.calls).toHaveLength(3);
+  });
+
+  it("asks the radio source for three numbers over the window, and for no call sign or position", () => {
+    const q = radioQuery(w);
+    const range = `time >= toDateTime(${String(w.start)}) AND time < toDateTime(${String(w.end)})`;
+    expect(q).toContain(`FROM wspr.rx WHERE ${range} FORMAT JSONCompact`);
+    expect(q).toContain(`uniqExactIf(rx_sign, time >= toDateTime(${String(w.end - 1200)}))`);
+    expect(q.match(/ AS \w+/g)).toEqual([" AS expected", " AS reported", " AS newest"]);
+    expect(q).not.toMatch(/GROUP BY|rx_lat|rx_lon|rx_loc|tx_/);
+  });
+
+  it("an old, unreadable or impossible answer counts nothing and says why", async () => {
+    const old = fakeDeps({ zones: ZONES }, NOW - 3600);
+    const dayOld = (u: string): number => (u === SENSOR_DAY_URL ? NOW - 7200 : NOW);
+    const late = serving((u) => kit.sensorFile(ZONES, dayOld(u), true));
+    const stale = "its newest observation is too old to count";
+    expect(
+      await notes(fetchSensors(old, ZONES, w), fetchRadio(old, w), fetchSensors(late, ZONES, w)),
+    ).toEqual([stale, stale, stale]);
+    const junk = serving(() => ({ unexpected: true }));
+    const more = serving(() => kit.radioAnswer(NOW, { expected: 5, reported: 6 }));
+    const unreadable = "its reply could not be read";
+    expect(
+      await notes(fetchSensors(junk, ZONES, w), fetchRadio(junk, w), fetchRadio(more, w)),
+    ).toEqual([unreadable, unreadable, unreadable]);
   });
 });

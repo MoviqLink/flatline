@@ -1,3 +1,4 @@
+import type { PowerSeries } from "./power-comparison.ts";
 // The files of one reading, as text, from a built bundle. Pure: same bundle, same input, same
 // `now` give the same bytes. The restricted-value check runs here, before anything is written.
 import type { ReplayBundle, StateFile } from "@flatline/catalog-types";
@@ -10,6 +11,7 @@ import type { SourceResult } from "./http.ts";
 import { litePages } from "./lite-pages.ts";
 import { findLeak, findRestricted, restrictedValues, scaledRestricted } from "./no-raw.ts";
 import { fitLive } from "./thin-bundle.ts";
+import type { InstalledPower } from "./electricity-types.ts";
 import { toState } from "./to-state.ts";
 
 export interface FilesArgs {
@@ -18,6 +20,9 @@ export interface FilesArgs {
   readonly window: LiveWindow;
   readonly now: number;
   readonly results: readonly SourceResult[];
+  readonly externalPower?: readonly PowerSeries[];
+  readonly distributorOutages?: StateFile["distributorOutages"];
+  readonly installed?: Readonly<Record<string, InstalledPower>>;
   readonly previous: StateFile | null;
   readonly refresh: boolean;
 }
@@ -38,7 +43,12 @@ export function buildFiles(a: FilesArgs): Built<{ files: Map<string, string>; st
 }
 
 function render(a: FilesArgs): Built<{ files: Map<string, string>; stride: number }> {
-  const state = toState(a);
+  const state = {
+    ...toState(a),
+    ...(a.distributorOutages === undefined || Object.keys(a.distributorOutages).length === 0
+      ? {}
+      : { distributorOutages: a.distributorOutages }),
+  };
   const checked = validateStateFile(JSON.parse(JSON.stringify(state)));
   if (!checked.ok) return { ok: false, error: `state file invalid at ${checked.path}` };
   const fit = fitLive(a.bundle);
@@ -52,5 +62,7 @@ function render(a: FilesArgs): Built<{ files: Map<string, string>; stride: numbe
   }
   for (const [name, html] of Object.entries(litePages(state, a.refresh)))
     files.set(`lite/${name}`, html);
+  for (const [name, html] of Object.entries(litePages(state, a.refresh, "es")))
+    files.set(`lite/es/${name}`, html);
   return { ok: true, value: { files, stride: fit.stride } };
 }

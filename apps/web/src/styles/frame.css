@@ -58,6 +58,21 @@
   background: var(--night);
 }
 
+.status-pill[data-kind="quiet"] {
+  border-color: var(--hairline);
+  border-radius: 12px;
+  color: var(--ink);
+  gap: 7px;
+}
+
+.status-pill[data-kind="quiet"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--stable);
+}
+
 .status-pill[data-kind="confirmed"] {
   border-color: var(--confirmed);
   color: var(--confirmed);
@@ -67,6 +82,7 @@
   border-style: dashed;
 }
 
+.status-pill[data-kind="partial"],
 .status-pill[data-kind="stale"],
 .status-pill[data-kind="not_live"] {
   border: 1px dashed var(--stale);

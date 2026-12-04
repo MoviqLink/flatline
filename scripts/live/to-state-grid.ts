@@ -1,13 +1,24 @@
 // The `grid` part: per zone where an operator publishes demand through an adapter, the latest
-// demand, the reference it is compared with, their ratio and the last eight hours. Figures come
+// demand, the reference it is compared with, their ratio, the last eight hours and, where the
+// source lists it, the generation by source (to-state-generation.ts). Figures come
 // from the adapters' observations; a value the source did not publish stays null, never zero.
-import type { Fact, GridZone, NoGridFeed } from "@flatline/catalog-types";
+import type { Fact, GridZone, NoGridFeed, StateFile } from "@flatline/catalog-types";
 import type { LevelObservation } from "@flatline/engine";
 import type { ZoneInput } from "../build-catalog/types.ts";
 import { OBSERVATORY_WINDOW, sameDayBaseline } from "@flatline/engine";
 import type { DetectorSettings } from "@flatline/engine";
 import { BIN_SECONDS } from "./fetch-window.ts";
 import type { SourceResult } from "./http.ts";
+import { operatorFeeds } from "./sources-operators.ts";
+import { generationOf } from "./to-state-generation.ts";
+import { electricityOf } from "./to-state-electricity.ts";
+import { ENERGY_HISTORY_SECONDS } from "./electricity-window.ts";
+import type { ElectricityDetails, InstalledPower } from "./electricity-types.ts";
+import type { GenerationMix } from "@flatline/catalog-types";
+import { previousElectricity } from "./previous-electricity.ts";
+
+/** The one zone each operator publishes for, for the modules that read this one. */
+export { OPERATOR_ZONE } from "./operator-reshape.ts";
 
 /** The reasons the sources gave for the zones they have no data for, by zone. */
 const absentOf = (results: readonly SourceResult[]): Record<string, string> =>
@@ -15,7 +26,7 @@ const absentOf = (results: readonly SourceResult[]): Record<string, string> =>
 
 const NO_FEED: NoGridFeed = {
   operatorFeed: false,
-  note: "No grid operator publishes demand for this zone through a source we read.",
+  note: "No demand was observed for this zone in the current window.",
 };
 
 function demandSeries(z: ZoneInput): { signal: string; values: (number | null)[] } | null {
@@ -40,26 +51,42 @@ export interface GridArgs {
   readonly input: { readonly start: number; readonly settings: DetectorSettings };
   readonly now: number;
   readonly results: readonly SourceResult[];
+  readonly installed?: Readonly<Record<string, InstalledPower>>;
+  readonly previous?: StateFile | null;
 }
 
 export function gridOf(
   z: ZoneInput,
   a: GridArgs,
   baseline: { kind: string; weeks: number } | null,
-): GridZone | NoGridFeed {
+): (GridZone | NoGridFeed) & {
+  readonly details?: ElectricityDetails;
+  readonly generation?: GenerationMix | null;
+} {
   const { start, settings } = a.input;
   const binSeconds = BIN_SECONDS;
   const retrievedAt = a.now;
   const absentReason = absentOf(a.results)[z.zone];
   const s = demandSeries(z);
   const d = z.descriptors.find((x) => x.family === "grid");
-  if (s === null || d === undefined)
-    return absentReason === undefined ? NO_FEED : { ...NO_FEED, note: absentReason };
-  let last = -1;
-  s.values.forEach((v, i) => {
-    if (v !== null) last = i;
-  });
-  if (last < 0) return NO_FEED;
+  const last = s?.values.reduce((index: number, v, i) => (v === null ? index : i), -1) ?? -1;
+  const hasDemand = s !== null && d !== undefined && last >= 0;
+  const old = previousElectricity(a.previous?.grid[z.zone], a.now, hasDemand);
+  const generation =
+    generationOf(z.zone, a.results, a.now - ENERGY_HISTORY_SECONDS, a.now) ?? old.generation;
+  const current = electricityOf(z.zone, a.results, a.now, hasDemand);
+  const details = { ...old.details, ...current };
+  const installed = a.installed?.[z.zone];
+  const extra =
+    installed !== undefined
+      ? { details: { ...details, installed } }
+      : Object.values(details).some((fact) => fact !== undefined)
+        ? { details }
+        : {};
+  if (!hasDemand) {
+    const noFeed = absentReason === undefined ? NO_FEED : { ...NO_FEED, note: absentReason };
+    return generation === null ? { ...noFeed, ...extra } : { ...noFeed, ...extra, generation };
+  }
   const latest = s.values[last] as number;
   const at = start + last * binSeconds;
   // The reference is the baseline the engine itself holds for this bin; where it has none, none is shown.
@@ -75,7 +102,7 @@ export function gridOf(
   ): Fact => ({
     value,
     unit,
-    sourceId: s.signal === "real" ? ["ree"] : ["energy-charts"],
+    sourceId: [s.signal === "real" ? "ree" : (operatorFeeds(a.results)[z.zone] ?? "energy-charts")],
     observedAt: at,
     retrievedAt,
     certainty,
@@ -88,5 +115,7 @@ export function gridOf(
     baseline: ref === null ? null : baseline,
     ratio: ref === null ? null : fact(latest / ref, "ratio", "inferred", at),
     series: s.values.map((value, i) => ({ t: start + i * binSeconds, value })),
+    generation,
+    ...extra,
   };
 }

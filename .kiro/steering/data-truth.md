@@ -19,7 +19,7 @@ Every figure shown to a user or written into a generated file is a `Fact`:
 
 ## Rules
 
-1. The UI renders the certainty label and the source next to every figure. No bare numbers.
+1. Show source, observation time and certainty with the figure. Figures that share all three may use one visible footer within their card or chart. Keep a separate attribution for differing origins or certainty. Identify calculated shares and sums.
 2. No figure is typed by hand into copy, README or UI. Text pulls from generated JSON.
 3. Stale data is shown as stale. Every source has a maximum age. Beyond it the witness is "stale" and contributes no evidence.
 4. A source that cannot be reached is not evidence of an outage. Keep "source unreachable" apart from "devices went quiet".

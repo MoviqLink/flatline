@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { Figure, type FigureProps } from "../figure/Figure.js";
 import { formatUtc, toInstant } from "../figure/instant.js";
 import type { OnsetMark, TimeScale } from "./scale.js";
@@ -20,6 +21,7 @@ export interface ChartFrameProps {
 
 /** Axis, current-Bin line, onset mark and the time labels shared by every chart. */
 export function ChartFrame(props: ChartFrameProps): ReactElement {
+  const { t } = useLanguage();
   const { scale, onset } = props;
   const bins = scale.bins;
   const cx = scale.xOf(props.currentBin);
@@ -52,7 +54,7 @@ export function ChartFrame(props: ChartFrameProps): ReactElement {
             strokeDasharray="2 3"
           />
           <text x={ox + 3} y={PLOT.top + 8} fill="var(--ink-soft)" fontSize={13}>
-            {onset.label}
+            {t(onset.label)}
           </text>
         </g>
       )}
@@ -90,8 +92,9 @@ export interface SummaryListProps {
 
 /** The text summary of a chart. Every value renders through Figure. */
 export function SummaryList({ summary, figureFor, mode }: SummaryListProps): ReactElement {
+  const { t } = useLanguage();
   if (summary.first === null || summary.lowest === null || summary.last === null) {
-    return <p className="chart-summary">{summary.text}</p>;
+    return <p className="chart-summary">{t(summary.text)}</p>;
   }
   const rows: [string, SummaryValue][] = [
     ["First", summary.first],
@@ -102,8 +105,8 @@ export function SummaryList({ summary, figureFor, mode }: SummaryListProps): Rea
     <ul className="chart-summary">
       {rows.map(([name, v]) => (
         <li key={name}>
-          {name}: <Figure {...figureFor(v)} mode={mode} />
-          {name === "Lowest" ? ` at ${formatUtc(v.t)}` : ""}
+          {t(name)}: <Figure {...figureFor(v)} mode={mode} />
+          {name === "Lowest" ? t(" at {time}", { time: formatUtc(v.t, t) }) : ""}
         </li>
       ))}
     </ul>

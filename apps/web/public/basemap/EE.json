@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "EE",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Tallinn",
+      "kind": "city",
+      "name": "Tallinn",
+      "names": { "en": "Tallinn", "es": "Tallin" },
+      "lon": 24.75,
+      "lat": 59.4167,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "EST-1654",
+      "kind": "administrative",
+      "name": "Harju",
+      "names": { "en": "Harju", "es": "Harju", "fr": "Harju" },
+      "lon": 25.1734,
+      "lat": 59.3206,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1660",
+      "kind": "administrative",
+      "name": "Hiiu",
+      "names": { "en": "Hiiu", "es": "Hiiu", "fr": "Hiiu" },
+      "lon": 22.5428,
+      "lat": 58.8594,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1655",
+      "kind": "administrative",
+      "name": "Ida-Viru",
+      "names": { "en": "Ida-Viru", "es": "Ida-Viru", "fr": "Viru oriental" },
+      "lon": 27.4446,
+      "lat": 59.1333,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1656",
+      "kind": "administrative",
+      "name": "Järva",
+      "names": { "en": "Järva", "es": "Järva", "fr": "Järva" },
+      "lon": 25.6829,
+      "lat": 58.9729,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1657",
+      "kind": "administrative",
+      "name": "Jõgeva",
+      "names": { "en": "Jõgeva", "es": "Jõgeva", "fr": "Jõgeva" },
+      "lon": 26.5975,
+      "lat": 58.7313,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1661",
+      "kind": "administrative",
+      "name": "Lääne",
+      "names": { "en": "Lääne", "es": "Lääne", "fr": "Lääne" },
+      "lon": 23.2541,
+      "lat": 59.0075,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1658",
+      "kind": "administrative",
+      "name": "Lääne-Viru",
+      "names": { "en": "Lääne-Viru", "es": "Lääne-Viru", "fr": "Viru occidental" },
+      "lon": 26.3773,
+      "lat": 59.229,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2346",
+      "kind": "administrative",
+      "name": "Pärnu",
+      "names": { "en": "Pärnu", "es": "Pärnu", "fr": "Pärnu" },
+      "lon": 23.9802,
+      "lat": 58.1294,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2347",
+      "kind": "administrative",
+      "name": "Põlva",
+      "names": { "en": "Põlva", "es": "Põlva", "fr": "Põlva" },
+      "lon": 27.1696,
+      "lat": 58.0905,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2348",
+      "kind": "administrative",
+      "name": "Rapla",
+      "names": { "en": "Rapla", "es": "Rapla", "fr": "Rapla" },
+      "lon": 24.6953,
+      "lat": 58.9829,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2352",
+      "kind": "administrative",
+      "name": "Saare",
+      "names": { "en": "Saare", "es": "Saare", "fr": "Saare" },
+      "lon": 23.2464,
+      "lat": 57.8027,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-1659",
+      "kind": "administrative",
+      "name": "Tartu",
+      "names": { "en": "Tartu", "es": "Tartu", "fr": "Tartu" },
+      "lon": 26.7967,
+      "lat": 58.3727,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2349",
+      "kind": "administrative",
+      "name": "Valga",
+      "names": { "en": "Valga", "es": "Valga", "fr": "Valga" },
+      "lon": 26.0733,
+      "lat": 57.9402,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2350",
+      "kind": "administrative",
+      "name": "Viljandi",
+      "names": { "en": "Viljandi", "es": "Viljandi", "fr": "Viljandi" },
+      "lon": 25.5603,
+      "lat": 58.3005,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "EST-2351",
+      "kind": "administrative",
+      "name": "Võru",
+      "names": { "en": "Võru", "es": "Võru", "fr": "Võru" },
+      "lon": 26.9602,
+      "lat": 57.7735,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

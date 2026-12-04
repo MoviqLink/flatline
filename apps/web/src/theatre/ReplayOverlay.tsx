@@ -1,73 +1,42 @@
-import { useMemo, type ReactElement } from "react";
-import { useBundle } from "../data/BundleContext.js";
-import { Figure, FigureSourcesContext } from "../figure/Figure.js";
-import { DARK_SHARE_WORDING, SIMULATION_LABEL } from "../copy/copy.js";
-import { zoneName } from "../copy/zone-name.js";
+import type { ReactElement } from "react";
+import { SIMULATION_LABEL } from "../copy/copy.js";
 import { PAGE_TEXT } from "../copy/pages.js";
 import { Words } from "../copy/word-rule.js";
-import { buildRailSnapshot, hatchedText, levelWord, orderRail } from "../rail/order.js";
-import { useFigureMode } from "../shell/figure-mode.js";
+import { zoneName } from "../copy/zone-name.js";
+import { useBundle } from "../data/BundleContext.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
+import { hatchedText, isHatched } from "../rail/order.js";
 import { isWarmingUp } from "../timebar/replay-start.js";
-import { zoneLabel } from "../time/labels.js";
 
-/** Over the map, top left: place and date, the level word, since when, probability, dark share. */
-export function ReplayOverlay(): ReactElement | null {
+export function ReplayOverlay(): ReactElement {
   const { bundle, selectedBin, selectedZone } = useBundle();
-  const mode = useFigureMode();
-  const zone = useMemo(
-    () => selectedZone ?? orderRail(buildRailSnapshot(bundle, selectedBin))[0]?.zone ?? null,
-    [selectedZone, bundle, selectedBin],
-  );
-  if (zone === null) return null;
-  const result = bundle.results[zone]?.[String(selectedBin)];
-  const tz = bundle.zoneTimeZones[zone] ?? bundle.timeZone;
-  const shown = result !== undefined && result.witnesses.used.length > 0 && result.note === null;
-  const word = shown
-    ? levelWord(result.level)
-    : hatchedText(result?.note, isWarmingUp(bundle, zone, selectedBin));
-  const interval = result?.fusedDarkShareInterval;
+  const { language, t } = useLanguage();
+  const zone = selectedZone ?? bundle.zones[0];
+  const result = zone === undefined ? undefined : bundle.results[zone]?.[String(selectedBin)];
+  const valid = result !== undefined && !isHatched(result);
+  const word = valid
+    ? { none: "Normal signal level", watch: "On watch", confirmed: "Confirmed" }[result.level]
+    : hatchedText(result?.note, zone !== undefined && isWarmingUp(bundle, zone, selectedBin));
+  const cadence = ((bundle.bins[1] ?? selectedBin) - (bundle.bins[0] ?? selectedBin)) / 60;
   return (
     <div className="replay-overlay" data-theatre="overlay">
-      <h1 className="replay-title">
-        <Words text={bundle.name} />
-      </h1>
-      <p className="small" data-opening>
-        {bundle.kind === "simulation" ? SIMULATION_LABEL : PAGE_TEXT.replay.opening}
-      </p>
-      <p className="display replay-place">{zoneName(zone)}</p>
-      <p className="replay-level level-word" data-level={shown ? result.level : "no_reading"}>
-        {word}
-      </p>
-      <FigureSourcesContext.Provider value="on-demand">
-        {shown && (
-          <>
-            {result.episode.open && result.episode.openedAt !== null && (
-              <p className="mono">since {zoneLabel(result.episode.openedAt, tz)}</p>
-            )}
-            <p>
-              Probability{" "}
-              <FigureSourcesContext.Provider value="value-only">
-                <Figure {...result.pOutage} provisional={result.provisional} mode={mode} />
-              </FigureSourcesContext.Provider>
-            </p>
-            <p>
-              Dark share{" "}
-              <Figure
-                {...result.fusedDarkShare}
-                unitLabel={DARK_SHARE_WORDING}
-                provisional={result.provisional}
-                mode={mode}
-              />
-              {interval !== undefined && interval.lower !== null && (
-                <span className="mono small">
-                  {" "}
-                  ({interval.lower.value.toFixed(2)} to {interval.upper.value.toFixed(2)})
-                </span>
-              )}
-            </p>
-          </>
-        )}
-      </FigureSourcesContext.Provider>
+      <div>
+        <h1 className="replay-title">
+          <Words text={bundle.name} />
+        </h1>
+        <p className="small">
+          <span data-opening>
+            {bundle.kind === "simulation" ? t(SIMULATION_LABEL) : t(PAGE_TEXT.replay.opening)}
+          </span>
+          {cadence > 0 && <> · {t("One step every {minutes} min", { minutes: cadence })}</>}
+        </p>
+      </div>
+      {zone !== undefined && (
+        <div className="replay-level" data-level={valid ? result.level : "no_reading"}>
+          <span>{zoneName(zone, language)}</span>
+          <strong>{t(word)}</strong>
+        </div>
+      )}
     </div>
   );
 }

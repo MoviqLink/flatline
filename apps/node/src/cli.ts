@@ -11,8 +11,10 @@ import { createInterface } from "node:readline";
 import type { Readable, Writable } from "node:stream";
 import type { DeliveryClient } from "./delivery.ts";
 import { parseOptions, USAGE } from "./options.ts";
-import type { NodeConfig } from "./options.ts";
-import { readPower } from "./power-reader.ts";
+import type { ReportingConfig } from "./options.ts";
+import { nutReading, readPower } from "./power-reader.ts";
+import { readNutStatus } from "./nut-power.ts";
+import { NutFiles } from "./nut-journal.ts";
 import type { PowerReaderIO, Reading } from "./power-reader.ts";
 import { initialState, step } from "./program.ts";
 import { ReportQueue } from "./queue.ts";
@@ -27,7 +29,7 @@ export interface CliIO {
   readonly stderr: Writable;
   /** UTC epoch seconds now, may be fractional. */
   readonly now: () => number;
-  /** Wait for the next poll of a file or command. False when the node must stop. */
+  /** Wait for the next poll of a file, command or UPS. False when the node must stop. */
   readonly nextPoll: () => Promise<boolean>;
   /** File text, null when there is no file, a throw when it cannot be read. */
   readonly readText: (path: string) => string | null;
@@ -35,10 +37,11 @@ export interface CliIO {
   readonly writeText: (path: string, text: string) => void;
   /** Exit code, null when the command could not start. */
   readonly runCommand: (command: string) => number | null;
+  readonly readNutStatus?: ((name: string) => string | null) | undefined;
   readonly delivery: (url: string) => DeliveryClient;
 }
 
-async function setup(config: NodeConfig, io: CliIO, warn: (line: string) => void) {
+async function setup(config: ReportingConfig, io: CliIO, warn: (line: string) => void) {
   const id = loadOrCreateId({
     read: () => {
       try {
@@ -68,43 +71,54 @@ export async function runCli(argv: readonly string[], io: CliIO): Promise<number
     warn(USAGE);
     return 2;
   }
-  const { config } = parsed;
-  let ready;
-  try {
-    ready = await setup(config, io, warn);
-  } catch {
-    warn("node: the id file could not be written");
-    return 1;
+  const { source, reporting, nutStatusFile } = parsed.config;
+  let ready = null;
+  if (reporting !== null) {
+    try {
+      ready = await setup(reporting, io, warn);
+    } catch {
+      warn("node: the id file could not be written");
+      return 1;
+    }
   }
-  const { id, runner } = ready;
-  await runner.submit([], Math.floor(io.now()));
+  if (ready !== null) await ready.runner.submit([], Math.floor(io.now()));
   let state = initialState();
-  const tick = async (reading: Reading): Promise<void> => {
-    const now = Math.floor(io.now());
-    const out = step(state, { reading, now, id, zone: config.zone });
+  const tick = async (reading: Reading, now: number): Promise<void> => {
+    if (ready === null || reporting === null) return;
+    const out = step(state, { reading, now, id: ready.id, zone: reporting.zone });
     state = out.state;
     if (out.diagnostic !== null) warn(out.diagnostic);
-    await runner.submit(out.reports, now);
+    await ready.runner.submit(out.reports, now);
   };
-  if (config.source.kind === "stdin") {
+  if (source.kind === "stdin") {
     for await (const line of createInterface({ input: io.stdin })) {
       const reader: PowerReaderIO = {
         readFile: () => null,
         runCommand: () => null,
         readLine: () => line,
       };
-      await tick(readPower(config.source, reader));
+      await tick(readPower(source, reader), Math.floor(io.now()));
     }
+  } else if (source.kind === "nut") {
+    const files = nutStatusFile === undefined ? null : new NutFiles(nutStatusFile, io, warn);
+    do {
+      const status = readNutStatus(io.readNutStatus, source.name);
+      const observedAt = Math.floor(io.now());
+      files?.write({ source: "nut", observedAt, ...status });
+      await tick(nutReading(status), observedAt);
+    } while (await io.nextPoll());
   } else {
     const reader: PowerReaderIO = {
       readFile: (p) => io.readText(p),
       runCommand: io.runCommand,
       readLine: () => null,
     };
-    do await tick(readPower(config.source, reader));
+    do await tick(readPower(source, reader), Math.floor(io.now()));
     while (await io.nextPoll());
   }
-  await runner.finish(Math.floor(io.now()));
-  warn(`node: rejected reports: ${String(runner.rejected)}`);
+  if (ready !== null) {
+    await ready.runner.finish(Math.floor(io.now()));
+    warn(`node: rejected reports: ${String(ready.runner.rejected)}`);
+  }
   return 0;
 }

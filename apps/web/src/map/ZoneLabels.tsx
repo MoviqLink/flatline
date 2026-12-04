@@ -1,4 +1,6 @@
 import { useEffect, useReducer, useState, type ReactElement } from "react";
+import { zoneName } from "../copy/zone-name.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import type { ZoneAnchor } from "./countries.js";
 import { LABEL_HEIGHT_PX, labelWidth, visibleLabels, type LabelBox } from "./labels.js";
 import type { MapLike } from "./map-types.js";
@@ -14,6 +16,8 @@ export function ZoneLabels(props: {
   readonly rank?: Readonly<Record<string, number>>;
 }): ReactElement {
   const { map, anchors } = props;
+  const { language } = useLanguage();
+  const name = (a: ZoneAnchor): string => zoneName(a.zone, language, a.name);
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   const [shown, setShown] = useState<ReadonlySet<string> | null>(null);
   useEffect(() => {
@@ -25,7 +29,7 @@ export function ZoneLabels(props: {
           id: a.zone,
           x,
           y,
-          w: labelWidth(a.name),
+          w: labelWidth(name(a)),
           h: LABEL_HEIGHT_PX,
           rank: props.rank?.[a.zone] ?? 0,
         };
@@ -39,7 +43,7 @@ export function ZoneLabels(props: {
       map.off?.("move", move);
       map.off?.("moveend", settle);
     };
-  }, [map, anchors, props.rank]);
+  }, [map, anchors, props.rank, language]);
   return (
     <div className="zone-labels" aria-hidden="true">
       {anchors.map((a) => {
@@ -58,7 +62,7 @@ export function ZoneLabels(props: {
               transform: "translate(-50%, -50%)",
             }}
           >
-            {a.name}
+            {name(a)}
           </span>
         );
       })}

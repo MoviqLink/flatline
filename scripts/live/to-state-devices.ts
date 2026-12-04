@@ -2,13 +2,18 @@
 // expected, over the watch list and per zone, and the reporting share of the last eight hours.
 // Counts come from the device observations (n devices expected, the silent ones named). A family
 // the engine counts by heartbeat has only a worldwide figure; its per-zone counts are not read.
+// A family counted outside the engine (sources-devices.ts) brings its own counts and its rule.
 import type { DeviceCount, DeviceFamily, Fact, ReplayBundle } from "@flatline/catalog-types";
 import type { BuildInput } from "../build-catalog/types.ts";
+import type { SourceResult, Tally } from "./http.ts";
+import { DEVICE_SOURCES } from "./device-coverage-info.ts";
 
 const LABELS: Readonly<Record<string, string>> = {
   "ripe-atlas-probes": "Internet probes",
   "citizen-sensors": "Air sensors",
   radio: "Radio receivers",
+  "awc-metar": DEVICE_SOURCES["awc-metar"].label,
+  opensensemap: DEVICE_SOURCES.opensensemap.label,
 };
 const HEARTBEAT_NOTE = "Counts per zone are not read for this family in a live reading.";
 
@@ -26,6 +31,7 @@ export function devicesOf(
   bundle: ReplayBundle,
   lastBin: number,
   now: number,
+  results: readonly SourceResult[] = [],
 ): Record<string, DeviceFamily> {
   const out: Record<string, DeviceFamily> = {};
   const byZone = new Map<string, Record<string, DeviceCount>>();
@@ -89,6 +95,23 @@ export function devicesOf(
       shareByZone: {},
       note: HEARTBEAT_NOTE,
     };
+  }
+  for (const r of results) {
+    const c = r.answered ? r.counts : undefined;
+    if (c === undefined || out[c.family] !== undefined) continue;
+    const facts = (t: Tally): DeviceCount => ({
+      reported: count(t.reported, [r.id], t.newest || c.observedAt, now),
+      expected: count(t.expected, [r.id], t.newest || c.observedAt, now),
+    });
+    const family = {
+      label: LABELS[c.family] ?? c.family,
+      worldwide: facts(c.total),
+      byZone: Object.fromEntries(Object.entries(c.byZone).map(([z, t]) => [z, facts(t)])),
+      shareByZone: {},
+      note: c.rule,
+      ...(c.publicSites === undefined ? {} : { publicSites: c.publicSites }),
+    };
+    out[c.family] = family;
   }
   return out;
 }

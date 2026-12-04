@@ -1,5 +1,7 @@
 import { useEffect, type ReactElement } from "react";
 import { BeaconLayersProvider } from "../beacons/layers.js";
+import { sourceName } from "../copy/families.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { FamilyCounterBar } from "../beacons/FamilyCounterBar.js";
 import { LayerSwitches } from "../beacons/LayerSwitches.js";
 import { useBundle } from "../data/BundleContext.js";
@@ -11,10 +13,19 @@ import { useRouter } from "../router/Router.js";
 import { TimeBar } from "../timebar/TimeBar.js";
 import { ReplayOverlay } from "./ReplayOverlay.js";
 import { CinemaReadout } from "./CinemaReadout.js";
+import { ReplayBrief } from "./ReplayBrief.js";
+import { ReplayDevices } from "./ReplayDevices.js";
+import { ReplayHeatKey } from "./ReplayHeatKey.js";
+import { ReplayPower } from "./ReplayPower.js";
+import { ReplayTimeline } from "./ReplayTimeline.js";
 import { useShapeCodes } from "./use-shape-codes.js";
 import type { FetchLike } from "../data/loaders.js";
 import "./theatre.css";
 import "./theatre-parts.css";
+import "./replay-desk.css";
+import "./replay-cards.css";
+import "./replay-map.css";
+import "./replay-records.css";
 
 /** Escape leaves cinema mode by dropping `cinema=1` from the address. Nothing else changes. */
 function useEscapeLeavesCinema(): void {
@@ -45,35 +56,61 @@ export function Theatre(props: {
 }): ReactElement {
   const { bundle, selectedZone } = useBundle();
   const shapeCodes = useShapeCodes(props.fetchImpl);
+  const { t } = useLanguage();
   useEscapeLeavesCinema();
   return (
     <BeaconLayersProvider>
-      <section
-        className="theatre"
-        data-event-id={props.eventId}
-        data-kind={bundle.kind}
-        data-panel-open={selectedZone !== null}
-      >
-        <div className="theatre-toolbar">
-          <FamilyCounterBar />
-          <LayerSwitches />
-          {bundle.missingWitnesses.length > 0 ? (
-            <p className="theatre-missing">
-              Not in this replay: {bundle.missingWitnesses.join(", ")}
-            </p>
-          ) : null}
+      <div className="replay-desk">
+        <section
+          className="theatre"
+          data-event-id={props.eventId}
+          data-kind={bundle.kind}
+          data-panel-open={selectedZone !== null}
+        >
+          <div className="theatre-toolbar">
+            {Object.values(bundle.familyCounts).some(
+              (counts) => Object.keys(counts).length > 0,
+            ) && (
+              <details>
+                <summary>{t("Device totals")}</summary>
+                <FamilyCounterBar />
+              </details>
+            )}
+            <LayerSwitches />
+            {props.eventId === "iberia" && (
+              <a className="button" href="/repeticion-iberica.html">
+                {t("Open the interactive replay panel")}
+              </a>
+            )}
+            {bundle.missingWitnesses.length > 0 ? (
+              <p className="theatre-missing">
+                {t("Not in this replay: {sources}", {
+                  sources: bundle.missingWitnesses.map((id) => t(sourceName(id))).join(", "),
+                })}
+              </p>
+            ) : null}
+          </div>
+          <ReplayOverlay />
+          <div className="theatre-map">
+            <MapSlot replayHeat />
+            <ReplayHeatKey />
+          </div>
+          <div className="theatre-sheet">
+            <Rail {...(shapeCodes === null ? {} : { countryCodes: shapeCodes })} />
+            <ZoneSheet {...(shapeCodes === null ? {} : { shapeCodes })} />
+          </div>
+          <CinemaReadout />
+          <TimeBar />
+        </section>
+        <div className="replay-instruments">
+          <ReplayDevices />
+          <ReplayPower fetchImpl={props.fetchImpl} />
         </div>
-        <ReplayOverlay />
-        <div className="theatre-map">
-          <MapSlot />
+        <div className="replay-records">
+          <ReplayTimeline />
+          <ReplayBrief />
         </div>
-        <div className="theatre-sheet">
-          <Rail {...(shapeCodes === null ? {} : { countryCodes: shapeCodes })} />
-          <ZoneSheet {...(shapeCodes === null ? {} : { shapeCodes })} />
-        </div>
-        <CinemaReadout />
-        <TimeBar />
-      </section>
+      </div>
     </BeaconLayersProvider>
   );
 }

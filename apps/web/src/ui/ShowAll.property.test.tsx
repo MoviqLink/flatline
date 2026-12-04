@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import * as fc from "fast-check";
 import { afterEach, describe, expect, it } from "vitest";
 import { formatRate } from "./format.js";
+import { PagedList } from "./PagedList.js";
 import { ShowAll } from "./ShowAll.js";
 
 afterEach(cleanup);
@@ -30,6 +31,34 @@ describe("ShowAll", () => {
     expect(container.querySelectorAll("li")).toHaveLength(8);
     fireEvent.click(screen.getByRole("button", { name: "Show all 20" }));
     expect(container.querySelectorAll("li")).toHaveLength(20);
+  });
+});
+
+describe("paged lists", () => {
+  it("reaches the last row, returns to the previous page and handles a shorter reading", () => {
+    const list = (n: number) => (
+      <PagedList
+        label="Zones"
+        items={Array.from({ length: n }, (_, i) => i + 1)}
+        itemKey={(i) => i}
+        render={(i) => i}
+      />
+    );
+    const view = render(list(17));
+    const previous = screen.getByRole("button", { name: "Previous" });
+    const next = screen.getByRole("button", { name: "Next" });
+    expect(previous).toBeDisabled();
+    fireEvent.click(next);
+    expect(screen.getAllByRole("listitem")[0]).toHaveTextContent("9");
+    fireEvent.click(next);
+    expect(next).toBeDisabled();
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText("17")).toBeInTheDocument();
+    fireEvent.click(previous);
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument();
+    view.rerender(list(3));
+    expect(screen.queryByRole("navigation")).toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
   });
 });
 

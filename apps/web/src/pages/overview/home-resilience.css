@@ -1,0 +1,33 @@
+.home-resilience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.home-resilience > div:first-child {
+  align-self: center;
+}
+
+.home-node-architecture {
+  padding: clamp(20px, 2.8vw, 32px);
+  border: 1px solid var(--hairline);
+  border-inline-start: 2px solid var(--signal);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.home-node-architecture h3 {
+  margin: 0;
+  color: var(--signal);
+}
+
+.home-node-architecture p {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+  .home-resilience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

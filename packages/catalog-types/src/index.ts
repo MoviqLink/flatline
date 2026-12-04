@@ -32,6 +32,8 @@ export type {
 export type {
   DeviceCount,
   DeviceFamily,
+  GenerationMix,
+  GenerationSource,
   GridZone,
   NoGridFeed,
   SourceStatus,
@@ -40,8 +42,14 @@ export type {
   StateKindName,
   StateLevel,
   StateReading,
+  ZoneDrops,
   StateZone,
 } from "./state-types.js";
+export {
+  DISTRIBUTOR_REPORT_MAX_AGE_SECONDS,
+  type DistributorReport,
+} from "./distributor-outages.js";
+export type { PowerCheck, PowerMeasurement, PowerSignal } from "./power-check.js";
 export { STATE_STALE_SECONDS } from "./state-types.js";
 export { validateStateFile } from "./validate-state.js";
 export { LIVE_NAME_PREFIX } from "./validate-live.js";

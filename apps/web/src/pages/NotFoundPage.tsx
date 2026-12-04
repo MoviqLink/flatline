@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { Words } from "../copy/word-rule.js";
 import { NO_SUCH_REPLAY, PAGE_NOT_FOUND } from "../copy/copy.js";
 import { Link } from "../router/Router.js";
 import { Notice } from "../ui/Notice.js";
@@ -10,7 +11,7 @@ export function NotFoundPage(): ReactElement {
       <PageHead page="not-found" title={PAGE_NOT_FOUND} />
       <p>
         <Link href="/" className="button" data-main="true">
-          Overview
+          <Words text="Overview" />
         </Link>
       </p>
     </div>
@@ -28,7 +29,7 @@ export function NoReplayPage(): ReactElement {
       <Notice>Pick one from the list.</Notice>
       <p>
         <Link href="/history" className="button" data-main="true">
-          Replay catalogue
+          <Words text="Replay catalogue" />
         </Link>
       </p>
     </div>

@@ -43,7 +43,15 @@ export interface SignalEntry {
 
 export interface RegistryEntry {
   readonly id:
-    "ripe-atlas" | "ioda" | "ripestat" | "sensor-community" | "wspr" | "energy-charts" | "ree";
+    | "ripe-atlas"
+    | "ioda"
+    | "ripestat"
+    | "sensor-community"
+    | "wspr"
+    | "energy-charts"
+    | "ree"
+    | "rte"
+    | "elexon";
   readonly kind: "device" | "level" | "heartbeat";
   /** Non-empty. */
   readonly signals: readonly SignalEntry[];
@@ -174,6 +182,25 @@ export const WITNESS_REGISTRY: readonly RegistryEntry[] = [
     ],
     creditLine: "Source: Red Eléctrica de España. Last updated <date>",
     maxAgeSeconds: 900,
+    storable: true,
+  },
+  {
+    // France, from the operator through ODRE: demand and generation every 15 minutes, published
+    // some 15 to 30 minutes after the time they describe.
+    id: "rte",
+    kind: "level",
+    signals: [{ signal: "Load", family: "grid", evidence: true }],
+    creditLine: "Source: RTE, ODRE. Last updated <date>",
+    maxAgeSeconds: 2700,
+    storable: true,
+  },
+  {
+    // Great Britain, from Elexon: demand and generation every 5 minutes.
+    id: "elexon",
+    kind: "level",
+    signals: [{ signal: "Load", family: "grid", evidence: true }],
+    creditLine: "Contains BMRS data © Elexon Limited copyright and database right <year>",
+    maxAgeSeconds: 1800,
     storable: true,
   },
 ] as const;

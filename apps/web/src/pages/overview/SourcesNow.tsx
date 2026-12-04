@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { StateFile } from "@flatline/catalog-types";
+import { useLanguage } from "../../i18n/LanguageContext.js";
 import { Section } from "../../ui/Section.js";
 import { ageText } from "../../live/live-words.js";
 
@@ -20,6 +21,7 @@ export function SourcesNow(props: {
   readonly state: StateFile;
   readonly now: number;
 }): ReactElement {
+  const { t, language } = useLanguage();
   const { state, now } = props;
   const entries = Object.entries(state.sources);
   return (
@@ -34,8 +36,10 @@ export function SourcesNow(props: {
           return (
             <li key={id}>
               <span className="chip" data-source-state={word}>
-                {id} · {word}
-                {s.lastObservationAt === null ? "" : ` · ${ageText(now - s.lastObservationAt)}`}
+                {id} · {t(word)}
+                {s.lastObservationAt === null
+                  ? ""
+                  : ` · ${ageText(now - s.lastObservationAt, language)}`}
               </span>
             </li>
           );

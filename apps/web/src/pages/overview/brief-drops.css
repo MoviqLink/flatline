@@ -1,0 +1,54 @@
+.hourly-drops {
+  max-width: 640px;
+  margin: 14px 0;
+  padding: clamp(8px, 2vw, 16px);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.hourly-drops figcaption > * {
+  display: block;
+}
+
+.hourly-drops figcaption .small {
+  margin-top: 3px;
+  color: var(--ink-soft);
+}
+
+.hourly-drops svg {
+  display: block;
+  margin-top: 10px;
+}
+
+.hourly-drops svg text {
+  fill: var(--ink-soft);
+  font: 400 12px var(--font-mono);
+}
+
+.hourly-drops svg line {
+  stroke: var(--hairline);
+  vector-effect: non-scaling-stroke;
+}
+
+.hourly-drops .mini-bar {
+  fill: var(--light);
+}
+
+.hourly-drops .mini-bar-value {
+  fill: var(--ink);
+}
+
+.hourly-drops .mini-bar-target {
+  fill: transparent;
+}
+
+.hourly-drops g:is(:hover, :focus-visible) .mini-bar-target {
+  fill: var(--track);
+}
+
+@media (max-width: 480px) {
+  .hourly-drops svg text {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "HR",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Zagreb",
+      "kind": "city",
+      "name": "Zagreb",
+      "names": { "en": "Zagreb", "es": "Zagreb" },
+      "lon": 15.9667,
+      "lat": 45.8,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "HRV-1607",
+      "kind": "administrative",
+      "name": "Bjelovarsko-bilogorska",
+      "names": { "en": "Bjelovar-Bilogora", "es": "Bjelovar-Bilogora", "fr": "Bjelovar-Bilogora" },
+      "lon": 16.9948,
+      "lat": 45.7207,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1602",
+      "kind": "administrative",
+      "name": "Brodsko-Posavska",
+      "names": { "en": "Brod-Posavina", "es": "Brod-Posavina", "fr": "Brod-Posavina" },
+      "lon": 17.8112,
+      "lat": 45.1454,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1604",
+      "kind": "administrative",
+      "name": "Brodsko-Posavska",
+      "names": { "en": "Požega-Slavonia", "es": "Požega-Eslavonia", "fr": "Požega-Slavonie" },
+      "lon": 17.6849,
+      "lat": 45.3863,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1490",
+      "kind": "administrative",
+      "name": "Dubrovacko-Neretvanska",
+      "names": { "en": "Dubrovnik-Neretva", "es": "Dubrovnik-Neretva", "fr": "Dubrovnik-Neretva" },
+      "lon": 16.8699,
+      "lat": 42.761,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1589",
+      "kind": "administrative",
+      "name": "Grad Zagreb",
+      "names": { "en": "Zagreb", "es": "Zagreb", "fr": "Zagreb" },
+      "lon": 15.9958,
+      "lat": 45.8251,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1592",
+      "kind": "administrative",
+      "name": "Istarska",
+      "names": { "en": "Istria", "es": "Istria", "fr": "Comitat d'Istrie" },
+      "lon": 13.8682,
+      "lat": 45.1248,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1583",
+      "kind": "administrative",
+      "name": "Karlovacka",
+      "names": { "en": "Karlovac", "es": "Karlovac", "fr": "Karlovac" },
+      "lon": 15.4054,
+      "lat": 45.3396,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1608",
+      "kind": "administrative",
+      "name": "Koprivničko-Križevačka",
+      "names": {
+        "en": "Koprivnica-Križevci",
+        "es": "Koprivnica-Križevci",
+        "fr": "Koprivnica-Križevci"
+      },
+      "lon": 16.831,
+      "lat": 46.1914,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1582",
+      "kind": "administrative",
+      "name": "Krapinsko-Zagorska",
+      "names": { "en": "Krapina-Zagorje", "es": "Krapina-Zagorje", "fr": "Krapina-Zagorje" },
+      "lon": 15.9228,
+      "lat": 46.0883,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1584",
+      "kind": "administrative",
+      "name": "Licko-Senjska",
+      "names": { "en": "Lika-Senj", "es": "Lika-Senj", "fr": "Lika-Senj" },
+      "lon": 15.2031,
+      "lat": 44.7521,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1609",
+      "kind": "administrative",
+      "name": "Medimurska",
+      "names": { "en": "Međimurje", "es": "Međimurje", "fr": "Međimurje" },
+      "lon": 16.5464,
+      "lat": 46.398,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1603",
+      "kind": "administrative",
+      "name": "Osjecko-Baranjska",
+      "names": { "en": "Osijek-Baranja", "es": "Osijek-Baranja", "fr": "Osijek-Baranja" },
+      "lon": 18.506,
+      "lat": 45.4948,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1586",
+      "kind": "administrative",
+      "name": "Primorsko-Goranska",
+      "names": { "en": "Primorje-Gorski", "es": "Primorje-Gorski", "fr": "Primorje-Gorski" },
+      "lon": 14.6925,
+      "lat": 45.3736,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1587",
+      "kind": "administrative",
+      "name": "Sisacko-Moslavacka",
+      "names": { "en": "Sisak-Moslavina", "es": "Sisak-Moslavina", "fr": "Sisak-Moslavina" },
+      "lon": 16.4156,
+      "lat": 45.4687,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1492",
+      "kind": "administrative",
+      "name": "Splitsko-Dalmatinska",
+      "names": { "en": "Split-Dalmatia", "es": "Split-Dalmacia", "fr": "Split-Dalmatie" },
+      "lon": 16.788,
+      "lat": 43.5266,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1610",
+      "kind": "administrative",
+      "name": "Varaždinska",
+      "names": { "en": "Varaždin", "es": "Varaždin", "fr": "Varaždin" },
+      "lon": 16.3267,
+      "lat": 46.1918,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1606",
+      "kind": "administrative",
+      "name": "Viroviticko-Podravska",
+      "names": {
+        "en": "Virovitica-Podravina",
+        "es": "Virovitica-Podravina",
+        "fr": "Virovitica-Podravina"
+      },
+      "lon": 17.6078,
+      "lat": 45.7303,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1605",
+      "kind": "administrative",
+      "name": "Vukovarsko-Srijemska",
+      "names": { "en": "Vukovar-Syrmia", "es": "Vukovar-Srijem", "fr": "Vukovar-Syrmie" },
+      "lon": 18.9549,
+      "lat": 45.1467,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1493",
+      "kind": "administrative",
+      "name": "Zadarska",
+      "names": { "en": "Zadar", "es": "Zadar", "fr": "Zadar" },
+      "lon": 15.7536,
+      "lat": 44.2007,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1588",
+      "kind": "administrative",
+      "name": "Zagrebacka",
+      "names": { "en": "Zagreb", "es": "Zagreb", "fr": "Zagreb" },
+      "lon": 15.5948,
+      "lat": 45.7203,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HRV-1491",
+      "kind": "administrative",
+      "name": "Šibensko-Kninska",
+      "names": { "en": "Šibenik-Knin", "es": "Šibenik-Knin", "fr": "Šibenik-Knin" },
+      "lon": 16.0356,
+      "lat": 43.7911,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

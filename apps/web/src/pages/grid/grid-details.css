@@ -1,0 +1,68 @@
+.grid-reading-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.grid-reading-cards > div {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.grid-reading-cards dt {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.grid-reading-cards dd {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 6px 0 0;
+}
+
+.grid-detail-value {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2.2vw, 1.45rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.grid-metric-description {
+  margin: 8px 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.grid-reading-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  margin: 8px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid-reading-cards .grid-reading-info {
+  margin-block-start: auto;
+  padding-block-start: 4px;
+}
+
+.grid-installed-power .power-source-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(150px, 33vw, 290px)), 1fr));
+}
+
+.grid-installed-power .power-source-grid .grid-detail-value {
+  font-size: 1rem;
+}
+
+.grid-installed-power > .small + .small {
+  margin-top: 4px;
+}

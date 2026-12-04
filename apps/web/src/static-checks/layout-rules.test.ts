@@ -25,22 +25,15 @@ describe("file length", () => {
 });
 
 describe("credit lines", () => {
-  it("are rendered only inside a Sources block or the Sources page, never across the top", () => {
+  it("are rendered only on the Credits page", () => {
     const renders = files
       .filter((f) => /\.tsx$/.test(f.path) && !isTestFile(f.path))
       .filter((f) => /creditLines\.map|<CreditLines\b/.test(f.text))
       .map((f) => f.path)
       .sort();
-    expect(renders).toEqual([
-      "src/pages/ScoreboardPage.tsx",
-      "src/panel/RightPanel.tsx",
-      "src/sheet/ZoneSheet.tsx",
-      "src/theatre/CinemaReadout.tsx",
-    ]);
-    const sheet = files.find((f) => f.path === "src/sheet/ZoneSheet.tsx")?.text ?? "";
-    expect(sheet.indexOf("<CreditLines")).toBeGreaterThan(sheet.indexOf('title="Sources"'));
-    const board = files.find((f) => f.path === "src/pages/ScoreboardPage.tsx")?.text ?? "";
-    expect(board.indexOf("creditLines.map")).toBeGreaterThan(board.indexOf("<details"));
+    expect(renders).toEqual(["src/sources/ArchiveCredits.tsx"]);
+    const page = files.find((f) => f.path === "src/pages/SourcesPage.tsx")?.text ?? "";
+    expect(page).toContain("<ArchiveCredits");
   });
 });
 

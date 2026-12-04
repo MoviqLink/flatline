@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "DE",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Berlin",
+      "kind": "city",
+      "name": "Berlin",
+      "names": { "en": "Berlin", "es": "Berlín" },
+      "lon": 13.3667,
+      "lat": 52.5,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "DEU-1573",
+      "kind": "administrative",
+      "name": "Baden-Württemberg",
+      "names": { "en": "Baden-Württemberg", "es": "Baden-Wurtemberg", "fr": "Bade-Wurtemberg" },
+      "lon": 9.0033,
+      "lat": 48.59,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1591",
+      "kind": "administrative",
+      "name": "Bayern",
+      "names": { "en": "Bavaria", "es": "Baviera", "fr": "Bavière" },
+      "lon": 11.3966,
+      "lat": 49.0056,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-3487",
+      "kind": "administrative",
+      "name": "Brandenburg",
+      "names": { "en": "Brandenburg", "es": "Brandeburgo", "fr": "Brandebourg" },
+      "lon": 12.9206,
+      "lat": 52.8156,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1575",
+      "kind": "administrative",
+      "name": "Bremen",
+      "names": { "en": "Free Hanseatic Bremen", "es": "Bremen", "fr": "Brême" },
+      "lon": 8.743,
+      "lat": 53.1211,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1578",
+      "kind": "administrative",
+      "name": "Hamburg",
+      "names": { "en": "Hamburg", "es": "Hamburgo", "fr": "Hambourg" },
+      "lon": 10.0344,
+      "lat": 53.559,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1574",
+      "kind": "administrative",
+      "name": "Hessen",
+      "names": { "en": "Hesse", "es": "Hesse", "fr": "Hesse" },
+      "lon": 8.9587,
+      "lat": 50.6098,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-3488",
+      "kind": "administrative",
+      "name": "Mecklenburg-Vorpommern",
+      "names": {
+        "en": "Mecklenburg-Western Pomerania",
+        "es": "Mecklemburgo-Pomerania Occidental",
+        "fr": "Mecklembourg-Poméranie-Occidentale"
+      },
+      "lon": 12.5647,
+      "lat": 53.7528,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1576",
+      "kind": "administrative",
+      "name": "Niedersachsen",
+      "names": { "en": "Lower Saxony", "es": "Baja Sajonia", "fr": "Basse-Saxe" },
+      "lon": 8.8618,
+      "lat": 52.775,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1572",
+      "kind": "administrative",
+      "name": "Nordrhein-Westfalen",
+      "names": {
+        "en": "North Rhine-Westphalia",
+        "es": "Renania del Norte-Westfalia",
+        "fr": "Rhénanie-du-Nord-Westphalie"
+      },
+      "lon": 7.6571,
+      "lat": 51.6146,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1580",
+      "kind": "administrative",
+      "name": "Rheinland-Pfalz",
+      "names": {
+        "en": "Rhineland-Palatinate",
+        "es": "Renania-Palatinado",
+        "fr": "Rhénanie-Palatinat"
+      },
+      "lon": 7.3697,
+      "lat": 49.8685,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1581",
+      "kind": "administrative",
+      "name": "Saarland",
+      "names": { "en": "Saarland", "es": "Sarre", "fr": "Sarre" },
+      "lon": 6.8662,
+      "lat": 49.4026,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1601",
+      "kind": "administrative",
+      "name": "Sachsen",
+      "names": { "en": "Saxony", "es": "Sajonia", "fr": "Saxe" },
+      "lon": 13.4596,
+      "lat": 51.0053,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1600",
+      "kind": "administrative",
+      "name": "Sachsen-Anhalt",
+      "names": { "en": "Saxony-Anhalt", "es": "Sajonia-Anhalt", "fr": "Saxe-Anhalt" },
+      "lon": 11.6796,
+      "lat": 51.9338,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1579",
+      "kind": "administrative",
+      "name": "Schleswig-Holstein",
+      "names": {
+        "en": "Schleswig-Holstein",
+        "es": "Schleswig-Holstein",
+        "fr": "Schleswig-Holstein"
+      },
+      "lon": 9.846,
+      "lat": 54.1315,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DEU-1577",
+      "kind": "administrative",
+      "name": "Thüringen",
+      "names": { "en": "Thuringia", "es": "Turingia", "fr": "Thuringe" },
+      "lon": 11.0976,
+      "lat": 50.9052,
+      "rank": 2,
+      "minZoom": 6.6,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

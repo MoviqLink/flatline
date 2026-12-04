@@ -1,0 +1,2273 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "SI",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Ljubljana",
+      "kind": "city",
+      "name": "Ljubljana",
+      "names": { "en": "Ljubljana", "es": "Liubliana" },
+      "lon": 14.5167,
+      "lat": 46.05,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "SVN-1022",
+      "kind": "administrative",
+      "name": "Ajdovščina",
+      "names": { "en": "Ajdovščina", "es": "Municipio de Ajdovščina", "fr": "Ajdovščina" },
+      "lon": 13.9294,
+      "lat": 45.9043,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-5884",
+      "kind": "administrative",
+      "name": "Apace",
+      "names": { "en": "Apače", "es": "Municipio de Apače", "fr": "Apace" },
+      "lon": 15.8873,
+      "lat": 46.6914,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1039",
+      "kind": "administrative",
+      "name": "Beltinci",
+      "names": {
+        "en": "Beltinci",
+        "es": "Municipio de Beltinci",
+        "fr": "Municipalité de Beltinci"
+      },
+      "lon": 16.2307,
+      "lat": 46.6086,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-199",
+      "kind": "administrative",
+      "name": "Benedikt",
+      "names": { "en": "Benedikt", "es": "Benedikt", "fr": "Benedikt" },
+      "lon": 15.8981,
+      "lat": 46.6136,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-213",
+      "kind": "administrative",
+      "name": "Bistrica ob Sotli",
+      "names": {
+        "en": "Bistrica ob Sotli",
+        "es": "Municipio de Bistrica ob Sotli",
+        "fr": "Municipalité de Bistrica ob Sotli"
+      },
+      "lon": 15.5811,
+      "lat": 46.1454,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1008",
+      "kind": "administrative",
+      "name": "Bled",
+      "names": { "en": "Bled", "es": "Municipalidad del Bled", "fr": "Bled" },
+      "lon": 14.0001,
+      "lat": 46.3898,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-254",
+      "kind": "administrative",
+      "name": "Bloke",
+      "names": { "en": "Bloke", "es": "Municipalidad del Bloke", "fr": "Bloke" },
+      "lon": 14.5092,
+      "lat": 45.7836,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1009",
+      "kind": "administrative",
+      "name": "Bohinj",
+      "names": { "en": "Bohinj", "es": "Municipalidad del Cayo", "fr": "Municipalité de Bohinj" },
+      "lon": 13.9538,
+      "lat": 46.2961,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-937",
+      "kind": "administrative",
+      "name": "Borovnica",
+      "names": {
+        "en": "Borovnica",
+        "es": "Municipalidad del Borovnica",
+        "fr": "Municipalité de Borovnica"
+      },
+      "lon": 14.3756,
+      "lat": 45.9095,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1023",
+      "kind": "administrative",
+      "name": "Bovec",
+      "names": { "en": "Bovec", "es": "Municipalidad del Bovec", "fr": "Municipalité de Bovec" },
+      "lon": 13.6184,
+      "lat": 46.3725,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-247",
+      "kind": "administrative",
+      "name": "Braslovce",
+      "names": { "en": "Braslovče", "es": "Braslovče", "fr": "Municipalité de Braslovče" },
+      "lon": 15.0327,
+      "lat": 46.2889,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1024",
+      "kind": "administrative",
+      "name": "Brda",
+      "names": { "en": "Brda", "es": "Brda", "fr": "Brda" },
+      "lon": 13.5437,
+      "lat": 46.0189,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-940",
+      "kind": "administrative",
+      "name": "Brezovica",
+      "names": { "en": "Brezovica", "es": "Municipalidad del Brezovica", "fr": "Brezovica" },
+      "lon": 14.4279,
+      "lat": 45.9479,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-938",
+      "kind": "administrative",
+      "name": "Brežice",
+      "names": { "en": "Brežice", "es": "Brežice", "fr": "Brežice" },
+      "lon": 15.6036,
+      "lat": 45.9082,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-926",
+      "kind": "administrative",
+      "name": "Cankova",
+      "names": { "en": "Cankova", "es": "Municipalidad del Cankova", "fr": "Cankova" },
+      "lon": 16.0462,
+      "lat": 46.7083,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-941",
+      "kind": "administrative",
+      "name": "Celje",
+      "names": { "en": "Celje", "es": "Ciudad del Celje", "fr": "Celje" },
+      "lon": 15.2874,
+      "lat": 46.2398,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-942",
+      "kind": "administrative",
+      "name": "Cerklje na Gorenjskem",
+      "names": {
+        "en": "Cerklje na Gorenjskem",
+        "es": "Cerklje na Gorenjskem",
+        "fr": "Cerklje na Gorenjskem"
+      },
+      "lon": 14.5061,
+      "lat": 46.2524,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-943",
+      "kind": "administrative",
+      "name": "Cerknica",
+      "names": { "en": "Cerknica", "es": "Municipalidad del Cerknica", "fr": "Cerknica" },
+      "lon": 14.3817,
+      "lat": 45.7886,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1010",
+      "kind": "administrative",
+      "name": "Cerkno",
+      "names": { "en": "Cerkno", "es": "Municipalidad del Cerkno", "fr": "Commune de Cerkno" },
+      "lon": 13.9799,
+      "lat": 46.1335,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-198",
+      "kind": "administrative",
+      "name": "Cerkvenjak",
+      "names": {
+        "en": "Cerkvenjak",
+        "es": "Municipalidad del Cerkvenjak",
+        "fr": "Municipalité de Cerkvenjak"
+      },
+      "lon": 15.9531,
+      "lat": 46.5598,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-945",
+      "kind": "administrative",
+      "name": "Crnomelj",
+      "names": { "en": "Črnomelj", "es": "Črnomelj", "fr": "Municipalité de Črnomelj" },
+      "lon": 15.2135,
+      "lat": 45.5229,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-203",
+      "kind": "administrative",
+      "name": "Destrnik",
+      "names": { "en": "Destrnik", "es": "Municipalidad del Destrnik", "fr": "Destrnik" },
+      "lon": 15.8853,
+      "lat": 46.4767,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1025",
+      "kind": "administrative",
+      "name": "Divaca",
+      "names": { "en": "Divača", "es": "Divača", "fr": "Municipalité de Divača" },
+      "lon": 14.0149,
+      "lat": 45.6927,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-252",
+      "kind": "administrative",
+      "name": "Dobje",
+      "names": { "en": "Dobje", "es": "Dobje", "fr": "Dobje" },
+      "lon": 15.4056,
+      "lat": 46.1339,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-253",
+      "kind": "administrative",
+      "name": "Dobrepolje",
+      "names": { "en": "Dobrepolje", "es": "Minicipalidad Dobrepolje", "fr": "Dobrepolje" },
+      "lon": 14.7253,
+      "lat": 45.8342,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-239",
+      "kind": "administrative",
+      "name": "Dobrna",
+      "names": { "en": "Dobrna", "es": "Občina Dobrna", "fr": "Dobrna" },
+      "lon": 15.2299,
+      "lat": 46.3552,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-204",
+      "kind": "administrative",
+      "name": "Dobrova-Polhov Gradec",
+      "names": {
+        "en": "Dobrova–Polhov Gradec",
+        "es": "Dobrova-Polhov Gradec",
+        "fr": "Dobrova-Polhov Gradec"
+      },
+      "lon": 14.3138,
+      "lat": 46.0716,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-271",
+      "kind": "administrative",
+      "name": "Dobrovnik",
+      "names": { "en": "Dobrovnik", "es": "Dobrovnik", "fr": "Dobrovnik" },
+      "lon": 16.3581,
+      "lat": 46.6539,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-946",
+      "kind": "administrative",
+      "name": "Dol pri Ljubljani",
+      "names": { "en": "Dol pri Ljubljani", "es": "Dol pri Ljubljani", "fr": "Dol pri Ljubljani" },
+      "lon": 14.6741,
+      "lat": 46.0996,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-249",
+      "kind": "administrative",
+      "name": "Dolenjske Toplice",
+      "names": {
+        "en": "Dolenjske Toplice",
+        "es": "Municipalidad Dolenjske Toplice",
+        "fr": "Dolenjske Toplice"
+      },
+      "lon": 15.048,
+      "lat": 45.7205,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-205",
+      "kind": "administrative",
+      "name": "Domžale",
+      "names": { "en": "Domžale", "es": "Municipio de Domžale", "fr": "Domžale" },
+      "lon": 14.6294,
+      "lat": 46.1493,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1040",
+      "kind": "administrative",
+      "name": "Dornava",
+      "names": { "en": "Dornava", "es": "Municipalidad del Dornava", "fr": "Dornava" },
+      "lon": 15.9915,
+      "lat": 46.4406,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-947",
+      "kind": "administrative",
+      "name": "Dravograd",
+      "names": { "en": "Dravograd", "es": "Dravograd", "fr": "Dravograd" },
+      "lon": 15.0226,
+      "lat": 46.5906,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-948",
+      "kind": "administrative",
+      "name": "Duplek",
+      "names": { "en": "Duplek", "es": "Duplek", "fr": "Duplek" },
+      "lon": 15.7689,
+      "lat": 46.512,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1011",
+      "kind": "administrative",
+      "name": "Gorenja vas-Poljane",
+      "names": {
+        "en": "Občina Gorenja vas-Poljane",
+        "es": "Gorenja vas-Poljane",
+        "fr": "Gorenja vas-Poljane"
+      },
+      "lon": 14.1223,
+      "lat": 46.1241,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1041",
+      "kind": "administrative",
+      "name": "Gorišnica",
+      "names": { "en": "Gorišnica", "es": "Municipalidad del Gorišnica", "fr": "Gorišnica" },
+      "lon": 16.0215,
+      "lat": 46.3668,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-927",
+      "kind": "administrative",
+      "name": "Gornja Radgona",
+      "names": { "en": "Gornja Radgona", "es": "Gornja Radgona", "fr": "Gornja Radgona" },
+      "lon": 15.9663,
+      "lat": 46.6256,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-949",
+      "kind": "administrative",
+      "name": "Gornji Grad",
+      "names": { "en": "Gornji Grad", "es": "Municipalidad del Gornji Grad", "fr": "Gornji Grad" },
+      "lon": 14.7905,
+      "lat": 46.2972,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-928",
+      "kind": "administrative",
+      "name": "Gornji Petrovci",
+      "names": {
+        "en": "Gornji Petrovci",
+        "es": "Municipalidad del Gornji Petrovci",
+        "fr": "Gornji Petrovci"
+      },
+      "lon": 16.2128,
+      "lat": 46.8091,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-202",
+      "kind": "administrative",
+      "name": "Grad",
+      "names": { "en": "Grad", "es": "Grad", "fr": "Grad" },
+      "lon": 16.094,
+      "lat": 46.7969,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-950",
+      "kind": "administrative",
+      "name": "Grosuplje",
+      "names": {
+        "en": "Grosuplje",
+        "es": "Municipalidad del Grosuplje",
+        "fr": "Municipalité de Grosuplje"
+      },
+      "lon": 14.6714,
+      "lat": 45.9421,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-227",
+      "kind": "administrative",
+      "name": "Hajdina",
+      "names": { "en": "Hajdina", "es": "Municipalidade del Hajdina", "fr": "Hajdina" },
+      "lon": 15.8358,
+      "lat": 46.4161,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-229",
+      "kind": "administrative",
+      "name": "Hoce-Slivnica",
+      "names": { "en": "Hoče-Slivnica", "es": "Hoče-Slivnica", "fr": "Hoče-Slivnica" },
+      "lon": 15.6245,
+      "lat": 46.4943,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-201",
+      "kind": "administrative",
+      "name": "Hodoš",
+      "names": { "en": "Hodoš", "es": "Municipalidad Hodoš", "fr": "Hodos" },
+      "lon": 16.3126,
+      "lat": 46.8202,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-250",
+      "kind": "administrative",
+      "name": "Horjul",
+      "names": { "en": "Horjul", "es": "Horjul", "fr": "Horjul" },
+      "lon": 14.2917,
+      "lat": 46.0249,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-951",
+      "kind": "administrative",
+      "name": "Hrastnik",
+      "names": {
+        "en": "Hrastnik",
+        "es": "Municipalidad del Hrastnik",
+        "fr": "Municipalité de Hrastnik"
+      },
+      "lon": 15.1268,
+      "lat": 46.1289,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1026",
+      "kind": "administrative",
+      "name": "Hrpelje-Kozina",
+      "names": {
+        "en": "Hrpelje-Kozina",
+        "es": "Municipalidad del Hrpelje-Kozina",
+        "fr": "Hrpelje-Kozina"
+      },
+      "lon": 13.9929,
+      "lat": 45.5679,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1012",
+      "kind": "administrative",
+      "name": "Idrija",
+      "names": { "en": "Idrija", "es": "Idrija", "fr": "Idrija" },
+      "lon": 13.9955,
+      "lat": 45.9922,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-953",
+      "kind": "administrative",
+      "name": "Ig",
+      "names": { "en": "Ig", "es": "Municipalidad del Ig", "fr": "Ig" },
+      "lon": 14.5158,
+      "lat": 45.9398,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-954",
+      "kind": "administrative",
+      "name": "Ilirska Bistrica",
+      "names": {
+        "en": "Ilirska Bistrica",
+        "es": "Municipio de Ilirska Bistrica",
+        "fr": "Ilirska Bistrica"
+      },
+      "lon": 14.2891,
+      "lat": 45.5678,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-955",
+      "kind": "administrative",
+      "name": "Ivancna Gorica",
+      "names": {
+        "en": "Ivančna Gorica",
+        "es": "Municipalidad del Ivančna Gorica",
+        "fr": "Ivančna Gorica"
+      },
+      "lon": 14.8211,
+      "lat": 45.9017,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1027",
+      "kind": "administrative",
+      "name": "Izola",
+      "names": { "en": "Izola", "es": "Izola", "fr": "Izola" },
+      "lon": 13.643,
+      "lat": 45.5153,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-258",
+      "kind": "administrative",
+      "name": "Jesenice",
+      "names": { "en": "Jesenice", "es": "Jesenice", "fr": "Jesenice" },
+      "lon": 14.0702,
+      "lat": 46.4477,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-237",
+      "kind": "administrative",
+      "name": "Jezersko",
+      "names": { "en": "Jezersko", "es": "Municipalidad del Jezersko", "fr": "Jezersko" },
+      "lon": 14.4871,
+      "lat": 46.3897,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1042",
+      "kind": "administrative",
+      "name": "Juršinci",
+      "names": { "en": "Juršinci", "es": "Juršinci", "fr": "Juršinci" },
+      "lon": 15.9822,
+      "lat": 46.4841,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-206",
+      "kind": "administrative",
+      "name": "Kamnik",
+      "names": { "en": "Kamnik", "es": "Municipalidad Kamnik", "fr": "Kamnik" },
+      "lon": 14.733,
+      "lat": 46.2285,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1028",
+      "kind": "administrative",
+      "name": "Kanal",
+      "names": { "en": "Kanal ob Soči", "es": "Kanal ob Soči", "fr": "Kanal" },
+      "lon": 13.6455,
+      "lat": 46.1084,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-956",
+      "kind": "administrative",
+      "name": "Kidricevo",
+      "names": { "en": "Kidričevo", "es": "Municipalidad del Kidričevo", "fr": "Kidričevo" },
+      "lon": 15.7544,
+      "lat": 46.3982,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1029",
+      "kind": "administrative",
+      "name": "Kobarid",
+      "names": { "en": "Kobarid", "es": "Kobarid", "fr": "Kobarid" },
+      "lon": 13.5507,
+      "lat": 46.2459,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1043",
+      "kind": "administrative",
+      "name": "Kobilje",
+      "names": { "en": "Kobilje", "es": "Kobilje", "fr": "Kobilje" },
+      "lon": 16.3831,
+      "lat": 46.6809,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-207",
+      "kind": "administrative",
+      "name": "Kocevje",
+      "names": { "en": "Kočevje", "es": "Kočevje", "fr": "Kočevje" },
+      "lon": 14.9161,
+      "lat": 45.6418,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1030",
+      "kind": "administrative",
+      "name": "Komen",
+      "names": { "en": "Komen", "es": "Komen", "fr": "Komen" },
+      "lon": 13.7382,
+      "lat": 45.8225,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-225",
+      "kind": "administrative",
+      "name": "Komenda",
+      "names": { "en": "Komenda", "es": "Komenda", "fr": "Komenda" },
+      "lon": 14.5417,
+      "lat": 46.2055,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1031",
+      "kind": "administrative",
+      "name": "Koper",
+      "names": { "en": "Koper", "es": "Municipio de Koper", "fr": "Koper" },
+      "lon": 13.8237,
+      "lat": 45.5076,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-245",
+      "kind": "administrative",
+      "name": "Kostel",
+      "names": { "en": "Kostel", "es": "Municipalidad del Kostel", "fr": "municipalité de Kostel" },
+      "lon": 14.8204,
+      "lat": 45.4814,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-957",
+      "kind": "administrative",
+      "name": "Kozje",
+      "names": { "en": "Kozje", "es": "Kozje", "fr": "Kozje" },
+      "lon": 15.5721,
+      "lat": 46.0666,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1013",
+      "kind": "administrative",
+      "name": "Kranj",
+      "names": { "en": "Kranj", "es": "Kranj", "fr": "Kranj" },
+      "lon": 14.2919,
+      "lat": 46.2382,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1014",
+      "kind": "administrative",
+      "name": "Kranjska Gora",
+      "names": { "en": "Kranjska Gora", "es": "Kranjska Gora", "fr": "Kranjska Gora" },
+      "lon": 13.8502,
+      "lat": 46.4482,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-266",
+      "kind": "administrative",
+      "name": "Križevci",
+      "names": { "en": "Križevci", "es": "Municipalidad del Križevci", "fr": "Križevci" },
+      "lon": 16.1282,
+      "lat": 46.5723,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-939",
+      "kind": "administrative",
+      "name": "Krsko",
+      "names": { "en": "Krsko", "es": "Krško", "fr": "Krško" },
+      "lon": 15.5816,
+      "lat": 46.0073,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-958",
+      "kind": "administrative",
+      "name": "Krško",
+      "names": { "en": "Krško", "es": "Municipalidad del Krško", "fr": "Krško" },
+      "lon": 15.4671,
+      "lat": 45.9397,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-959",
+      "kind": "administrative",
+      "name": "Kungota",
+      "names": { "en": "Kungota", "es": "Kungota", "fr": "Kungota" },
+      "lon": 15.5921,
+      "lat": 46.6527,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-197",
+      "kind": "administrative",
+      "name": "Kuzma",
+      "names": { "en": "Kuzma", "es": "Municipalidad del Kuzma", "fr": "Kuzma" },
+      "lon": 16.0916,
+      "lat": 46.8461,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-960",
+      "kind": "administrative",
+      "name": "Laško",
+      "names": { "en": "Laško", "es": "Laško", "fr": "Laško" },
+      "lon": 15.248,
+      "lat": 46.1404,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-208",
+      "kind": "administrative",
+      "name": "Lenart",
+      "names": { "en": "Lenart", "es": "Municipalidad del Lenart", "fr": "Municipalité de Lenart" },
+      "lon": 15.8548,
+      "lat": 46.5575,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-264",
+      "kind": "administrative",
+      "name": "Lendava",
+      "names": { "en": "Lendava", "es": "Lendava", "fr": "Lendava" },
+      "lon": 16.4217,
+      "lat": 46.5693,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-961",
+      "kind": "administrative",
+      "name": "Litija",
+      "names": { "en": "Litija", "es": "Litija", "fr": "Litija" },
+      "lon": 14.9182,
+      "lat": 46.0752,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-963",
+      "kind": "administrative",
+      "name": "Ljubno",
+      "names": { "en": "Ljubno", "es": "Ljubno", "fr": "Ljubno" },
+      "lon": 14.8415,
+      "lat": 46.3721,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-265",
+      "kind": "administrative",
+      "name": "Ljutomer",
+      "names": { "en": "Ljutomer", "es": "Ljutomer", "fr": "Ljutomer" },
+      "lon": 16.1653,
+      "lat": 46.5112,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-964",
+      "kind": "administrative",
+      "name": "Logatec",
+      "names": { "en": "Logatec", "es": "Logatec", "fr": "Logatec" },
+      "lon": 14.1998,
+      "lat": 45.9399,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-235",
+      "kind": "administrative",
+      "name": "Lovrenc na Pohorju",
+      "names": {
+        "en": "Lovrenc na Pohorju",
+        "es": "Lovrenc na Pohorju",
+        "fr": "Lovrenc na Pohorju"
+      },
+      "lon": 15.3869,
+      "lat": 46.5291,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-209",
+      "kind": "administrative",
+      "name": "Loška dolina",
+      "names": { "en": "Loška Dolina", "es": "Loška Dolina", "fr": "Loška Dolina" },
+      "lon": 14.4776,
+      "lat": 45.6638,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-965",
+      "kind": "administrative",
+      "name": "Loški Potok",
+      "names": { "en": "Loški Potok", "es": "Loški Potok", "fr": "Loški Potok" },
+      "lon": 14.6363,
+      "lat": 45.6506,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-210",
+      "kind": "administrative",
+      "name": "Luce",
+      "names": { "en": "Luče", "es": "Municipalidad del Luce", "fr": "Luče" },
+      "lon": 14.7245,
+      "lat": 46.3436,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-966",
+      "kind": "administrative",
+      "name": "Lukovica",
+      "names": { "en": "Lukovica", "es": "Lukovica", "fr": "Lukovica" },
+      "lon": 14.7761,
+      "lat": 46.1827,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-211",
+      "kind": "administrative",
+      "name": "Majšperk",
+      "names": { "en": "Majšperk", "es": "Municipalidad del Majšperk", "fr": "Majšperk" },
+      "lon": 15.7455,
+      "lat": 46.3148,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-256",
+      "kind": "administrative",
+      "name": "Maribor",
+      "names": { "en": "Maribor", "es": "Ciudad Maribor", "fr": "Maribor" },
+      "lon": 15.6414,
+      "lat": 46.556,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-272",
+      "kind": "administrative",
+      "name": "Markovci",
+      "names": { "en": "Markovci", "es": "Municipalidad del Markovci", "fr": "Markovci" },
+      "lon": 15.9513,
+      "lat": 46.3928,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-967",
+      "kind": "administrative",
+      "name": "Medvode",
+      "names": { "en": "Medvode", "es": "Medvode", "fr": "Medvode" },
+      "lon": 14.3971,
+      "lat": 46.1236,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-968",
+      "kind": "administrative",
+      "name": "Mengeš",
+      "names": { "en": "Mengeš", "es": "Mengeš", "fr": "Mengeš" },
+      "lon": 14.552,
+      "lat": 46.1605,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-969",
+      "kind": "administrative",
+      "name": "Metlika",
+      "names": { "en": "Metlika", "es": "Metlika", "fr": "Metlika" },
+      "lon": 15.2985,
+      "lat": 45.6501,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-970",
+      "kind": "administrative",
+      "name": "Mežica",
+      "names": { "en": "Mežica", "es": "Mežica", "fr": "Mežica" },
+      "lon": 14.8493,
+      "lat": 46.5281,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-228",
+      "kind": "administrative",
+      "name": "Miklavž na Dravskem polju",
+      "names": {
+        "en": "Miklavž na Dravskem Polju",
+        "es": "Miklavž na Dravskem Polju",
+        "fr": "Miklavž na Dravskem polju"
+      },
+      "lon": 15.7138,
+      "lat": 46.4853,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1032",
+      "kind": "administrative",
+      "name": "Miren-Kostanjevica",
+      "names": {
+        "en": "Miren–Kostanjevica",
+        "es": "Miren-Kostanjevica",
+        "fr": "Miren-Kostanjevica"
+      },
+      "lon": 13.6373,
+      "lat": 45.8477,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-242",
+      "kind": "administrative",
+      "name": "Mirna Pec",
+      "names": { "en": "Mirna Peč", "es": "Mirna Peč", "fr": "Mirna Peč" },
+      "lon": 15.0911,
+      "lat": 45.8487,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-971",
+      "kind": "administrative",
+      "name": "Mislinja",
+      "names": { "en": "Mislinja", "es": "Mislinja", "fr": "Mislinja" },
+      "lon": 15.2253,
+      "lat": 46.4442,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-972",
+      "kind": "administrative",
+      "name": "Moravce",
+      "names": { "en": "Moravče", "es": "Municipalidad del Moravče", "fr": "Moravče" },
+      "lon": 14.7576,
+      "lat": 46.1337,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1044",
+      "kind": "administrative",
+      "name": "Moravske Toplice",
+      "names": {
+        "en": "Moravske Toplice",
+        "es": "Municipalidad del Moravske Toplice",
+        "fr": "Moravske Toplice"
+      },
+      "lon": 16.2705,
+      "lat": 46.7159,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-973",
+      "kind": "administrative",
+      "name": "Mozirje",
+      "names": { "en": "Mozirje", "es": "Mozirje", "fr": "Mozirje" },
+      "lon": 14.9377,
+      "lat": 46.3593,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1045",
+      "kind": "administrative",
+      "name": "Murska Sobota",
+      "names": {
+        "en": "Murska Sobota",
+        "es": "Ciudad Municipalidad Murska Sobota",
+        "fr": "Murska Sobota"
+      },
+      "lon": 16.1719,
+      "lat": 46.6532,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-974",
+      "kind": "administrative",
+      "name": "Muta",
+      "names": { "en": "Muta", "es": "Muta", "fr": "Muta" },
+      "lon": 15.1348,
+      "lat": 46.6223,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1015",
+      "kind": "administrative",
+      "name": "Naklo",
+      "names": { "en": "Naklo", "es": "Municipalidad del Naklo", "fr": "Naklo" },
+      "lon": 14.3004,
+      "lat": 46.2932,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-975",
+      "kind": "administrative",
+      "name": "Nazarje",
+      "names": { "en": "Nazarje", "es": "Municipalidad del Nazarje", "fr": "Nazarje" },
+      "lon": 14.9127,
+      "lat": 46.2864,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-260",
+      "kind": "administrative",
+      "name": "Nova Goriška",
+      "names": { "en": "Nova Gorica", "es": "Nova Gorica", "fr": "Nova Gorica" },
+      "lon": 13.7337,
+      "lat": 45.8796,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-212",
+      "kind": "administrative",
+      "name": "Novo Mesto",
+      "names": { "en": "Novo Mesto", "es": "Novo Mesto", "fr": "Novo Mesto" },
+      "lon": 15.1945,
+      "lat": 45.7779,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1046",
+      "kind": "administrative",
+      "name": "Odranci",
+      "names": { "en": "Odranci", "es": "Odranci", "fr": "Odranci" },
+      "lon": 16.28,
+      "lat": 46.5874,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-226",
+      "kind": "administrative",
+      "name": "Oplotnica",
+      "names": { "en": "Oplotnica", "es": "Oplotnica", "fr": "Oplotnica" },
+      "lon": 15.456,
+      "lat": 46.381,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1047",
+      "kind": "administrative",
+      "name": "Ormož",
+      "names": { "en": "Ormož", "es": "Ormož", "fr": "Ormož" },
+      "lon": 16.1469,
+      "lat": 46.4411,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-976",
+      "kind": "administrative",
+      "name": "Pesnica",
+      "names": { "en": "Pesnica", "es": "Pesnica", "fr": "Pesnica" },
+      "lon": 15.7082,
+      "lat": 46.6254,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1033",
+      "kind": "administrative",
+      "name": "Piran",
+      "names": { "en": "Piran", "es": "Piran", "fr": "Piran" },
+      "lon": 13.6309,
+      "lat": 45.4801,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-977",
+      "kind": "administrative",
+      "name": "Pivka",
+      "names": { "en": "Pivka", "es": "Municipalidad del Pivka", "fr": "Pivka" },
+      "lon": 14.2444,
+      "lat": 45.6834,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-255",
+      "kind": "administrative",
+      "name": "Podcetrtek",
+      "names": { "en": "Podčetrtek", "es": "Podčetrtek", "fr": "Podčetrtek" },
+      "lon": 15.6501,
+      "lat": 46.048,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-232",
+      "kind": "administrative",
+      "name": "Podlehnik",
+      "names": { "en": "Podlehnik", "es": "Municipalidad del Podlehnik", "fr": "Podlehnik" },
+      "lon": 15.8719,
+      "lat": 46.3116,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-214",
+      "kind": "administrative",
+      "name": "Podvelka",
+      "names": { "en": "Podvelka", "es": "Podvelka", "fr": "Podvelka" },
+      "lon": 15.3569,
+      "lat": 46.6021,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-244",
+      "kind": "administrative",
+      "name": "Polzela",
+      "names": { "en": "Polzela", "es": "Municipalidad del Polzela", "fr": "Polzela" },
+      "lon": 15.087,
+      "lat": 46.3034,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-978",
+      "kind": "administrative",
+      "name": "Postojna",
+      "names": {
+        "en": "Postojna",
+        "es": "Municipalidad del Postojina",
+        "fr": "Municipalité de Postojna"
+      },
+      "lon": 14.1802,
+      "lat": 45.7924,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-243",
+      "kind": "administrative",
+      "name": "Prebold",
+      "names": { "en": "Prebold", "es": "Prebold", "fr": "Prebold" },
+      "lon": 15.0943,
+      "lat": 46.2214,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-215",
+      "kind": "administrative",
+      "name": "Preddvor",
+      "names": { "en": "Preddvor", "es": "Preddvor", "fr": "Preddvor" },
+      "lon": 14.46,
+      "lat": 46.3286,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-233",
+      "kind": "administrative",
+      "name": "Prevalje",
+      "names": { "en": "Prevalje", "es": "Prevalje", "fr": "Prevalje" },
+      "lon": 14.8823,
+      "lat": 46.5675,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-216",
+      "kind": "administrative",
+      "name": "Ptuj",
+      "names": { "en": "Ptuj", "es": "Ptuj", "fr": "Ptuj" },
+      "lon": 15.8673,
+      "lat": 46.4273,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-929",
+      "kind": "administrative",
+      "name": "Puconci",
+      "names": { "en": "Puconci", "es": "Puconci", "fr": "Puconci" },
+      "lon": 16.132,
+      "lat": 46.7506,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-979",
+      "kind": "administrative",
+      "name": "Race-Fram",
+      "names": { "en": "Rače–Fram", "es": "Rače-Fram", "fr": "Rače-Fram" },
+      "lon": 15.6401,
+      "lat": 46.4507,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-980",
+      "kind": "administrative",
+      "name": "Radece",
+      "names": { "en": "Radeče", "es": "Radeče", "fr": "Radeče" },
+      "lon": 15.1559,
+      "lat": 46.0658,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-930",
+      "kind": "administrative",
+      "name": "Radenci",
+      "names": { "en": "Radenci", "es": "Radenci", "fr": "Radenci" },
+      "lon": 16.0594,
+      "lat": 46.6266,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-981",
+      "kind": "administrative",
+      "name": "Radlje ob Dravi",
+      "names": {
+        "en": "Radlje ob Dravi",
+        "es": "Municipalidad de Radjle del Dravi",
+        "fr": "Radlje ob Dravi"
+      },
+      "lon": 15.2526,
+      "lat": 46.6029,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1016",
+      "kind": "administrative",
+      "name": "Radovljica",
+      "names": { "en": "Radovljica", "es": "Radovljica", "fr": "Radovljica" },
+      "lon": 14.1929,
+      "lat": 46.3361,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-217",
+      "kind": "administrative",
+      "name": "Ravne na Koroškem",
+      "names": { "en": "Ravne na Koroškem", "es": "Ravne na Koroškem", "fr": "Ravne na Koroškem" },
+      "lon": 14.9541,
+      "lat": 46.5451,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-269",
+      "kind": "administrative",
+      "name": "Razkrižje",
+      "names": {
+        "en": "Razkrižje",
+        "es": "Municipalidad del Razkrižje",
+        "fr": "Municipalité de Razkrižje"
+      },
+      "lon": 16.2803,
+      "lat": 46.5269,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-218",
+      "kind": "administrative",
+      "name": "Ribnica",
+      "names": { "en": "Ribnica", "es": "Ribnica", "fr": "Ribnica" },
+      "lon": 14.7047,
+      "lat": 45.7413,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-257",
+      "kind": "administrative",
+      "name": "Ribnica na Pohorju",
+      "names": {
+        "en": "Ribnica na Pohorju",
+        "es": "Municipalidad Ribnica na Pohorju",
+        "fr": "Ribnica na Pohorju"
+      },
+      "lon": 15.2558,
+      "lat": 46.5309,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-983",
+      "kind": "administrative",
+      "name": "Rogatec",
+      "names": { "en": "Rogatec", "es": "Municipalidad del Rogatec", "fr": "Rogatec" },
+      "lon": 15.7385,
+      "lat": 46.2383,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-982",
+      "kind": "administrative",
+      "name": "Rogaška Slatina",
+      "names": { "en": "Rogaška Slatina", "es": "Rogaška Slatina", "fr": "Rogaska Slatina" },
+      "lon": 15.6536,
+      "lat": 46.2433,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-931",
+      "kind": "administrative",
+      "name": "Rogašovci",
+      "names": { "en": "Rogašovci", "es": "Rogašovci", "fr": "Rogašovci" },
+      "lon": 16.017,
+      "lat": 46.799,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-219",
+      "kind": "administrative",
+      "name": "Ruše",
+      "names": { "en": "Ruše", "es": "Ruše", "fr": "Municipalité de Ruše" },
+      "lon": 15.486,
+      "lat": 46.5156,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-234",
+      "kind": "administrative",
+      "name": "Selnica ob Dravi",
+      "names": { "en": "Selnica ob Dravi", "es": "Selnica ob Dravi", "fr": "Selnica ob Dravi" },
+      "lon": 15.4976,
+      "lat": 46.5799,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-984",
+      "kind": "administrative",
+      "name": "Semic",
+      "names": { "en": "Semič", "es": "Municipalidad Semič", "fr": "Municipalité de Semič" },
+      "lon": 15.161,
+      "lat": 45.6477,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-988",
+      "kind": "administrative",
+      "name": "Sevnica",
+      "names": {
+        "en": "Sevnica",
+        "es": "Municipalidad del Sevnica",
+        "fr": "Municipalité de Sevnica"
+      },
+      "lon": 15.2616,
+      "lat": 46.0132,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1034",
+      "kind": "administrative",
+      "name": "Sežana",
+      "names": { "en": "Sežana", "es": "Municipalidad del Sežana", "fr": "Municipalité de Sežana" },
+      "lon": 13.8449,
+      "lat": 45.7319,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-991",
+      "kind": "administrative",
+      "name": "Slovenj Gradec",
+      "names": { "en": "Slovenj Gradec", "es": "Slovenj Gradec", "fr": "Slovenj Gradec" },
+      "lon": 15.076,
+      "lat": 46.4914,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-221",
+      "kind": "administrative",
+      "name": "Slovenska Bistrica",
+      "names": {
+        "en": "Slovenska Bistrica",
+        "es": "Slovenska Bistrica",
+        "fr": "Slovenska Bistrica"
+      },
+      "lon": 15.5283,
+      "lat": 46.4241,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-992",
+      "kind": "administrative",
+      "name": "Slovenske Konjice",
+      "names": { "en": "Slovenske Konjice", "es": "Slovenske Konjice", "fr": "Slovenske Konjice" },
+      "lon": 15.4612,
+      "lat": 46.3232,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-248",
+      "kind": "administrative",
+      "name": "Sodražica",
+      "names": { "en": "Sodražica", "es": "Municipalidad del Sodražica", "fr": "Sodražica" },
+      "lon": 14.6157,
+      "lat": 45.7548,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-251",
+      "kind": "administrative",
+      "name": "Solcava",
+      "names": { "en": "Solčava", "es": "Solcava", "fr": "Solčava" },
+      "lon": 14.6582,
+      "lat": 46.4114,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-996",
+      "kind": "administrative",
+      "name": "Starše",
+      "names": { "en": "Starše", "es": "Starše", "fr": "Starše" },
+      "lon": 15.7678,
+      "lat": 46.4544,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-200",
+      "kind": "administrative",
+      "name": "Sveta Ana",
+      "names": { "en": "Sveta Ana", "es": "Sveta Ana", "fr": "Sveta Ana" },
+      "lon": 15.8405,
+      "lat": 46.6459,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-268",
+      "kind": "administrative",
+      "name": "Sveti Andraž v Slovenskih Goricah",
+      "names": {
+        "en": "Sveti Andraž v Slovenskih Goricah",
+        "es": "Sveti Andraž v Slovenskih Goricah",
+        "fr": "Sveti Andraž v Slovenskih goricah"
+      },
+      "lon": 15.9658,
+      "lat": 46.5244,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1048",
+      "kind": "administrative",
+      "name": "Sveti Jurij",
+      "names": { "en": "Sveti Jurij ob Ščavnici", "es": "Sveti Jurij", "fr": "Sveti Jurij" },
+      "lon": 16.0294,
+      "lat": 46.5629,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-240",
+      "kind": "administrative",
+      "name": "Tabor",
+      "names": { "en": "Tabor", "es": "Tabor", "fr": "Tabor" },
+      "lon": 15.0116,
+      "lat": 46.2258,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1018",
+      "kind": "administrative",
+      "name": "Tolmin",
+      "names": { "en": "Tolmin", "es": "Tolmin", "fr": "Tolmin" },
+      "lon": 13.8136,
+      "lat": 46.1456,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-952",
+      "kind": "administrative",
+      "name": "Trbovlje",
+      "names": { "en": "Trbovlje", "es": "Trbovlje", "fr": "Trbovlje" },
+      "lon": 15.041,
+      "lat": 46.078,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-999",
+      "kind": "administrative",
+      "name": "Trebnje",
+      "names": {
+        "en": "Trebnje",
+        "es": "Municipalidad del Trebnje",
+        "fr": "Municipalité de Trebnje"
+      },
+      "lon": 15.0537,
+      "lat": 45.9382,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-230",
+      "kind": "administrative",
+      "name": "Trnovska vas",
+      "names": { "en": "Trnovska Vas", "es": "Trnovska vas", "fr": "Trnovska vas" },
+      "lon": 15.8943,
+      "lat": 46.523,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-236",
+      "kind": "administrative",
+      "name": "Trzin",
+      "names": { "en": "Trzin", "es": "Trzin", "fr": "Trzin" },
+      "lon": 14.5552,
+      "lat": 46.1259,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1019",
+      "kind": "administrative",
+      "name": "Tržič",
+      "names": { "en": "Tržič", "es": "Tržič", "fr": "Tržič" },
+      "lon": 14.3377,
+      "lat": 46.3883,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1049",
+      "kind": "administrative",
+      "name": "Turnišče",
+      "names": { "en": "Turnišče", "es": "Turnišče", "fr": "Turnišče" },
+      "lon": 16.3308,
+      "lat": 46.6089,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1001",
+      "kind": "administrative",
+      "name": "Velenje",
+      "names": { "en": "Velenje", "es": "Velenje", "fr": "Velenje" },
+      "lon": 15.1364,
+      "lat": 46.3749,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-270",
+      "kind": "administrative",
+      "name": "Velika Polana",
+      "names": {
+        "en": "Velika Polana",
+        "es": "Municipalidad de Vekila Polana",
+        "fr": "Velika Polana"
+      },
+      "lon": 16.363,
+      "lat": 46.5796,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1000",
+      "kind": "administrative",
+      "name": "Velike Lašče",
+      "names": { "en": "Velike Lašče", "es": "Velike Lašče", "fr": "Velike Lašče" },
+      "lon": 14.5889,
+      "lat": 45.8446,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-267",
+      "kind": "administrative",
+      "name": "Veržej",
+      "names": { "en": "Veržej", "es": "Veržej", "fr": "Veržej" },
+      "lon": 16.1766,
+      "lat": 46.5804,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-222",
+      "kind": "administrative",
+      "name": "Videm",
+      "names": { "en": "Videm", "es": "Videm", "fr": "Videm" },
+      "lon": 15.8973,
+      "lat": 46.3704,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1035",
+      "kind": "administrative",
+      "name": "Vipava",
+      "names": { "en": "Vipava", "es": "Municipalidad del Vipava", "fr": "Municipalité de Vipava" },
+      "lon": 13.9723,
+      "lat": 45.8271,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1002",
+      "kind": "administrative",
+      "name": "Vitanje",
+      "names": { "en": "Vitanje", "es": "Vitanje", "fr": "Vitanje" },
+      "lon": 15.2954,
+      "lat": 46.4073,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1003",
+      "kind": "administrative",
+      "name": "Vodice",
+      "names": { "en": "Vodice", "es": "Vodice", "fr": "Vodice" },
+      "lon": 14.4982,
+      "lat": 46.1726,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-223",
+      "kind": "administrative",
+      "name": "Vojnik",
+      "names": { "en": "Vojnik", "es": "Municipalidad del Vojnik", "fr": "Municipalité deVojnik" },
+      "lon": 15.31,
+      "lat": 46.3188,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-241",
+      "kind": "administrative",
+      "name": "Vransko",
+      "names": { "en": "Vransko", "es": "Vransko", "fr": "Vransko" },
+      "lon": 14.9474,
+      "lat": 46.2348,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1004",
+      "kind": "administrative",
+      "name": "Vrhnika",
+      "names": {
+        "en": "Vrhnika",
+        "es": "Municipalidad del Vrhnika",
+        "fr": "Municipalité de Vrhnika"
+      },
+      "lon": 14.2947,
+      "lat": 45.9491,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1005",
+      "kind": "administrative",
+      "name": "Vuzenica",
+      "names": { "en": "Vuzenica", "es": "Vuzenica", "fr": "Vuzenica" },
+      "lon": 15.1575,
+      "lat": 46.5669,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1006",
+      "kind": "administrative",
+      "name": "Zasavska",
+      "names": { "en": "Zagorje ob Savi", "es": "Zasavska", "fr": "Zagorje ob Savi" },
+      "lon": 14.924,
+      "lat": 46.1454,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1050",
+      "kind": "administrative",
+      "name": "Zavrc",
+      "names": { "en": "Zavrč", "es": "Zavrč", "fr": "Zavrč" },
+      "lon": 16.0599,
+      "lat": 46.3824,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1007",
+      "kind": "administrative",
+      "name": "Zrece",
+      "names": { "en": "Zreče", "es": "Municipalidad del Zreče", "fr": "Zreče" },
+      "lon": 15.3705,
+      "lat": 46.3914,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-263",
+      "kind": "administrative",
+      "name": "Črenšovci",
+      "names": { "en": "Črenšovci", "es": "Municipalidad del Črenšovci", "fr": "Črenšovci" },
+      "lon": 16.2936,
+      "lat": 46.5592,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-944",
+      "kind": "administrative",
+      "name": "Črna na Koroškem",
+      "names": { "en": "Črna na Koroškem", "es": "Črna na Koroškem", "fr": "Črna na Koroškem" },
+      "lon": 14.819,
+      "lat": 46.4704,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-196",
+      "kind": "administrative",
+      "name": "Šalovci",
+      "names": { "en": "Šalovci", "es": "Šalovci", "fr": "Šalovci" },
+      "lon": 16.2448,
+      "lat": 46.8451,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-261",
+      "kind": "administrative",
+      "name": "Šempeter-Vrtojba",
+      "names": { "en": "Šempeter–Vrtojba", "es": "Šempeter-Vrtojba", "fr": "Šempeter-Vrtojba" },
+      "lon": 13.6431,
+      "lat": 45.9187,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-986",
+      "kind": "administrative",
+      "name": "Šentilj",
+      "names": { "en": "Šentilj", "es": "Šentilj", "fr": "Šentilj" },
+      "lon": 15.713,
+      "lat": 46.6904,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-987",
+      "kind": "administrative",
+      "name": "Šentjernej",
+      "names": { "en": "Šentjernej", "es": "Municipalidad del Šentjernej", "fr": "Šentjernej" },
+      "lon": 15.3503,
+      "lat": 45.8143,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-220",
+      "kind": "administrative",
+      "name": "Šentjur pri Celju",
+      "names": { "en": "Šentjur", "es": "Šentjur", "fr": "Municipalité de Šentjur" },
+      "lon": 15.4424,
+      "lat": 46.1784,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-985",
+      "kind": "administrative",
+      "name": "Šenčur",
+      "names": { "en": "Šenčur", "es": "Municipalidad del Šenčur", "fr": "Šenčur" },
+      "lon": 14.4252,
+      "lat": 46.2408,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-989",
+      "kind": "administrative",
+      "name": "Škocjan",
+      "names": { "en": "Škocjan", "es": "Škocjan", "fr": "Škocjan" },
+      "lon": 15.3006,
+      "lat": 45.9221,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1017",
+      "kind": "administrative",
+      "name": "Škofja Loka",
+      "names": { "en": "Škofja Loka", "es": "Škofja Loka", "fr": "Škofja Loka" },
+      "lon": 14.2779,
+      "lat": 46.1576,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-990",
+      "kind": "administrative",
+      "name": "Škofljica",
+      "names": { "en": "Škofljica", "es": "Škofljica", "fr": "Škofljica" },
+      "lon": 14.5747,
+      "lat": 45.9583,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-993",
+      "kind": "administrative",
+      "name": "Šmarje pri Jelšah",
+      "names": {
+        "en": "Šmarje pri Jelšah",
+        "es": "Municipalidad del Šmarje pri Jelšah",
+        "fr": "Šmarje pri Jelšah"
+      },
+      "lon": 15.5302,
+      "lat": 46.2188,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-5885",
+      "kind": "administrative",
+      "name": "Šmartno in Litiji",
+      "names": {
+        "en": "Šmartno pri Litiji",
+        "es": "Šmartno pri Litiji",
+        "fr": "Šmartno pri Litiji"
+      },
+      "lon": 14.8692,
+      "lat": 46.0231,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-994",
+      "kind": "administrative",
+      "name": "Šmartno ob Paki",
+      "names": {
+        "en": "Šmartno ob Paki",
+        "es": "Municipalidad Šmartno ob Paki",
+        "fr": "Šmartno ob Paki"
+      },
+      "lon": 15.0326,
+      "lat": 46.3421,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-995",
+      "kind": "administrative",
+      "name": "Šoštanj",
+      "names": { "en": "Šoštanj", "es": "Šoštanj", "fr": "Šoštanj" },
+      "lon": 14.9905,
+      "lat": 46.4223,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-997",
+      "kind": "administrative",
+      "name": "Štore",
+      "names": { "en": "Štore", "es": "Štore", "fr": "Štore" },
+      "lon": 15.3276,
+      "lat": 46.1996,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-224",
+      "kind": "administrative",
+      "name": "Žalec",
+      "names": { "en": "Žalec", "es": "Žalec", "fr": "Žalec" },
+      "lon": 15.1651,
+      "lat": 46.2587,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1020",
+      "kind": "administrative",
+      "name": "Železniki",
+      "names": { "en": "Železniki", "es": "Železniki", "fr": "Železniki" },
+      "lon": 14.1184,
+      "lat": 46.2279,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-231",
+      "kind": "administrative",
+      "name": "Žetale",
+      "names": { "en": "Žetale", "es": "Minicipalidad del Žetale", "fr": "Žetale" },
+      "lon": 15.8193,
+      "lat": 46.2837,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-1021",
+      "kind": "administrative",
+      "name": "Žiri",
+      "names": { "en": "Žiri", "es": "Žiri", "fr": "Žiri" },
+      "lon": 14.1084,
+      "lat": 46.0459,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-259",
+      "kind": "administrative",
+      "name": "Žirovnica",
+      "names": { "en": "Žirovnica", "es": "Žirovnica", "fr": "Žirovnica" },
+      "lon": 14.1816,
+      "lat": 46.4111,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVN-238",
+      "kind": "administrative",
+      "name": "Žužemberk",
+      "names": { "en": "Žužemberk", "es": "Žužemberk", "fr": "Žužemberk" },
+      "lon": 14.9443,
+      "lat": 45.8184,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

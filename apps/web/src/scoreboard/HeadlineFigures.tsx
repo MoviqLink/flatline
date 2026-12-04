@@ -1,6 +1,10 @@
 import type { ReactElement } from "react";
 import type { ScoreboardFact, ScoreboardFile, ScoreboardGroup } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
+import { Words } from "../copy/word-rule.js";
+import { verdictWords } from "../pages/accuracy/verdict.js";
 import type { FigureMode } from "../shell/figure-mode.js";
+import { scoreField } from "../pages/accuracy/technical-copy.js";
 import { Cell, FactFigure, isFactLike } from "./Cell.js";
 import {
   ABSENT,
@@ -12,7 +16,6 @@ import {
   UPPER_LIMIT_LABEL,
   VERDICT_TITLE,
   ZONE_HOURS_LABEL,
-  humanize,
 } from "./words.js";
 
 const isGroup = (x: unknown): x is ScoreboardGroup =>
@@ -29,6 +32,7 @@ function controlHours(file: ScoreboardFile): unknown {
 }
 
 function Group(props: { readonly g: ScoreboardGroup; readonly mode: FigureMode }): ReactElement {
+  const { t } = useLanguage();
   const { g, mode } = props;
   const rate = {
     ...(g.rate as ScoreboardFact),
@@ -37,22 +41,25 @@ function Group(props: { readonly g: ScoreboardGroup; readonly mode: FigureMode }
   };
   return (
     <span className="scoreboard-group">
-      <FactFigure fact={rate} mode={mode} /> {UPPER_LIMIT_LABEL}:{" "}
-      <Cell value={g.upperLimit95} mode={mode} /> {ALARMS_LABEL}:{" "}
-      <Cell value={g.alarms} mode={mode} /> {ZONE_HOURS_LABEL}:{" "}
+      <FactFigure fact={rate} mode={mode} /> {t(UPPER_LIMIT_LABEL)}:{" "}
+      <Cell value={g.upperLimit95} mode={mode} /> {t(ALARMS_LABEL)}:{" "}
+      <Cell value={g.alarms} mode={mode} /> {t(ZONE_HOURS_LABEL)}:{" "}
       <Cell value={g.zoneHours} mode={mode} />
     </span>
   );
 }
 
 function Verdict(props: { readonly file: ScoreboardFile }): ReactElement | null {
+  const { t, language } = useLanguage();
   const v = props.file.verdict;
   if (v === undefined) return null;
-  const statement = v["statement"];
+  const statement = verdictWords(v, language);
   return (
-    <section className="scoreboard-verdict" aria-label={VERDICT_TITLE}>
-      <h2>{VERDICT_TITLE}</h2>
-      <p>{typeof statement === "string" ? statement : ABSENT}</p>
+    <section className="scoreboard-verdict" aria-label={t(VERDICT_TITLE)}>
+      <h2>{t(VERDICT_TITLE)}</h2>
+      <p>
+        <Words text={statement ?? t(ABSENT)} literal />
+      </p>
     </section>
   );
 }
@@ -62,6 +69,7 @@ export function HeadlineFigures(props: {
   readonly file: ScoreboardFile;
   readonly mode: FigureMode;
 }): ReactElement {
+  const { language, t } = useLanguage();
   const { file, mode } = props;
   const entries = Object.entries(file.headline).filter(
     ([, v]) => typeof v !== "object" || isFactLike(v) || isGroup(v),
@@ -71,7 +79,11 @@ export function HeadlineFigures(props: {
       <dl className="scoreboard-headline">
         {entries.map(([key, value]) => {
           const label =
-            key === "gateStatus" ? GATE_LABEL : key === "settingsHash" ? HASH_LABEL : humanize(key);
+            key === "gateStatus"
+              ? t(GATE_LABEL)
+              : key === "settingsHash"
+                ? t(HASH_LABEL)
+                : scoreField(key, language);
           return (
             <div className="scoreboard-headline-item" key={key} data-field={key}>
               <dt>{label}</dt>
@@ -84,9 +96,9 @@ export function HeadlineFigures(props: {
                 {!isGroup(value) && isRate(key, value) ? (
                   <>
                     {" "}
-                    {CONTROL_HOURS_LABEL}:{" "}
+                    {t(CONTROL_HOURS_LABEL)}:{" "}
                     {controlHours(file) === undefined ? (
-                      CONTROL_HOURS_MISSING
+                      t(CONTROL_HOURS_MISSING)
                     ) : (
                       <Cell value={controlHours(file)} mode={mode} />
                     )}

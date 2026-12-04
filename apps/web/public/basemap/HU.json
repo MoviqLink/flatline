@@ -1,0 +1,507 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "HU",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Budapest",
+      "kind": "city",
+      "name": "Budapest",
+      "names": { "en": "Budapest", "es": "Budapest" },
+      "lon": 19.0833,
+      "lat": 47.5,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "HUN-3155",
+      "kind": "administrative",
+      "name": "Baranya",
+      "names": { "en": "Baranya", "es": "Baranya", "fr": "Baranya" },
+      "lon": 17.9611,
+      "lat": 45.9602,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3168",
+      "kind": "administrative",
+      "name": "Borsod-Abaúj-Zemplén",
+      "names": {
+        "en": "Borsod-Abaúj-Zemplén",
+        "es": "Borsod-Abaúj-Zemplén",
+        "fr": "Borsod-Abaúj-Zemplén"
+      },
+      "lon": 21.0983,
+      "lat": 48.2104,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3161",
+      "kind": "administrative",
+      "name": "Bács-Kiskun",
+      "names": { "en": "Bács-Kiskun", "es": "Bács-Kiskun", "fr": "Bács-Kiskun" },
+      "lon": 19.4699,
+      "lat": 46.6096,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3171",
+      "kind": "administrative",
+      "name": "Békés",
+      "names": { "en": "Békés", "es": "Békés", "fr": "Békés" },
+      "lon": 20.8362,
+      "lat": 46.592,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4919",
+      "kind": "administrative",
+      "name": "Békéscsaba",
+      "names": { "en": "Békéscsaba", "es": "Békéscsaba", "fr": "Békéscsaba" },
+      "lon": 21.0968,
+      "lat": 46.7499,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3172",
+      "kind": "administrative",
+      "name": "Csongrád",
+      "names": { "en": "Csongrád-Csanád", "es": "Csongrád-Csanád", "fr": "Csongrád-Csanád" },
+      "lon": 20.1413,
+      "lat": 46.5997,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4924",
+      "kind": "administrative",
+      "name": "Debrecen",
+      "names": { "en": "Debrecen", "es": "Debrecen", "fr": "Debrecen" },
+      "lon": 21.6192,
+      "lat": 47.5252,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4925",
+      "kind": "administrative",
+      "name": "Dunaújváros",
+      "names": { "en": "Dunaújváros", "es": "Dunaújváros", "fr": "Dunaújváros" },
+      "lon": 18.8971,
+      "lat": 46.9489,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4920",
+      "kind": "administrative",
+      "name": "Eger",
+      "names": { "en": "Eger", "es": "Eger", "fr": "Eger" },
+      "lon": 20.3836,
+      "lat": 47.9316,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3162",
+      "kind": "administrative",
+      "name": "Fejér",
+      "names": { "en": "Fejér", "es": "Fejér", "fr": "Fejér" },
+      "lon": 18.6516,
+      "lat": 46.989,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3156",
+      "kind": "administrative",
+      "name": "Gyor-Moson-Sopron",
+      "names": { "en": "Győr-Moson-Sopron", "es": "Győr-Moson-Sopron", "fr": "Győr-Moson-Sopron" },
+      "lon": 17.1682,
+      "lat": 47.7217,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4905",
+      "kind": "administrative",
+      "name": "Gyôr",
+      "names": { "en": "Győr", "es": "Győr", "fr": "Győr" },
+      "lon": 17.6657,
+      "lat": 47.6621,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3173",
+      "kind": "administrative",
+      "name": "Hajdú-Bihar",
+      "names": { "en": "Hajdú-Bihar", "es": "Hajdú-Bihar", "fr": "Hajdú-Bihar" },
+      "lon": 21.3746,
+      "lat": 47.2906,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3174",
+      "kind": "administrative",
+      "name": "Heves",
+      "names": { "en": "Heves", "es": "Heves", "fr": "Heves" },
+      "lon": 20.1774,
+      "lat": 47.8614,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4917",
+      "kind": "administrative",
+      "name": "Hódmezôvásárhely",
+      "names": { "en": "Hódmezővásárhely", "es": "Hódmezővásárhely", "fr": "Hódmezővásárhely" },
+      "lon": 20.3919,
+      "lat": 46.3767,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3175",
+      "kind": "administrative",
+      "name": "Jász-Nagykun-Szolnok",
+      "names": {
+        "en": "Jász-Nagykun-Szolnok",
+        "es": "Jász-Nagykun-Szolnok",
+        "fr": "Jász-Nagykun-Szolnok"
+      },
+      "lon": 20.5204,
+      "lat": 47.2052,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4912",
+      "kind": "administrative",
+      "name": "Kaposvár",
+      "names": { "en": "Kaposvár", "es": "Kaposvár", "fr": "Kaposvár" },
+      "lon": 17.7984,
+      "lat": 46.356,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4915",
+      "kind": "administrative",
+      "name": "Kecskemét",
+      "names": { "en": "Kecskemét", "es": "Kecskemét", "fr": "Kecskemét" },
+      "lon": 19.6684,
+      "lat": 46.9282,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3163",
+      "kind": "administrative",
+      "name": "Komárom-Esztergom",
+      "names": { "en": "Komárom-Esztergom", "es": "Komárom-Esztergom", "fr": "Komárom-Esztergom" },
+      "lon": 18.2244,
+      "lat": 47.6697,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4922",
+      "kind": "administrative",
+      "name": "Miskolc",
+      "names": { "en": "Miskolc", "es": "Miskolc", "fr": "Miskolc" },
+      "lon": 20.7319,
+      "lat": 48.1181,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4911",
+      "kind": "administrative",
+      "name": "Nagykanizsa",
+      "names": { "en": "Nagykanizsa", "es": "Nagykanizsa", "fr": "Nagykanizsa" },
+      "lon": 16.9898,
+      "lat": 46.4513,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4923",
+      "kind": "administrative",
+      "name": "Nyíregyháza",
+      "names": { "en": "Nyíregyháza", "es": "Nyíregyháza", "fr": "Nyíregyháza" },
+      "lon": 21.7602,
+      "lat": 47.9357,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3166",
+      "kind": "administrative",
+      "name": "Nógrád",
+      "names": { "en": "Nógrád", "es": "Nógrád", "fr": "Nógrád" },
+      "lon": 19.5146,
+      "lat": 47.9662,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3164",
+      "kind": "administrative",
+      "name": "Pest",
+      "names": { "en": "Pest", "es": "Pest", "fr": "Pest" },
+      "lon": 19.4435,
+      "lat": 47.4344,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4913",
+      "kind": "administrative",
+      "name": "Pécs",
+      "names": { "en": "Pécs", "es": "Pécs", "fr": "Pécs" },
+      "lon": 18.2337,
+      "lat": 46.0699,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4921",
+      "kind": "administrative",
+      "name": "Salgótarján",
+      "names": { "en": "Salgótarján", "es": "Salgótarján", "fr": "Salgótarján" },
+      "lon": 19.7907,
+      "lat": 48.1057,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3157",
+      "kind": "administrative",
+      "name": "Somogy",
+      "names": { "en": "Somogy", "es": "Somogy", "fr": "Somogy" },
+      "lon": 17.5491,
+      "lat": 46.3623,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4904",
+      "kind": "administrative",
+      "name": "Sopron",
+      "names": { "en": "Sopron", "es": "Sopron", "fr": "Sopron" },
+      "lon": 16.6001,
+      "lat": 47.6911,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3169",
+      "kind": "administrative",
+      "name": "Szabolcs-Szatmár-Bereg",
+      "names": {
+        "en": "Szabolcs-Szatmár-Bereg",
+        "es": "Szabolcs-Szatmár-Bereg",
+        "fr": "Szabolcs-Szatmár-Bereg"
+      },
+      "lon": 22.182,
+      "lat": 47.9535,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4916",
+      "kind": "administrative",
+      "name": "Szeged",
+      "names": { "en": "Szeged", "es": "Szeged", "fr": "Szeged" },
+      "lon": 20.1431,
+      "lat": 46.2689,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4914",
+      "kind": "administrative",
+      "name": "Szekszárd",
+      "names": { "en": "Szekszárd", "es": "Szekszárd", "fr": "Szekszárd" },
+      "lon": 18.6981,
+      "lat": 46.356,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4918",
+      "kind": "administrative",
+      "name": "Szolnok",
+      "names": { "en": "Szolnok", "es": "Szolnok", "fr": "Szolnok" },
+      "lon": 20.168,
+      "lat": 47.206,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4903",
+      "kind": "administrative",
+      "name": "Szombathely",
+      "names": { "en": "Szombathely", "es": "Szombathely", "fr": "Szombathely" },
+      "lon": 16.625,
+      "lat": 47.2308,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4908",
+      "kind": "administrative",
+      "name": "Székesfehérvár",
+      "names": { "en": "Székesfehérvár", "es": "Székesfehérvár", "fr": "Székesfehérvár" },
+      "lon": 18.4618,
+      "lat": 47.1977,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4906",
+      "kind": "administrative",
+      "name": "Tatabánya",
+      "names": { "en": "Tatabánya", "es": "Tatabánya", "fr": "Tatabánya" },
+      "lon": 18.4452,
+      "lat": 47.5667,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3165",
+      "kind": "administrative",
+      "name": "Tolna",
+      "names": { "en": "Tolna", "es": "Tolna", "fr": "Tolna" },
+      "lon": 18.5198,
+      "lat": 46.5078,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3138",
+      "kind": "administrative",
+      "name": "Vas",
+      "names": { "en": "Vas", "es": "Vas", "fr": "Vas" },
+      "lon": 16.814,
+      "lat": 47.1693,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3158",
+      "kind": "administrative",
+      "name": "Veszprém",
+      "names": { "en": "Veszprém", "es": "Veszprém", "fr": "Veszprém" },
+      "lon": 17.6638,
+      "lat": 47.1365,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4909",
+      "kind": "administrative",
+      "name": "Veszprém",
+      "names": { "en": "Veszprém", "es": "Veszprém", "fr": "Veszprém" },
+      "lon": 17.9145,
+      "lat": 47.123,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-3159",
+      "kind": "administrative",
+      "name": "Zala",
+      "names": { "en": "Zala", "es": "Zala", "fr": "Zala" },
+      "lon": 16.7964,
+      "lat": 46.6712,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4910",
+      "kind": "administrative",
+      "name": "Zalaegerszeg",
+      "names": { "en": "Zalaegerszeg", "es": "Zalaegerszeg", "fr": "Zalaegerszeg" },
+      "lon": 16.8447,
+      "lat": 46.8452,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "HUN-4907",
+      "kind": "administrative",
+      "name": "Érd",
+      "names": { "en": "Érd", "es": "Érd", "fr": "Érd" },
+      "lon": 18.893,
+      "lat": 47.3677,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

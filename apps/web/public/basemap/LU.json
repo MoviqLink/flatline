@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "LU",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Luxembourg",
+      "kind": "city",
+      "name": "Luxembourg",
+      "names": { "en": "Luxembourg", "es": "Luxemburgo" },
+      "lon": 6.15,
+      "lat": 49.6,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "LUX-906",
+      "kind": "administrative",
+      "name": "Diekirch",
+      "names": { "en": "Diekirch", "es": "Diekirch", "fr": "Diekirch" },
+      "lon": 6.0048,
+      "lat": 49.9763,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LUX-907",
+      "kind": "administrative",
+      "name": "Grevenmacher",
+      "names": { "en": "Grevenmacher", "es": "Grevenmacher", "fr": "Grevenmacher" },
+      "lon": 6.3384,
+      "lat": 49.6474,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

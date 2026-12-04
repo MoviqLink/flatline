@@ -92,6 +92,17 @@ Binding sources: the steering files `design`, `data-truth`, `science`, `privacy`
 6. THE Observatory_App SHALL show on every page a navigation with links to the five pages, each reachable by keyboard.
 7. THE Observatory_App SHALL hold application state in React state and context and SHALL use no state library, no CSS framework and no framework beyond React.
 8. WHEN `npm run build` completes, THE build SHALL write a file `404.html` whose content equals `index.html`, so that a static host opens `/replay/<event>` directly.
+9. THE Router SHALL also serve `/incidencias`, `/grid`, `/grid/<zone>`, `/devices`, `/history`, `/history/<event>`, `/monitor`, `/mapa/<zone>`, `/satelite`, `/radio`, `/agents`, `/contacto` and `/privacidad`, with `<zone>` two letters, and SHALL lead the old addresses `/replay` and `/replay/<event>` to `/history` and `/history/<event>`.
+10. WHEN the path is `/monitor`, `/mapa/<zone>` or `/satelite` and the local monitor does not answer `/monitor/v1/status.json` with a non-empty list of country codes, THE Observatory_App SHALL replace the address with `/grid/<zone>` for the zone the address asked for, or `ES` when it asked for none, without adding an entry to the history.
+11. WHILE the answer of the local monitor is not known, THE Observatory_App SHALL show the text "Loading territorial data…" on those pages, and WHEN the monitor does not answer it SHALL print no other text in its place.
+12. WHEN the local monitor answers with a non-empty list of country codes, THE Observatory_App SHALL show the monitor on those pages and SHALL NOT change the address.
+13. THE Observatory_App SHALL write its pages in English and hold their Spanish in the tables of `apps/web/src/i18n`, one table per area, and SHALL show a selector with the options EN and ES in the top bar.
+14. THE Observatory_App SHALL show English until the visitor picks a language, SHALL keep the choice in the browser storage under `flatline.language`, SHALL set the `lang` attribute of the page to the language shown, and SHALL stay usable when the storage is not available.
+15. WHEN the path is `/incidencias`, THE Observatory_App SHALL draw the live map of the monitored countries, with a legend of the four states "Stable", "Watch", "Confirmed" and "No reading".
+16. WHEN the path is `/grid`, THE Observatory_App SHALL list the countries of the watch list in alphabetical order of the language shown, with a search box that matches the name without accents or the two-letter code, and with the level of each country, or "No reading" when the reading is stale.
+17. WHEN the path is `/grid/<zone>`, THE Observatory_App SHALL show the page of that country with two sections in this order: the power grid, and the Flatline node network, and a link back to `/grid`.
+18. WHERE the live reading holds a night picture of the country, THE Observatory_App SHALL show it in the node network section of the page of that country, with the product date in UTC, the text that the time of the pass is unavailable and the text that cloud and moonlight make the power status inconclusive, and SHALL label a picture three UTC days old or more "Older archive image".
+19. WHERE the live reading holds no night picture of the country, THE Observatory_App SHALL show the text "No night image is available for this area." and no placeholder picture.
 
 ### Requirement 3: The home page without a live feed
 
@@ -118,6 +129,8 @@ Binding sources: the steering files `design`, `data-truth`, `science`, `privacy`
 5. IF `catalog/index.json` cannot be read or fails its validation, THEN THE Observatory_App SHALL show the text "Replay catalogue unavailable" with the failure reason and SHALL keep the navigation working.
 6. IF `catalog/index.json` is absent or lists zero events, THEN THE Observatory_App SHALL show the text "No replay has been built yet", in plain words, in a form that is neither an error nor a quiet map.
 7. THE Observatory_App SHALL show no count of replays on any page.
+8. WHEN the path is `/history`, THE Observatory_App SHALL list every event of the Catalog_Index with its record.
+9. WHEN the path is `/history/<event>` and the replay of that event is listed in `/repeticiones/index.json`, THE Observatory_App SHALL show that replay as a page of its own, `/repeticiones/<event>.html`, in the language shown, with its map, its instruments and its time line moving together, and a link to the technical replay and event record at the same path with `?vista=tecnica`.
 
 ### Requirement 5: Shared contract with `replay-catalog`
 
@@ -196,6 +209,7 @@ Binding sources: the steering files `design`, `data-truth`, `science`, `privacy`
 8. THE Observatory_App SHALL take each Family_Counter from the two Facts of the bundle and SHALL NOT sum the visible cells to obtain it.
 9. WHEN the Time_Bar moves to a Bin in which the devices of a Zone have fallen silent, THE Map SHALL fade the points of that Zone to the new count once, in 200 ms or less, with no loop.
 10. THE Observatory_App SHALL show no device identifier and no call sign.
+11. WHEN the path is `/devices`, THE Observatory_App SHALL list the devices family by family, each with the number listed, the number reporting now and the number silent, and a map of the devices at the places their networks publish.
 
 ### Requirement 9: The left rail
 
@@ -342,6 +356,7 @@ Binding sources: the steering files `design`, `data-truth`, `science`, `privacy`
 4. WHILE the Simulation_Label is shown, THE Observatory_App SHALL render it at a size of at least 13 px in a colour pair of at least 4.5:1 contrast.
 5. WHEN the Router shows a catalogue row, the home page or any other page for an event whose `kind` is "simulation", THE Observatory_App SHALL show the Simulation_Label beside the event name.
 6. IF the `kind` field of a Replay_Bundle is missing or is neither "recorded" nor "simulation", THEN THE Bundle_Validator SHALL reject the bundle.
+7. WHILE the replay of a simulation is shown as a page of its own, THE Observatory_App SHALL mark the page as a simulation with a scenario warning and a tag in its header, and SHALL show the Simulation_Label "Simulation. Not a real event." in the shell of the site.
 
 ### Requirement 17: Cinema class
 

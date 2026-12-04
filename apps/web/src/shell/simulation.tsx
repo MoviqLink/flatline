@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { Words } from "../copy/word-rule.js";
 import { SIMULATION_LABEL } from "../copy/copy.js";
 
 interface SimulationValue {
@@ -39,13 +40,17 @@ export function useReportSimulation(isSimulation: boolean): void {
   }, [isSimulation, setSimulation]);
 }
 
+export function useSimulation(): boolean {
+  return useContext(SimulationContext).simulation;
+}
+
 /** Rendered by the shell outside every element that cinema.css hides. */
 export function SimulationBanner(): ReactElement | null {
-  const { simulation } = useContext(SimulationContext);
+  const simulation = useSimulation();
   if (!simulation) return null;
   return (
     <p className="simulation-label" role="status">
-      {SIMULATION_LABEL}
+      <Words text={SIMULATION_LABEL} />
     </p>
   );
 }

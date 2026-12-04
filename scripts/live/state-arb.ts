@@ -1,5 +1,6 @@
 // TEST SUPPORT. fast-check generators of a state file, with hostile text in every free field.
 import fc from "fast-check";
+import type { GridZone, NoGridFeed } from "@flatline/catalog-types";
 import type { StateFile, StateKind, StateLevel, StateZone } from "@flatline/catalog-types";
 
 const HOSTILE = [
@@ -16,9 +17,9 @@ export const text = fc.oneof(
 );
 const word = text.filter((s) => s.length > 0);
 
-const fact = (unit: "probability" | "share") =>
+const fact = <U extends "probability" | "share" | "megawatts">(unit: U, min = 0, max = 1) =>
   fc.record({
-    value: fc.double({ min: 0, max: 1, noNaN: true }),
+    value: fc.double({ min, max, noNaN: true }),
     unit: fc.constant(unit),
     sourceId: fc.array(word, { minLength: 1, maxLength: 3 }),
     observedAt: fc.integer({ min: 1_700_000_000, max: 1_900_000_000 }),
@@ -54,6 +55,27 @@ const zone: fc.Arbitrary<StateZone> = fc.record({
   lineShort: fc.option(text, { nil: null }),
 });
 
+// The grid part of a zone: no feed, or a feed with or without its generation by source.
+const megawatts = fact("megawatts", -500, 90_000);
+const mix = fc.record({
+  sources: fc.array(fc.record({ name: word, power: megawatts }), { maxLength: 20 }),
+  total: megawatts,
+});
+const grid: fc.Arbitrary<GridZone | NoGridFeed | null> = fc.oneof(
+  fc.constant(null),
+  fc.record({ operatorFeed: fc.constant(false as const), note: text }),
+  fc.record({
+    operatorFeed: fc.constant(true as const),
+    family: fc.constant("grid"),
+    demand: megawatts,
+    reference: fc.option(megawatts, { nil: null }),
+    baseline: fc.constant(null),
+    ratio: fc.constant(null),
+    series: fc.constant([]),
+    generation: fc.option(mix, { nil: null }),
+  }),
+);
+
 export const stateArb: fc.Arbitrary<StateFile> = fc
   .uniqueArray(fc.stringMatching(/^[A-Z]{2}$/), { minLength: 1, maxLength: 30 })
   .chain((codes) =>
@@ -62,8 +84,9 @@ export const stateArb: fc.Arbitrary<StateFile> = fc
         fc.array(zone, { minLength: codes.length, maxLength: codes.length }),
         text,
         fc.array(word, { maxLength: 8 }),
+        fc.array(grid, { minLength: codes.length, maxLength: codes.length }),
       )
-      .map(([zs, name, credits]) => ({
+      .map(([zs, name, credits, grids]) => ({
         reading: {
           generatedAt: "2026-12-03T10:03:00Z",
           window: { start: 1_796_271_000, end: 1_796_299_800, binSeconds: 300 },
@@ -73,7 +96,9 @@ export const stateArb: fc.Arbitrary<StateFile> = fc
           zonesNoReading: 0,
         },
         zones: Object.fromEntries(codes.map((c, i) => [c, zs[i] as StateZone])),
-        grid: {},
+        grid: Object.fromEntries(
+          codes.flatMap((c, i) => (grids[i] == null ? [] : [[c, grids[i]] as const])),
+        ),
         devices: {},
         sources: Object.fromEntries(
           credits.map((c, i) => [

@@ -1,0 +1,106 @@
+.territory-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--signal) 4%, var(--panel));
+}
+
+.territory-mode-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.territory-mode-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--night);
+  color: var(--ink);
+  font: 600 var(--size-label) var(--font-display);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.territory-mode-buttons button::before {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  opacity: 0.66;
+}
+
+.territory-mode-buttons button:is(:hover:not(:disabled), [aria-pressed="true"]) {
+  border-color: var(--light);
+  background: color-mix(in srgb, var(--light) 9%, var(--night));
+  color: var(--light);
+}
+
+.territory-mode-buttons button[aria-pressed="true"]::before {
+  opacity: 1;
+  background: currentColor;
+}
+
+.territory-mode-buttons button:disabled {
+  color: var(--ink-soft);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.territory-mode-details,
+.territory-mode-bar .territory-time {
+  display: grid;
+  width: 100%;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+
+.territory-event-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 16px;
+  font-size: var(--size-label);
+}
+
+.territory-event-controls select {
+  min-height: 39px;
+  padding: 4px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--night);
+  font: 400 var(--size-label) var(--font-mono);
+}
+
+.territory-mode-stamp,
+.territory-mode-bar output {
+  color: var(--signal);
+  font: 400 var(--size-label) var(--font-mono);
+}
+
+.territory-event-count {
+  color: var(--ink-soft);
+  font-size: var(--size-label);
+}
+
+@media (max-width: 540px) {
+  .territory-mode-buttons button {
+    padding-inline: 8px;
+    letter-spacing: 0.05em;
+  }
+}

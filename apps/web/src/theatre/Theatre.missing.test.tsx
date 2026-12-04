@@ -18,7 +18,9 @@ describe("Theatre: witnesses missing from the replay", () => {
     const withMissing = { ...iberiaTestBundle, missingWitnesses: ["ioda", "ripestat"] };
     const { container } = mountApp(PATH, { bundles: { "/catalog/iberia-test.json": withMissing } });
     await screen.findByTestId("fake-map");
-    expect(screen.getByText("Not in this replay: ioda, ripestat")).toBeInTheDocument();
+    expect(
+      screen.getByText("Not in this replay: internet signals, routing tables"),
+    ).toBeInTheDocument();
     expect(container.querySelectorAll(".theatre-missing")).toHaveLength(1);
   });
 

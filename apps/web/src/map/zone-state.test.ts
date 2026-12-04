@@ -66,6 +66,11 @@ describe("projection and zoom", () => {
     expect(projectionFor(899)).toBe("mercator");
     expect(projectionFor(900)).toBe("globe");
   });
+  it("is flat on any width when the zones span more than one face of a globe", () => {
+    expect(projectionFor(1200, 150)).toBe("globe");
+    expect(projectionFor(1200, 151)).toBe("mercator");
+    expect(projectionFor(1920, 271)).toBe("mercator");
+  });
   it("MAX_ZOOM keeps at least 3000 km visible on 1440 px, and 0.1 more would not", () => {
     expect(MIN_VISIBLE_WIDTH_KM).toBe(3000);
     expect(MAX_ZOOM).toBe(5.2);

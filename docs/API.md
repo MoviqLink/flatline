@@ -14,6 +14,11 @@
 | `/api/v1/line/<ZONE>.short.txt` | The short answer line. |
 | `/lite`, `/lite/<ZONE>` | Plain HTML pages under 15,000 bytes, no script, for a phone on a weak signal. |
 | `/mcp` | The same questions for a software agent. |
+| `/api/v1/status/<ZONE>.json` | One country assessment with the reading timestamp and freshness. |
+| `/.well-known/agent-card.json` | A2A 0.3 agent discovery and its advertised commands. |
+| `/a2a` | JSON-RPC `message/send` accepts one user message with a text or data part. Ask for a two-letter country code or `zones`. A configured field gateway also understands `node`. |
+| `/api/v1/node.json` | Optional field gateway. The latest power observation for one UPS installation. |
+| `/api/v1/node-events.json` | Optional field gateway. The journal for that installation. |
 
 ## `api/v1/state.json`
 
@@ -21,16 +26,24 @@
 | --- | --- |
 | `reading` | `generatedAt`, the window, the age after which the reading is stale (2,700 s), and counts: zones watched, zones at each level, zones with no reading. |
 | `zones` | Per zone: name, level (`none`, `watch`, `confirmed` or `no_reading`), probability, kind (`power` or `network` with the two figures behind it), dark share with its interval, `since` (first bin of the current level), supporting blocks, missing witnesses, and the two lines. |
-| `grid` | Per zone where an operator publishes demand through an adapter: latest demand, the reference it is compared with (the engine's own baseline at that bin), their ratio and the last eight hours. Where the engine has no baseline there, for example an hourly series, `reference`, `ratio` and `baseline` are null. Otherwise `operatorFeed: false` and a sentence. |
-| `devices` | Per family of devices: how many reported in the last bin and how many are expected, over the watch list and per zone, and the reporting share per zone for eight hours. |
-| `sources` | Per source: the time of its last observation, whether it answered in this snapshot, its credit line. |
+| `grid` | Per zone. `operatorFeed: true` means observed demand in the detector's eight-hour window and includes the reference, ratio and demand series. Otherwise `operatorFeed: false` and a note. `generation` and `details` may be present in either case. |
+| `devices` | Listing and recent reporting counts by family and zone, and eight-hour reporting shares where available. Radio country figures omit ambiguous locators. A supplementary family may include public reference airport sites, with the station code, country, published coordinates and last report. Private sensor and receiver positions are outside the response. |
+| `sources` | Per source: the time of its last observation, whether it answered in this snapshot, its credit line. A source that is only counted says so in `note`. |
+| `drops` | Per zone with internet probes, over the eight hours of the window: how many times a probe went silent after reporting (`drops`), how many of those ended within thirty minutes (`short`), the part of the probe-time with the probe reporting (`connected`), the drops that began in each hour, the bin at which most probes dropped at once, and the areas of about 100 km with a drop. An area is listed only where five probes or more are registered, and is given by its centre, never by the place of a probe. |
+| `distributorOutages` | Country entries provide `status` (`published`, `stale` or `unavailable`), the dataset `updatedAt` time, `openUnplanned` as an official Fact when recent, and the `datasetUrl`. Coverage can be regional. These notices are separate from the detector's estimate. |
 
 - A figure is a Fact: `value`, `unit`, `sourceId`, `observedAt`, `retrievedAt`, `certainty`. Times are UTC epoch seconds in data.
 - A zone with `level: "no_reading"` has no usable witness. It is never a normal reading.
-- A zone cannot be `confirmed` from one block of witnesses alone. That is the engine's rule.
+- In a live reading, simultaneous probe losses stay at watch until actual national generation or demand corroborates the onset. `zones[zone].powerCheck` includes the latest completed intervals and the matching evidence, when available. It gives the source, UTC interval start, duration, observed MW and baseline MW. Generation is the sum of available components only when the interval is complete by the source rules. An older national reading does not corroborate a newly observed loss.
 - `since` is the first bin of the current level. The `SINCE` of a line is the opening of the episode. They agree at the start of an episode.
+- In `generation`, `load` is the demand and `exchange` the trade with the neighbours at the time of the mix (above zero the zone imports, below it exports); generation plus the exchange is close to the demand. The time is the latest for which the sources with a figure make up at least 95 % of the generation, each weighed by its own latest figure: usually a time with a figure for every source. A source with no figure at that time is not listed. The total adds only the figures above zero: a figure below zero is a plant taking power. Demand, trade across borders and what a store takes to charge are not generation. The figures carry their own time, which is often hours before the reading.
+- Optional `grid[zone].details` holds the last known demand outside the detector window, latest net exchange (commercial for Energy-Charts, physical for RTE and Elexon), and frequency for Great Britain or Continental Europe (measured in Freiburg). Each optional figure has its own time and source. These fields are independent of demand coverage. Scheduled or failed requests can leave earlier displayed demand, exchange or generation in place with their original timestamps. These are context for display and never re-enter the detector.
+- When RTE publishes the fields, `details` also holds intraday demand forecast, observed demand minus forecast, estimated CO₂ intensity of generation, battery charging and discharging as positive MW, and balance residual. Balance uses one observed interval: primary generation plus discharge and net physical imports, less pumping, battery charging and demand.
+- `details.energy` sums measured load in MWh over the observed portions of a 48-hour request. `since` starts that window and `covered` gives its observed seconds. Missing intervals contribute no energy; this can be a partial total. Great Britain's Elexon demand product is a generation and positive-import measure, so it is excluded from this calculation.
+- `details.installed` lists annual installed MW by technology, optionally with `updatedAt` and `scope`. The current generation figures are separate and have their own scope; Elexon covers Great Britain while a capacity entry marked `united-kingdom` covers the United Kingdom.
 - Nothing in these files states when power will return. Recovery is shown only as `recovering`.
 - A raw value of IODA or RIPEstat never appears. Their derived figures may.
+- `sensor-community`, `wspr`, `awc-metar` and `opensensemap` contribute device counts independently of the detector. A missing count or stale source does not establish an outage. METAR covers one reference airport per watched country and openSenseMap counts fixed boxes by country; the source rules give each reporting window.
 - A reading is stale when `now - generatedAt` exceeds `staleAfterSeconds`. A lite page cannot compute that without script, so it prints its time and says so.
 
 ### Example
@@ -114,7 +127,13 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
       "since": null,
       "recovering": false,
       "supportingBlocks": [],
-      "note": "Provisional: late data inside the late window may still change this."
+      "note": "Provisional: late data inside the late window may still change this.",
+      "powerCheck": {
+        "demand": null,
+        "generation": null,
+        "fresh": false,
+        "evidence": null
+      }
     },
     "ES": {
       "name": "Spain",
@@ -178,13 +197,49 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
           "certainty": "inferred"
         }
       },
-      "since": 1796295300,
+      "since": 1796295000,
       "recovering": false,
       "supportingBlocks": [
         "atlas",
         "grid-operator"
       ],
-      "note": "Provisional: late data inside the late window may still change this."
+      "note": "Provisional: late data inside the late window may still change this.",
+      "powerCheck": {
+        "demand": {
+          "signal": "demand",
+          "sourceId": "energy-charts",
+          "label": "Fraunhofer ISE · Energy-Charts",
+          "url": "https://api.energy-charts.info/",
+          "observedAt": 1796298900,
+          "megawatts": 15616,
+          "referenceMW": null,
+          "intervalSeconds": 900,
+          "scope": "country"
+        },
+        "generation": {
+          "signal": "generation",
+          "sourceId": "energy-charts",
+          "label": "Fraunhofer ISE · Energy-Charts",
+          "url": "https://api.energy-charts.info/",
+          "observedAt": 1796298900,
+          "megawatts": 14835,
+          "referenceMW": null,
+          "intervalSeconds": 900,
+          "scope": "country"
+        },
+        "fresh": true,
+        "evidence": {
+          "signal": "demand",
+          "sourceId": "energy-charts",
+          "label": "Fraunhofer ISE · Energy-Charts",
+          "url": "https://api.energy-charts.info/",
+          "observedAt": 1796295300,
+          "megawatts": 16437,
+          "referenceMW": 30538,
+          "intervalSeconds": 900,
+          "scope": "country"
+        }
+      }
     }
   },
   "grid": {
@@ -254,7 +309,96 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
           "t": 1796299500,
           "value": null
         }
-      ]
+      ],
+      "generation": {
+        "sources": [
+          {
+            "name": "Nuclear",
+            "power": {
+              "value": 7027,
+              "unit": "megawatts",
+              "sourceId": [
+                "energy-charts"
+              ],
+              "observedAt": 1796298900,
+              "retrievedAt": 1796300000,
+              "certainty": "official"
+            }
+          },
+          {
+            "name": "Wind onshore",
+            "power": {
+              "value": 4685,
+              "unit": "megawatts",
+              "sourceId": [
+                "energy-charts"
+              ],
+              "observedAt": 1796298900,
+              "retrievedAt": 1796300000,
+              "certainty": "official"
+            }
+          },
+          {
+            "name": "Solar",
+            "power": {
+              "value": 3123,
+              "unit": "megawatts",
+              "sourceId": [
+                "energy-charts"
+              ],
+              "observedAt": 1796298900,
+              "retrievedAt": 1796300000,
+              "certainty": "official"
+            }
+          }
+        ],
+        "total": {
+          "value": 14835,
+          "unit": "megawatts",
+          "sourceId": [
+            "energy-charts"
+          ],
+          "observedAt": 1796298900,
+          "retrievedAt": 1796300000,
+          "certainty": "inferred"
+        },
+        "load": {
+          "value": 15616,
+          "unit": "megawatts",
+          "sourceId": [
+            "energy-charts"
+          ],
+          "observedAt": 1796298900,
+          "retrievedAt": 1796300000,
+          "certainty": "official"
+        },
+        "exchange": null
+      },
+      "details": {
+        "energy": {
+          "used": {
+            "value": 227959.25,
+            "unit": "megawatt-hours",
+            "sourceId": [
+              "energy-charts"
+            ],
+            "observedAt": 1796299800,
+            "retrievedAt": 1796300000,
+            "certainty": "inferred"
+          },
+          "covered": {
+            "value": 28800,
+            "unit": "seconds",
+            "sourceId": [
+              "energy-charts"
+            ],
+            "observedAt": 1796299800,
+            "retrievedAt": 1796300000,
+            "certainty": "inferred"
+          },
+          "since": 1796127000
+        }
+      }
     }
   },
   "devices": {
@@ -527,6 +671,107 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
         ]
       },
       "note": null
+    },
+    "citizen-sensors": {
+      "label": "Air sensors",
+      "worldwide": {
+        "reported": {
+          "value": 20,
+          "unit": "count",
+          "sourceId": [
+            "sensor-community"
+          ],
+          "observedAt": 1796299970,
+          "retrievedAt": 1796300000,
+          "certainty": "measured"
+        },
+        "expected": {
+          "value": 24,
+          "unit": "count",
+          "sourceId": [
+            "sensor-community"
+          ],
+          "observedAt": 1796299970,
+          "retrievedAt": 1796300000,
+          "certainty": "measured"
+        }
+      },
+      "byZone": {
+        "DE": {
+          "reported": {
+            "value": 10,
+            "unit": "count",
+            "sourceId": [
+              "sensor-community"
+            ],
+            "observedAt": 1796299970,
+            "retrievedAt": 1796300000,
+            "certainty": "measured"
+          },
+          "expected": {
+            "value": 12,
+            "unit": "count",
+            "sourceId": [
+              "sensor-community"
+            ],
+            "observedAt": 1796299970,
+            "retrievedAt": 1796300000,
+            "certainty": "measured"
+          }
+        },
+        "ES": {
+          "reported": {
+            "value": 10,
+            "unit": "count",
+            "sourceId": [
+              "sensor-community"
+            ],
+            "observedAt": 1796299970,
+            "retrievedAt": 1796300000,
+            "certainty": "measured"
+          },
+          "expected": {
+            "value": 12,
+            "unit": "count",
+            "sourceId": [
+              "sensor-community"
+            ],
+            "observedAt": 1796299970,
+            "retrievedAt": 1796300000,
+            "certainty": "measured"
+          }
+        }
+      },
+      "shareByZone": {},
+      "note": "Reporting: places with a reading in the last five minutes. Expected: places with a reading in the last 24 hours. Counted over the watch list, with no eight-hour history. The detector does not weigh this family in a live reading."
+    },
+    "radio": {
+      "label": "Radio receivers",
+      "worldwide": {
+        "reported": {
+          "value": 1100,
+          "unit": "count",
+          "sourceId": [
+            "wspr"
+          ],
+          "observedAt": 1796299680,
+          "retrievedAt": 1796300000,
+          "certainty": "measured"
+        },
+        "expected": {
+          "value": 1500,
+          "unit": "count",
+          "sourceId": [
+            "wspr"
+          ],
+          "observedAt": 1796299680,
+          "retrievedAt": 1796300000,
+          "certainty": "measured"
+        }
+      },
+      "byZone": {},
+      "shareByZone": {},
+      "note": "Worldwide only: the source gives no country. Reporting: receivers heard in the last 20 minutes. Expected: receivers heard in the last eight hours. A receiver is heard only when it decodes a signal, so this share moves with radio conditions. The detector does not weigh this family in a live reading."
     }
   },
   "sources": {
@@ -549,16 +794,16 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
       "note": "DE.json: HTTP 404; ES.json: HTTP 404. Never seen."
     },
     "sensor-community": {
-      "lastObservationAt": null,
-      "answered": false,
+      "lastObservationAt": 1796299800,
+      "answered": true,
       "creditLine": "Data: Sensor.Community (DbCL 1.0 / ODbL)",
-      "note": "Not read in a live reading: it has no window of history in one request. Never seen."
+      "note": "Counted only: the detector does not weigh it in a live reading."
     },
     "wspr": {
-      "lastObservationAt": null,
-      "answered": false,
+      "lastObservationAt": 1796299500,
+      "answered": true,
       "creditLine": "Data: wspr.live, from WSPRnet reports",
-      "note": "Not read in a live reading: it has no window of history in one request. Never seen."
+      "note": "Counted only: the detector does not weigh it in a live reading."
     },
     "energy-charts": {
       "lastObservationAt": 1796298900,
@@ -571,6 +816,134 @@ A reading of two zones built from recorded-looking sources: Spain has a load fee
       "answered": false,
       "creditLine": "Source: Red Eléctrica de España.",
       "note": "ES demand: HTTP 404. Never seen."
+    },
+    "rte": {
+      "lastObservationAt": null,
+      "answered": false,
+      "creditLine": "Source: RTE, ODRE.",
+      "note": "No payload in this snapshot. Never seen."
+    },
+    "elexon": {
+      "lastObservationAt": null,
+      "answered": false,
+      "creditLine": "Contains BMRS data © Elexon Limited copyright and database right",
+      "note": "No payload in this snapshot. Never seen."
+    },
+    "awc-metar": {
+      "lastObservationAt": null,
+      "answered": false,
+      "creditLine": "Data: NOAA/NWS Aviation Weather Center",
+      "note": "HTTP 404"
+    },
+    "opensensemap": {
+      "lastObservationAt": null,
+      "answered": false,
+      "creditLine": "Data: openSenseMap / senseBox (PDDL 1.0)",
+      "note": "HTTP 404"
+    }
+  },
+  "drops": {
+    "DE": {
+      "drops": {
+        "value": 0,
+        "unit": "count",
+        "sourceId": [
+          "ripe-atlas"
+        ],
+        "observedAt": 1796299500,
+        "retrievedAt": 1796300000,
+        "certainty": "measured"
+      },
+      "short": {
+        "value": 0,
+        "unit": "count",
+        "sourceId": [
+          "ripe-atlas"
+        ],
+        "observedAt": 1796299500,
+        "retrievedAt": 1796300000,
+        "certainty": "measured"
+      },
+      "connected": {
+        "value": 1,
+        "unit": "share",
+        "sourceId": [
+          "ripe-atlas"
+        ],
+        "observedAt": 1796299500,
+        "retrievedAt": 1796300000,
+        "certainty": "measured"
+      },
+      "perHour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "peak": null,
+      "areas": []
+    },
+    "ES": {
+      "drops": {
+        "value": 32,
+        "unit": "count",
+        "sourceId": [
+          "ripe-atlas"
+        ],
+        "observedAt": 1796299500,
+        "retrievedAt": 1796300000,
+        "certainty": "measured"
+      },
+      "short": {
+        "value": 0,
+        "unit": "count",
+        "sourceId": [
+          "ripe-atlas"
+        ],
+        "observedAt": 1796299500,
+        "retrievedAt": 1796300000,
+        "certainty": "measured"
+      },
+      "connected": {
+        "value": 0.8667,
+        "unit": "share",
+        "sourceId": [
+          "ripe-atlas"
+        ],
+        "observedAt": 1796299500,
+        "retrievedAt": 1796300000,
+        "certainty": "measured"
+      },
+      "perHour": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32,
+        0
+      ],
+      "peak": {
+        "bin": 1796295000,
+        "count": 32
+      },
+      "areas": [
+        {
+          "lat": 41.5,
+          "lon": -1,
+          "drops": 26
+        },
+        {
+          "lat": 42.5,
+          "lon": -1,
+          "drops": 6
+        }
+      ]
     }
   }
 }

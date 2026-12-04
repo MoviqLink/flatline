@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "BE",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Brussels",
+      "kind": "city",
+      "name": "Brussels",
+      "names": { "en": "Brussels", "es": "Bruselas" },
+      "lon": 4.3333,
+      "lat": 50.8333,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "BEL-3480",
+      "kind": "administrative",
+      "name": "Antwerp",
+      "names": { "en": "Antwerp", "es": "Amberes", "fr": "d'Anvers" },
+      "lon": 4.7212,
+      "lat": 51.2485,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3478",
+      "kind": "administrative",
+      "name": "East Flanders",
+      "names": { "en": "East Flanders", "es": "Flandes Oriental", "fr": "Flandre-Orientale" },
+      "lon": 3.8319,
+      "lat": 50.9749,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3475",
+      "kind": "administrative",
+      "name": "Flemish Brabant",
+      "names": { "en": "Flemish Brabant", "es": "Brabante Flamenco", "fr": "Brabant flamand" },
+      "lon": 4.5371,
+      "lat": 50.8709,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-2",
+      "kind": "administrative",
+      "name": "Hainaut",
+      "names": { "en": "Hainaut", "es": "Henao", "fr": "Hainaut" },
+      "lon": 3.8893,
+      "lat": 50.521,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3481",
+      "kind": "administrative",
+      "name": "Liege",
+      "names": { "en": "Liège", "es": "Lieja", "fr": "Liège" },
+      "lon": 5.6765,
+      "lat": 50.5794,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3",
+      "kind": "administrative",
+      "name": "Limburg",
+      "names": { "en": "Limburg", "es": "Limburgo", "fr": "Limbourg" },
+      "lon": 5.4131,
+      "lat": 50.9954,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3477",
+      "kind": "administrative",
+      "name": "Luxembourg",
+      "names": { "en": "Luxembourg", "es": "Luxemburgo", "fr": "Luxembourg" },
+      "lon": 5.5012,
+      "lat": 49.9637,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3476",
+      "kind": "administrative",
+      "name": "Namur",
+      "names": { "en": "Namur", "es": "Namur", "fr": "Namur" },
+      "lon": 4.8871,
+      "lat": 50.3244,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3482",
+      "kind": "administrative",
+      "name": "Walloon Brabant",
+      "names": { "en": "Walloon Brabant", "es": "Brabante Valón", "fr": "Brabant wallon" },
+      "lon": 4.5547,
+      "lat": 50.6416,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BEL-3479",
+      "kind": "administrative",
+      "name": "West Flanders",
+      "names": { "en": "West Flanders", "es": "Flandes Occidental", "fr": "Flandre-Occidentale" },
+      "lon": 3.022,
+      "lat": 51.0312,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

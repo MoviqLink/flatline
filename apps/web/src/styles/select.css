@@ -1,0 +1,62 @@
+body select:not([multiple]) {
+  color-scheme: dark;
+  max-width: 100%;
+  color: var(--ink, CanvasText);
+  background-color: var(--night, var(--panel, Canvas));
+  border: 1px solid var(--hairline, var(--rule, GrayText));
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+body select:not([multiple]):enabled:hover {
+  border-color: var(--signal, var(--ink, CanvasText));
+}
+
+body select:not([multiple]):disabled {
+  cursor: default;
+}
+
+@supports (appearance: base-select) {
+  body select:not([multiple]),
+  body select:not([multiple])::picker(select) {
+    appearance: base-select;
+  }
+
+  body select:not([multiple])::picker-icon {
+    color: var(--signal, var(--ink, CanvasText));
+  }
+
+  body select:not([multiple])::picker(select) {
+    color-scheme: dark;
+    color: var(--ink, CanvasText);
+    background-color: var(--panel, Canvas);
+    border: 1px solid var(--signal, GrayText);
+    border-radius: 5px;
+    margin-block: 4px;
+    padding: 4px;
+    max-block-size: min(45vh, 23rem);
+    max-inline-size: min(92vw, 36rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  body select:not([multiple]) option {
+    align-items: center;
+    min-block-size: 40px;
+    padding: 7px 10px;
+    border-radius: 3px;
+  }
+
+  body select:not([multiple]) option:checked {
+    color: var(--light, var(--ink, CanvasText));
+    background-color: var(--card, Canvas);
+  }
+
+  body select:not([multiple]) option:not(:disabled):is(:hover, :focus-visible) {
+    background-color: var(--track, var(--card, Canvas));
+  }
+
+  body select:not([multiple]) option:disabled {
+    color: var(--ink-soft, GrayText);
+  }
+}

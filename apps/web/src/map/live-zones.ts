@@ -1,5 +1,6 @@
 // The zones of the live reading as the map draws them. Pure; maplibre-gl is not imported.
 import type { StateLevel } from "@flatline/catalog-types";
+import type { DropArea } from "./drop-areas.js";
 import { fillOpacity, litShareOf } from "./style.js";
 import type { ZoneVisualState } from "./zone-state.js";
 
@@ -13,6 +14,8 @@ export interface LiveMapZone {
 
 export interface LiveMapProps {
   readonly zones: readonly LiveMapZone[];
+  /** Areas where probes dropped during the window; drawn as rings over the zones. */
+  readonly drops?: readonly DropArea[];
   readonly onSelect?: (zone: string) => void;
 }
 

@@ -16,6 +16,8 @@ export function running(): string[] {
     "## How to run the node",
     "",
     `Run ${code("node src/main.ts")} in ${code("apps/node")} with the options below. A wrong set of options prints one line on how to start and exits with code 2. The refusal never repeats a value, so a typed address or a URL with a token is not copied.`,
+    "",
+    "See [Local UPS setup and verification / Montaje y verificación de un SAI local](NUT.md).",
   ];
 }
 

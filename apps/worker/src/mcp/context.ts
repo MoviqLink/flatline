@@ -21,7 +21,11 @@ export async function stamp(
   const limit = s?.reading.staleAfterSeconds ?? 2700;
   if (s === null) return { generatedAt: null, stale: true, staleAfterSeconds: limit };
   const age = c.now - Date.parse(s.reading.generatedAt) / 1000;
-  return { generatedAt: s.reading.generatedAt, stale: !(age <= limit), staleAfterSeconds: limit };
+  return {
+    generatedAt: s.reading.generatedAt,
+    stale: !(age >= 0 && age <= limit),
+    staleAfterSeconds: limit,
+  };
 }
 
 export const code = (a: Record<string, unknown>): string | null =>

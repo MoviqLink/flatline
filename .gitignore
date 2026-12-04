@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 coverage/
 *.tsbuildinfo
@@ -17,3 +17,7 @@ fixtures/ioda/*
 !fixtures/ioda/README.md
 fixtures/ripestat/*
 !fixtures/ripestat/README.md
+
+# Local-only monitor and street archive
+/scripts/monitor/
+/apps/web/public/basemap/streets/barcelona.json

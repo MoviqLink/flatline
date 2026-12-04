@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "LT",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Vilnius",
+      "kind": "city",
+      "name": "Vilnius",
+      "names": { "en": "Vilnius", "es": "Vilna" },
+      "lon": 25.3167,
+      "lat": 54.6833,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "LTU-1067",
+      "kind": "administrative",
+      "name": "Alytaus",
+      "names": { "en": "Alytus", "es": "Alytus", "fr": "Alytus" },
+      "lon": 24.167,
+      "lat": 54.2544,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1069",
+      "kind": "administrative",
+      "name": "Kauno",
+      "names": { "en": "Kaunas", "es": "Kaunas", "fr": "Kaunas" },
+      "lon": 23.9879,
+      "lat": 55.0673,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-935",
+      "kind": "administrative",
+      "name": "Klaipedos",
+      "names": { "en": "Klaipėda", "es": "Klaipėda", "fr": "Klaipėda" },
+      "lon": 21.3879,
+      "lat": 55.6254,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1070",
+      "kind": "administrative",
+      "name": "Marijampoles",
+      "names": { "en": "Marijampolė", "es": "Marijampolė", "fr": "Marijampolė" },
+      "lon": 23.1751,
+      "lat": 54.6829,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1071",
+      "kind": "administrative",
+      "name": "Panevezio",
+      "names": { "en": "Panevėžys", "es": "Panevėžys", "fr": "Panevėžys" },
+      "lon": 24.9143,
+      "lat": 56.0725,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1073",
+      "kind": "administrative",
+      "name": "Taurages",
+      "names": { "en": "Tauragė", "es": "Tauragė", "fr": "Tauragė" },
+      "lon": 22.6458,
+      "lat": 55.2657,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-936",
+      "kind": "administrative",
+      "name": "Telšiai",
+      "names": { "en": "Telšiai", "es": "Telšiai", "fr": "Telšiai" },
+      "lon": 22.1086,
+      "lat": 56.0398,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1074",
+      "kind": "administrative",
+      "name": "Utenos",
+      "names": { "en": "Utena", "es": "Utena", "fr": "Utena" },
+      "lon": 25.622,
+      "lat": 55.5267,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1075",
+      "kind": "administrative",
+      "name": "Vilniaus",
+      "names": { "en": "Vilnius", "es": "Vilna", "fr": "Vilnius" },
+      "lon": 25.1588,
+      "lat": 54.7338,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "LTU-1072",
+      "kind": "administrative",
+      "name": "Šiauliai",
+      "names": { "en": "Šiauliai", "es": "Šiauliai", "fr": "Šiauliai" },
+      "lon": 23.2677,
+      "lat": 55.9585,
+      "rank": 2,
+      "minZoom": 7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

@@ -1,0 +1,91 @@
+.territory-board {
+  display: grid;
+  gap: 12px;
+}
+.territory-toolbar {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.territory-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.territory-buttons button {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1.25rem var(--font-mono);
+  cursor: pointer;
+}
+.territory-plot {
+  touch-action: none;
+  cursor: grab;
+}
+.territory-plot:active {
+  cursor: grabbing;
+}
+.territory-light,
+.territory-light-halo {
+  fill: var(--presence);
+  pointer-events: none;
+}
+.territory-light-halo {
+  fill-opacity: 0.18;
+}
+.territory-link {
+  stroke-width: 0.65px;
+  stroke-opacity: 0.36;
+  stroke-dasharray: none;
+}
+.territory-link[data-distant="true"] {
+  stroke-dasharray: 4 3;
+}
+@media (min-width: 860px) {
+  .territory-board {
+    grid-template-columns: minmax(0, 1fr) minmax(175px, 22%);
+  }
+}
+.territory-link[data-bridge="true"] {
+  stroke: var(--ink-soft);
+  stroke-opacity: 0.3;
+  stroke-dasharray: 1 4;
+}
+.territory-ends {
+  justify-content: space-between;
+}
+
+.territory-light[data-state="unknown"] {
+  fill-opacity: 0.26;
+}
+.territory-light-halo[data-state="unknown"] {
+  fill-opacity: 0.04;
+}
+
+.territory-buttons .territory-fit {
+  padding-inline: 8px;
+  font: inherit;
+}
+
+.territory-world {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--night);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.territory-world:hover {
+  border-color: var(--light);
+  color: var(--light);
+}

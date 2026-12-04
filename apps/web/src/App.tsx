@@ -1,8 +1,12 @@
 import type { ReactElement } from "react";
+import { OperationsPage } from "./pages/operations/OperationsPage.js";
 import { AgentsPage } from "./pages/agents/AgentsPage.js";
 import { DevicesPage } from "./pages/devices/DevicesPage.js";
+import { CountryPage } from "./pages/grid/CountryPage.js";
 import { GridPage } from "./pages/grid/GridPage.js";
 import { NoReplayPage, NotFoundPage } from "./pages/NotFoundPage.js";
+import { ContactPage, PrivacyPage } from "./pages/SiteInformation.js";
+import { HomePage } from "./pages/HomePage.js";
 import { OverviewPage } from "./pages/overview/OverviewPage.js";
 import { RadioPage } from "./pages/radio/RadioPage.js";
 import { ReplayCataloguePage } from "./pages/ReplayCataloguePage.js";
@@ -18,28 +22,37 @@ import {
 import { FetchProvider } from "./data/FetchContext.js";
 import { ScoreboardProvider } from "./data/ScoreboardContext.js";
 import { loadCatalogIndex, loadScoreboard, type FetchLike } from "./data/loaders.js";
+import { LanguageProvider } from "./i18n/LanguageContext.js";
 import { LiveProvider } from "./live/LiveContext.js";
 import { isCinema } from "./router/cinema.js";
 import { Router, useRouter } from "./router/Router.js";
 import type { Route } from "./router/match-route.js";
 import { Frame } from "./shell/Frame.js";
-import { NextStep } from "./shell/NextStep.js";
-import { pageKeyOf } from "./shell/page-key.js";
 import { SimulationBanner, SimulationProvider } from "./shell/simulation.js";
 import "./theatre/cinema.css";
 
 function renderPage(route: Route, fetchImpl: FetchLike): ReactElement {
   switch (route.page) {
     case "home":
+      return <HomePage />;
+    case "incidents":
       return <OverviewPage />;
     case "grid":
-      return <GridPage />;
+      return route.zone ? <CountryPage zone={route.zone} /> : <GridPage />;
     case "devices":
       return <DevicesPage />;
+    case "monitor":
+    case "satellite":
+    case "mesh":
+    case "mesh3d":
+    case "cards":
+      return (
+        <OperationsPage view={route.page} zone={route.page === "mesh" ? route.zone : undefined} />
+      );
     case "replay-list":
       return <ReplayCataloguePage />;
     case "theatre":
-      return <TheatrePage eventId={route.eventId} fetchImpl={fetchImpl} />;
+      return <TheatrePage key={route.eventId} eventId={route.eventId} fetchImpl={fetchImpl} />;
     case "scoreboard":
       return <ScoreboardPage />;
     case "radio":
@@ -48,6 +61,10 @@ function renderPage(route: Route, fetchImpl: FetchLike): ReactElement {
       return <AgentsPage />;
     case "sources":
       return <SourcesPage />;
+    case "contact":
+      return <ContactPage />;
+    case "privacy":
+      return <PrivacyPage />;
     case "no-such-replay":
       return <NoReplayPage />;
     case "not-found":
@@ -62,9 +79,6 @@ function Shell(props: { readonly fetchImpl: FetchLike }): ReactElement {
       <Frame>
         <SimulationBanner />
         {renderPage(route, props.fetchImpl)}
-        <div className="page page-next">
-          <NextStep page={pageKeyOf(route)} />
-        </div>
       </Frame>
     </div>
   );
@@ -76,18 +90,20 @@ export function App(props: { readonly fetchImpl?: FetchLike }): ReactElement {
   const catalog = useLoadOnce(loadCatalogIndex, fetchImpl);
   const scoreboard = useLoadOnce(loadScoreboard, fetchImpl);
   return (
-    <FetchProvider fetchImpl={fetchImpl}>
-      <SimulationProvider>
-        <CatalogProvider state={catalog}>
-          <ScoreboardProvider state={scoreboard}>
-            <LiveProvider fetchImpl={fetchImpl}>
-              <Router catalogIndex={catalogOrNull(catalog)}>
-                <Shell fetchImpl={fetchImpl} />
-              </Router>
-            </LiveProvider>
-          </ScoreboardProvider>
-        </CatalogProvider>
-      </SimulationProvider>
-    </FetchProvider>
+    <LanguageProvider>
+      <FetchProvider fetchImpl={fetchImpl}>
+        <SimulationProvider>
+          <CatalogProvider state={catalog}>
+            <ScoreboardProvider state={scoreboard}>
+              <LiveProvider fetchImpl={fetchImpl}>
+                <Router catalogIndex={catalogOrNull(catalog)}>
+                  <Shell fetchImpl={fetchImpl} />
+                </Router>
+              </LiveProvider>
+            </ScoreboardProvider>
+          </CatalogProvider>
+        </SimulationProvider>
+      </FetchProvider>
+    </LanguageProvider>
   );
 }

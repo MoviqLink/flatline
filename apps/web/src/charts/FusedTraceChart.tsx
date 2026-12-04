@@ -1,7 +1,11 @@
 import type { ReactElement } from "react";
 import type { ReplayBundle, ZoneResult } from "@flatline/catalog-types";
 import { NO_HINDSIGHT_FOR_BIN } from "../copy/copy.js";
+import { DARK_SHARE_WHAT, LATER_LINE, REAL_TIME_LINE } from "../copy/glossary-text.js";
 import { Figure, type FigureProps } from "../figure/Figure.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
+import { localNumeral } from "../i18n/translate.js";
+import { zoneName } from "../copy/zone-name.js";
 import { formatValue } from "../figure/format.js";
 import { ChartFrame, PLOT, SummaryList } from "./ChartFrame.js";
 import { buildSegments, runToPoints, type LinePoint } from "./line-path.js";
@@ -36,6 +40,7 @@ function pointsOf(bins: readonly number[], results: ResultMap): LinePoint[] {
  * dashed trace labelled "Hindsight"; the real-time trace is always kept.
  */
 export function FusedTraceChart(props: FusedTraceChartProps): ReactElement {
+  const { language, t } = useLanguage();
   const { bundle, zone, currentBin } = props;
   const real = bundle.results[zone];
   const late = bundle.hindsight[zone];
@@ -47,10 +52,20 @@ export function FusedTraceChart(props: FusedTraceChartProps): ReactElement {
   const latePoints = props.hindsightOn ? pointsOf(bundle.bins, late) : [];
   const summary = summarise(realPoints);
   const at = (t: number): ZoneResult | undefined => real?.[String(t)];
+  const place = language === "es" ? zoneName(zone, language) : zone;
+  const numeral = (value: number): string => localNumeral(language, formatValue(value, "share"));
   const label =
     summary.first === null || summary.lowest === null || summary.last === null
-      ? `Fused dark share of ${zone}: no values`
-      : `Fused dark share of ${zone} (share of witnesses dark): first ${formatValue(summary.first.value, "share")}, lowest ${formatValue(summary.lowest.value, "share")}, last ${formatValue(summary.last.value, "share")} share`;
+      ? t("Dark share of {zone}: no values", { zone: place })
+      : t(
+          "Dark share of {zone} (share of witnesses dark): first {first}, lowest {lowest}, last {last} share",
+          {
+            zone: place,
+            first: numeral(summary.first.value),
+            lowest: numeral(summary.lowest.value),
+            last: numeral(summary.last.value),
+          },
+        );
   const bands = buildSegments(realPoints).map((run) => {
     const upper = run.map((p) => ({
       t: p.t,
@@ -66,7 +81,8 @@ export function FusedTraceChart(props: FusedTraceChartProps): ReactElement {
   const lastLate = [...latePoints].reverse().find((p) => p.value !== null);
   return (
     <section className="fused-trace" data-level={level}>
-      <h4>Fused dark share</h4>
+      <h4>{t("Dark share")}</h4>
+      <p className="small">{t(DARK_SHARE_WHAT)}</p>
       <ChartFrame
         scale={scale}
         currentBin={currentBin}
@@ -96,8 +112,8 @@ export function FusedTraceChart(props: FusedTraceChartProps): ReactElement {
         )}
       </ChartFrame>
       <p className="chart-legend">
-        Real-time
-        {props.hindsightOn ? ". Hindsight (dashed) is shown beside it and never replaces it." : ""}
+        {t(REAL_TIME_LINE)}
+        {props.hindsightOn ? ` ${t(LATER_LINE)}` : ""}
       </p>
       <SummaryList
         summary={summary}
@@ -110,7 +126,7 @@ export function FusedTraceChart(props: FusedTraceChartProps): ReactElement {
       />
       {props.hindsightOn && lastLate !== undefined && (
         <p data-chart="hindsight-summary">
-          Hindsight, last:{" "}
+          {t("Later estimate, last:")}{" "}
           <Figure
             {...(late?.[String(lastLate.t)] as ZoneResult).fusedDarkShare}
             hindsight
@@ -118,7 +134,7 @@ export function FusedTraceChart(props: FusedTraceChartProps): ReactElement {
           />
         </p>
       )}
-      {missingHindsight && <p data-chart="hindsight-missing">{NO_HINDSIGHT_FOR_BIN}</p>}
+      {missingHindsight && <p data-chart="hindsight-missing">{t(NO_HINDSIGHT_FOR_BIN)}</p>}
     </section>
   );
 }

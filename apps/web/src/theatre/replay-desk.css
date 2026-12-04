@@ -1,0 +1,139 @@
+.replay-desk {
+  width: min(100% - 32px, 1440px);
+  margin: 20px auto 48px;
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+.replay-desk .theatre {
+  grid-template:
+    "head head" auto
+    "tool tool" auto
+    "rail map" minmax(365px, 47vh)
+    "bar bar" auto
+    "sheet sheet" auto / minmax(132px, 27%) minmax(0, 1fr);
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--panel);
+}
+.replay-desk .replay-overlay {
+  grid-area: head;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-width: 0 0 1px;
+  background: var(--panel);
+}
+.replay-desk .theatre-map {
+  height: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.replay-desk .theatre-map .map-slot {
+  position: relative;
+}
+.replay-desk .theatre-sheet .rail {
+  min-width: 0;
+}
+.replay-desk .theatre-sheet .rail h2 {
+  margin: 12px;
+}
+.replay-desk .theatre-sheet .rail-name {
+  font-size: var(--size-label);
+}
+.replay-desk .theatre-sheet .rail-button {
+  padding: 8px 12px;
+}
+.replay-desk .theatre-sheet .rail-word {
+  grid-column: 1 / -1;
+}
+.replay-desk .theatre-sheet .right-panel {
+  width: auto;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+.replay-desk .timebar {
+  display: flex;
+  padding: 8px 14px;
+}
+.replay-desk .timebar-onsets {
+  flex-basis: 100%;
+}
+.replay-desk .timebar-track {
+  min-width: 0;
+}
+.replay-instruments,
+.replay-records {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+}
+.cinema .replay-desk {
+  width: 100%;
+  margin: 0;
+}
+.cinema .replay-desk .theatre {
+  border: 0;
+  border-radius: 0;
+  grid-template:
+    "head" auto
+    "tool" auto
+    "map" minmax(350px, 1fr)
+    "cin" auto
+    "bar" auto / minmax(0, 1fr);
+  min-height: calc(100vh - 36px);
+}
+.cinema .replay-instruments,
+.cinema .replay-records {
+  display: none;
+}
+
+@media (min-width: 1120px) {
+  .replay-desk {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+  .replay-records {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .cinema .replay-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .replay-desk {
+    width: calc(100% - 24px);
+    margin-top: 12px;
+  }
+  .replay-desk .theatre {
+    grid-template:
+      "head" auto
+      "tool" auto
+      "map" minmax(355px, 48vh)
+      "bar" auto
+      "rail" auto
+      "sheet" auto / minmax(0, 1fr);
+  }
+  .replay-desk .theatre-sheet .rail {
+    max-height: 190px;
+  }
+  .replay-desk .timebar-track {
+    flex-basis: 100%;
+    order: 2;
+  }
+  .replay-desk .timebar-onsets {
+    order: 3;
+  }
+}

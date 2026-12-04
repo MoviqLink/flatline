@@ -1,0 +1,65 @@
+.replay-desk .replay-title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 42px);
+}
+.replay-desk .replay-level {
+  display: grid;
+  gap: 4px;
+  font-size: var(--size-label);
+  color: var(--ink);
+  line-height: 1.15;
+}
+.replay-desk .replay-level strong {
+  color: var(--signal);
+}
+.replay-desk .theatre-toolbar {
+  align-items: center;
+}
+.replay-desk .theatre-toolbar summary {
+  cursor: pointer;
+  min-height: 44px;
+  align-content: center;
+}
+.replay-desk .theatre-missing {
+  margin: 0;
+}
+.replay-heat-key {
+  padding: 8px 12px;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--size-label);
+  line-height: 1.3;
+}
+.replay-heat-key p {
+  margin: 3px 0;
+  color: var(--ink-soft);
+}
+.replay-heat-key ul {
+  padding: 0;
+  margin: 4px 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+}
+.replay-heat-key li::before {
+  content: "";
+  display: inline-block;
+  vertical-align: 0.06em;
+  width: 0.65em;
+  height: 0.65em;
+  margin-right: 6px;
+  border: 1px solid var(--signal);
+  background: var(--signal);
+}
+.replay-heat-key li[data-heat-tone="warm"]::before {
+  background: var(--light);
+}
+.replay-heat-key li[data-heat-tone="cool"]::before {
+  background: var(--land);
+}
+.replay-desk .map-legend {
+  bottom: 23px;
+}
+.replay-desk .map-credit {
+  bottom: 4px;
+}

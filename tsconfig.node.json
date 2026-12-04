@@ -15,6 +15,7 @@
     "vitest.config.ts",
     "eslint.config.ts",
     "scripts/fixtures-fetch/**/*.ts",
+    "scripts/field-gateway/**/*.ts",
     "scripts/validate/**/*.ts",
     "scripts/build-catalog/**/*.ts",
     "scripts/live/**/*.ts",
@@ -23,6 +24,7 @@
   ],
   "references": [
     { "path": "mcp/outage-lab" },
+    { "path": "apps/worker" },
     { "path": "packages/adapters" },
     { "path": "packages/catalog-types" },
     { "path": "packages/compact" }

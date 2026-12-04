@@ -1,0 +1,238 @@
+{
+  "chile": {
+    "area": [
+      ["Chile’s national power system.", "Sistema Eléctrico Nacional de Chile."],
+      "Coordinador Eléctrico Nacional, via Meganoticias"
+    ],
+    "cause": [
+      [
+        "InterChile staff restarted communications and tried to resynchronise a line protection system without notifying the grid coordinator.",
+        "El personal de InterChile reinició las comunicaciones e intentó resincronizar la protección de una línea sin avisar al coordinador eléctrico."
+      ],
+      "Coordinador Eléctrico Nacional analysis, via Meganoticias"
+    ]
+  },
+  "ecuador": {
+    "area": [
+      ["Ecuador’s national power system.", "Sistema eléctrico nacional de Ecuador."],
+      "Ecuadorian Ministry of Energy, via El Universo"
+    ],
+    "cause": [
+      [
+        "A fault on the Milagro–Zhoray transmission line led to a cascade of disconnections.",
+        "Un fallo en la línea de transporte Milagro–Zhoray provocó una cascada de desconexiones."
+      ],
+      "Ecuadorian Ministry of Energy, via El Universo"
+    ],
+    "impact": {
+      "value": 18000000,
+      "unit": "people",
+      "qualifier": "about",
+      "source": "Expreso"
+    }
+  },
+  "puertorico": {
+    "area": [
+      ["Most of Puerto Rico.", "La mayor parte de Puerto Rico."],
+      "LUMA, via Associated Press and PBS"
+    ],
+    "cause": [
+      [
+        "LUMA initially reported a possible failure on an underground line.",
+        "LUMA informó inicialmente de un posible fallo en una línea subterránea."
+      ],
+      "LUMA, via Associated Press and PBS"
+    ],
+    "impact": {
+      "value": 1300000,
+      "unit": "customers",
+      "qualifier": "more than",
+      "source": "LUMA, via Associated Press and PBS"
+    }
+  },
+  "cuba": {
+    "area": [
+      ["Cuba’s national power system.", "Sistema eléctrico nacional de Cuba."],
+      "Cuban Ministry of Energy and Mines, via Primicias"
+    ],
+    "cause": [
+      [
+        "The Antonio Guiteras plant unexpectedly shut down while the system was already short of generation.",
+        "La central Antonio Guiteras se desconectó de forma imprevista en un sistema que ya sufría déficit de generación."
+      ],
+      "Cuban Ministry of Energy and Mines, via Primicias"
+    ]
+  },
+  "argentina": {
+    "area": [
+      [
+        "Buenos Aires metropolitan area and several provinces.",
+        "Área metropolitana de Buenos Aires y varias provincias."
+      ],
+      "Diario de Cuyo"
+    ],
+    "cause": [
+      [
+        "A field fire under transmission lines caused them to go out of service.",
+        "Un incendio de campo bajo líneas de transporte provocó su salida de servicio."
+      ],
+      "Transener, via La Política Online"
+    ],
+    "impact": {
+      "value": 20000000,
+      "unit": "users",
+      "qualifier": "nearly",
+      "source": "Argentina’s Energy Secretariat, via Diario de Cuyo"
+    }
+  },
+  "panama": {
+    "area": [
+      ["Panama’s national power system.", "Sistema eléctrico nacional de Panamá."],
+      "ASEP, via La Estrella de Panamá"
+    ],
+    "cause": [
+      [
+        "Panama’s regulator reported a transformer explosion at the Pan-Am power plant in La Chorrera.",
+        "El regulador panameño informó de una explosión en un transformador de la central Pan-Am de La Chorrera."
+      ],
+      "ASEP, via La Estrella de Panamá"
+    ],
+    "restoration": [
+      {
+        "at": "2025-03-16T11:08:00Z",
+        "what": [
+          "The grid company announced full system restoration",
+          "El operador anunció el restablecimiento completo del sistema"
+        ],
+        "source": "ETESA, via La Prensa"
+      }
+    ]
+  },
+  "srilanka": {
+    "area": [
+      ["Sri Lanka’s national power system.", "Sistema eléctrico nacional de Sri Lanka."],
+      "AFP, via Geo TV"
+    ],
+    "cause": [
+      [
+        "The energy minister attributed the incident to a monkey contacting a transformer.",
+        "El ministro de Energía atribuyó el incidente al contacto de un mono con un transformador."
+      ],
+      "AFP, via Geo TV"
+    ]
+  },
+  "pakistan": {
+    "area": [
+      ["National disruption, including Islamabad.", "Incidencia nacional, incluido Islamabad."],
+      "Pakistani Ministry of Energy, via Al Jazeera"
+    ],
+    "cause": [
+      [
+        "The energy ministry reported a disturbance in grid frequency.",
+        "El Ministerio de Energía informó de una alteración de la frecuencia de la red."
+      ],
+      "Pakistani Ministry of Energy, via Al Jazeera"
+    ]
+  },
+  "kenia": {
+    "area": [["Several parts of Kenya.", "Varias partes de Kenia."], "Kenya Power, via The Star"],
+    "cause": [
+      [
+        "Kenya Power reported a grid disturbance and was investigating the cause.",
+        "Kenya Power informó de una perturbación de la red e investigaba la causa."
+      ],
+      "Kenya Power, via The Star"
+    ]
+  },
+  "bangladesh": {
+    "area": [
+      ["Large parts of Bangladesh.", "Gran parte de Bangladés."],
+      "Bangladesh Power Development Board, via AFP and The Jakarta Post"
+    ],
+    "cause": [
+      [
+        "The national power grid failed. Officials reported an investigation into the cause.",
+        "La red eléctrica nacional falló. Las autoridades informaron de una investigación sobre la causa."
+      ],
+      "Bangladesh Power Development Board, via AFP and The Jakarta Post"
+    ],
+    "impact": {
+      "value": 130000000,
+      "unit": "people",
+      "qualifier": "at least",
+      "source": "Bangladesh Power Development Board, via AFP and The Jakarta Post"
+    }
+  },
+  "iberia": {
+    "area": [
+      [
+        "Mainland Spain and Portugal. Parts of southwest France experienced a brief interruption.",
+        "España peninsular y Portugal. Parte del suroeste de Francia sufrió una interrupción breve."
+      ],
+      "ENTSO-E expert panel"
+    ],
+    "cause": [
+      [
+        "Oscillations and gaps in voltage control contributed to a surge in voltage and a cascade of generator disconnections.",
+        "Las oscilaciones y los problemas de control de tensión contribuyeron a una subida de tensión y a una cascada de desconexiones de generadores."
+      ],
+      "ENTSO-E expert panel"
+    ]
+  },
+  "balcanes": {
+    "area": [
+      [
+        "Albania, Montenegro, most of Bosnia and Herzegovina, and parts of Croatia.",
+        "Albania, Montenegro, la mayor parte de Bosnia y Herzegovina y parte de Croacia."
+      ],
+      "ENTSO-E interim report"
+    ],
+    "cause": [
+      [
+        "Vegetation close to high-voltage lines caused two short circuits before the regional voltage collapse.",
+        "La vegetación cercana a líneas de alta tensión provocó dos cortocircuitos antes del colapso regional de tensión."
+      ],
+      "ENTSO-E final report"
+    ],
+    "generationLost": {
+      "value": 2214,
+      "unit": "MW",
+      "qualifier": "reported",
+      "source": "ENTSO-E interim report"
+    }
+  },
+  "chequia": {
+    "area": [
+      [
+        "Eastern and northern Czechia, including parts of Prague.",
+        "Este y norte de Chequia, incluidas zonas de Praga."
+      ],
+      "ENTSO-E and ČEPS"
+    ],
+    "cause": [
+      [
+        "A conductor fell on a transmission line, disconnecting lines and a unit at the Ledvice power plant.",
+        "La caída de un conductor de una línea de transporte desconectó varias líneas y una unidad de la central de Ledvice."
+      ],
+      "ENTSO-E and ČEPS"
+    ],
+    "restoration": [
+      {
+        "at": "2025-07-04T12:00:00Z",
+        "what": [
+          "Prague’s transmission substations back in operation by this time",
+          "Subestaciones de transporte de Praga en servicio a esa hora"
+        ],
+        "source": "ENTSO-E and ČEPS"
+      },
+      {
+        "at": "2025-07-04T13:00:00Z",
+        "what": [
+          "Remaining affected substations back in operation by this time",
+          "Demás subestaciones afectadas en servicio a esa hora"
+        ],
+        "source": "ENTSO-E and ČEPS"
+      }
+    ]
+  }
+}

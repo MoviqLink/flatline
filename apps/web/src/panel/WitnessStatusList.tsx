@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { FamilyId, ZoneResult } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { Figure, type FigureProps } from "../figure/Figure.js";
 import { disagreementView, UNREACHABLE_SENTENCE, witnessStatus } from "./view-model.js";
 
@@ -41,41 +42,55 @@ export function WitnessStatusList(props: {
   readonly result: ZoneResult | undefined;
   readonly mode: FigureProps["mode"];
 }): ReactElement {
+  const { t } = useLanguage();
   const { result, mode } = props;
   const families = result === undefined ? [] : listedFamilies(result.witnesses);
   if (result === undefined || families.length === 0) {
     return (
       <section data-panel="witness-status" aria-labelledby="ws-h">
-        <h4 id="ws-h">Witnesses</h4>
-        <p>No witnesses here</p>
+        <h4 id="ws-h">{t("Witnesses")}</h4>
+        <p>{t("No witnesses here")}</p>
       </section>
     );
   }
   const prov = result.provisional;
   return (
     <section data-panel="witness-status" aria-labelledby="ws-h">
-      <h4 id="ws-h">Witnesses</h4>
+      <h4 id="ws-h">{t("Witnesses")}</h4>
       <ul>
         {families.map((family) => {
           const status = witnessStatus(family, result.witnesses);
           const base = result.baselines[family];
           return (
             <li key={family} data-family={family} data-status={status ?? ""}>
-              <span className="family-name">{family}</span>: <span data-status-word>{status}</span>
+              <span className="family-name">{family}</span>:{" "}
+              <span data-status-word>{status === null ? "" : t(status)}</span>
               {status === "unreachable" && (
-                <span> ({UNREACHABLE_SENTENCE}; this is not evidence of an outage)</span>
+                <span>
+                  {" "}
+                  {t("({status}; this is not evidence of an outage)", {
+                    status: t(UNREACHABLE_SENTENCE),
+                  })}
+                </span>
               )}
               {status === "stale" && (
                 <>
                   {" "}
-                  <Hatch /> <span>(no evidence from this witness)</span>
+                  <Hatch /> <span>{t("(no evidence from this witness)")}</span>
                 </>
               )}
               {base !== undefined && (
                 <span data-baseline>
                   {" "}
-                  Baseline: {base.kind === "hour_of_week" ? "hour of week" : "same day"},{" "}
-                  {base.weeks} {base.weeks === 1 ? "week" : "weeks"}
+                  {t(
+                    base.weeks === 1
+                      ? "Baseline: {kind}, {count} week"
+                      : "Baseline: {kind}, {count} weeks",
+                    {
+                      kind: t(base.kind === "hour_of_week" ? "hour of week" : "same day"),
+                      count: base.weeks,
+                    },
+                  )}
                 </span>
               )}
             </li>
@@ -84,7 +99,7 @@ export function WitnessStatusList(props: {
       </ul>
       {result.supportingFamilies.length > 0 && (
         <p data-panel="support">
-          Supporting:{" "}
+          {t("Supporting:")}{" "}
           <Figure
             {...count(result, result.supportingBlocks.length, "independent blocks")}
             provisional={prov}
@@ -101,12 +116,14 @@ export function WitnessStatusList(props: {
       )}
       {disagreementView(result).map((d) => (
         <p key={d.families.join("|")} data-panel="disagreement">
-          {d.families[0]} and {d.families[1]} disagree: {d.families[0]}{" "}
-          <Figure {...d.a} provisional={prov} mode={mode} />; {d.families[1]}{" "}
+          {t("{first} and {second} disagree:", { first: d.families[0], second: d.families[1] })}{" "}
+          {d.families[0]} <Figure {...d.a} provisional={prov} mode={mode} />; {d.families[1]}{" "}
           <Figure {...d.b} provisional={prov} mode={mode} />.
         </p>
       ))}
-      <p data-panel="routes">Routes: {ROUTES_WORDS[result.witnesses.routesStatus]}</p>
+      <p data-panel="routes">
+        {t("Routes:")} {t(ROUTES_WORDS[result.witnesses.routesStatus])}
+      </p>
     </section>
   );
 }

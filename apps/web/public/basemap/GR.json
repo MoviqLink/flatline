@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "GR",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Athens",
+      "kind": "city",
+      "name": "Athens",
+      "names": { "en": "Athens", "es": "Atenas" },
+      "lon": 23.7167,
+      "lat": 37.9667,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "GRC-3001",
+      "kind": "administrative",
+      "name": "Anatoliki Makedonia kai Thraki",
+      "names": {
+        "en": "East Macedonia and Thrace",
+        "es": "Macedonia Oriental y Tracia",
+        "fr": "Macédoine-Orientale-et-Thrace"
+      },
+      "lon": 25.2076,
+      "lat": 41.1043,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2884",
+      "kind": "administrative",
+      "name": "Attiki",
+      "names": { "en": "Attica", "es": "Ática", "fr": "Attique" },
+      "lon": 23.7997,
+      "lat": 38.0626,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2992",
+      "kind": "administrative",
+      "name": "Ayion Oros",
+      "names": { "en": "Mount Athos", "es": "Monte Athos", "fr": "mont Athos" },
+      "lon": 24.1925,
+      "lat": 40.2922,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2886",
+      "kind": "administrative",
+      "name": "Dytiki Ellada",
+      "names": { "en": "West Greece", "es": "Grecia Occidental", "fr": "Grèce-Occidentale" },
+      "lon": 21.7273,
+      "lat": 38.0299,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2892",
+      "kind": "administrative",
+      "name": "Dytiki Makedonia",
+      "names": {
+        "en": "West Macedonia",
+        "es": "Macedonia Occidental",
+        "fr": "Macédoine-Occidentale"
+      },
+      "lon": 21.4551,
+      "lat": 40.3834,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2883",
+      "kind": "administrative",
+      "name": "Ionioi Nisoi",
+      "names": {
+        "en": "Ionian Islands",
+        "es": "Periferia de Islas Jónicas",
+        "fr": "Îles Ioniennes"
+      },
+      "lon": 20.5554,
+      "lat": 38.2419,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2949",
+      "kind": "administrative",
+      "name": "Ipeiros",
+      "names": { "en": "Epirus", "es": "Epiro", "fr": "Épire" },
+      "lon": 20.6925,
+      "lat": 39.6365,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2991",
+      "kind": "administrative",
+      "name": "Kentriki Makedonia",
+      "names": { "en": "Centre Macedonia", "es": "Macedonia Central", "fr": "Macédoine-Centrale" },
+      "lon": 22.8519,
+      "lat": 40.8836,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2990",
+      "kind": "administrative",
+      "name": "Kriti",
+      "names": { "en": "Crete", "es": "Creta", "fr": "Crète" },
+      "lon": 25.0652,
+      "lat": 35.1921,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-3013",
+      "kind": "administrative",
+      "name": "Notio Aigaio",
+      "names": { "en": "South Aegean", "es": "Egeo Meridional", "fr": "Égée-Méridionale" },
+      "lon": 25.4867,
+      "lat": 37.0538,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2885",
+      "kind": "administrative",
+      "name": "Peloponnisos",
+      "names": { "en": "Peloponnese", "es": "Periferia de Peloponeso", "fr": "Péloponnèse" },
+      "lon": 22.3501,
+      "lat": 37.3319,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2989",
+      "kind": "administrative",
+      "name": "Stereá Elláda",
+      "names": { "en": "Central Greece", "es": "Grecia Central", "fr": "Grèce-Centrale" },
+      "lon": 22.6102,
+      "lat": 38.6373,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2900",
+      "kind": "administrative",
+      "name": "Thessalia",
+      "names": { "en": "Thessalia", "es": "Tesalia", "fr": "Thessalie" },
+      "lon": 22.1914,
+      "lat": 39.5322,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "GRC-2988",
+      "kind": "administrative",
+      "name": "Voreio Aigaio",
+      "names": { "en": "North Aegean", "es": "Egeo Septentrional", "fr": "Égée-Septentrionale" },
+      "lon": 25.2262,
+      "lat": 39.9531,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

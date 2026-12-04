@@ -38,7 +38,23 @@ export const NODE_SETTINGS = {
     value: 10,
     kind: "assumption",
     meaning:
-      "Seconds between two reads of a power file or command. With three debounced reads, a change is confirmed in about thirty seconds. Stdin gives one read per line and does not use it.",
+      "Seconds to wait after a poll of a power file, command or local UPS. With three debounced reads, a change is confirmed in about thirty seconds. Stdin gives one read per line and does not use it.",
+  },
+  nutTimeoutSeconds: {
+    value: 3,
+    kind: "assumption",
+    meaning: "Maximum wait for one local NUT status response before the reading is unknown.",
+  },
+  nutJournalMaxEvents: {
+    value: 200,
+    kind: "assumption",
+    meaning:
+      "Most local UPS transfer events retained in the journal, including the initial known state if it still fits.",
+  },
+  nutStatusMaxBytes: {
+    value: 1024,
+    kind: "assumption",
+    meaning: "Maximum bytes accepted from the single NUT status variable.",
   },
   deliverTimeoutSeconds: {
     value: 10,

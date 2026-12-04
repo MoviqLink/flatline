@@ -1,4 +1,5 @@
 // What the radio desk shows for one query: the gateway's own reply lines, their sizes and the words.
+import type { Language } from "../../i18n/translate.js";
 import { LINE_SETTINGS } from "@flatline/compact";
 import type { Lookup } from "@flatline/compact";
 import { replyLines } from "@flatline/radio/desk";
@@ -21,12 +22,12 @@ export const limitFor = (query: string): number =>
     : LINE_SETTINGS.longLineMaxBytes.value;
 
 /** The same call the gateway makes for a typed line: no sender, so the line is the query. */
-export function deskReply(query: string, lookup: Lookup): DeskReply {
+export function deskReply(query: string, lookup: Lookup, language: Language = "en"): DeskReply {
   const lines = replyLines(query, query, lookup);
   return {
     lines,
     bytes: lines.map((l) => encoder.encode(l).length),
     limit: limitFor(query),
-    decoded: lines[0] === undefined ? null : describeLine(lines[0]),
+    decoded: lines[0] === undefined ? null : describeLine(lines[0], language),
   };
 }

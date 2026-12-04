@@ -1,0 +1,25 @@
+.world-device-surface {
+  min-height: 355px;
+  height: min(67vh, 620px);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+.world-device-atlas .maplibregl-popup-content {
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-sans);
+}
+
+.world-device-surface {
+  background: var(--night);
+}
+.atlas-country-marker {
+  border: 2px solid var(--ink);
+  border-radius: 2rem;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 6px 12px;
+  font: bold 14px var(--font-sans);
+  cursor: pointer;
+}

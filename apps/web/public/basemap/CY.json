@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "CY",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Asia/Nicosia",
+      "kind": "city",
+      "name": "Nicosia",
+      "names": { "en": "Nicosia", "es": "Nicosia" },
+      "lon": 33.3667,
+      "lat": 35.1667,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "CYP-3463",
+      "kind": "administrative",
+      "name": "Larnaca",
+      "names": { "en": "Larnaca", "es": "Lárnaca", "fr": "Larnaca" },
+      "lon": 33.8678,
+      "lat": 34.9728,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CYP-3489",
+      "kind": "administrative",
+      "name": "Limassol",
+      "names": { "en": "Limassol", "es": "Limasol", "fr": "Limassol" },
+      "lon": 32.9674,
+      "lat": 34.7755,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CYP-3465",
+      "kind": "administrative",
+      "name": "Paphos",
+      "names": { "en": "Paphos", "es": "Pafos", "fr": "Paphos" },
+      "lon": 32.5276,
+      "lat": 34.9307,
+      "rank": 2,
+      "minZoom": 8.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "Asia/Famagusta",
+      "kind": "city",
+      "name": "Famagusta",
+      "names": { "en": "Famagusta", "es": "Famagusta" },
+      "lon": 33.95,
+      "lat": 35.1167,
+      "rank": 3,
+      "minZoom": 8,
+      "source": "iana-tzdb-zone-tab"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

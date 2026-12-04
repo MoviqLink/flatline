@@ -1,9 +1,14 @@
+import { satelliteDimensions } from "./satellite-png.ts";
 import { describe, expect, it, vi } from "vitest";
 import { validateStateFile } from "@flatline/catalog-types";
 import type { StateFile } from "@flatline/catalog-types";
 import { runSnapshot } from "./snapshot.ts";
-import { filesOf, liveInput, snapshotArgs } from "./run-testkit.ts";
+import { filesOf, liveInput, ran, snapshotArgs } from "./run-testkit.ts";
 import { findRestricted, restrictedValues } from "./no-raw.ts";
+import { liveWindow } from "./fetch-window.ts";
+import { RADIO_RULE, SENSOR_RULE } from "./sources-devices.ts";
+import { NOW } from "./testkit.ts";
+import { COUNTED_NOTE } from "./to-state-sources.ts";
 
 const ZONES = ["DE", "ES", "PT"];
 
@@ -40,6 +45,50 @@ describe("snapshot from recorded-looking payloads", () => {
   });
 });
 
+describe("air sensors and radio receivers in a reading", () => {
+  const COUNTED = ["sensor-community", "wspr"];
+
+  it("are counted in `devices` and credited in `sources`, and the detector does not see them", async () => {
+    const r = await ran({ zones: ZONES });
+    const air = r.state.devices["citizen-sensors"];
+    expect(Object.keys(r.state.devices)).toEqual(["ripe-atlas-probes", "citizen-sensors", "radio"]);
+    expect(air).toMatchObject({ label: "Air sensors", shareByZone: {}, note: SENSOR_RULE });
+    expect(Object.keys(air?.byZone ?? {})).toEqual(ZONES);
+    expect(air?.byZone["ES"]?.reported).toEqual({
+      value: 10,
+      unit: "count",
+      sourceId: ["sensor-community"],
+      observedAt: NOW - 30,
+      retrievedAt: NOW,
+      certainty: "measured",
+    });
+    expect([air?.worldwide?.reported.value, air?.worldwide?.expected.value]).toEqual([30, 36]);
+    const radio = r.state.devices["radio"];
+    expect(radio).toMatchObject({ label: "Radio receivers", byZone: {}, note: RADIO_RULE });
+    expect([radio?.worldwide?.reported.value, radio?.worldwide?.expected.value]).toEqual([
+      1100, 1500,
+    ]);
+    for (const id of COUNTED)
+      expect(r.state.sources[id]).toMatchObject({ answered: true, note: COUNTED_NOTE });
+    expect(r.state.sources["wspr"]?.lastObservationAt).toBe(liveWindow(NOW).lastBin);
+    expect(r.state.zones["ES"]?.missingWitnesses).toEqual(expect.arrayContaining(COUNTED));
+    expect(r.files.get("lite/ES.html")).toContain("Data: wspr.live, from WSPRnet reports");
+  });
+
+  it("when neither answers, the reading is the same without them", async () => {
+    const down = ["data.sensor.community", "db1.wspr.live"];
+    const [a, b] = [await ran({ zones: ZONES }), await ran({ zones: ZONES, down })];
+    expect(Object.keys(b.state.devices)).toEqual(["ripe-atlas-probes"]);
+    expect(b.files.get("live/state.json")).toBe(a.files.get("live/state.json"));
+    expect(b.state.zones).toEqual(a.state.zones);
+    expect(b.state.sources["wspr"]).toMatchObject({
+      answered: false,
+      note: "count: network error. Never seen.",
+    });
+    expect(b.log).toContain("sensor-community: no answer (last five minutes: network error)");
+  });
+});
+
 describe("the restricted-value check of a reading", () => {
   // 66 bins of 5 minutes, so that [t - 5 h, t - 30 min) holds a full grid baseline in PT.
   const run = Array.from({ length: 66 }, (_, i) => 5000 + i);
@@ -71,4 +120,19 @@ describe("the restricted-value check of a reading", () => {
       sw.inject = false;
     }
   });
+});
+
+it("accepts a varying, visible satellite image and rejects transparent and corrupt tiles", () => {
+  const tile = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAEUlEQVR4nGNg5WD8/7/u/38ADd0EiSb6sMcAAAAASUVORK5CYII=",
+    "base64",
+  );
+  const noData = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAAC0lEQVR4nGNggAIAAAkAAftSuKkAAAAASUVORK5CYII=",
+    "base64",
+  );
+  expect(satelliteDimensions(tile)).toEqual({ width: 2, height: 1 });
+  expect(satelliteDimensions(noData)).toBeNull();
+  tile[50] = 0xff;
+  expect(satelliteDimensions(tile)).toBeNull();
 });

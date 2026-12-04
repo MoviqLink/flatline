@@ -11,6 +11,7 @@ import type { BuildInput, Built } from "../build-catalog/types.ts";
 import { isoSeconds } from "./fetch-window.ts";
 import type { LiveWindow } from "./fetch-window.ts";
 import { memFs } from "./mem-fs.ts";
+import { withOperatorCredits } from "./operator-credit.ts";
 
 export const LIVE_EVENT = "live";
 
@@ -45,7 +46,8 @@ export function toBuildInput(a: LiveInputArgs): Built<BuildInput> {
   try {
     const fs = memFs(a.files);
     const ev = { id: LIVE_EVENT, assumedOnsetUtc: isoSeconds(a.window.onset), countries: a.zones };
-    const w = loadRecorded(fs, discoverEvent(fs, ev), a.window.onset);
+    const loaded = loadRecorded(fs, discoverEvent(fs, ev), a.window.onset);
+    const w = withOperatorCredits(loaded, a.files);
     if (w.start !== a.window.start) return { ok: false, error: "the loaded window does not match" };
     const table = { ...scenarioTimeZones(a.refFs), ...readZoneTimeZones(a.refFs) };
     return {

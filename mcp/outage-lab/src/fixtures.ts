@@ -15,6 +15,8 @@ const SAME_WINDOW_ONLY: ReadonlySet<WitnessId> = new Set([
   "wspr",
   "energy-charts",
   "ree",
+  "rte",
+  "elexon",
 ]);
 
 /** Red Eléctrica publishes mainland Spain only. */
@@ -54,6 +56,10 @@ export function fixturePaths(
       return [join(dir, `public_power.${zone.toLowerCase()}.json`), join(dir, "frequency.json")];
     case "ree":
       return zone === REE_ZONE ? [join(dir, "demand.json")] : [];
+    case "rte":
+    case "elexon":
+      // Read by the live reading only: no recorded Window holds a file of these two.
+      return [];
   }
 }
 

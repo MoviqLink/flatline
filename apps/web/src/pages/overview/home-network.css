@@ -1,0 +1,123 @@
+.home-network {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.79fr) minmax(0, 1.21fr);
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.home-network-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 20px 24px;
+}
+
+.home-network-actions .button {
+  padding-inline: 12px;
+}
+
+.home-network-actions [aria-pressed="true"] {
+  border-color: var(--light);
+  background: var(--light);
+  color: var(--night);
+}
+
+.home-network h3 {
+  margin-block: 0 8px;
+  font: 600 clamp(1.35rem, 2.8vw, 1.9rem) var(--font-sans);
+}
+
+.home-network-count {
+  width: fit-content;
+  border-top: 1px solid var(--hairline);
+  padding-top: 12px;
+  font: 0.85rem var(--font-mono);
+}
+
+.home-mesh-example {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  background: var(--land);
+}
+
+.home-mesh-title,
+.home-mesh-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px 14px;
+  padding: 11px 16px;
+  background: var(--panel);
+}
+
+.home-mesh-title {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.home-mesh-title strong {
+  color: var(--ink);
+  font: 600 1.25rem var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.home-mesh-title span,
+.home-mesh-caption span {
+  color: var(--ink-soft);
+  font: 0.72rem var(--font-mono);
+}
+
+.home-mesh-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 680 / 440;
+}
+
+.home-mesh-caption {
+  border-top: 1px solid var(--hairline);
+}
+
+.home-mesh-caption ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.home-mesh-caption li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-mesh-caption li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.home-mesh-caption [data-signal="silent"]::before {
+  border-color: var(--confirmed);
+  background: transparent;
+}
+
+.home-mesh-caption [data-signal="restored"]::before {
+  border-color: var(--stable);
+  background: var(--stable);
+}
+
+@media (max-width: 760px) {
+  .home-network {
+    grid-template-columns: 1fr;
+  }
+}

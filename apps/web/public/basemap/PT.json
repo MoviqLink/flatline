@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "PT",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Lisbon",
+      "kind": "city",
+      "name": "Lisbon",
+      "names": { "en": "Lisbon", "es": "Lisboa" },
+      "lon": -9.1333,
+      "lat": 38.7167,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "PRT-739",
+      "kind": "administrative",
+      "name": "Aveiro",
+      "names": { "en": "Aveiro", "es": "Aveiro", "fr": "Aveiro" },
+      "lon": -8.4394,
+      "lat": 40.6738,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-735",
+      "kind": "administrative",
+      "name": "Azores",
+      "names": { "en": "Azores", "es": "Azores", "fr": "Açores" },
+      "lon": -28.0394,
+      "lat": 38.6351,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-743",
+      "kind": "administrative",
+      "name": "Beja",
+      "names": { "en": "Beja", "es": "Beja", "fr": "Beja" },
+      "lon": -7.8872,
+      "lat": 37.8511,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-749",
+      "kind": "administrative",
+      "name": "Braga",
+      "names": { "en": "Braga", "es": "Braga", "fr": "Braga" },
+      "lon": -8.3186,
+      "lat": 41.5663,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-750",
+      "kind": "administrative",
+      "name": "Bragança",
+      "names": { "en": "Bragança", "es": "Braganza", "fr": "Bragance" },
+      "lon": -6.8194,
+      "lat": 41.5188,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-751",
+      "kind": "administrative",
+      "name": "Castelo Branco",
+      "names": { "en": "Castelo Branco", "es": "Castelo Branco", "fr": "Castelo Branco" },
+      "lon": -7.5822,
+      "lat": 39.9984,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-752",
+      "kind": "administrative",
+      "name": "Coimbra",
+      "names": { "en": "Coimbra", "es": "Coímbra", "fr": "Coimbra" },
+      "lon": -8.3219,
+      "lat": 40.1645,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-745",
+      "kind": "administrative",
+      "name": "Faro",
+      "names": { "en": "Faro", "es": "Faro", "fr": "Faro" },
+      "lon": -7.939,
+      "lat": 37.1704,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-753",
+      "kind": "administrative",
+      "name": "Guarda",
+      "names": { "en": "Guarda", "es": "Guarda", "fr": "Guarda" },
+      "lon": -7.3162,
+      "lat": 40.2918,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-740",
+      "kind": "administrative",
+      "name": "Leiria",
+      "names": { "en": "Leiria", "es": "Leiría", "fr": "Leiria" },
+      "lon": -8.7586,
+      "lat": 39.7583,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-746",
+      "kind": "administrative",
+      "name": "Lisboa",
+      "names": { "en": "Lisbon", "es": "Lisboa", "fr": "Lisbonne" },
+      "lon": -9.134,
+      "lat": 38.9835,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-736",
+      "kind": "administrative",
+      "name": "Madeira",
+      "names": { "en": "Madeira", "es": "Madeira", "fr": "Madère" },
+      "lon": -16.9465,
+      "lat": 32.7427,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-747",
+      "kind": "administrative",
+      "name": "Portalegre",
+      "names": { "en": "Portalegre", "es": "Portalegre", "fr": "Portalegre" },
+      "lon": -7.6539,
+      "lat": 39.2822,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-754",
+      "kind": "administrative",
+      "name": "Porto",
+      "names": { "en": "Porto", "es": "Oporto", "fr": "Porto" },
+      "lon": -8.3311,
+      "lat": 41.2118,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-748",
+      "kind": "administrative",
+      "name": "Santarém",
+      "names": { "en": "Santarém", "es": "Santarém", "fr": "Santarém" },
+      "lon": -8.4038,
+      "lat": 39.291,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-5498",
+      "kind": "administrative",
+      "name": "Setúbal",
+      "names": { "en": "Setúbal", "es": "Setúbal", "fr": "Setúbal" },
+      "lon": -8.5732,
+      "lat": 38.2071,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-741",
+      "kind": "administrative",
+      "name": "Viana do Castelo",
+      "names": { "en": "Viana do Castelo", "es": "Viana do Castelo", "fr": "Viana do Castelo" },
+      "lon": -8.4986,
+      "lat": 41.9099,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-756",
+      "kind": "administrative",
+      "name": "Vila Real",
+      "names": { "en": "Vila Real", "es": "Vila Real", "fr": "Vila Real" },
+      "lon": -7.6453,
+      "lat": 41.5279,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-755",
+      "kind": "administrative",
+      "name": "Viseu",
+      "names": { "en": "Viseu", "es": "Viseu", "fr": "Viseu" },
+      "lon": -7.8274,
+      "lat": 40.8417,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "PRT-744",
+      "kind": "administrative",
+      "name": "Évora",
+      "names": { "en": "Évora", "es": "Évora", "fr": "Évora" },
+      "lon": -7.8846,
+      "lat": 38.6036,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

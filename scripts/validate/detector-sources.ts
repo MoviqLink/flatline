@@ -43,6 +43,8 @@ export interface ZoneData {
   readonly wspr: HeartbeatZone | null;
   /** Demand series by signal name (`Load`, `real`). */
   readonly demand: ReadonlyMap<string, readonly TimedValue[]> | null;
+  /** The operator `Load` was read from, where the file names one; energy-charts where it names none. */
+  readonly loadSource?: "rte" | "elexon";
   readonly frequency: readonly TimedValue[] | null;
 }
 
@@ -156,6 +158,18 @@ function gridSeries(
   return out.size === 0 ? null : out;
 }
 
+/** The operator a zone's file of generation and load names, if it names one. */
+function loadSourceOf(
+  fs: FixtureFs,
+  ev: EventFixtures,
+  zone: string,
+): "rte" | "elexon" | undefined {
+  const power = ev.grid.publicPower.find((p) => p.zone === zone)?.file;
+  if (power?.present !== true) return undefined;
+  const named = (present(fs, power) as { operator?: unknown } | null)?.operator;
+  return named === "rte" || named === "elexon" ? named : undefined;
+}
+
 function frequencyFor(fs: FixtureFs, ev: EventFixtures, zone: string): TimedValue[] | null {
   const f = ev.grid.frequency;
   if (f === null || !f.present) return null;
@@ -209,6 +223,7 @@ export function loadWindow(fs: FixtureFs, ev: EventFixtures, week: Week): Window
         : bgp === undefined
           ? null
           : { source: "ioda" as const, points: bgp };
+    const operator = loadSourceOf(fs, ev, zone);
     return {
       atlas: atlasZones.get(zone) ?? null,
       ioda,
@@ -216,6 +231,7 @@ export function loadWindow(fs: FixtureFs, ev: EventFixtures, week: Week): Window
       sensors: sensors.get(zone) ?? null,
       wspr: wspr.get(zone) ?? null,
       demand: week === 0 ? gridSeries(fs, ev, zone) : null,
+      ...(week === 0 && operator !== undefined ? { loadSource: operator } : {}),
       frequency: week === 0 ? frequencyFor(fs, ev, zone) : null,
     };
   };

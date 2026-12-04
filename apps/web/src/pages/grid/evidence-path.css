@@ -1,0 +1,125 @@
+.evidence-path {
+  list-style: none;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1rem 0;
+  padding: 0;
+}
+.evidence-path > li {
+  position: relative;
+  border: 1px solid var(--hairline);
+  background: var(--card);
+  border-radius: 6px;
+  padding: 1rem;
+}
+.evidence-path li + li::before {
+  content: "";
+  position: absolute;
+  width: 25px;
+  left: -25px;
+  top: 50%;
+  border-top: 2px solid var(--signal);
+}
+.evidence-path h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 18px/1.3 var(--font-sans);
+}
+.evidence-path p {
+  margin: 0.45rem 0 0;
+}
+.country-device-count h3 {
+  margin: 0;
+  font: 600 23px/1.2 var(--font-sans);
+}
+.country-device-count .flow-power-amount small {
+  font-size: 0.56em;
+  color: var(--ink-soft);
+}
+@media (min-width: 700px) {
+  .country-device-count {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.88fr) minmax(0, 1.55fr);
+    column-gap: 2.4rem;
+  }
+  .country-device-count details {
+    grid-column: 1 / -1;
+  }
+  .country-device-count .family-readings > li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+}
+@media (max-width: 699px) {
+  .evidence-path {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .evidence-path li + li::before {
+    width: 0;
+    height: 17px;
+    left: 50%;
+    top: -17px;
+    border-top: 0;
+    border-left: 2px solid var(--signal);
+  }
+}
+
+.node-panel {
+  display: grid;
+  gap: 20px;
+}
+.country-assessment > h3,
+.power-at-time h4 {
+  font: 600 21px/1.3 var(--font-sans);
+  color: var(--ink);
+  margin: 0;
+}
+.country-assessment .evidence-path {
+  margin: 0.7rem 0 0;
+}
+.country-device-count .ring-reading {
+  flex-wrap: wrap;
+}
+.country-register {
+  padding: 0.65rem 0;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--hairline);
+  margin: 0.55rem 0 0;
+}
+.country-register > summary {
+  cursor: pointer;
+  color: var(--signal);
+  width: fit-content;
+}
+.country-history-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1rem;
+  margin: 0.8rem 0 0;
+}
+.country-content .country-history-grid .flow-card {
+  padding: 1rem;
+}
+.country-connections .brief-line {
+  margin: 0.45rem 0;
+}
+.power-at-time {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem 2rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--hairline);
+  border-top: 0;
+  background: var(--card);
+}
+.power-at-time :is(p, h4) {
+  margin: 0;
+}
+.power-at-time :is(time, small) {
+  font-size: 15px;
+  color: var(--ink-soft);
+}

@@ -1,5 +1,7 @@
+import { invalidPowerCheck } from "./validate-power-check.js";
 // Validator of `api/v1/state.json`. Never throws: a failure is `{ ok: false, path }`, the path of
 // the first field that is missing or of the wrong type.
+import { invalidDistributorReport } from "./validate-distributor-outages.js";
 import type { StateFile } from "./state-types.js";
 import type { ValidationResult } from "./validate.js";
 
@@ -52,6 +54,10 @@ function reading(x: unknown): void {
 
 function zone(x: unknown, p: string): void {
   const z = rec(x, p);
+  if (z["powerCheck"] !== undefined) {
+    const bad = invalidPowerCheck(z["powerCheck"]);
+    if (bad !== null) fail(p + ".powerCheck" + bad);
+  }
   str(z["name"], `${p}.name`);
   if (!LEVELS.includes(z["level"] as string)) fail(`${p}.level`);
   num(z["bin"], `${p}.bin`);
@@ -76,6 +82,18 @@ function gridZone(x: unknown, p: string): void {
   fact(g["demand"], `${p}.demand`);
   for (const k of ["reference", "ratio"]) orNull(g[k], `${p}.${k}`, fact);
   list(g["series"], `${p}.series`);
+  if (g["generation"] !== undefined) orNull(g["generation"], `${p}.generation`, generation);
+}
+
+function generation(x: unknown, p: string): void {
+  const m = rec(x, p);
+  fact(m["total"], `${p}.total`);
+  for (const k of ["load", "exchange"]) if (m[k] !== undefined) orNull(m[k], `${p}.${k}`, fact);
+  list(m["sources"], `${p}.sources`).forEach((s, i) => {
+    const one = rec(s, `${p}.sources.${String(i)}`);
+    str(one["name"], `${p}.sources.${String(i)}.name`);
+    fact(one["power"], `${p}.sources.${String(i)}.power`);
+  });
 }
 
 function family(x: unknown, p: string): void {
@@ -86,6 +104,16 @@ function family(x: unknown, p: string): void {
   );
   rec(f["byZone"], `${p}.byZone`);
   rec(f["shareByZone"], `${p}.shareByZone`);
+}
+
+function drops(x: unknown, p: string): void {
+  const d = rec(x, p);
+  for (const k of ["drops", "short", "connected"]) fact(d[k], `${p}.${k}`);
+  list(d["perHour"], `${p}.perHour`).forEach((v, i) => num(v, `${p}.perHour.${String(i)}`));
+  orNull(d["peak"], `${p}.peak`, (v, vp) => num(rec(v, vp)["count"], `${vp}.count`));
+  list(d["areas"], `${p}.areas`).forEach((a, i) =>
+    num(rec(a, p)["drops"], `${p}.areas.${String(i)}`),
+  );
 }
 
 function source(x: unknown, p: string): void {
@@ -107,6 +135,12 @@ export function validateStateFile(input: unknown): ValidationResult<StateFile> {
     each(s["grid"], "grid", gridZone);
     each(s["devices"], "devices", family);
     each(s["sources"], "sources", source);
+    if (s["drops"] !== undefined) each(s["drops"], "drops", drops);
+    if (s["distributorOutages"] !== undefined)
+      each(s["distributorOutages"], "distributorOutages", (report, p) => {
+        const field = invalidDistributorReport(report);
+        if (field !== null) fail(field === "" ? p : `${p}.${field}`);
+      });
     return { ok: true, value: s as unknown as StateFile };
   } catch (e) {
     return { ok: false, path: e instanceof Fail ? e.path : "$" };

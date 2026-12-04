@@ -1,14 +1,16 @@
-import { useEffect, useRef, type ReactElement } from "react";
+import { useState, type ReactElement } from "react";
+import { Words } from "../../copy/word-rule.js";
 import { BundleProvider } from "../../data/BundleContext.js";
 import { ZoneSheet } from "../../sheet/ZoneSheet.js";
 import { Notice, Skeleton } from "../../ui/Notice.js";
 import type { LiveBundleState } from "./useLiveBundle.js";
 
+export const DETAIL_TITLE = "Every figure of the detector for this zone (technical detail)";
 export const LOADING_EVIDENCE =
   "Loading the evidence: the last eight hours of every witness. It is a large file.";
 
 /** The sheet of one zone of the live reading. The evidence comes from the large live bundle. */
-function Body(props: {
+function EvidenceDetail(props: {
   readonly zone: string;
   readonly line: string | null;
   readonly bundle: LiveBundleState;
@@ -18,7 +20,7 @@ function Body(props: {
     return (
       <>
         <p className="notice" role="status">
-          {LOADING_EVIDENCE}
+          <Words text={LOADING_EVIDENCE} />
         </p>
         <Skeleton rows={4} />
       </>
@@ -44,13 +46,16 @@ export function LiveSheet(props: {
   readonly line: string | null;
   readonly bundle: LiveBundleState;
 }): ReactElement {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    ref.current?.scrollIntoView?.({ block: "start" });
-  }, [props.zone]);
+  const [open, setOpen] = useState(false);
   return (
-    <div className="live-sheet" ref={ref}>
-      <Body {...props} />
-    </div>
+    <details
+      className="fold sheet-detail country-technical"
+      onToggle={(e) => setOpen(e.currentTarget.open)}
+    >
+      <summary>
+        <Words text={DETAIL_TITLE} />
+      </summary>
+      {open && <EvidenceDetail {...props} />}
+    </details>
   );
 }

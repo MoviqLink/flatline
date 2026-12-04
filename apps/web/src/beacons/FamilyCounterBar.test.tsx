@@ -57,14 +57,17 @@ const counter = (family: string): HTMLElement => {
 };
 
 describe("FamilyCounterBar", () => {
-  it("shows expected and silent with a thousands separator, each through Figure", () => {
+  it("shows both dated figures and keeps attribution in Credits", () => {
     mount(withCounts({ radio: { expected: fact(6294), silent: fact(812) } }));
     const el = counter("radio");
     expect(el.querySelector('[data-part="expected"] .figure-value')?.textContent).toBe("6,294");
     expect(el.querySelector('[data-part="expected"] .figure-unit')?.textContent).toBe("expected");
     expect(el.querySelector('[data-part="silent"] .figure-value')?.textContent).toBe("812");
-    expect(el.querySelectorAll(".figure-source").length).toBe(2);
-    expect(el.querySelectorAll("time").length).toBe(2);
+    expect(el.querySelectorAll("[data-figure=ok]")).toHaveLength(2);
+    expect(el.querySelector(".figure-source")).toBeNull();
+    expect([...el.querySelectorAll("time")].map((time) => time.getAttribute("datetime"))).toEqual(
+      [BIN, BIN].map((bin) => new Date(bin * 1000).toISOString()),
+    );
     expect(el.querySelectorAll(".figure-certainty").length).toBe(2);
   });
 

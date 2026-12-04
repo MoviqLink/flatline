@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "BG",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Sofia",
+      "kind": "city",
+      "name": "Sofia",
+      "names": { "en": "Sofia", "es": "Sofia" },
+      "lon": 23.3167,
+      "lat": 42.6833,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "BGR-3002",
+      "kind": "administrative",
+      "name": "Blagoevgrad",
+      "names": { "en": "Blagoevgrad", "es": "Blagoevgrad", "fr": "Blagoevgrad" },
+      "lon": 23.5213,
+      "lat": 41.743,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2254",
+      "kind": "administrative",
+      "name": "Burgas",
+      "names": { "en": "Burgas", "es": "Burgas", "fr": "Bourgas" },
+      "lon": 27.2597,
+      "lat": 42.5385,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2259",
+      "kind": "administrative",
+      "name": "Dobrich",
+      "names": { "en": "Dobrich", "es": "Dobrich", "fr": "Dobritch" },
+      "lon": 27.9018,
+      "lat": 43.6874,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2246",
+      "kind": "administrative",
+      "name": "Gabrovo",
+      "names": { "en": "Gabrovo", "es": "Gabrovo", "fr": "Gabrovo" },
+      "lon": 25.2475,
+      "lat": 42.9256,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2243",
+      "kind": "administrative",
+      "name": "Grad Sofiya",
+      "names": { "en": "Sofia", "es": "Sofía-Ciudad", "fr": "Sofia-ville" },
+      "lon": 23.357,
+      "lat": 42.679,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2232",
+      "kind": "administrative",
+      "name": "Haskovo",
+      "names": { "en": "Haskovo", "es": "Haskovo", "fr": "Khaskovo" },
+      "lon": 25.8816,
+      "lat": 41.8489,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2237",
+      "kind": "administrative",
+      "name": "Kardzhali",
+      "names": { "en": "Kardzhali", "es": "Kardzhali", "fr": "Kardjali" },
+      "lon": 25.5852,
+      "lat": 41.5377,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2252",
+      "kind": "administrative",
+      "name": "Kyustendil",
+      "names": { "en": "Kyustendil", "es": "Kyustendil", "fr": "Kyoustendil" },
+      "lon": 22.9371,
+      "lat": 42.2381,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2247",
+      "kind": "administrative",
+      "name": "Lovech",
+      "names": { "en": "Lovech", "es": "Lovech", "fr": "Lovetch" },
+      "lon": 24.5374,
+      "lat": 43.0037,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2250",
+      "kind": "administrative",
+      "name": "Montana",
+      "names": { "en": "Montana", "es": "Montana", "fr": "Montana" },
+      "lon": 23.1788,
+      "lat": 43.487,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2234",
+      "kind": "administrative",
+      "name": "Pazardzhik",
+      "names": { "en": "Pazardzhik", "es": "Pazardzhik", "fr": "Pazardjik" },
+      "lon": 24.1391,
+      "lat": 42.192,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2245",
+      "kind": "administrative",
+      "name": "Pernik",
+      "names": { "en": "Pernik", "es": "Pernik", "fr": "Pernik" },
+      "lon": 22.8519,
+      "lat": 42.6064,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2248",
+      "kind": "administrative",
+      "name": "Pleven",
+      "names": { "en": "Pleven", "es": "Pleven", "fr": "Pleven" },
+      "lon": 24.6181,
+      "lat": 43.4953,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2235",
+      "kind": "administrative",
+      "name": "Plovdiv",
+      "names": { "en": "Plovdiv", "es": "Plovdiv", "fr": "Plovdiv" },
+      "lon": 24.8449,
+      "lat": 42.3061,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2256",
+      "kind": "administrative",
+      "name": "Razgrad",
+      "names": { "en": "Razgrad", "es": "Razgrad", "fr": "Razgrad" },
+      "lon": 26.5873,
+      "lat": 43.6291,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2262",
+      "kind": "administrative",
+      "name": "Ruse",
+      "names": { "en": "Ruse", "es": "Ruse", "fr": "Roussé" },
+      "lon": 25.9305,
+      "lat": 43.6211,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2258",
+      "kind": "administrative",
+      "name": "Shumen",
+      "names": { "en": "Shumen", "es": "Shumen", "fr": "Choumen" },
+      "lon": 26.9857,
+      "lat": 43.2942,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2261",
+      "kind": "administrative",
+      "name": "Silistra",
+      "names": { "en": "Silistra", "es": "Silistra", "fr": "Silistra" },
+      "lon": 27.0072,
+      "lat": 43.9352,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2231",
+      "kind": "administrative",
+      "name": "Sliven",
+      "names": { "en": "Sliven", "es": "Sliven", "fr": "Sliven" },
+      "lon": 26.2373,
+      "lat": 42.7164,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2236",
+      "kind": "administrative",
+      "name": "Smolyan",
+      "names": { "en": "Smolyan", "es": "Smolyan", "fr": "Smolyan" },
+      "lon": 24.6089,
+      "lat": 41.6644,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2233",
+      "kind": "administrative",
+      "name": "Stara Zagora",
+      "names": { "en": "Stara Zagora", "es": "Stara Zagora", "fr": "Stara Zagora" },
+      "lon": 25.5689,
+      "lat": 42.4759,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2257",
+      "kind": "administrative",
+      "name": "Targovishte",
+      "names": { "en": "Targovishte", "es": "Tărgovište", "fr": "Targovichté" },
+      "lon": 26.3637,
+      "lat": 43.2251,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2260",
+      "kind": "administrative",
+      "name": "Varna",
+      "names": { "en": "Varna", "es": "Varna", "fr": "Varna" },
+      "lon": 27.5827,
+      "lat": 43.2097,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2249",
+      "kind": "administrative",
+      "name": "Veliko Tarnovo",
+      "names": { "en": "Veliko Tarnovo", "es": "Veliko Tarnovo", "fr": "Veliko Tarnovo" },
+      "lon": 25.6222,
+      "lat": 42.8079,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2253",
+      "kind": "administrative",
+      "name": "Vidin",
+      "names": { "en": "Vidin", "es": "Vidin", "fr": "Vidin" },
+      "lon": 22.7008,
+      "lat": 43.8092,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2251",
+      "kind": "administrative",
+      "name": "Vratsa",
+      "names": { "en": "Vratsa", "es": "Vratsa", "fr": "Vratsa" },
+      "lon": 23.832,
+      "lat": 43.4325,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "BGR-2255",
+      "kind": "administrative",
+      "name": "Yambol",
+      "names": { "en": "Yambol", "es": "Yambol", "fr": "Yambol" },
+      "lon": 26.6096,
+      "lat": 42.2935,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

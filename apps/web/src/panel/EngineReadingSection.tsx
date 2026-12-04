@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { ZoneResult } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { KindLabel } from "../copy/word-rule.js";
 import { Figure, type FigureProps } from "../figure/Figure.js";
 import { levelWord } from "../rail/order.js";
@@ -12,12 +13,13 @@ export function EngineReadingSection(props: {
   readonly result: ZoneResult | undefined;
   readonly mode: FigureProps["mode"];
 }): ReactElement {
+  const { t } = useLanguage();
   const { result, mode } = props;
   if (result === undefined) {
     return (
       <section data-panel="engine-reading" aria-labelledby="er-h">
-        <h4 id="er-h">Engine reading</h4>
-        <p>No data</p>
+        <h4 id="er-h">{t("Engine reading")}</h4>
+        <p>{t("No data")}</p>
       </section>
     );
   }
@@ -25,21 +27,21 @@ export function EngineReadingSection(props: {
   const prov = result.provisional;
   return (
     <section data-panel="engine-reading" aria-labelledby="er-h">
-      <h4 id="er-h">Engine reading</h4>
+      <h4 id="er-h">{t("Engine reading")}</h4>
       <p>
-        Level: {levelWord(result.level)}. Kind:{" "}
-        {kind === null ? "none assigned" : <KindLabel text={kind.text} />}. Alert:{" "}
-        {result.alert ? "raised" : "not raised"}.
+        {t("Level:")} {t(levelWord(result.level))}. {t("Kind:")}{" "}
+        {kind === null ? t("none assigned") : <KindLabel text={kind.text} />}. {t("Alert:")}{" "}
+        {t(result.alert ? "raised" : "not raised")}.
       </p>
       {result.witnesses.used.length === 0 ? (
-        <p data-panel="no-figures">{NO_FIGURES}</p>
+        <p data-panel="no-figures">{t(NO_FIGURES)}</p>
       ) : (
         <>
           <p>
-            Probability <Figure {...result.pOutage} provisional={prov} mode={mode} />
+            {t("Probability")} <Figure {...result.pOutage} provisional={prov} mode={mode} />
           </p>
           <p>
-            Dark share{" "}
+            {t("Dark share")}{" "}
             <Figure
               {...result.fusedDarkShare}
               unitLabel="share of witnesses dark"

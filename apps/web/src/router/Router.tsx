@@ -22,7 +22,7 @@ export interface RouterValue {
   readonly route: Route;
   readonly pathname: string;
   readonly search: string;
-  readonly navigate: (path: string) => void;
+  readonly navigate: (path: string, replace?: boolean) => void;
 }
 
 const RouterContext = createContext<RouterValue | null>(null);
@@ -45,9 +45,10 @@ export function Router(props: {
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-  const navigate = useCallback((path: string): void => {
+  const navigate = useCallback((path: string, replace = false): void => {
     const changed = (path.split(/[?#]/)[0] ?? path) !== window.location.pathname;
-    window.history.pushState(null, "", path);
+    if (replace) window.history.replaceState(null, "", path);
+    else window.history.pushState(null, "", path);
     if (changed) window.scrollTo(0, 0);
     setLocation(readLocation());
   }, []);

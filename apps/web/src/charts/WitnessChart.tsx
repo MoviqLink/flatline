@@ -1,7 +1,10 @@
 import type { ReactElement } from "react";
 import type { WitnessSeries } from "@flatline/catalog-types";
 import { RAW_SERIES_NOT_STORED } from "../copy/copy.js";
+import { familyName } from "../copy/families.js";
 import type { FigureProps } from "../figure/Figure.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
+import { localNumeral } from "../i18n/translate.js";
 import { formatValue } from "../figure/format.js";
 import { ChartFrame, PLOT, SummaryList } from "./ChartFrame.js";
 import { makeTimeScale, makeValueScale, type OnsetMark } from "./scale.js";
@@ -19,10 +22,11 @@ export interface WitnessChartProps {
 /**
  * One Family. `series.points` is drawn from one Series whose source, retrieval time and
  * certainty are stated once for the whole Series; each summary value renders through Figure with
- * those. `rawPoints` is a second dashed line, or one line of text with the credit and a link.
+ * those. `rawPoints` is a second dashed line when the raw values are available.
  * Nothing is fetched.
  */
 export function WitnessChart(props: WitnessChartProps): ReactElement {
+  const { language, t } = useLanguage();
   const { series } = props;
   const scale = makeTimeScale(props.bins, PLOT.left, PLOT.right);
   const raw = series.rawPoints;
@@ -31,13 +35,23 @@ export function WitnessChart(props: WitnessChartProps): ReactElement {
   );
   const y = makeValueScale(series.unit, values, PLOT.top, PLOT.bottom);
   const summary = summarise(series.points);
+  const name = t(familyName(series.family));
+  const family = language === "en" ? series.family : name;
+  const numeral = (value: number): string =>
+    localNumeral(language, formatValue(value, series.unit));
   const label =
     summary.first === null || summary.lowest === null || summary.last === null
-      ? `${series.family}: no values`
-      : `${series.family}: first ${formatValue(summary.first.value, series.unit)}, lowest ${formatValue(summary.lowest.value, series.unit)}, last ${formatValue(summary.last.value, series.unit)} ${series.unit}`;
+      ? t("{family}: no values", { family })
+      : t("{family}: first {first}, lowest {lowest}, last {last} {unit}", {
+          family,
+          first: numeral(summary.first.value),
+          lowest: numeral(summary.lowest.value),
+          last: numeral(summary.last.value),
+          unit: t(series.unit),
+        });
   return (
     <section className="witness-chart" data-family={series.family}>
-      <h4>{series.family}</h4>
+      <h4>{name}</h4>
       <ChartFrame scale={scale} currentBin={props.currentBin} onset={props.onset} label={label}>
         {raw !== null && (
           <TraceLine name="raw" points={raw} scale={scale} y={y} stroke="var(--ink-soft)" dashed />
@@ -58,13 +72,9 @@ export function WitnessChart(props: WitnessChartProps): ReactElement {
       />
       {raw === null && (
         <p className="raw-missing" data-chart="raw-missing">
-          {RAW_SERIES_NOT_STORED}. {series.creditLine}{" "}
-          <a href={series.ownerUrl} rel="noreferrer">
-            {series.ownerUrl}
-          </a>
+          {t(RAW_SERIES_NOT_STORED)}.
         </p>
       )}
-      {raw !== null && <p className="credit">{series.creditLine}</p>}
     </section>
   );
 }

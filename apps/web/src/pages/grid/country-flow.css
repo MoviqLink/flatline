@@ -1,0 +1,122 @@
+.country-flow {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+.country-content .flow-card,
+.country-content .brief-satellite {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 20px 24px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+}
+.country-flow > .flow-card + .flow-card::before {
+  content: "";
+  position: absolute;
+  inset: -21px auto auto 50%;
+  transform: translateX(-50%);
+  height: 20px;
+  border-left: 2px solid var(--signal);
+}
+.country-flow > .flow-card + .flow-card::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -4px;
+  background: var(--signal);
+  border-radius: 50%;
+}
+.country-content .flow-card > h2,
+.country-content .flow-card > dt,
+.country-content .flow-card > h3,
+.country-content .brief-satellite h3 {
+  margin: 0 0 0.65rem;
+  font: 600 23px/1.2 var(--font-sans);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.country-content .flow-card > dd {
+  margin: 0;
+}
+.country-content .flow-card p {
+  margin: 0.55rem 0;
+}
+.flow-detail {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.flow-detail summary {
+  cursor: pointer;
+  color: var(--signal);
+}
+.family-readings {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.family-readings li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--hairline);
+}
+.family-readings li > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.25rem;
+}
+.family-readings li > div > span,
+.family-readings time {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.family-count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.country-content .coverage-detail {
+  border: 0;
+  margin: 0;
+}
+.country-content .area-network {
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.country-content .area-plot {
+  max-height: 360px;
+}
+.country-content .mini-bars {
+  max-width: 640px;
+}
+@media (max-width: 600px) {
+  .country-content .flow-card,
+  .country-content .brief-satellite {
+    padding: 16px;
+  }
+  .family-readings li {
+    align-items: start;
+  }
+}
+
+.country-content .electricity-flow .flow-power-provenance {
+  padding: 0;
+}
+.country-content .electricity-flow .fold > summary {
+  display: list-item;
+  min-height: 44px;
+  align-content: center;
+}
+.country-content .electricity-flow > details.flow-card {
+  padding-block: 3px;
+}

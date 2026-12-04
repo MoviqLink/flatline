@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "NL",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Amsterdam",
+      "kind": "city",
+      "name": "Amsterdam",
+      "names": { "en": "Amsterdam", "es": "Amsterdam" },
+      "lon": 4.9,
+      "lat": 52.3667,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "NLD-5149",
+      "kind": "administrative",
+      "name": "Bonaire",
+      "names": { "en": "Bonaire", "es": "Bonaire", "fr": "Bonaire" },
+      "lon": -68.3029,
+      "lat": 12.2314,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-894",
+      "kind": "administrative",
+      "name": "Drenthe",
+      "names": { "en": "Drenthe", "es": "Drente", "fr": "Drenthe" },
+      "lon": 6.6006,
+      "lat": 52.9046,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-902",
+      "kind": "administrative",
+      "name": "Flevoland",
+      "names": { "en": "Flevoland", "es": "Flevoland", "fr": "Flevoland" },
+      "lon": 5.5575,
+      "lat": 52.5508,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-895",
+      "kind": "administrative",
+      "name": "Friesland",
+      "names": { "en": "Friesland", "es": "Frisia", "fr": "Frise" },
+      "lon": 5.7735,
+      "lat": 53.0792,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-896",
+      "kind": "administrative",
+      "name": "Gelderland",
+      "names": { "en": "Gelderland", "es": "Güeldres", "fr": "Gueldre" },
+      "lon": 5.96,
+      "lat": 52.0635,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-897",
+      "kind": "administrative",
+      "name": "Groningen",
+      "names": { "en": "Groningen", "es": "Groninga", "fr": "Groningue" },
+      "lon": 6.7307,
+      "lat": 53.279,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-898",
+      "kind": "administrative",
+      "name": "Limburg",
+      "names": { "en": "Limburg", "es": "Limburgo", "fr": "Limbourg" },
+      "lon": 5.9316,
+      "lat": 51.2248,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-3483",
+      "kind": "administrative",
+      "name": "Noord-Brabant",
+      "names": {
+        "en": "North Brabant",
+        "es": "Brabante Septentrional",
+        "fr": "Brabant-Septentrional"
+      },
+      "lon": 5.1612,
+      "lat": 51.6008,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-3486",
+      "kind": "administrative",
+      "name": "Noord-Holland",
+      "names": {
+        "en": "North Holland",
+        "es": "Holanda Septentrional",
+        "fr": "Hollande-Septentrionale"
+      },
+      "lon": 4.8974,
+      "lat": 52.5748,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-899",
+      "kind": "administrative",
+      "name": "Overijssel",
+      "names": { "en": "Overijssel", "es": "Overijssel", "fr": "Overijssel" },
+      "lon": 6.4165,
+      "lat": 52.4311,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-5147",
+      "kind": "administrative",
+      "name": "Saba",
+      "names": { "en": "Saba", "es": "Saba", "fr": "Saba" },
+      "lon": -63.2371,
+      "lat": 17.6325,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-5148",
+      "kind": "administrative",
+      "name": "St. Eustatius",
+      "names": { "en": "Sint Eustatius", "es": "San Eustaquio", "fr": "Saint-Eustache" },
+      "lon": -62.9719,
+      "lat": 17.4852,
+      "rank": 2,
+      "minZoom": 11,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-3484",
+      "kind": "administrative",
+      "name": "Utrecht",
+      "names": { "en": "Utrecht", "es": "Utrecht", "fr": "Utrecht" },
+      "lon": 5.1938,
+      "lat": 52.0749,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-903",
+      "kind": "administrative",
+      "name": "Zeeland",
+      "names": { "en": "Zeeland", "es": "Zelanda", "fr": "Zélande" },
+      "lon": 3.7851,
+      "lat": 51.2837,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "NLD-3485",
+      "kind": "administrative",
+      "name": "Zuid-Holland",
+      "names": { "en": "South Holland", "es": "Holanda Meridional", "fr": "Hollande-Méridionale" },
+      "lon": 4.5225,
+      "lat": 52.0075,
+      "rank": 2,
+      "minZoom": 8,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

@@ -24,7 +24,7 @@ const q = (el: HTMLElement, key: string): string | undefined =>
   el.querySelector(`[data-account="${key}"]`)?.textContent ?? undefined;
 
 describe("VerifiedAccountSection", () => {
-  it("shows a match with grade, quote marker, link and the reference label", () => {
+  it("shows a match with grade, quote marker and the reference label", () => {
     const el = show(iberiaTestBundle.verifiedAccount);
     expect(el.querySelector("h4")?.textContent).toBe("Verified account");
     expect(q(el, "verdict")).toContain("matches the assumed onset");
@@ -34,9 +34,7 @@ describe("VerifiedAccountSection", () => {
     expect(el.querySelector('[data-verbatim="quote"]')?.textContent).toBe(
       iberiaTestBundle.verifiedAccount.quote,
     );
-    expect(el.querySelector("a")?.getAttribute("href")).toBe(
-      iberiaTestBundle.verifiedAccount.sourceUrl,
-    );
+    expect(el.querySelector("a")).toBeNull();
     expect(findForbiddenWords(el)).toEqual([]);
     expect(q(el, "quote")).toMatch(/^Quoted from the source: /);
   });
@@ -66,10 +64,10 @@ describe("VerifiedAccountSection", () => {
   });
 });
 
-describe("RightPanel: two blocks and credit lines", () => {
+describe("RightPanel: engine reading and account", () => {
   let ctx: ReturnType<typeof useBundle>;
   const Probe = (): null => ((ctx = useBundle()), null);
-  it("keeps Engine reading and Verified account in separate sections, and lists credits as given", () => {
+  it("keeps Engine reading and Verified account in separate sections without repeating credits", () => {
     render(
       <FigureModeProvider mode="development">
         <BundleProvider bundle={iberiaTestBundleDiffers}>
@@ -89,10 +87,7 @@ describe("RightPanel: two blocks and credit lines", () => {
     expect(account.contains(engine)).toBe(false);
     expect(engine.querySelector('[data-verbatim="quote"]')).toBeNull();
     expect(account.textContent).not.toContain("Probability");
-    const credits = Array.from(document.querySelectorAll('[data-panel="credit-lines"] li')).map(
-      (e) => e.textContent,
-    );
-    expect(credits).toEqual([...iberiaTestBundle.creditLines]);
+    expect(document.querySelector('[data-panel="credit-lines"]')).toBeNull();
     expect(document.querySelector('[data-panel="root"] img')).toBeNull();
   });
 });

@@ -1,0 +1,130 @@
+.country-page.page {
+  gap: 12px;
+  padding-top: 20px;
+}
+.country-back {
+  align-self: flex-start;
+  margin: 0;
+  color: var(--ink-soft);
+  text-underline-offset: 0.2em;
+  font-size: 16px;
+}
+.country-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.25rem 0 0.45rem;
+}
+.country-heading :is(h1, h2) {
+  font-size: clamp(40px, 5vw, 58px);
+  line-height: 1;
+  margin: 0;
+}
+.country-heading > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.country-heading .chip[data-level="none"][data-grey="false"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.5em;
+  border-radius: 50%;
+  background: var(--stable);
+}
+.country-heading time {
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+.country-topic + .country-topic {
+  margin-top: 36px;
+}
+.country-topic > :is(h2, h3) {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 0.7rem;
+  font-size: 26px;
+}
+.country-topic > :is(h2, h3)::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+}
+.country-content .small {
+  font-size: 16px;
+}
+.country-technical {
+  margin-top: 0.75rem;
+}
+.country-content .flow-card .flow-power-provenance {
+  margin-top: 0.4rem;
+}
+.country-content .fold > summary {
+  font-size: 16px;
+}
+@media (min-width: 700px) {
+  .country-content .electricity-flow > article:has(.spark-plot),
+  .country-content .electricity-flow > .mix[data-mix="listed"] {
+    display: grid;
+    grid-template-columns: minmax(210px, 0.7fr) minmax(0, 1.65fr);
+    gap: 2px 2.4rem;
+    align-items: center;
+  }
+  .country-content .electricity-flow .flow-card > h3 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .country-content .electricity-flow .flow-power-amount {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+  }
+  .country-content .electricity-flow .flow-power-time {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 0;
+  }
+  .country-content .electricity-flow .spark-plot {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  .country-content .electricity-flow .spark-ends {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+  .country-content .electricity-flow .mix > [role="group"] {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+  .country-content .electricity-flow .flow-power-provenance {
+    grid-column: 1 / -1;
+  }
+  .country-content .electricity-flow .mix-rows {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.3rem 1rem;
+  }
+  .country-content .electricity-flow .mix-rows > li {
+    display: grid;
+    gap: 0.05rem;
+    align-content: start;
+  }
+  .country-content .electricity-flow .mix-rows .source-key {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 460px) {
+  .country-heading :is(h1, h2) {
+    font-size: 40px;
+  }
+  .country-topic + .country-topic {
+    margin-top: 28px;
+  }
+}

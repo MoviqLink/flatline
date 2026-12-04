@@ -47,7 +47,8 @@ describe("lite pages: bounds", () => {
             "audio",
           ])
             expect(names.has(bad)).toBe(false);
-          for (const h of hrefs(html)) expect(h).toMatch(/^[A-Za-z0-9_-]+\.html$/);
+          for (const h of hrefs(html))
+            expect(h).toMatch(/^(?:\/|\/lite\/es\/(?:[A-Z]{2}\.html)?|[A-Za-z0-9_-]+\.html)$/);
         }
         const index = pages["index.html"] as string;
         for (const c of codes) {

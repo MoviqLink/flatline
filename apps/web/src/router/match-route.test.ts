@@ -10,6 +10,11 @@ describe("matchRoute", () => {
     expect(matchRoute("/sources", null)).toEqual({ page: "sources" });
   });
 
+  it("opens a country directly and keeps unknown nested routes outside the directory", () => {
+    expect(matchRoute("/grid/fr/", null)).toEqual({ page: "grid", zone: "FR" });
+    expect(matchRoute("/grid/FRA", null)).toEqual({ page: "not-found" });
+  });
+
   it("gives not-found for unknown paths", () => {
     for (const p of ["/nope", "/replay/a/b", "/replays", "/scoreboard/x"]) {
       expect(matchRoute(p, null)).toEqual({ page: "not-found" });

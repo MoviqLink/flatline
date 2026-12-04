@@ -39,4 +39,4 @@ The MIT licence of this repository covers the code. The data here keeps the term
 - WSPR data: from wspr.live, built on WSPRnet reports, for non-commercial use. Credit: "Data: wspr.live, from WSPRnet reports".
 - energy-charts data: CC BY 4.0. Credit: "Data: energy-charts.info".
 - Red Eléctrica de España: published for information, without commercial purpose, unaltered, with the source and the date of last update, as its legal notice asks.
-- IODA and RIPEstat do not allow redistribution, so their folders are git-ignored. `npm run fixtures:fetch` downloads them from the owners' public APIs. Tests that need them are skipped with a clear message when they are absent.
+- Flatline omits raw IODA and RIPEstat records and keeps any downloaded copies in git-ignored folders. The IODA documents reviewed did not establish a redistribution licence. RIPEstat’s terms restrict redistribution of its data. `npm run fixtures:fetch` downloads them from the owners' public APIs. Tests that need them are skipped with a clear message when they are absent.

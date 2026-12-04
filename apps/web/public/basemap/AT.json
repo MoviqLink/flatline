@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "AT",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Vienna",
+      "kind": "city",
+      "name": "Vienna",
+      "names": { "en": "Vienna", "es": "Viena" },
+      "lon": 16.3333,
+      "lat": 48.2167,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "AUT-2322",
+      "kind": "administrative",
+      "name": "Burgenland",
+      "names": { "en": "Burgenland", "es": "Burgenland", "fr": "Burgenland" },
+      "lon": 16.3584,
+      "lat": 47.4281,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2325",
+      "kind": "administrative",
+      "name": "Kärnten",
+      "names": { "en": "Carinthia", "es": "Carintia", "fr": "Carinthie" },
+      "lon": 13.8695,
+      "lat": 46.7201,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2330",
+      "kind": "administrative",
+      "name": "Niederösterreich",
+      "names": { "en": "Lower Austria", "es": "Baja Austria", "fr": "Basse-Autriche" },
+      "lon": 15.7448,
+      "lat": 48.2477,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2326",
+      "kind": "administrative",
+      "name": "Oberösterreich",
+      "names": { "en": "Upper Austria", "es": "Alta Austria", "fr": "Haute-Autriche" },
+      "lon": 13.856,
+      "lat": 48.2377,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2327",
+      "kind": "administrative",
+      "name": "Salzburg",
+      "names": { "en": "Salzburg", "es": "Salzburgo", "fr": "Salzbourg" },
+      "lon": 13.0106,
+      "lat": 47.2534,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2323",
+      "kind": "administrative",
+      "name": "Steiermark",
+      "names": { "en": "Styria", "es": "Estiria", "fr": "Styrie" },
+      "lon": 14.8565,
+      "lat": 47.3901,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2329",
+      "kind": "administrative",
+      "name": "Tirol",
+      "names": { "en": "Tyrol", "es": "Tirol", "fr": "Tyrol" },
+      "lon": 11.38,
+      "lat": 47.2082,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2320",
+      "kind": "administrative",
+      "name": "Vorarlberg",
+      "names": { "en": "Vorarlberg", "es": "Vorarlberg", "fr": "Vorarlberg" },
+      "lon": 9.8737,
+      "lat": 47.2617,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "AUT-2331",
+      "kind": "administrative",
+      "name": "Wien",
+      "names": { "en": "Vienna", "es": "Viena", "fr": "Vienne" },
+      "lon": 16.3798,
+      "lat": 48.2247,
+      "rank": 2,
+      "minZoom": 9,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

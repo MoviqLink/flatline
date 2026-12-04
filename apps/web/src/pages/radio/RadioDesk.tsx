@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { ReplayBundle } from "@flatline/catalog-types";
+import { useLanguage } from "../../i18n/LanguageContext.js";
 import { useCatalog } from "../../data/CatalogContext.js";
 import { useFetch } from "../../data/FetchContext.js";
 import { loadBundle } from "../../data/loaders.js";
@@ -27,13 +28,16 @@ function useReplay(path: string | null): ReplayBundle | null {
   return bundle;
 }
 
+const EXAMPLE_ZONE = "ES";
+
 /** The radio desk: type what the gateway reads, see the line it would send, byte for byte. */
 export function RadioDesk(): ReactElement {
   const { view } = useLive();
+  const { language, t } = useLanguage();
   const catalog = useCatalog();
   const fresh = view.freshness === "fresh";
   const events = catalog.status === "ready" ? catalog.value.events : [];
-  const [query, setQuery] = useState("HELP");
+  const [typed, setTyped] = useState<string | null>(null);
   const [source, setSource] = useState<string>(LIVE);
   const useLiveSource = fresh && source === LIVE;
   const liveBundle = useLiveBundle(useLiveSource);
@@ -46,42 +50,50 @@ export function RadioDesk(): ReactElement {
       ? liveBundle.bundle
       : null
     : replay;
+  // Until the visitor types, the desk shows a real answer: the short line of a zone it has.
+  const zone = bundle?.zones.includes(EXAMPLE_ZONE) === true ? EXAMPLE_ZONE : bundle?.zones[0];
+  const query = typed ?? (zone === undefined ? "" : `${zone} SHORT`);
   const reply = useMemo(
     () =>
       bundle === null
         ? null
-        : deskReply(query, lookupFromBundle(bundle, useLiveSource ? "last" : "peak")),
-    [bundle, query, useLiveSource],
+        : deskReply(query, lookupFromBundle(bundle, useLiveSource ? "last" : "peak"), language),
+    [bundle, query, useLiveSource, language],
   );
   return (
-    <section className="card radio-desk" aria-label="Radio desk">
-      <h2>Radio desk</h2>
+    <section className="card radio-desk" aria-label={t("Radio desk")}>
+      <h2>{t("Radio desk")}</h2>
       <p className="small">
-        Type what the gateway reads: a zone code, then SHORT or CREDITS, or OPEN, or HELP. The page
-        runs the gateway's own parser here, in your browser.
+        {t(
+          "Try ES SHORT to see the status of Spain in one line. Your message stays in this browser and only changes the reply you see below.",
+        )}
       </p>
       <label className="label" htmlFor="desk-query">
-        Query
+        {t("Test message")}
       </label>
       <input
         id="desk-query"
         className="mono desk-input"
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(e) => setTyped(e.target.value)}
         spellCheck={false}
         autoComplete="off"
       />
       <label className="label" htmlFor="desk-source">
-        Answer from
+        {t("Answer from")}
       </label>
       <select id="desk-source" value={source} onChange={(e) => setSource(e.target.value)}>
-        {fresh && <option value={LIVE}>The live reading</option>}
+        {fresh && <option value={LIVE}>{t("The live reading")}</option>}
         {events.map((e) => (
-          <option key={e.id} value={e.id}>{`Replay: ${e.name}`}</option>
+          <option key={e.id} value={e.id}>
+            {t("Replay: {event}", { event: t(e.name) })}
+          </option>
         ))}
       </select>
       {!fresh && (
-        <p className="small">The live reading is not fresh, so the desk answers from a replay.</p>
+        <p className="small">
+          {t("The live reading is not fresh, so the desk answers from a replay.")}
+        </p>
       )}
       {reply === null ? (
         <Notice>Loading the data the gateway would read.</Notice>
@@ -93,12 +105,12 @@ export function RadioDesk(): ReactElement {
                 {line}
               </pre>
               <p className="small mono" data-desk="size">
-                {reply.bytes[i]} bytes of {reply.limit}
+                {t("{count} bytes of {limit}", { count: reply.bytes[i] ?? "", limit: reply.limit })}
               </p>
             </div>
           ))}
           {reply.decoded !== null ? (
-            <dl className="desk-fields" aria-label="The line, field by field">
+            <dl className="desk-fields" aria-label={t("The line, field by field")}>
               {reply.decoded.map((f, i) => (
                 <div key={i}>
                   <dt className="mono">{f.token}</dt>
@@ -107,7 +119,7 @@ export function RadioDesk(): ReactElement {
               ))}
             </dl>
           ) : (
-            <p className="small">This reply is plain text, not an answer line.</p>
+            <p className="small">{t("This reply is plain text, not an answer line.")}</p>
           )}
         </div>
       )}

@@ -1,0 +1,149 @@
+.credits-page {
+  gap: 24px;
+}
+
+.credits-page > .page-head,
+.credit-section > .section-head {
+  margin-bottom: 0;
+}
+
+.credits-page [id] {
+  scroll-margin-top: 84px;
+}
+
+.credits-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.credits-index {
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-top: 2px solid var(--light);
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+
+.credits-index h2 {
+  color: var(--signal);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+}
+
+.credits-index ul {
+  padding: 0;
+  margin: 8px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  column-gap: 14px;
+}
+
+.credits-index a {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  min-height: 44px;
+  text-decoration: none;
+  border-top: 1px solid var(--hairline);
+}
+
+.credits-index a:hover,
+.credits-index a:focus-visible {
+  color: var(--light);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.credits-sections {
+  display: grid;
+  gap: 40px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.credit-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.credit-section h2 {
+  font-size: clamp(1.7rem, 3vw, 2rem);
+}
+
+.credit-section a {
+  color: var(--signal);
+  text-underline-offset: 0.18em;
+}
+
+.credit-section select {
+  max-width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.credit-sources {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.credit-source {
+  display: grid;
+  gap: 8px;
+}
+
+.credit-source > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.credit-source p {
+  margin: 0;
+}
+
+.credit-source .credit-note,
+.credit-source__terms {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.credit-source__terms {
+  border-top: 1px solid var(--hairline);
+  padding-top: 8px;
+}
+
+.credit-source__terms summary {
+  cursor: pointer;
+  color: var(--signal);
+  min-height: 32px;
+  align-content: center;
+}
+
+@media (min-width: 800px) {
+  .credits-layout {
+    grid-template-columns: minmax(185px, 22%) minmax(0, 1fr);
+  }
+
+  .credits-index {
+    position: sticky;
+    top: 84px;
+  }
+
+  .credits-index ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

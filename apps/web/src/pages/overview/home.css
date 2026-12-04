@@ -1,0 +1,114 @@
+.page.home-content {
+  display: grid;
+  gap: clamp(42px, 7vw, 94px);
+  padding-block: clamp(42px, 6vw, 82px);
+}
+
+.home-section {
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+  padding-top: clamp(20px, 4vw, 46px);
+}
+
+.home-section h2 {
+  margin: 0 0 10px;
+  color: var(--light);
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.home-section p {
+  max-width: 68ch;
+  margin-block: 0 16px;
+  color: var(--ink-soft);
+}
+
+.home-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-top: 18px;
+  color: var(--signal);
+  font-weight: 600;
+  text-underline-offset: 0.24em;
+}
+
+.home-counters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 22px;
+  margin: 25px 0 5px;
+}
+
+.home-counters .counter-meta {
+  padding-right: 7px;
+}
+
+.home-satellite-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.home-satellite-pair figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.home-satellite-media {
+  aspect-ratio: 16 / 9;
+  background: var(--land);
+}
+
+.home-satellite-media > :not([hidden]) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-satellite-pair figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: clamp(12px, 2vw, 20px);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
+.home-satellite-pair strong {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.home-emergency {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-emergency p {
+  margin-bottom: 0;
+}
+
+@media (min-width: 1050px) {
+  .home-counters {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .home-counters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-satellite-pair {
+    grid-template-columns: 1fr;
+  }
+}

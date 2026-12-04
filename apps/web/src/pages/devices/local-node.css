@@ -1,0 +1,29 @@
+.local-node-guide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  border-inline-start: 2px solid var(--light);
+}
+
+.local-node-guide > div {
+  flex: 1 1 31rem;
+}
+
+.local-node-guide h2 {
+  margin: 0;
+  color: var(--light);
+}
+
+.local-node-guide p {
+  margin: 6px 0 0;
+}
+
+.local-node-guide .small {
+  color: var(--signal);
+}
+
+#local-node {
+  scroll-margin-top: 85px;
+}

@@ -1,0 +1,36 @@
+export const SATELLITE_COPY = {
+  en: {
+    title: "Satellite image at night",
+    radiance: "Rendered at-sensor radiance",
+    latitude: "Latitude",
+    longitude: "Longitude",
+    west: "W",
+    none: "No night image is available for this area.",
+    loading: "Looking for the latest available night image…",
+    age: "Older archive image",
+    date: "Satellite product date (UTC)",
+    exact: "Acquisition time (UTC)",
+    noTime: "The daily product gives the date. The time of the pass is unavailable.",
+    clouds:
+      "The image renders light reaching the sensor. Cloud and moonlight can change the view, so power status is inconclusive.",
+    alt: "Nighttime radiance in the area around",
+    us: "Contiguous United States",
+  },
+  es: {
+    title: "Imagen nocturna desde satélite",
+    radiance: "Radiancia recibida por el sensor",
+    latitude: "Latitud",
+    longitude: "Longitud",
+    west: "O",
+    none: "No hay una imagen nocturna disponible para esta zona.",
+    loading: "Buscando la última imagen nocturna disponible…",
+    age: "Imagen anterior del archivo",
+    date: "Fecha del producto satelital (UTC)",
+    exact: "Hora de adquisición (UTC)",
+    noTime: "El producto diario indica la fecha. La hora del paso no está disponible.",
+    clouds:
+      "La imagen representa la luz que llega al sensor. Las nubes y la luz de la Luna pueden cambiar lo que se ve. El suministro eléctrico queda sin confirmar.",
+    alt: "Radiancia nocturna en torno a",
+    us: "Estados Unidos continental",
+  },
+} as const;

@@ -1,31 +1,30 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { LIVE_FEED_NOT_CONNECTED, REPLAY_A_RECORDED_EVENT } from "../copy/copy.js";
-import { findForbiddenWords } from "../copy/word-rule.js";
-import { Router } from "../router/Router.js";
-import { HomePage, NO_ZONE_DRAWN } from "./HomePage.js";
+import { mountAt, stateWith } from "../test-support/live-state.js";
 
 afterEach(cleanup);
 
 describe("HomePage", () => {
-  it("states the live feed is not connected and why no zone is drawn", () => {
-    const { container } = render(
-      <Router>
-        <HomePage />
-      </Router>,
-    );
-    expect(screen.getAllByText(LIVE_FEED_NOT_CONNECTED).length).toBe(2);
-    expect(screen.getByText(NO_ZONE_DRAWN)).toBeInTheDocument();
-    // The one "Made with Natural Earth" line belongs to the map chunk, not to this page.
-    expect(container.querySelector(".home-page > .map-credit")).toBeNull();
-    expect(screen.getByRole("link", { name: REPLAY_A_RECORDED_EVENT })).toHaveAttribute(
+  it("explains the network and updates the example as devices lose and regain contact", async () => {
+    const { container } = mountAt("/", stateWith(["none"]));
+    expect(
+      screen.getByRole("heading", { name: "Early signals from the power grid" }),
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: "View incidents" })).toHaveAttribute(
       "href",
-      "/replay",
+      "/incidencias",
     );
-    const text = container.textContent ?? "";
-    expect(text).not.toMatch(/all quiet/i);
-    expect(text).not.toMatch(/\d/);
-    expect(text).not.toMatch(/\b(none|watch|confirmed|quiet)\b/i);
-    expect(findForbiddenWords(container)).toEqual([]);
+    const detect = screen.getByRole("button", { name: "Detect" });
+    fireEvent.click(detect);
+    expect(detect).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector(".home-mesh-example")).toHaveAttribute("data-phase", "detect");
+    expect(screen.getByText("18 reporting · 6 silent")).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Follow recovery" }));
+    expect(detect).toHaveAttribute("aria-pressed", "false");
+    expect(container.querySelector(".home-mesh-example")).toHaveAttribute("data-phase", "recover");
+    expect(screen.getByText("Reconnected")).toBeVisible();
+    expect(screen.getByText("22 reporting · 2 silent")).toBeVisible();
+    await waitFor(() => expect(container.querySelector(".home-counters")).toHaveTextContent("100"));
+    expect(screen.getByRole("link", { name: "Text version" })).toHaveAttribute("href", "/lite/");
   });
 });

@@ -1,6 +1,6 @@
-// The digested reading: the engine's results at the last bin, projected into `api/v1/state.json`.
-// Pure: the bundle, the input it was built from, the fetch results and `now` are arguments.
-import { WITNESS_REGISTRY } from "@flatline/adapters";
+import type { PowerSeries } from "./power-comparison.ts";
+import { liveZone } from "./live-zone.ts";
+import { energyChartsServes } from "./energy-charts-coverage.ts";
 import { STATE_STALE_SECONDS } from "@flatline/catalog-types";
 import type {
   ReplayBundle,
@@ -11,14 +11,15 @@ import type {
 } from "@flatline/catalog-types";
 import type { Level, ZoneResult, ZoneWitness } from "@flatline/engine";
 import type { BuildInput } from "../build-catalog/types.ts";
-import { BIN_SECONDS } from "./fetch-window.ts";
-import type { LiveWindow } from "./fetch-window.ts";
+import { BIN_SECONDS, type LiveWindow } from "./fetch-window.ts";
 import type { SourceResult } from "./http.ts";
+import type { InstalledPower } from "./electricity-types.ts";
 import { answerLines } from "./lines.ts";
 import { hasNoReading } from "./no-reading.ts";
 import { figuresOf } from "./to-state-figures.ts";
-import { gridOf } from "./to-state-grid.ts";
+import { OPERATOR_ZONE, gridOf } from "./to-state-grid.ts";
 import { devicesOf } from "./to-state-devices.ts";
+import { dropsByZone } from "./to-state-drops.ts";
 import { sourcesOf } from "./to-state-sources.ts";
 
 export interface StateArgs {
@@ -27,6 +28,8 @@ export interface StateArgs {
   readonly window: LiveWindow;
   readonly now: number;
   readonly results: readonly SourceResult[];
+  readonly externalPower?: readonly PowerSeries[];
+  readonly installed?: Readonly<Record<string, InstalledPower>>;
   readonly previous: StateFile | null;
 }
 
@@ -44,12 +47,9 @@ export function zoneName(zone: string): string {
   }
 }
 
-/** Could this witness say anything about the zone? A witness that could not is not "missing" there. */
 function couldServe(id: string, zone: string): boolean {
-  const entry = WITNESS_REGISTRY.find((e) => e.id === id);
-  if (id === "ree") return zone === "ES";
-  const served = entry?.signals.flatMap((s) => s.servesZones ?? []) ?? [];
-  return id !== "energy-charts" || served.includes(zone);
+  if (id === "ree" || OPERATOR_ZONE[id] !== undefined) return zone === (OPERATOR_ZONE[id] ?? "ES");
+  return id !== "energy-charts" || energyChartsServes(zone);
 }
 
 /** First bin of the unbroken run of `level` that ends at the last bin; null at level none. */
@@ -126,7 +126,7 @@ export function toState(a: StateArgs): StateFile {
   let noReading = 0;
   for (const z of a.input.zones) {
     const r = a.bundle.results[z.zone]?.[last] as ZoneResult;
-    const s = zoneOf(a.bundle, z.zone, r, z.descriptors);
+    const s = liveZone(a, z, r, zoneOf(a.bundle, z.zone, r, z.descriptors));
     zones[z.zone] = s;
     if (s.level === "no_reading") noReading += 1;
     else tally[s.level] += 1;
@@ -143,7 +143,8 @@ export function toState(a: StateArgs): StateFile {
     },
     zones,
     grid: gridOut,
-    devices: devicesOf(a.input, a.bundle, a.window.lastBin, a.now),
+    devices: devicesOf(a.input, a.bundle, a.window.lastBin, a.now, a.results),
     sources: sourcesOf(a.input, a.results, a.previous),
+    drops: dropsByZone(a.input, a.bundle.bins, a.now),
   };
 }

@@ -11,6 +11,9 @@ const SCANNED = /\.(html|js|css)$/;
 const IN_HTML = /(?:src|href)=["']https?:\/\/[^"']+/g;
 const IN_CODE = /url\(\s*["']?https?:\/\/[^)"']+|\bfetch\(\s*["']https?:\/\/[^"']+/g;
 
+const REPLAY_SOURCE =
+  'href="https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/';
+
 export const foreignUrls = (text: string, html = false): string[] =>
   text.match(html ? IN_HTML : IN_CODE) ?? [];
 
@@ -20,8 +23,10 @@ export function checkDist(siteDir: string): string[] {
   for (const f of files) {
     if (TEST_FILE.test(f)) fails.push(`${f}: test file in the output.`);
     if (SCANNED.test(f)) {
-      for (const u of foreignUrls(readFileSync(join(siteDir, f), "utf8"), f.endsWith(".html")))
+      for (const u of foreignUrls(readFileSync(join(siteDir, f), "utf8"), f.endsWith(".html"))) {
+        if (f === "repeticion-iberica.html" && u === REPLAY_SOURCE) continue;
         fails.push(`${f}: foreign origin ${u.slice(0, 80)}`);
+      }
     }
   }
   if (

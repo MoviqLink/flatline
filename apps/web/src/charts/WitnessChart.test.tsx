@@ -19,22 +19,22 @@ const grid = (bundle.series.ES ?? []).find((s) => s.family === "grid")!;
 const radio = (bundle.series.PT ?? [])[0]!;
 
 describe("WitnessChart", () => {
-  it("draws the raw line and the credit line when rawPoints is present", () => {
+  it("draws the raw line when rawPoints is present", () => {
     const { container } = render(<WitnessChart series={sensors} {...props} />);
     expect(container.querySelector('[data-trace="raw"]')).not.toBeNull();
     expect(container.querySelector('[data-trace="series"]')).not.toBeNull();
     expect(container.querySelector('[data-chart="raw-missing"]')).toBeNull();
-    expect(container.textContent).toContain(sensors.creditLine);
+    expect(container.textContent).not.toContain(sensors.creditLine);
   });
 
-  it("says Raw series not stored here with credit and link when rawPoints is null", () => {
+  it("says the raw series is not stored here when rawPoints is null", () => {
     const fetchSpy = vi.fn();
     vi.stubGlobal("fetch", fetchSpy);
     const { container } = render(<WitnessChart series={grid} {...props} />);
     const line = container.querySelector('[data-chart="raw-missing"]') as HTMLElement;
     expect(line.textContent).toContain("Raw series not stored here");
-    expect(line.textContent).toContain(grid.creditLine);
-    expect(line.querySelector("a")?.getAttribute("href")).toBe(grid.ownerUrl);
+    expect(line.textContent).not.toContain(grid.creditLine);
+    expect(line.querySelector("a")).toBeNull();
     expect(container.querySelector('[data-trace="raw"]')).toBeNull();
     expect(fetchSpy).not.toHaveBeenCalled();
     vi.unstubAllGlobals();

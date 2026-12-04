@@ -1,0 +1,121 @@
+.country-picker {
+  position: relative;
+  min-width: 0;
+  width: min(100%, 22rem);
+}
+
+.country-picker-label,
+.country-picker-panel label span {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--signal);
+  font: 600 0.875rem var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.country-picker-trigger,
+.country-picker-panel button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-picker-trigger {
+  border: 1px solid var(--hairline);
+  border-inline-start: 2px solid var(--signal);
+  border-radius: 4px;
+  background: var(--night);
+}
+
+.country-picker-trigger:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--signal);
+}
+
+.country-picker-code {
+  min-width: 2ch;
+  color: var(--signal);
+  font: 0.8rem var(--font-mono);
+}
+
+.country-picker-chevron {
+  margin-inline-start: auto;
+  width: 8px;
+  height: 8px;
+  border: solid var(--signal);
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.country-picker-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  overflow: hidden;
+  border: 1px solid var(--signal);
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.country-picker-panel label {
+  display: grid;
+  padding: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.country-picker-panel input {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--night);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  color-scheme: dark;
+}
+
+.country-picker-panel ul {
+  max-height: min(310px, 42vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  padding: 5px;
+  margin: 0;
+}
+
+.country-picker-panel button {
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 3px;
+  line-height: 1.25;
+}
+
+.country-picker-panel button:is(:hover, :focus-visible) {
+  background: var(--card);
+  border-color: var(--hairline);
+}
+
+.country-picker-panel button[aria-pressed="true"] {
+  border-inline-start-color: var(--light);
+  background: var(--card);
+}
+
+.country-picker-panel :is(small, p) {
+  color: var(--ink-soft);
+}
+
+.country-picker-panel small {
+  display: block;
+  margin-top: 2px;
+}
+
+.country-picker-panel p {
+  padding: 10px 12px;
+}

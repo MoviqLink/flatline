@@ -25,14 +25,33 @@ describe("tokens.css", () => {
     expect(cssValue("--font-display")).toContain("Barlow Condensed");
     const names = ["label", "body", "zone", "headline", "title", "hero", "level"];
     expect(names.map((n) => cssValue(`--size-${n}`))).toEqual([
-      "12px",
-      "16px",
-      "20px",
-      "32px",
+      "14px",
+      "18px",
+      "22px",
+      "36px",
       "56px",
       "72px",
       "96px",
     ]);
+  });
+});
+
+describe("generation legend", () => {
+  const fuels = [
+    "--nuclear",
+    "--gas",
+    "--coal",
+    "--hydro",
+    "--wind",
+    "--solar",
+    "--biomass",
+    "--other",
+  ] as const;
+  it("uses eight distinct swatches with at least 3:1 contrast against the card and the track", () => {
+    expect(new Set(fuels.map((f) => TOKENS[f])).size).toBe(fuels.length);
+    for (const fuel of fuels)
+      for (const bg of ["--card", "--track"] as const)
+        expect(contrastRatio(TOKENS[fuel], TOKENS[bg])).toBeGreaterThanOrEqual(3);
   });
 });
 

@@ -4,9 +4,35 @@ import { GENERATED_EPOCH, fakeEnv, fakeOrigin } from "../test-support.js";
 import { PROTOCOL_VERSION } from "./rpc.js";
 
 const state = {
-  reading: { generatedAt: "2026-12-03T10:03:00Z", staleAfterSeconds: 2700 },
-  zones: { ES: { name: "Spain", level: "watch", probability: null, kind: null } },
+  reading: {
+    generatedAt: "2026-12-03T10:03:00Z",
+    staleAfterSeconds: 2700,
+    window: { start: 0, end: 300, binSeconds: 300 },
+    zonesWatched: 1,
+    zonesByLevel: { none: 0, watch: 1, confirmed: 0 },
+    zonesNoReading: 0,
+  },
+  zones: {
+    ES: {
+      name: "Spain",
+      level: "watch",
+      bin: 0,
+      probability: null,
+      kind: null,
+      darkShare: null,
+      darkShareInterval: null,
+      since: null,
+      recovering: false,
+      supportingBlocks: [],
+      missingWitnesses: [],
+      note: null,
+      line: null,
+      lineShort: null,
+    },
+  },
   grid: { ES: { operatorFeed: false, note: "n" } },
+  devices: {},
+  sources: {},
 };
 const files = {
   "/api/v1/state.json": JSON.stringify(state),

@@ -14,7 +14,7 @@ const FOLD_FONTS = [
   /barlow-condensed-latin-(?:500|600)-normal-.*\.woff2$/,
 ];
 /** The hero image of a wide window counts in the first load (the phone image is smaller). */
-const HERO_FIRST_LOAD = /^hero\/earth-1920\.webp$/;
+const HERO_FIRST_LOAD = /^hero\/mesh-1862\.webp$/;
 
 export function listFiles(dir: string): string[] {
   const out: string[] = [];

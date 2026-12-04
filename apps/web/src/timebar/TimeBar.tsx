@@ -7,6 +7,7 @@ import {
   type MouseEvent,
   type ReactElement,
 } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { useBundle } from "../data/BundleContext.js";
 import { PLAY_RATE_MS } from "../settings.js";
 import { buildRailSnapshot, orderRail } from "../rail/order.js";
@@ -37,6 +38,7 @@ function binLevel(bundle: ReturnType<typeof useBundle>["bundle"], bin: number): 
 }
 
 export function TimeBar(): ReactElement {
+  const { t } = useLanguage();
   const { bundle, selectedBin, selectedZone, setSelectedBin } = useBundle();
   const { bins } = bundle;
   const index = Math.max(0, bins.indexOf(selectedBin));
@@ -77,12 +79,12 @@ export function TimeBar(): ReactElement {
   };
 
   return (
-    <section className="timebar" aria-label="Time bar">
+    <section className="timebar" aria-label={t("Time bar")}>
       <button type="button" className="button timebar-play" aria-pressed={playing} onClick={toggle}>
-        {playing ? "Pause" : "Play"}
+        {t(playing ? "Pause" : "Play")}
       </button>
       <label className="small">
-        Speed{" "}
+        {t("Speed")}{" "}
         <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
           {[1, 2, 4].map((n) => (
             <option key={n} value={n}>{`${n}x`}</option>
@@ -93,7 +95,7 @@ export function TimeBar(): ReactElement {
         className="timebar-track"
         role="slider"
         tabIndex={0}
-        aria-label="Replay time"
+        aria-label={t("Replay time")}
         aria-valuemin={0}
         aria-valuemax={Math.max(bins.length - 1, 0)}
         aria-valuenow={index}
@@ -111,7 +113,7 @@ export function TimeBar(): ReactElement {
       </div>
       <p className="timebar-now">
         <span className="mono">{label}</span>
-        {provisional ? <span className="timebar-provisional"> Provisional</span> : null}
+        {provisional ? <span className="timebar-provisional"> {t("Provisional")}</span> : null}
       </p>
       <OnsetList marks={marks} ianaZone={iana} />
     </section>

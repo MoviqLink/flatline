@@ -1,16 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactElement } from "react";
+import { Words } from "../copy/word-rule.js";
 import { BeaconLayer, beaconFamilies } from "./BeaconLayer.js";
-import {
-  anchorsFor,
-  fetchCountries,
-  type CountryCollection,
-  type FetchLike,
-  type ZoneAnchor,
-} from "./countries.js";
-import { drawHatchPattern, ensureHatch, type CanvasFactory } from "./hatch.js";
-import type { LiveMapProps } from "./live-zones.js";
+import { DROP_SOURCE, dropCollection } from "./drop-areas.js";
+import { anchorsFor, fetchCountries, type ZoneAnchor } from "./countries.js";
+import { domCanvas, drawHatchPattern, ensureHatch } from "./hatch.js";
 import { buildMapStyle } from "./map-style.js";
-import { defaultMapFactory, type MapFactory, type MapLike } from "./map-types.js";
+import { defaultMapFactory, type MapLike, type MapProps } from "./map-types.js";
 import { useMapBundle } from "./use-map-bundle.js";
 import { boundsOfZones, fitter, legendLine } from "./view.js";
 import {
@@ -21,34 +16,21 @@ import {
   type ZoneVisualState,
 } from "./zone-state.js";
 import { ZoneLabels } from "./ZoneLabels.js";
+import { useAirportSites } from "./public-airports.js";
+import { ReplayHeatLayer } from "./ReplayHeatLayer.js";
 
-/** Test seams. The lazy chunk is rendered with no props and uses the defaults. */
-export interface MapProps {
-  readonly mapFactory?: MapFactory;
-  readonly fetchImpl?: FetchLike;
-  readonly canvasFactory?: CanvasFactory;
-  /** The live reading, drawn without a bundle: zones, their states and a click handler. */
-  readonly live?: LiveMapProps;
-}
-
-const domCanvas: CanvasFactory = (width, height) => {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  return canvas as unknown as ReturnType<CanvasFactory>;
-};
-
-/** The map chunk. Without a bundle or a live reading every country is bare land, with no label. */
 export default function MapView(props: MapProps = {}): ReactElement {
   const ctx = useMapBundle();
   const bundle = ctx?.bundle ?? null;
-  const live = props.live;
+  const { live, replayHeat } = props;
   const reduced = ctx?.reducedMotion ?? false;
   const container = useRef<HTMLDivElement>(null);
   const select = useRef<((zone: string) => void) | undefined>(undefined);
   select.current = live?.onSelect ?? ctx?.setSelectedZone;
   const [map, setMap] = useState<MapLike | null>(null);
   const [ready, setReady] = useState(false);
+  const showAirports = props.publicSites !== undefined;
+  useAirportSites(map, ready, props.publicSites);
   const [shapes, setShapes] = useState<ReadonlySet<string>>(new Set());
   const [anchors, setAnchors] = useState<readonly ZoneAnchor[]>([]);
   const [failure, setFailure] = useState<Error | null>(null);
@@ -63,8 +45,9 @@ export default function MapView(props: MapProps = {}): ReactElement {
     let created: MapLike | null = null;
     let kind: string | null = null;
     let fit: (() => void) | null = null;
+    let span = 0;
     const setProjection = (): void => {
-      const next = projectionFor(el.getBoundingClientRect().width);
+      const next = projectionFor(el.getBoundingClientRect().width, span);
       if (created !== null && next !== kind) {
         kind = next;
         created.setProjection({ type: next });
@@ -72,12 +55,14 @@ export default function MapView(props: MapProps = {}): ReactElement {
       fit?.();
     };
     void (async () => {
-      const countries: CountryCollection = await fetchCountries(
-        props.fetchImpl ?? ((url) => fetch(url)),
-      );
+      const countries = await fetchCountries(props.fetchImpl ?? ((url) => fetch(url)));
       const hatch = drawHatchPattern(props.canvasFactory ?? domCanvas);
       const families = bundle === null ? [] : beaconFamilies(bundle);
-      const style = buildMapStyle(countries, "", families, { transitionMs: reduced ? 0 : 200 });
+      const style = buildMapStyle(countries, "", families, {
+        transitionMs: reduced ? 0 : 200,
+        replayHeat: replayHeat === true,
+        airports: showAirports,
+      });
       const m = await (props.mapFactory ?? defaultMapFactory)({
         container: el,
         style,
@@ -85,14 +70,15 @@ export default function MapView(props: MapProps = {}): ReactElement {
       });
       if (cancelled) return m.remove?.();
       created = m;
-      // The image goes in before any layer that uses it, and again whenever the library asks.
       ensureHatch(m, hatch);
       m.on("styleimagemissing", () => ensureHatch(m, hatch));
       const covered = new Set(codes);
       m.on("load", () => {
         ensureHatch(m, hatch);
         const bounds = boundsOfZones(countries, codes);
-        fit = bounds === null ? null : fitter(m, bounds, el, bundle !== null);
+        fit =
+          bounds === null ? null : fitter(m, bounds, el, bundle !== null && replayHeat !== true);
+        span = bounds === null ? 0 : bounds[1][0] - bounds[0][0];
         setProjection();
         setShapes(new Set(countries.features.map((f) => f.properties.iso2)));
         setAnchors(anchorsFor(countries, codes));
@@ -114,8 +100,7 @@ export default function MapView(props: MapProps = {}): ReactElement {
       window.removeEventListener("resize", setProjection);
       created?.remove?.();
     };
-    // The map is made once per set of zones. Bin and level changes are applied by the effect below.
-  }, [bundle, codesKey]);
+  }, [bundle, codesKey, replayHeat, showAirports]);
 
   const bin = ctx?.selectedBin;
   useEffect(() => {
@@ -131,6 +116,9 @@ export default function MapView(props: MapProps = {}): ReactElement {
     applyZoneStates(map, states);
   }, [map, ready, bundle, bin, shapes, live]);
 
+  useEffect(() => {
+    if (map !== null && ready) map.getSource(DROP_SOURCE)?.setData(dropCollection(live?.drops));
+  }, [map, ready, live]);
   const rank = useMemo(
     () => Object.fromEntries(live?.zones.map((z) => [z.code, z.rank]) ?? []),
     [live],
@@ -143,8 +131,17 @@ export default function MapView(props: MapProps = {}): ReactElement {
       {map !== null && ready && ctx !== null && (
         <BeaconLayer map={map} bundle={ctx.bundle} bin={ctx.selectedBin} on={ctx.beaconLayersOn} />
       )}
-      {covering && <p className="map-legend">{legendLine(bundle)}</p>}
-      <p className="map-credit">Made with Natural Earth</p>
+      {map !== null && ready && ctx !== null && replayHeat === true && (
+        <ReplayHeatLayer map={map} bundle={ctx.bundle} bin={ctx.selectedBin} />
+      )}
+      {covering && (
+        <p className="map-legend">
+          <Words text={legendLine(bundle)} />
+        </p>
+      )}
+      <p className="map-credit">
+        <Words text="Made with Natural Earth" />
+      </p>
     </div>
   );
 }

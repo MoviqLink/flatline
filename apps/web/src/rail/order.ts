@@ -1,5 +1,6 @@
 // Pure rail logic: Hatched_Zone predicate, Level words, snapshot and ordering.
 import type { ReplayBundle, Zone, ZoneResult } from "@flatline/catalog-types";
+import { localNumeral, translator, type Language } from "../i18n/translate.js";
 import { WARMING_UP_TEXT, isWarmingUp } from "../timebar/replay-start.js";
 
 export type Level = ZoneResult["level"];
@@ -51,7 +52,13 @@ export interface RailSnapshot {
 const EMPTY_TRACE: Trace = { points: [], summary: "No trace available." };
 
 /** Real-time bins that exist, at most six hours back from `bin`. Never reads hindsight. */
-export function lastSixHours(bundle: ReplayBundle, zone: Zone, bin: number): Trace {
+export function lastSixHours(
+  bundle: ReplayBundle,
+  zone: Zone,
+  bin: number,
+  language: Language = "en",
+): Trace {
+  const t = translator(language);
   const byBin = bundle.results[zone] ?? {};
   const points: TracePoint[] = [];
   for (const t of bundle.bins) {
@@ -59,18 +66,29 @@ export function lastSixHours(bundle: ReplayBundle, zone: Zone, bin: number): Tra
     const r = byBin[String(t)];
     if (r !== undefined) points.push({ t, value: r.pOutage.value });
   }
-  if (points.length === 0) return EMPTY_TRACE;
+  if (points.length === 0) return { points: [], summary: t(EMPTY_TRACE.summary) };
   const first = points[0] as TracePoint;
   const last = points[points.length - 1] as TracePoint;
   const low = Math.min(...points.map((p) => p.value));
-  const f = (v: number): string => v.toFixed(2);
+  const f = (v: number): string => localNumeral(language, v.toFixed(2));
   return {
     points,
-    summary: `Probability of an outage over the last six hours: first ${f(first.value)}, last ${f(last.value)}, lowest ${f(low)}.`,
+    summary: t(
+      "Probability of an outage over the last six hours: first {first}, last {last}, lowest {low}.",
+      {
+        first: f(first.value),
+        last: f(last.value),
+        low: f(low),
+      },
+    ),
   };
 }
 
-export function buildRailSnapshot(bundle: ReplayBundle, bin: number): RailSnapshot[] {
+export function buildRailSnapshot(
+  bundle: ReplayBundle,
+  bin: number,
+  language: Language = "en",
+): RailSnapshot[] {
   return bundle.zones.map((zone) => {
     const result = bundle.results[zone]?.[String(bin)];
     if (result === undefined || isHatched(result)) {
@@ -89,7 +107,7 @@ export function buildRailSnapshot(bundle: ReplayBundle, bin: number): RailSnapsh
       level: result.level,
       probability: result.pOutage.value,
       word: levelWord(result.level),
-      trace: lastSixHours(bundle, zone, bin),
+      trace: lastSixHours(bundle, zone, bin, language),
     };
   });
 }

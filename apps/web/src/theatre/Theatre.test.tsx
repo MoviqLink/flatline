@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BUNDLE_INVALID, NO_SUCH_REPLAY, NOT_DRAWN_NO_SHAPE } from "../copy/copy.js";
@@ -45,6 +45,51 @@ describe("Theatre", () => {
     ]);
     expect(container.querySelector(".theatre-sheet")?.firstElementChild).toBe(rail());
     expect(container.querySelector(".right-panel")).toBeNull();
+  });
+
+  it("synchronizes device counts and grid readings with the scrubber without filling gaps", async () => {
+    const first = iberiaTestBundle.bins[0]!;
+    const last = iberiaTestBundle.bins.at(-1)!;
+    const { container } = mountApp(PATH, {
+      bundles: {
+        "/replay-power/iberia-test.json": {
+          eventId: "iberia-test",
+          zones: {
+            ES: [
+              {
+                metric: "demand",
+                source: "ree",
+                cadence: 300,
+                points: [
+                  [first, 1250],
+                  [last, null],
+                ],
+              },
+            ],
+          },
+        },
+      },
+    });
+    const slider = await screen.findByRole("slider", { name: "Replay time" });
+    fireEvent.keyDown(slider, { key: "Home" });
+    expect(await screen.findByText("1,250", { selector: "strong" })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("region", { name: "Devices in contact" })).getByText("26", {
+        selector: "strong",
+      }),
+    ).toBeInTheDocument();
+    fireEvent.keyDown(slider, { key: "End" });
+    expect(screen.getByText("No sample at this time")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("region", { name: "Devices in contact" })).getByText("3", {
+        selector: "strong",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      [...container.querySelectorAll('[data-chart="replay-cursor"]')].map((e) =>
+        e.getAttribute("data-bin"),
+      ),
+    ).toEqual([String(last), String(last)]);
   });
 
   it("shows the validator's path and no map when the bundle is invalid", async () => {
@@ -107,7 +152,7 @@ describe("Theatre", () => {
     mountApp(PATH);
     await user.click(await screen.findByRole("button", { name: /^map click PT$/ }));
     const before = screen.getByTestId("map-input").textContent;
-    await user.click(screen.getByRole("switch", { name: /Hindsight curve/ }));
+    await user.click(screen.getByRole("switch", { name: /Later estimate/ }));
     expect(screen.getByTestId("map-input").textContent).toBe(before);
   });
 });

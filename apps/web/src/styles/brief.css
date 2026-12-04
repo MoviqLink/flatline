@@ -1,0 +1,125 @@
+/* The sheet of one zone of the live reading: the answer in plain words, then its electricity,
+   Flatline's network there and what is on record about its supply. */
+.zone-brief {
+  margin: 0 0 24px;
+}
+
+.brief-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-left: 2px solid var(--light);
+}
+
+.brief-head h2 {
+  margin: 0;
+}
+
+.brief-verdict {
+  margin: 12px 0 4px;
+  font-size: var(--size-zone);
+}
+
+.brief-blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.brief-block {
+  padding: 20px;
+}
+
+.brief-block > .label {
+  margin: 0 0 4px;
+  color: var(--light);
+}
+
+.brief-rows {
+  margin: 0 0 12px;
+}
+
+.brief-rows > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.brief-rows > div:last-child {
+  border-bottom: 0;
+}
+
+.brief-rows .rows > li {
+  border: 0;
+  padding: 0;
+}
+
+.brief-rows dt {
+  color: var(--ink-soft);
+  font-size: var(--size-small);
+}
+
+.brief-rows dd {
+  margin: 4px 0 0;
+}
+
+.brief-rows .zone-share {
+  margin-top: 8px;
+}
+
+.brief-rows .rows {
+  margin: 0;
+}
+
+.brief-figure {
+  font-size: var(--size-zone);
+}
+
+.brief-total {
+  margin: 8px 0 0;
+}
+
+.brief-total .small {
+  display: block;
+}
+
+.coverage-detail {
+  border-top: 1px solid var(--hairline);
+  margin-top: 12px;
+}
+.coverage-detail h4,
+.coverage-detail p {
+  margin: 8px 0;
+}
+
+.brief-coverage {
+  margin: 12px 0 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline);
+}
+
+.brief-coverage[data-coverage="thin"] {
+  border-style: dashed;
+  border-color: var(--stale);
+}
+
+.sheet-detail {
+  margin: 24px 0 0;
+}
+
+.brief-line {
+  display: block;
+  margin-top: 6px;
+}
+
+.brief-rows .mini-bars {
+  display: block;
+  margin-top: 10px;
+}
+
+.brief-rows .spark-ends {
+  display: flex;
+}

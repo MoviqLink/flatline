@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { useLanguage } from "../../i18n/LanguageContext.js";
 import { Bar } from "../../ui/Bar.js";
 
 interface AblationRow {
@@ -15,6 +16,7 @@ const isRow = (x: unknown): x is AblationRow =>
 
 /** Events confirmed with each piece of the model removed, as a share of the events replayed. */
 export function AblationBars(props: { readonly rows: readonly unknown[] }): ReactElement | null {
+  const { t } = useLanguage();
   const rows = props.rows.filter(isRow);
   const bars = rows.flatMap((r) => {
     const total = r.figures["eventsTotal"];
@@ -25,13 +27,17 @@ export function AblationBars(props: { readonly rows: readonly unknown[] }): Reac
   });
   if (bars.length === 0) return null;
   return (
-    <ul className="rows" aria-label="Ablation against the full detector">
+    <ul className="rows" aria-label={t("Ablation against the full detector")}>
       {bars.map((b) => (
         <li key={b.piece} className="zone-share">
-          <span className="small">without {b.piece}</span>
-          <Bar share={b.confirmed / b.total} label={`Confirmed without ${b.piece}`} />
+          <span className="small">{t("without {piece}", { piece: t(b.piece) })}</span>
+          <Bar
+            share={b.confirmed / b.total}
+            label="Confirmed without {piece}"
+            labelValues={{ piece: t(b.piece) }}
+          />
           <span className="mono small">
-            {b.confirmed} of {b.total} confirmed
+            {t("{confirmed} of {total} confirmed", { confirmed: b.confirmed, total: b.total })}
           </span>
         </li>
       ))}

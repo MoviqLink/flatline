@@ -1,8 +1,9 @@
 // POST /mcp: Model Context Protocol over HTTP, stateless. One JSON object in, one JSON object
 // out. No session, no stream, no storage. Anything but POST is answered 405.
-import type { StateFile } from "@flatline/catalog-types";
+import { validateStateFile, type StateFile } from "@flatline/catalog-types";
 import { CORS } from "../env.js";
 import type { Env, FetchImpl } from "../env.js";
+import { callLocalTool, localTools } from "./local-tools.js";
 import { readOrigin } from "../proxy.js";
 import {
   INVALID_PARAMS,
@@ -28,11 +29,20 @@ const JSON_HEADERS = {
 const json = (body: RpcResponse, status = 200): Response =>
   new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 
-function context(request: Request, env: Env, fetchImpl: FetchImpl, now: number): ToolContext {
+export function context(
+  request: Request,
+  env: Env,
+  fetchImpl: FetchImpl,
+  now: number,
+): ToolContext {
   let cached: Promise<StateFile | null> | undefined;
   const state = (): Promise<StateFile | null> =>
     (cached ??= readOrigin("/api/v1/state.json", env, fetchImpl)
-      .then((t) => (t === null ? null : (JSON.parse(t) as StateFile)))
+      .then((t) => {
+        if (t === null) return null;
+        const checked = validateStateFile(JSON.parse(t));
+        return checked.ok ? checked.value : null;
+      })
       .catch(() => null));
   return {
     state,
@@ -85,7 +95,14 @@ export async function handleMcp(
     case "tools/list":
       return json(
         ok(id, {
-          tools: TOOLS.map((t) => ({
+          tools: [
+            ...TOOLS.filter(
+              (tool) =>
+                env.ASSETS !== undefined ||
+                (tool.name !== "list_blackouts" && tool.name !== "get_scoreboard"),
+            ),
+            ...localTools(env),
+          ].map((t) => ({
             name: t.name,
             description: t.description,
             inputSchema: t.inputSchema,
@@ -96,6 +113,20 @@ export async function handleMcp(
       const p = isRecord(body.params) ? body.params : {};
       if (typeof p["name"] !== "string")
         return json(fail(id, INVALID_PARAMS, "`name` is required."));
+      const local = localTools(env).some((tool) => tool.name === p["name"]);
+      if (local) {
+        const args = p["arguments"];
+        if (args !== undefined && (!isRecord(args) || Object.keys(args).length > 0)) {
+          return json(fail(id, INVALID_PARAMS, "This local tool takes no arguments."));
+        }
+        const data = await callLocalTool(p["name"], env, clock());
+        return json(
+          ok(id, {
+            content: [{ type: "text", text: JSON.stringify(data) }],
+            structuredContent: data,
+          }),
+        );
+      }
       const result = await callTool(
         p["name"],
         p["arguments"],

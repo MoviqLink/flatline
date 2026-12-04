@@ -1,0 +1,18 @@
+.geographic-region {
+  fill: color-mix(in srgb, var(--signal) 9%, var(--land));
+  stroke: color-mix(in srgb, var(--signal) 45%, var(--card));
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.geographic-region:nth-of-type(even) {
+  fill: color-mix(in srgb, var(--signal) 13%, var(--land));
+}
+.geographic-label {
+  pointer-events: none;
+  fill: var(--ink-soft);
+  font: 600 8px var(--font-sans);
+  paint-order: stroke;
+  stroke: var(--land);
+  stroke-width: 2px;
+}

@@ -62,10 +62,6 @@
   overflow-wrap: anywhere;
 }
 
-.next-step {
-  margin: 0;
-}
-
 @media (min-width: 900px) {
   .overview-body {
     padding-top: 56px;
@@ -78,18 +74,6 @@
   .overview-map {
     min-height: 560px;
   }
-}
-
-.event-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  text-decoration: none;
-  align-items: flex-start;
-}
-
-.event-card .zone-share {
-  align-self: stretch;
 }
 
 .card-grid {
@@ -139,9 +123,4 @@
 
 .scoreboard-page dt {
   color: var(--signal);
-}
-
-.page-next {
-  padding-top: 0;
-  padding-bottom: 0;
 }

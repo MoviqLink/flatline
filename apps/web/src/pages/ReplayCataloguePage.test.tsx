@@ -1,13 +1,15 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
-import type { CatalogIndex } from "@flatline/catalog-types";
+import type { CatalogIndex, ScoreboardFile } from "@flatline/catalog-types";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { CatalogProvider, type LoadState } from "../data/CatalogContext.js";
-import { CATALOGUE_UNAVAILABLE, NO_REPLAY_BUILT, SIMULATION_LABEL } from "../copy/copy.js";
+import { ScoreboardProvider } from "../data/ScoreboardContext.js";
+import { CATALOGUE_UNAVAILABLE, NO_REPLAY_BUILT } from "../copy/copy.js";
 import { findForbiddenWords } from "../copy/word-rule.js";
 import { Router, useRouter } from "../router/Router.js";
 import { testCatalog } from "../test-support/test-catalog.js";
+import { testScoreboard } from "../test-support/test-scoreboard.js";
 import { ReplayCataloguePage } from "./ReplayCataloguePage.js";
 
 beforeEach(() => window.history.replaceState(null, "", "/replay"));
@@ -17,29 +19,72 @@ function Path(): ReactElement {
   return <span data-testid="path">{useRouter().pathname}</span>;
 }
 
-function view(state: LoadState<CatalogIndex>): ReturnType<typeof render> {
+function view(
+  state: LoadState<CatalogIndex>,
+  rows: ScoreboardFile["detection"]["rows"] = [
+    { event: "iberia-test", zones: [{ highestLevel: "confirmed", peakFusedDarkShare: 0.99 }] },
+    { event: "iberia-test-simulation", zones: [{ highestLevel: "confirmed" }] },
+  ],
+): ReturnType<typeof render> {
+  const board = { ...testScoreboard, detection: { ...testScoreboard.detection, rows } };
   return render(
     <Router>
       <CatalogProvider state={state}>
-        <ReplayCataloguePage />
-        <Path />
+        <ScoreboardProvider state={{ status: "ready", value: board }}>
+          <ReplayCataloguePage />
+          <Path />
+        </ScoreboardProvider>
       </CatalogProvider>
     </Router>,
   );
 }
 
 describe("ReplayCataloguePage", () => {
-  it("shows one row per entry with UTC and the first zone's local time", () => {
+  it("shows confirmed recorded events with a concise time, peak and replay action", () => {
     const { container } = view({ status: "ready", value: testCatalog });
-    const rows = screen.getAllByRole("listitem");
-    expect(rows).toHaveLength(2);
-    expect(rows[0]!.textContent).toContain("10:33 UTC (12:33 Europe/Madrid)");
-    expect(rows[0]!.textContent).toContain("ES, PT");
-    expect(rows[0]!.textContent).toContain("reference");
-    expect(rows[0]!.textContent).not.toContain(SIMULATION_LABEL);
-    expect(rows[1]!.textContent).toContain(SIMULATION_LABEL);
-    expect(container.textContent).not.toMatch(/\b\d+ (replays|events)\b/i);
+    const cards = screen.getAllByRole("listitem");
+    expect(cards).toHaveLength(1);
+    expect(cards[0]).toHaveTextContent("10:33 UTC");
+    expect(cards[0]).toHaveTextContent("99 %");
+    expect(cards[0]).toHaveTextContent("Replay blackout");
+    expect(screen.queryByRole("navigation", { name: "Replay pages" })).toBeNull();
     expect(findForbiddenWords(container)).toEqual([]);
+  });
+
+  it("paginates six confirmed recordings, then four, and skips other results", async () => {
+    const base = testCatalog.events[0]!;
+    const confirmed = Array.from({ length: 10 }, (_, i) => ({
+      ...base,
+      id: "blackout-" + (i + 1),
+    }));
+    const rows = [
+      ...confirmed.map(({ id }) => ({ event: id, zones: [{ highestLevel: "confirmed" }] })),
+      { event: "watch-test", zones: [{ highestLevel: "watch" }] },
+      { event: "missed-test", zones: [{ highestLevel: "none" }] },
+    ];
+    view(
+      {
+        status: "ready",
+        value: {
+          ...testCatalog,
+          events: [...confirmed, { ...base, id: "watch-test" }, { ...base, id: "missed-test" }],
+        },
+      },
+      rows,
+    );
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("link", { name: "Next page" }));
+    expect(window.location.search).toBe("?pagina=2");
+    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    expect(screen.getByRole("link", { name: "Replay page 2" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
+    await userEvent.click(screen.getByRole("link", { name: "Replay page 1" }));
+    expect(screen.getAllByRole("listitem")).toHaveLength(6);
   });
 
   it("opens the replay when a row is activated", async () => {

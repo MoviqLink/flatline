@@ -2,6 +2,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateStateFile } from "@flatline/catalog-types";
+import type { FetchDeps } from "./http.ts";
+import { collectDistributorOutages } from "./sources-distributor.ts";
 import { ROOT } from "../build-catalog/node-fs.ts";
 import { API_DOC_PATH, buildApiDoc } from "./build-api-doc.ts";
 
@@ -99,5 +101,50 @@ describe("the files of this spec", () => {
     ]) {
       expect(text).not.toContain(name);
     }
+  });
+});
+describe("Distributor context in the documented reading", () => {
+  const now = 1_796_326_000;
+  const source = (count: unknown, age: number): FetchDeps => ({
+    pause: async () => {},
+    timeoutMs: 2000,
+    fetch: async (target) => {
+      const url = new URL(String(target));
+      if (url.pathname.endsWith("/records")) {
+        expect(url.searchParams.get("group_by")).toBe("powercuttype,statusid");
+        const results = [
+          { powercuttype: "Planned", statusid: 0, n: 12 },
+          { powercuttype: "Unplanned", statusid: 2, n: count },
+        ];
+        return Response.json({ results, total_count: results.length });
+      }
+      return Response.json({
+        metas: { default: { modified: new Date((now - age) * 1000).toISOString() } },
+      });
+    },
+  });
+  it("uses only the source's aggregate, including a confirmed zero", async () => {
+    const reports = await collectDistributorOutages(source(0, 60), ["GB", "NL"], now);
+    expect(Object.keys(reports)).toEqual(["GB"]);
+    expect(reports["GB"]).toMatchObject({
+      status: "published",
+      updatedAt: now - 60,
+      openUnplanned: {
+        value: 0,
+        observedAt: now - 60,
+        retrievedAt: now,
+        certainty: "official",
+      },
+    });
+  });
+  it("leaves coverage or counts absent when the source has none that can be used", async () => {
+    expect(await collectDistributorOutages(source(32, 0), ["NL"], now)).toEqual({});
+    expect((await collectDistributorOutages(source(32, 3600), ["GB"], now))["GB"]).toMatchObject({
+      status: "stale",
+      openUnplanned: null,
+    });
+    expect(
+      (await collectDistributorOutages(source("unknown", 0), ["GB"], now))["GB"],
+    ).toMatchObject({ status: "unavailable", openUnplanned: null });
   });
 });

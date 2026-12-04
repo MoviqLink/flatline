@@ -2,6 +2,7 @@
 import { render } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { iberiaTestBundle as bundle } from "../test-support/iberia-test-bundle.js";
+import { DARK_SHARE_WHAT, LATER_LINE, REAL_TIME_LINE } from "../copy/glossary-text.js";
 import { FusedTraceChart } from "./FusedTraceChart.js";
 
 const bin = (i: number): number => bundle.bins[i] as number;
@@ -27,7 +28,8 @@ describe("FusedTraceChart", () => {
     const { container } = render(<FusedTraceChart {...base} hindsightOn currentBin={bin(8)} />);
     expect(container.querySelector('[data-trace="realtime"]')).not.toBeNull();
     expect(container.querySelector('[data-trace="hindsight"]')).not.toBeNull();
-    expect(container.textContent).toContain("Hindsight");
+    expect(container.textContent).toContain(LATER_LINE);
+    expect(container.textContent).toContain("Later estimate, last:");
     expect(
       container.querySelector('[data-chart="hindsight-summary"] .figure-certainty')?.textContent,
     ).toContain("hindsight");
@@ -36,7 +38,9 @@ describe("FusedTraceChart", () => {
   it("draws no Hindsight trace when the toggle is off", () => {
     const { container } = render(<FusedTraceChart {...base} currentBin={bin(8)} />);
     expect(container.querySelector('[data-trace="hindsight"]')).toBeNull();
-    expect(container.textContent).not.toContain("Hindsight");
+    expect(container.textContent).not.toContain(LATER_LINE);
+    expect(container.textContent).toContain(REAL_TIME_LINE);
+    expect(container.textContent).toContain(DARK_SHARE_WHAT);
   });
 
   it("leaves a gap and says so when the current Bin has no hindsight result", () => {

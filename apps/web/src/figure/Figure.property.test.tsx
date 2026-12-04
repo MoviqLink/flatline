@@ -88,13 +88,16 @@ describe("Figure required fields", () => {
     );
   });
 
-  it("renders value, unit, source and certainty for any valid figure in development", () => {
+  it("renders value, unit, observation time and certainty for any valid figure in development", () => {
     fc.assert(
       fc.property(validFigure, (f) => {
         const { container } = render(<Figure {...asProps(f, "development")} />);
         expect(container.querySelector(".figure-value")?.textContent).toMatch(/\d/);
         expect(container.querySelector(".figure-unit")?.textContent).toBe(f.unit);
-        expect(container.querySelector(".figure-source")?.textContent ?? "").not.toBe("");
+        expect(container.querySelector(".figure-time")?.getAttribute("datetime")).toBe(
+          new Date(f.observedAt * 1000).toISOString(),
+        );
+        expect(container.querySelector(".figure-source")).toBeNull();
         expect(container.querySelector(".figure-certainty")?.textContent).toBe(f.certainty);
         cleanup();
       }),

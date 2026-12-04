@@ -1,7 +1,13 @@
 // Generated text files: sources.json, credit-lines.json, method.json. Pure builders plus one writer.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { parseTermsTable, rowFor, SOURCE_KEYS, type TermsRow } from "./sources-parse.ts";
+import {
+  parseTermsTable,
+  rowFor,
+  SOURCE_KEYS,
+  STREET_SOURCE,
+  type TermsRow,
+} from "./sources-parse.ts";
 
 export const SCRIPT = "apps/web/build/post-build.ts";
 export interface RegistryView {
@@ -27,18 +33,31 @@ export function creditMismatches(
 }
 
 export function buildSources(registry: readonly RegistryView[], rows: readonly TermsRow[]) {
+  const street = rows.find((row) => row.source.startsWith(STREET_SOURCE.prefix));
   return {
     ...header(["docs/SOURCES.md", "WITNESS_REGISTRY"]),
-    witnesses: registry.map((w) => {
-      const row = rowFor(w.id, rows);
-      const name = row?.source.replace(/\s*\(.*\)$/, "").replace(/ API$/, "") ?? w.id;
-      return {
-        id: w.id,
-        name,
-        terms: row === undefined ? "" : `${row.terms}. ${row.bindsUs}`,
-        ownerUrl: SOURCE_KEYS[w.id]?.ownerUrl ?? "",
-      };
-    }),
+    witnesses: [
+      ...registry.map((w) => {
+        const row = rowFor(w.id, rows);
+        const name = row?.source.replace(/\s*\(.*\)$/, "").replace(/ API$/, "") ?? w.id;
+        return {
+          id: w.id,
+          name,
+          terms: row === undefined ? "" : `${row.terms}. ${row.bindsUs}`,
+          ownerUrl: SOURCE_KEYS[w.id]?.ownerUrl ?? "",
+        };
+      }),
+      ...(street === undefined
+        ? []
+        : [
+            {
+              id: "openstreetmap",
+              name: street.source,
+              terms: `${street.terms}. ${street.bindsUs}`,
+              ownerUrl: STREET_SOURCE.ownerUrl,
+            },
+          ]),
+    ],
   };
 }
 

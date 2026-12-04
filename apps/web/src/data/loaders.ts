@@ -25,7 +25,7 @@ export type LoadResult<T> =
   | { readonly ok: true; readonly value: T }
   | { readonly ok: false; readonly status: LoadFailure; readonly reason: string };
 
-export type FetchLike = (url: string) => Promise<Response>;
+export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>;
 
 // Same-origin, root-relative. Never a scheme or a host.
 export const CATALOG_INDEX_URL = "/catalog/index.json";

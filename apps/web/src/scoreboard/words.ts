@@ -1,5 +1,6 @@
 // Fixed words of the scoreboard page. No figure is typed here. The one digit in this file is part of
 // the label the validation rules prescribe for a bound that is not a measurement.
+import { translator, type Language } from "../i18n/translate.js";
 import { formatPercent } from "../ui/format.js";
 
 export const UPPER_BOUND_LABEL = "95 % upper bound";
@@ -40,23 +41,42 @@ export const MISSED_LEDE =
 
 /** What the detector had to go on for an event, from its row of the scoreboard file: the internet
  * probes of its zones, whether a grid operator published a figure, and the highest dark share. */
-export function evidenceWords(e: {
-  readonly zones: readonly Record<string, unknown>[];
-  readonly [field: string]: unknown;
-}): string {
+const NEVER_SILENT_ONE = "That probe never went silent.";
+const NEVER_SILENT_MANY = "None of them went silent.";
+
+export function evidenceWords(
+  e: {
+    readonly zones: readonly Record<string, unknown>[];
+    readonly [field: string]: unknown;
+  },
+  language: Language = "en",
+): string {
+  const t = translator(language);
   const probes = e.zones.map((z) => z["probes"]).filter((p) => typeof p === "number");
   const n = probes.reduce((a, b) => a + b, 0);
   const parts: string[] = [];
-  const noun = n === 1 ? "probe" : "probes";
   if (probes.length > 0)
-    parts.push(n === 0 ? "no internet probe there" : `${String(n)} internet ${noun} there`);
-  if (e["hasGridWitness"] === false) parts.push("no grid figure");
+    parts.push(
+      n === 0
+        ? t("no internet probe there")
+        : t(n === 1 ? "{count} internet probe there" : "{count} internet probes there", {
+            count: n,
+          }),
+    );
+  if (e["hasGridWitness"] === false) parts.push(t("no grid figure"));
   const first = parts.join(", ");
   const head = first.charAt(0).toUpperCase() + first.slice(1);
   const sentences = first === "" ? [] : [head + "."];
   const peak = e["peakFusedDarkShare"];
-  if (n > 0 && typeof peak === "number")
-    sentences.push(`The dark share peaked at ${formatPercent(peak)}.`);
+  if (n > 0 && typeof peak === "number") {
+    // With n devices and none silent the estimate is 0.5 / (n + 1) (science.md, piece 4): a peak at
+    // that floor means that no probe went silent. Said only for an event of one zone.
+    const none = probes.length === 1 && peak <= 0.5 / (n + 1) + 1e-9;
+    const silent = n === 1 ? NEVER_SILENT_ONE : NEVER_SILENT_MANY;
+    sentences.push(
+      none ? t(silent) : t("The dark share peaked at {share}.", { share: formatPercent(peak) }),
+    );
+  }
   return sentences.join(" ");
 }
 export const SECONDS_UNIT = "s";

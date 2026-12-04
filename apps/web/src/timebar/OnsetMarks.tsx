@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { ReplayBundle } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { isoToEpoch, zoneLabel } from "../time/labels.js";
 import { binToPosition } from "./scrubber.js";
 
@@ -54,11 +55,12 @@ export function OnsetList(props: {
   readonly marks: readonly OnsetMark[];
   readonly ianaZone: string;
 }): ReactElement {
+  const { t } = useLanguage();
   return (
     <ul className="timebar-onsets">
       {props.marks.map((m) => (
         <li key={m.name}>
-          {m.name}: <span className="mono">{zoneLabel(m.epoch, props.ianaZone)}</span>
+          {t(m.name)}: <span className="mono">{zoneLabel(m.epoch, props.ianaZone)}</span>
         </li>
       ))}
     </ul>

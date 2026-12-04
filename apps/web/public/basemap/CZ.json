@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "CZ",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Prague",
+      "kind": "city",
+      "name": "Prague",
+      "names": { "en": "Prague", "es": "Praga" },
+      "lon": 14.4333,
+      "lat": 50.0833,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "CZE-10370",
+      "kind": "administrative",
+      "name": "Jihomoravský",
+      "names": { "en": "South Moravian", "es": "Moravia Meridional", "fr": "Moravie du Sud" },
+      "lon": 16.7484,
+      "lat": 49.1054,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1593",
+      "kind": "administrative",
+      "name": "Jihočeský",
+      "names": { "en": "South Bohemian", "es": "Bohemia Meridional", "fr": "Bohême-du-Sud" },
+      "lon": 14.5598,
+      "lat": 49.0726,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1590",
+      "kind": "administrative",
+      "name": "Karlovarský",
+      "names": { "en": "Karlovy Vary", "es": "Karlovy Vary", "fr": "Karlovy Vary" },
+      "lon": 12.7286,
+      "lat": 50.1601,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1598",
+      "kind": "administrative",
+      "name": "Královéhradecký",
+      "names": { "en": "Hradec Králové", "es": "Hradec Králové", "fr": "Hradec Králové" },
+      "lon": 15.8838,
+      "lat": 50.3723,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1597",
+      "kind": "administrative",
+      "name": "Liberecký",
+      "names": { "en": "Liberec", "es": "Liberec", "fr": "Liberec" },
+      "lon": 14.9186,
+      "lat": 50.7339,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1612",
+      "kind": "administrative",
+      "name": "Moravskoslezský",
+      "names": { "en": "Moravian-Silesian", "es": "Moravia-Silesia", "fr": "Moravie-Silésie" },
+      "lon": 17.9683,
+      "lat": 49.7687,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-10372",
+      "kind": "administrative",
+      "name": "Olomoucký",
+      "names": { "en": "Olomouc", "es": "Olomouc", "fr": "Olomouc" },
+      "lon": 17.1244,
+      "lat": 49.6928,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-10373",
+      "kind": "administrative",
+      "name": "Pardubický",
+      "names": { "en": "Pardubice", "es": "Pardubice", "fr": "Pardubice" },
+      "lon": 16.2784,
+      "lat": 49.8651,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-10369",
+      "kind": "administrative",
+      "name": "Plzeňský",
+      "names": { "en": "Plzeň-", "es": "Pilsen", "fr": "Plzeň-město" },
+      "lon": 13.2001,
+      "lat": 49.6458,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1596",
+      "kind": "administrative",
+      "name": "Středočeský",
+      "names": { "en": "Central Bohemian", "es": "Bohemia Central", "fr": "Bohême centrale" },
+      "lon": 14.4559,
+      "lat": 49.7498,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-1594",
+      "kind": "administrative",
+      "name": "Vysočina",
+      "names": { "en": "Vysočina", "es": "Vysočina", "fr": "Vysočina" },
+      "lon": 15.7721,
+      "lat": 49.4088,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-10371",
+      "kind": "administrative",
+      "name": "Zlínský",
+      "names": { "en": "Zlín", "es": "Zlín", "fr": "Zlín" },
+      "lon": 17.7745,
+      "lat": 49.1837,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "CZE-10368",
+      "kind": "administrative",
+      "name": "Ústecký",
+      "names": { "en": "Ústí nad Labem", "es": "Ústí nad Labem", "fr": "région d'Ústí nad Labem" },
+      "lon": 13.8424,
+      "lat": 50.4996,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

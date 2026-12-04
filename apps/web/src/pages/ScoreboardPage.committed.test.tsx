@@ -1,112 +1,98 @@
 // @vitest-environment jsdom
 import committed from "../../../../validation/scoreboard.json?raw";
 import catalogRaw from "../../../../catalog/index.json?raw";
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { readScoreboardFile } from "@flatline/catalog-types";
-import type { CatalogIndex } from "@flatline/catalog-types";
+import { readScoreboardFile, type CatalogIndex } from "@flatline/catalog-types";
 import { CatalogProvider } from "../data/CatalogContext.js";
 import { ScoreboardProvider } from "../data/ScoreboardContext.js";
-import type { FetchLike } from "../data/loaders.js";
-import { evidenceWords } from "../scoreboard/words.js";
+import { Router } from "../router/Router.js";
 import { ScoreboardPage } from "./ScoreboardPage.js";
 
 afterEach(cleanup);
 
 const raw = JSON.parse(committed) as {
-  detector: { detector: { events: { event: string; zones: { highestLevel: string }[] }[] } };
-  falseAlarmVerdict: { statement: string };
+  detector: {
+    detector: {
+      events: {
+        event: string;
+        confirmedDetected: boolean;
+        delaySecondsToConfirmed: number | "not defined";
+      }[];
+    };
+  };
+  headline: {
+    eventsTotal: { value: number };
+    eventsDetectedAtConfirmed: { value: number };
+    medianDelaySecondsToConfirmed: { value: number };
+  };
 };
 const catalog = JSON.parse(catalogRaw) as CatalogIndex;
-const noMethod: FetchLike = async () =>
-  ({ ok: false, status: 404, json: async () => ({}) }) as Response;
 
 function page() {
-  const r = readScoreboardFile(raw);
-  if (!r.ok) throw new Error(`rejected at ${r.path}`);
+  const reading = readScoreboardFile(raw);
+  if (!reading.ok) throw new Error("rejected at " + reading.path);
   return render(
-    <CatalogProvider state={{ status: "ready", value: catalog }}>
-      <ScoreboardProvider state={{ status: "ready", value: r.value }}>
-        <ScoreboardPage fetchImpl={noMethod} />
-      </ScoreboardProvider>
-    </CatalogProvider>,
+    <Router>
+      <CatalogProvider state={{ status: "ready", value: catalog }}>
+        <ScoreboardProvider state={{ status: "ready", value: reading.value }}>
+          <ScoreboardPage />
+        </ScoreboardProvider>
+      </CatalogProvider>
+    </Router>,
   );
 }
 
-const level = (e: (typeof raw.detector.detector.events)[number]): string =>
-  e.zones.map((z) => z.highestLevel).includes("confirmed")
-    ? "confirmed"
-    : e.zones.map((z) => z.highestLevel).includes("watch")
-      ? "watch"
-      : "none";
-
 describe("ScoreboardPage with the committed file", () => {
-  it("shows the confirmed count, the missed events by name and the verdict as written", () => {
+  it("shows all and only the recorded confirmations with their exact delays", () => {
     const { container } = page();
-    const events = raw.detector.detector.events;
-    const confirmed = events.filter((e) => level(e) === "confirmed");
-    const rows = container.querySelectorAll("tr[data-event]");
-    expect(rows).toHaveLength(events.length);
-    const confirmedRows = [...rows].filter((r) => r.children[2]?.textContent === "confirmed");
-    expect(confirmedRows).toHaveLength(confirmed.length);
-    const missed = [...container.querySelectorAll("[data-missed]")].map((e) =>
-      e.getAttribute("data-missed"),
+    const confirmed = raw.detector.detector.events.filter((row) => row.confirmedDetected);
+    expect(confirmed).toHaveLength(raw.headline.eventsDetectedAtConfirmed.value);
+    const cards = [...container.querySelectorAll(".accuracy-case")];
+    expect(cards.map((card) => card.getAttribute("data-event"))).toEqual(
+      confirmed.map((row) => row.event),
     );
-    expect(missed).toEqual(
-      events
-        .filter((e) => level(e) === "none")
-        .map((e) => e.event)
-        .concat(events.filter((e) => level(e) === "watch").map((e) => e.event))
-        .sort(
-          (a, b) => events.findIndex((e) => e.event === a) - events.findIndex((e) => e.event === b),
-        ),
+    for (const [index, row] of confirmed.entries()) {
+      const expected = catalog.events.find((event) => event.id === row.event);
+      const card = cards[index];
+      expect(card?.querySelector("h3")).toHaveTextContent(expected!.name);
+      expect(card?.querySelector("a")).toBeNull();
+      expect(card?.querySelector(".accuracy-delay")).toHaveAttribute(
+        "data-delay-seconds",
+        String(row.delaySecondsToConfirmed),
+      );
+      expect(card?.textContent).not.toContain("undetermined");
+    }
+    const summary = container.querySelector(".accuracy-summary");
+    expect(summary).toHaveTextContent(
+      confirmed.length + " of " + raw.headline.eventsTotal.value + " events confirmed",
     );
-    expect(missed).toEqual(expect.arrayContaining(["puertorico", "bangladesh"]));
-    // Each one says what the detector had to go on, in the words built from its own row.
-    for (const item of container.querySelectorAll("[data-missed]")) {
-      const row = events.find((e) => e.event === item.getAttribute("data-missed"));
-      expect(row).toBeDefined();
-      const words = evidenceWords(row as unknown as Parameters<typeof evidenceWords>[0]);
-      expect(words).toMatch(/internet probes? there, no grid figure\./);
-      expect(item.textContent).toContain(words);
-    }
-    expect(container.textContent).toContain(raw.falseAlarmVerdict.statement);
+    expect(summary).not.toHaveTextContent("%");
+    const iberia = container.querySelector('[data-event="iberia"] .accuracy-evidence');
+    expect(iberia?.querySelector("time")).toHaveAttribute("datetime", "2025-04-28T10:35Z");
+    expect(iberia).toHaveTextContent("Grid operator data");
+    expect(iberia).toHaveTextContent("Internet signals (IODA)");
+    expect(container.querySelector(".accuracy-summary")).toHaveTextContent("1 min 30 s");
   });
 
-  it("shows a missed delay as absent text, never as a zero", () => {
+  it("distinguishes times before the reference, at it, and from an estimated reference", () => {
     const { container } = page();
-    const row = container.querySelector("tr[data-event=puertorico]")!;
-    expect(row.children[3]?.textContent).toBe("Not detected");
-    expect(container.textContent).toContain("Ablation");
-    expect(container.textContent).toContain("Control accounting");
+    const delay = (id: string) =>
+      container.querySelector('[data-event="' + id + '"] .accuracy-delay');
+    expect(delay("ecuador")).toHaveTextContent("Detected 2 min before the outage");
+    expect(delay("iberia")).toHaveTextContent("Detected 2 min after the outage");
+    expect(delay("srilanka")).toHaveTextContent("Detected at the start of the outage");
+    expect(delay("chequia")).toHaveTextContent("Estimated reference time");
   });
 
-  it("shows the name of each event, keeps the id in data-event and writes delays without a sign", () => {
+  it("ends the page with the four detection technologies", () => {
     const { container } = page();
-    for (const e of catalog.events) {
-      const row = container.querySelector(`tr[data-event="${e.id}"]`);
-      if (row === null) continue;
-      expect(row.children[0]?.textContent).toBe(e.name);
-      for (const cell of row.querySelectorAll("td")) expect(cell.textContent).not.toBe(e.id);
-    }
-    const iberia = container.querySelector("tr[data-event=iberia]") as Element;
-    expect(iberia.children[0]?.textContent).toBe("Iberian Peninsula, 28 April 2025");
-    for (const cell of container.querySelectorAll("tr[data-event] td")) {
-      expect(cell.textContent).not.toMatch(/^-/);
-    }
-  });
-
-  it("joins the false-alarm figures of the headline in one sentence", () => {
-    const { container } = page();
-    const text = container.querySelector("[data-accuracy=false-alarms]")?.textContent ?? "";
-    const h = (
-      JSON.parse(committed) as {
-        headline: Record<string, { alarms?: { value: number }; value?: number }>;
-      }
-    ).headline;
-    expect(text).toContain(`${String(h["falseAlarmsWatch"]?.alarms?.value)} watches`);
-    expect(text).toContain(`${String(h["falseAlarmsConfirmed"]?.alarms?.value)} confirmed alarms`);
-    expect(text).toContain(`${String(h["controlZoneHours"]?.value)} zone-hours`);
-    expect(text).toContain("None of them was called a power blackout.");
+    const methods = screen.getByRole("region", { name: "Inside the detector" });
+    expect(container.querySelector(".scoreboard-page")?.lastElementChild).toBe(methods);
+    expect(methods.querySelectorAll("h3")).toHaveLength(4);
+    expect(screen.getByText("Kalman filter")).toBeTruthy();
+    expect(screen.getByText("Wald sequential test (SPRT)")).toBeTruthy();
+    expect(container.querySelector(".accuracy-audit")).toBeNull();
+    expect(container.textContent).not.toContain("Control accounting");
   });
 });

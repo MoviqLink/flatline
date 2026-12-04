@@ -1,0 +1,95 @@
+.card > :is(h2, h3):first-child {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.ring-reading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.share-ring {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  color: var(--ink);
+  font-size: var(--size-label);
+}
+.share-ring svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 9px;
+}
+.share-ring circle + circle {
+  stroke: var(--signal);
+}
+.stacked-bar {
+  display: flex;
+  overflow: hidden;
+  height: 14px;
+  margin: 14px 0 8px;
+  background: var(--track);
+  border-radius: 8px;
+}
+.stacked-bar span + span {
+  border-left: 1px solid var(--card);
+}
+.source-key {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.source-key i {
+  height: 9px;
+  width: 9px;
+  flex: none;
+  border-radius: 2px;
+}
+.fact-footer {
+  border-top: 1px solid var(--hairline);
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+.spark-plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+.spark-scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: var(--size-label);
+  color: var(--ink-soft);
+}
+.spark-plot svg:only-child {
+  grid-column: 1 / -1;
+}
+.spark-plot svg {
+  border-block: 1px solid var(--hairline);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.pager .button {
+  border-radius: 4px;
+  padding-inline: 14px;
+}
+.pager .button:disabled {
+  color: var(--ink-soft);
+  border-color: var(--hairline);
+  cursor: default;
+}

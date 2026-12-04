@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "PL",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Warsaw",
+      "kind": "city",
+      "name": "Warsaw",
+      "names": { "en": "Warsaw", "es": "Varsovia" },
+      "lon": 21.0,
+      "lat": 52.25,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "POL-3144",
+      "kind": "administrative",
+      "name": "Greater Poland",
+      "names": {
+        "en": "Greater Poland Voivodeship",
+        "es": "Voivodato de Gran Polonia",
+        "fr": "voïvodie de Grande-Pologne"
+      },
+      "lon": 17.4521,
+      "lat": 52.1454,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3145",
+      "kind": "administrative",
+      "name": "Kuyavian-Pomeranian",
+      "names": {
+        "en": "Kuyavian-Pomeranian Voivodeship",
+        "es": "Cuyavia y Pomerania",
+        "fr": "voïvodie de Couïavie-Poméranie"
+      },
+      "lon": 18.5227,
+      "lat": 53.0334,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3170",
+      "kind": "administrative",
+      "name": "Lesser Poland",
+      "names": {
+        "en": "Lesser Poland Voivodeship",
+        "es": "Voivodato de Pequeña Polonia",
+        "fr": "voïvodie de Petite-Pologne"
+      },
+      "lon": 20.3133,
+      "lat": 49.8761,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3141",
+      "kind": "administrative",
+      "name": "Lower Silesian",
+      "names": {
+        "en": "Lower Silesian Voivodeship",
+        "es": "Voivodato de Baja Silesia",
+        "fr": "voïvodie de Basse-Silésie"
+      },
+      "lon": 16.4623,
+      "lat": 51.0127,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3151",
+      "kind": "administrative",
+      "name": "Lublin",
+      "names": { "en": "Lublin Voivodeship", "es": "Lublin", "fr": "voïvodie de Lublin" },
+      "lon": 22.8943,
+      "lat": 51.2088,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3143",
+      "kind": "administrative",
+      "name": "Lubusz",
+      "names": {
+        "en": "Lubusz Voivodeship",
+        "es": "Voivodato de Lubusz",
+        "fr": "voïvodie de Lubusz"
+      },
+      "lon": 15.4552,
+      "lat": 52.2372,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3148",
+      "kind": "administrative",
+      "name": "Masovian",
+      "names": {
+        "en": "Masovian Voivodeship",
+        "es": "Voivodato de Mazovia",
+        "fr": "voïvodie de Mazovie"
+      },
+      "lon": 21.1915,
+      "lat": 52.2269,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3167",
+      "kind": "administrative",
+      "name": "Opole",
+      "names": { "en": "Opole Voivodeship", "es": "Opole", "fr": "voïvodie d'Opole" },
+      "lon": 17.7998,
+      "lat": 50.5498,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3150",
+      "kind": "administrative",
+      "name": "Podlachian",
+      "names": {
+        "en": "Podlaskie Voivodeship",
+        "es": "Voivodato de Podlaquia",
+        "fr": "voïvodie de Podlachie"
+      },
+      "lon": 22.7225,
+      "lat": 53.3396,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3140",
+      "kind": "administrative",
+      "name": "Pomeranian",
+      "names": {
+        "en": "Pomeranian Voivodeship",
+        "es": "Voivodato de Pomerania",
+        "fr": "voïvodie de Poméranie"
+      },
+      "lon": 18.272,
+      "lat": 54.26,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3146",
+      "kind": "administrative",
+      "name": "Silesian",
+      "names": {
+        "en": "Silesian Voivodeship",
+        "es": "Voivodato de Silesia",
+        "fr": "voïvodie de Silésie"
+      },
+      "lon": 18.9924,
+      "lat": 50.1978,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3152",
+      "kind": "administrative",
+      "name": "Subcarpathian",
+      "names": {
+        "en": "Podkarpackie Voivodeship",
+        "es": "Voivodato de Subcarpacia",
+        "fr": "voïvodie des Basses-Carpates"
+      },
+      "lon": 22.4341,
+      "lat": 49.8555,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3139",
+      "kind": "administrative",
+      "name": "Warmian-Masurian",
+      "names": {
+        "en": "Warmian-Masurian Voivodeship",
+        "es": "Voivodato de Varmia y Masuria",
+        "fr": "voïvodie de Varmie-Mazurie"
+      },
+      "lon": 20.9711,
+      "lat": 53.8526,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3142",
+      "kind": "administrative",
+      "name": "West Pomeranian",
+      "names": {
+        "en": "West Pomeranian Voivodeship",
+        "es": "Voivodato de Pomerania Occidental",
+        "fr": "voïvodie de Poméranie occidentale"
+      },
+      "lon": 15.5906,
+      "lat": 53.5878,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3147",
+      "kind": "administrative",
+      "name": "Łódź",
+      "names": { "en": "Łódź Voivodeship", "es": "Voivodato de Łódź", "fr": "voïvodie de Łódź" },
+      "lon": 19.3642,
+      "lat": 51.6355,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "POL-3149",
+      "kind": "administrative",
+      "name": "Świętokrzyskie",
+      "names": {
+        "en": "Świętokrzyskie Voivodeship",
+        "es": "Voivodato de Santa Cruz",
+        "fr": "voïvodie de Sainte-Croix"
+      },
+      "lon": 20.7951,
+      "lat": 50.701,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

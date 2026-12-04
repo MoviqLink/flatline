@@ -1,94 +1,34 @@
-import { useEffect, type ReactElement } from "react";
-import type { DeviceFamily, StateFile } from "@flatline/catalog-types";
-import { BundleProvider, useBundle } from "../../data/BundleContext.js";
-import { formatCount } from "../../figure/format.js";
+import type { ReactElement } from "react";
+import { useLanguage } from "../../i18n/LanguageContext.js";
 import { useLive } from "../../live/LiveContext.js";
-import { MapSlot } from "../../map/MapSlot.js";
-import { Bar } from "../../ui/Bar.js";
 import { Counter } from "../../ui/Counter.js";
 import { LiveGate } from "../../ui/LiveState.js";
-import { Notice, Skeleton } from "../../ui/Notice.js";
 import { PageHead } from "../../ui/PageHead.js";
 import { Section } from "../../ui/Section.js";
-import { ShowAll } from "../../ui/ShowAll.js";
-import { formatPercent } from "../../ui/format.js";
 import { useLiveBundle } from "../overview/useLiveBundle.js";
+import { LocalNodeGuide } from "./UpsGuideLink.js";
+import { TerritoryMap } from "./TerritoryMap.js";
 import { FamilyNotes } from "./FamilyNotes.js";
+import { ZoneBars } from "./ZoneBars.js";
 
-const MAX_COUNTERS = 6;
+import { tallyProps, type Tally } from "./device-tally.js";
 
-function BeaconsOn(): ReactElement {
-  const { setBeaconLayer } = useBundle();
-  useEffect(() => setBeaconLayer(true), [setBeaconLayer]);
-  return (
-    <div className="overview-map">
-      <MapSlot />
-    </div>
-  );
-}
+export { counted } from "./device-tally.js";
 
-function BeaconMap(): ReactElement {
-  const bundle = useLiveBundle(true);
-  if (bundle.status === "loading" || bundle.status === "idle") return <Skeleton rows={4} />;
-  if (bundle.status === "failed") return <Notice>The beacon map could not be read.</Notice>;
-  return (
-    <BundleProvider bundle={bundle.bundle}>
-      <BeaconsOn />
-      <p className="small">
-        Each dot is a cell of about 100 km or more, never a single device. A cell is drawn only when
-        it holds enough devices.
-      </p>
-    </BundleProvider>
-  );
-}
-
-const shareOf = (f: DeviceFamily, zone: string): number | null => {
-  const c = f.byZone[zone];
-  return c === undefined || c.expected.value <= 0 ? null : c.reported.value / c.expected.value;
-};
-
-/** Lowest reporting share first. A zone with no share in any family goes last. */
-export function zonesByShare(state: StateFile, families: [string, DeviceFamily][]): string[] {
-  const low = (code: string): number =>
-    Math.min(Infinity, ...families.map(([, f]) => shareOf(f, code) ?? Infinity));
-  return Object.keys(state.zones).sort((a, b) => low(a) - low(b) || a.localeCompare(b));
-}
-
-function ZoneBars(props: {
-  readonly state: StateFile;
-  readonly families: [string, DeviceFamily][];
-}): ReactElement {
-  const zones = zonesByShare(props.state, props.families);
-  return (
-    <ShowAll
-      label="Reporting share by zone"
-      items={zones}
-      render={(code) => (
-        <div className="zone-bars">
-          <h3>{props.state.zones[code]?.name ?? code}</h3>
-          {props.families.map(([id, f]) => {
-            const share = shareOf(f, code);
-            return (
-              <p key={id} className="zone-share">
-                <span className="small">{f.label}</span>
-                <Bar share={share} label={`${f.label} reporting in ${code}`} />
-                <span className="mono small">
-                  {share === null
-                    ? "not in the live reading yet"
-                    : `${formatPercent(share)} reporting`}
-                </span>
-              </p>
-            );
-          })}
-        </div>
-      )}
-    />
-  );
-}
+const MAX_COUNTERS = 5;
 
 export function DevicesPage(): ReactElement {
-  const { state } = useLive();
+  const { language, t } = useLanguage();
+  const { state, view } = useLive();
+  const evidence = useLiveBundle(true, state?.reading.generatedAt ?? "");
   const families = state === null ? [] : Object.entries(state.devices);
+  const all = families.reduce<Tally>(
+    (t, [, f]) => ({
+      listed: t.listed + (f.worldwide?.expected.value ?? 0),
+      reporting: t.reporting + (f.worldwide?.reported.value ?? 0),
+    }),
+    { listed: 0, reporting: 0 },
+  );
   const shown = families.slice(0, MAX_COUNTERS);
   const rest = families.slice(MAX_COUNTERS);
   return (
@@ -98,45 +38,51 @@ export function DevicesPage(): ReactElement {
       {state !== null && (
         <>
           <div className="counters">
+            <Counter label="All devices" {...tallyProps(all, language)} certainty="measured" />
             {shown.map(([id, f]) => (
               <Counter
                 key={id}
                 label={f.label}
-                value={
-                  f.worldwide === null
-                    ? "n/a"
-                    : `${formatCount(f.worldwide.reported.value)} of ${formatCount(f.worldwide.expected.value)}`
-                }
-                unit="reporting now, of those expected"
+                {...(f.worldwide === null
+                  ? { value: "n/a", unit: "not counted" }
+                  : tallyProps(
+                      {
+                        listed: f.worldwide.expected.value,
+                        reporting: f.worldwide.reported.value,
+                      },
+                      language,
+                    ))}
                 certainty={f.worldwide?.reported.certainty ?? "not in the live reading yet"}
               />
             ))}
           </div>
           {rest.length > 0 && (
             <details className="fold">
-              <summary>More families ({rest.length})</summary>
+              <summary>{t("More families ({count})", { count: rest.length })}</summary>
               <ul className="rows">
                 {rest.map(([id, f]) => (
                   <li key={id}>
-                    {f.label}:{" "}
+                    {t(f.label)}:{" "}
                     {f.worldwide === null
-                      ? "not in the live reading yet"
-                      : `${f.worldwide.reported.value} of ${f.worldwide.expected.value} reporting`}
+                      ? t("not in the live reading yet")
+                      : t("{reporting} of {expected} reporting", {
+                          reporting: f.worldwide.reported.value,
+                          expected: f.worldwide.expected.value,
+                        })}
                   </li>
                 ))}
               </ul>
             </details>
           )}
-          <FamilyNotes state={state} />
-          <Section
-            title="Where they are"
-            level={2}
-            lede="Each dot is an area with devices in it, never one device. A bigger dot has more devices."
-          >
-            <BeaconMap />
-          </Section>
-          <Section title="By zone" level={2} lede="Reporting now in each zone, the lowest first.">
-            <ZoneBars state={state} families={families} />
+        </>
+      )}
+      <FamilyNotes state={state} freshness={view.freshness} />
+      <TerritoryMap evidence={evidence} />
+      <LocalNodeGuide />
+      {state !== null && (
+        <>
+          <Section title="By zone" level={2}>
+            <ZoneBars state={state} />
           </Section>
         </>
       )}

@@ -248,7 +248,7 @@ Outage Lab was built before the engine on purpose, so that a statistic is built 
 
 ## MCP
 
-Outage Lab is an MCP server (`mcp/outage-lab`, started with `npm run mcp`). It gives the agent real data windows, the reference targets and the engine's own figures, so a witness or a statistic is built against recorded data and not against memory. Every answer below was produced by the tool on this repository. Long lists are cut to three items.
+Outage Lab is an MCP server (`mcp/outage-lab`, started with `npm run mcp`). It gives the agent real data windows, the reference targets and the engine's own figures, so a witness or a statistic is built against recorded data and not against memory. Every answer below was produced by the tool using the fixtures permitted for redistribution. Long lists are cut to three items.
 
 ### `list_events`
 
@@ -270,21 +270,21 @@ Answer:
       "onset": "2025-04-28T10:33:00.000Z",
       "countries": ["ES", "PT"],
       "fixtures": [
-        { "zone": "ES", "witnesses": ["ripe-atlas", "ioda", "ripestat", "... 4 more"] },
-        { "zone": "PT", "witnesses": ["ripe-atlas", "ioda", "ripestat", "... 3 more"] }
+        { "zone": "ES", "witnesses": ["ripe-atlas", "sensor-community", "wspr", "... 2 more"] },
+        { "zone": "PT", "witnesses": ["ripe-atlas", "sensor-community", "wspr", "... 1 more"] }
       ]
     },
     {
       "id": "chile",
       "onset": "2025-02-25T18:16:00.000Z",
       "countries": ["CL"],
-      "fixtures": [{ "zone": "CL", "witnesses": ["ripe-atlas", "ioda", "ripestat"] }]
+      "fixtures": [{ "zone": "CL", "witnesses": ["ripe-atlas"] }]
     },
     {
       "id": "ecuador",
       "onset": "2024-06-19T20:17:00.000Z",
       "countries": ["EC"],
-      "fixtures": [{ "zone": "EC", "witnesses": ["ripe-atlas", "ioda", "ripestat"] }]
+      "fixtures": [{ "zone": "EC", "witnesses": ["ripe-atlas"] }]
     },
     "... 10 more"
   ]
@@ -321,7 +321,7 @@ Answer:
       "maxAgeSeconds": 3600,
       "storable": false,
       "creditLine": "Data: IODA, Georgia Institute of Technology",
-      "fixtures": "present"
+      "fixtures": "absent"
     },
     {
       "id": "ripestat",
@@ -330,9 +330,9 @@ Answer:
       "maxAgeSeconds": 21600,
       "storable": false,
       "creditLine": "Data: RIPEstat (RIPE NCC)",
-      "fixtures": "present"
+      "fixtures": "absent"
     },
-    "... 4 more"
+    "... 6 more"
   ]
 }
 ```

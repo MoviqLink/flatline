@@ -1,0 +1,47 @@
+.country-weather {
+  padding: 14px 16px;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-inline-start: 2px solid var(--signal);
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.country-weather[data-risk="storm"] {
+  border-inline-start-color: var(--watch);
+}
+
+.country-weather-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.country-weather-heading h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.15rem;
+}
+
+.country-weather-heading .mono,
+.country-weather dt {
+  color: var(--signal);
+}
+
+.country-weather dl {
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px 18px;
+}
+
+.country-weather dd {
+  margin: 3px 0 0;
+}
+
+.country-weather p {
+  margin: 0;
+  color: var(--ink-soft);
+}

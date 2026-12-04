@@ -1,16 +1,19 @@
 // The pure view of the live reading: fresh, stale or absent. `now` is passed in, never read.
+import { countryDevices } from "./country-devices.js";
+import { zoneName } from "../copy/zone-name.js";
+import { translator, type Language } from "../i18n/translate.js";
 import type { StateFile, StateLevel } from "@flatline/catalog-types";
 import type { LoadLiveResult } from "../data/live-age.js";
 import {
   NO_LIVE_SENTENCE,
-  NO_ZONE_SENTENCE,
   STALE_SENTENCE,
-  ageText,
-  sentenceFor,
+  freshPill,
+  readingLabel,
+  freshHeroSentence,
 } from "./live-words.js";
 
 export type LiveFreshness = "fresh" | "stale" | "absent";
-export type PillKind = "quiet" | "watch" | "confirmed" | "stale" | "not_live";
+export type PillKind = "quiet" | "partial" | "watch" | "confirmed" | "stale" | "not_live";
 
 export interface ZoneRow {
   readonly code: string;
@@ -18,7 +21,7 @@ export interface ZoneRow {
   readonly level: StateLevel;
   readonly darkShare: number | null;
   readonly probability: number | null;
-  /** True when the reading is stale: the level is shown grey and never as current. */
+  readonly devices: { readonly reported: number; readonly expected: number } | null;
   readonly greyed: boolean;
 }
 
@@ -59,29 +62,51 @@ export const ABSENT_VIEW: LiveView = {
   zones: [],
 };
 
-export function zoneRows(state: StateFile, greyed: boolean): ZoneRow[] {
+export function silentShare(row: Pick<ZoneRow, "devices">): number | null {
+  const d = row.devices;
+  return d === null || d.expected <= 0 ? null : Math.max(0, d.expected - d.reported) / d.expected;
+}
+
+/** Levels above normal first, the likeliest first; quiet zones by their silent devices, then A to Z. */
+export function zoneRows(state: StateFile, greyed: boolean, language: Language = "en"): ZoneRow[] {
+  const quiet = (r: ZoneRow): boolean => r.level === "none" || r.level === "no_reading";
   return Object.entries(state.zones)
     .map(([code, z]) => ({
       code,
-      name: z.name,
+      name: zoneName(code, language, z.name),
       level: z.level,
       darkShare: z.darkShare?.value ?? null,
       probability: z.probability?.value ?? null,
+      devices: countryDevices(state, code).totals,
       greyed,
     }))
     .sort(
       (a, b) =>
         RANK[a.level] - RANK[b.level] ||
-        (b.probability ?? 0) - (a.probability ?? 0) ||
-        a.name.localeCompare(b.name),
+        (quiet(a) ? 0 : (b.probability ?? 0) - (a.probability ?? 0)) ||
+        (silentShare(b) ?? 0) - (silentShare(a) ?? 0) ||
+        a.name.localeCompare(b.name, language === "es" ? "es" : undefined),
     );
 }
 
-export function liveView(result: LoadLiveResult<StateFile> | null, now: number): LiveView {
-  if (result === null) return ABSENT_VIEW;
-  if (!result.ok && result.status !== "stale") {
-    return { ...ABSENT_VIEW, failed: result.status !== "absent" };
-  }
+export function liveView(
+  result: LoadLiveResult<StateFile> | null,
+  now: number,
+  language: Language = "en",
+): LiveView {
+  const t = translator(language);
+  const absent =
+    language === "en"
+      ? ABSENT_VIEW
+      : {
+          ...ABSENT_VIEW,
+          pill: { ...ABSENT_VIEW.pill, text: t("NOT LIVE") },
+          heroLabel: t("NOT LIVE"),
+          heroSentence: t(NO_LIVE_SENTENCE),
+        };
+  if (result === null) return absent;
+  if (!result.ok && result.status !== "stale")
+    return { ...absent, failed: result.status !== "absent" };
   const state = result.value;
   const generatedAt = Date.parse(state.reading.generatedAt) / 1000;
   const ageSeconds = now - generatedAt;
@@ -93,36 +118,23 @@ export function liveView(result: LoadLiveResult<StateFile> | null, now: number):
     onWatch: by.watch,
     noReading: state.reading.zonesNoReading,
   };
-  const zones = zoneRows(state, stale);
+  const zones = zoneRows(state, stale, language);
   const base = { failed: false, generatedAt, ageSeconds, counters, zones } as const;
   if (stale) {
     return {
       ...base,
       freshness: "stale",
-      pill: { kind: "stale", text: "READING STALE" },
-      heroLabel: "READING STALE",
-      heroSentence: STALE_SENTENCE,
+      pill: { kind: "stale", text: t("Update pending") },
+      heroLabel: t("Update pending"),
+      heroSentence: t(STALE_SENTENCE),
     };
   }
-  const ref = (level: StateLevel) =>
-    Object.values(state.zones)
-      .filter((z) => z.level === level)
-      .sort((a, b) => (b.probability?.value ?? 0) - (a.probability?.value ?? 0))
-      .map((z) => ({ name: z.name, kind: z.kind?.value ?? null }));
-  const pill =
-    by.confirmed > 0
-      ? { kind: "confirmed" as const, text: `${by.confirmed} CONFIRMED` }
-      : by.watch > 0
-        ? { kind: "watch" as const, text: `${by.watch} ON WATCH` }
-        : by.none > 0
-          ? { kind: "quiet" as const, text: "ALL QUIET" }
-          : { kind: "not_live" as const, text: "NOT LIVE" };
-  const quietButEmpty = by.confirmed === 0 && by.watch === 0 && by.none === 0;
+  const pill = freshPill(by, counters.noReading, t);
   return {
     ...base,
     freshness: "fresh",
     pill,
-    heroLabel: `LIVE READING · UPDATED ${ageText(ageSeconds).toUpperCase()}`,
-    heroSentence: quietButEmpty ? NO_ZONE_SENTENCE : sentenceFor(ref("confirmed"), ref("watch")),
+    heroLabel: readingLabel(generatedAt, ageSeconds, language),
+    heroSentence: freshHeroSentence(state, language, pill.kind === "not_live"),
   };
 }

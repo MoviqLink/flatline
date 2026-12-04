@@ -36,6 +36,8 @@ describe("wrangler.toml", () => {
   });
 
   it("runs the Worker first only for the live paths", () => {
-    expect(code).toContain('run_worker_first = ["/live/*", "/api/*", "/lite", "/lite/*", "/mcp"]');
+    expect(code).toContain(
+      'run_worker_first = ["/live/*", "/api/*", "/lite", "/lite/*", "/mcp", "/a2a", "/.well-known/agent-card.json"]',
+    );
   });
 });

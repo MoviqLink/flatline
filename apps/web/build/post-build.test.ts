@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { randomBytes } from "node:crypto";
@@ -74,6 +74,23 @@ describe("post-build helpers", () => {
     expect(
       JSON.parse(readFileSync(join(site, "credit-lines.json"), "utf8")).generatedBy,
     ).toBeTruthy();
+  });
+
+  it("generates distinct terms and documents the primary RIPEstat link", () => {
+    const docs = existsSync("docs/SOURCES.md") ? "docs/SOURCES.md" : "../../docs/SOURCES.md";
+    const rows = parseTermsTable(readFileSync(docs, "utf8"));
+    const { witnesses } = buildSources(
+      [
+        { id: "ioda", creditLine: "" },
+        { id: "ripestat", creditLine: "" },
+      ],
+      rows,
+    );
+    expect(witnesses[0]?.terms).toContain("did not establish a licence");
+    expect(witnesses[1]?.terms).toContain("notifying the RIPE NCC of research results");
+    expect(readFileSync(docs, "utf8")).toContain(
+      "https://www.ripe.net/about-us/legal/ripestat-service-terms-and-conditions/#article-3-use-of-the-ripestat-service",
+    );
   });
 
   it("method.json falls back when docs/METHOD.md is absent, and reads two paragraphs when present", () => {

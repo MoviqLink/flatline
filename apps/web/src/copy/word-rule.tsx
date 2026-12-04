@@ -1,4 +1,6 @@
 import type { ReactElement } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
+import type { Values } from "../i18n/translate.js";
 
 /** Verbatim markers. Text inside these may hold the restricted words. */
 export const VERBATIM_KIND_LABEL = "kind-label";
@@ -30,9 +32,10 @@ export function findForbiddenWords(root: Element | string): string[] {
   return found;
 }
 
-/** Renders the engine's kind label exactly as given. */
+/** Keeps the kind marker around the engine label and its translation. */
 export function KindLabel({ text }: { readonly text: string }): ReactElement {
-  return <span data-verbatim={VERBATIM_KIND_LABEL}>{text}</span>;
+  const { t } = useLanguage();
+  return <span data-verbatim={VERBATIM_KIND_LABEL}>{t(text)}</span>;
 }
 
 /** Renders a quoted source exactly as given. */
@@ -46,7 +49,13 @@ const TOPIC_WORDS = /(blackouts?|power outages?)/gi;
  * Fixed copy that may name the subject of the site. The two restricted words are marked as topic
  * words. A claim about a zone never goes through here: it uses KindLabel, for an electrical kind.
  */
-export function Words({ text }: { readonly text: string }): ReactElement {
+export function Words(props: {
+  readonly text: string;
+  readonly values?: Values;
+  readonly literal?: boolean;
+}): ReactElement {
+  const { t } = useLanguage();
+  const text = props.literal === true ? props.text : t(props.text, props.values);
   const parts = text.split(TOPIC_WORDS);
   return (
     <>

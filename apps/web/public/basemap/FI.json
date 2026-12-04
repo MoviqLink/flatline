@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "FI",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Helsinki",
+      "kind": "city",
+      "name": "Helsinki",
+      "names": { "en": "Helsinki", "es": "Helsinki" },
+      "lon": 24.9667,
+      "lat": 60.1667,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "FIN-3177",
+      "kind": "administrative",
+      "name": "Central Finland",
+      "names": { "en": "Central Finland", "es": "Finlandia Central", "fr": "Finlande-Centrale" },
+      "lon": 25.3934,
+      "lat": 62.5246,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3181",
+      "kind": "administrative",
+      "name": "Central Ostrobothnia",
+      "names": {
+        "en": "Central Ostrobothnia",
+        "es": "Ostrobotnia Central",
+        "fr": "Ostrobotnie-Centrale"
+      },
+      "lon": 24.0097,
+      "lat": 63.6751,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3191",
+      "kind": "administrative",
+      "name": "Finland Proper",
+      "names": { "en": "Finland Proper", "es": "Finlandia Propia", "fr": "Finlande-Propre" },
+      "lon": 22.7128,
+      "lat": 60.6134,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3179",
+      "kind": "administrative",
+      "name": "Kainuu",
+      "names": { "en": "Kainuu", "es": "Kainuu", "fr": "Kainuu" },
+      "lon": 28.441,
+      "lat": 64.5496,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3187",
+      "kind": "administrative",
+      "name": "Kymenlaakso",
+      "names": { "en": "Kymenlaakso", "es": "Kymenlaakso", "fr": "Vallée de la Kymi" },
+      "lon": 26.5799,
+      "lat": 60.4164,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3176",
+      "kind": "administrative",
+      "name": "Lapland",
+      "names": { "en": "Lapland", "es": "Laponia finlandesa", "fr": "Laponie" },
+      "lon": 26.5614,
+      "lat": 67.5811,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3190",
+      "kind": "administrative",
+      "name": "North Karelia",
+      "names": { "en": "North Karelia", "es": "Carelia del Norte", "fr": "Carélie du Nord" },
+      "lon": 29.9637,
+      "lat": 62.7879,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3180",
+      "kind": "administrative",
+      "name": "Northern Ostrobothnia",
+      "names": {
+        "en": "Northern Ostrobothnia",
+        "es": "Ostrobotnia del Norte",
+        "fr": "Ostrobotnie du Nord"
+      },
+      "lon": 26.2356,
+      "lat": 65.1599,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3178",
+      "kind": "administrative",
+      "name": "Northern Savonia",
+      "names": { "en": "Northern Savonia", "es": "Savonia del Norte", "fr": "Savonie du Nord" },
+      "lon": 27.5702,
+      "lat": 63.1933,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3182",
+      "kind": "administrative",
+      "name": "Ostrobothnia",
+      "names": { "en": "Ostrobothnia", "es": "Ostrobotnia", "fr": "Ostrobotnie" },
+      "lon": 22.1482,
+      "lat": 63.0354,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3186",
+      "kind": "administrative",
+      "name": "Pirkanmaa",
+      "names": { "en": "Pirkanmaa", "es": "Pirkanmaa", "fr": "Pirkanmaa" },
+      "lon": 23.7573,
+      "lat": 61.6936,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3184",
+      "kind": "administrative",
+      "name": "Päijät-Häme",
+      "names": { "en": "Päijänne Tavastia", "es": "Päijänne Tavastia", "fr": "Päijät-Häme" },
+      "lon": 25.6876,
+      "lat": 61.2034,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3192",
+      "kind": "administrative",
+      "name": "Satakunta",
+      "names": { "en": "Satakunta", "es": "Satakunta", "fr": "Satakunta" },
+      "lon": 22.1012,
+      "lat": 61.4773,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3188",
+      "kind": "administrative",
+      "name": "South Karelia",
+      "names": { "en": "South Karelia", "es": "Karelia del Sur", "fr": "Carélie du Sud" },
+      "lon": 28.5567,
+      "lat": 61.2148,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3183",
+      "kind": "administrative",
+      "name": "Southern Ostrobothnia",
+      "names": {
+        "en": "Southern Ostrobothnia",
+        "es": "Ostrobotnia del Sur",
+        "fr": "Ostrobotnie du Sud"
+      },
+      "lon": 23.1486,
+      "lat": 62.7521,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3189",
+      "kind": "administrative",
+      "name": "Southern Savonia",
+      "names": { "en": "Southern Savonia", "es": "Savonia del Sur", "fr": "Savonie du Sud" },
+      "lon": 27.9693,
+      "lat": 61.8152,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3185",
+      "kind": "administrative",
+      "name": "Tavastia Proper",
+      "names": { "en": "Tavastia Proper", "es": "Tavastia Propia", "fr": "Kanta-Häme" },
+      "lon": 24.4224,
+      "lat": 60.9239,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "FIN-3193",
+      "kind": "administrative",
+      "name": "Uusimaa",
+      "names": { "en": "Uusimaa", "es": "Uusimaa", "fr": "Uusimaa" },
+      "lon": 24.8475,
+      "lat": 60.4179,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

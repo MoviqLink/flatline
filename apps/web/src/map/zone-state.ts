@@ -49,10 +49,12 @@ export function applyZoneStates(
 }
 
 export const GLOBE_MIN_WIDTH_PX = 900;
+export const GLOBE_MAX_SPAN_DEG = 150;
 
-/** The library's own globe from 900 px wide, flat below. No capability probe. */
-export function projectionFor(width: number): "globe" | "mercator" {
-  return width >= GLOBE_MIN_WIDTH_PX ? "globe" : "mercator";
+/** The library's own globe from 900 px wide, flat below. Flat too when the zones span more degrees
+ * of longitude than one face of a globe can show. No capability probe. */
+export function projectionFor(width: number, spanDeg = 0): "globe" | "mercator" {
+  return width >= GLOBE_MIN_WIDTH_PX && spanDeg <= GLOBE_MAX_SPAN_DEG ? "globe" : "mercator";
 }
 
 const EQUATOR_KM = 40075.016686;

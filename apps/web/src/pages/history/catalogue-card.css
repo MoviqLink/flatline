@@ -1,0 +1,112 @@
+.event-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  gap: 18px;
+  padding: clamp(20px, 2.2vw, 30px);
+  text-align: center;
+  color: var(--ink);
+  text-decoration: none;
+  background: color-mix(in srgb, var(--card) 75%, var(--panel));
+}
+
+.event-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px 18% auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--confirmed) 55%, transparent);
+  pointer-events: none;
+}
+
+.event-card:hover,
+.event-card:focus-visible {
+  border-color: var(--light);
+}
+
+.event-card .chip[data-level="confirmed"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border-color: color-mix(in srgb, var(--confirmed) 50%, transparent);
+  color: color-mix(in srgb, var(--confirmed) 78%, var(--ink));
+  background: color-mix(in srgb, var(--confirmed) 7%, transparent);
+  letter-spacing: 0.1em;
+}
+
+.event-card .chip::before {
+  content: "";
+  width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.event-heading {
+  align-self: start;
+}
+
+.event-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(24px, 2.25vw, 33px);
+  line-height: 1.1;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+}
+
+.event-heading p {
+  margin: 8px 0 0;
+  font-size: var(--size-label);
+}
+
+.event-date {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 9px;
+  color: var(--ink-soft);
+}
+
+.event-date time {
+  color: var(--signal);
+  font-family: var(--font-mono);
+}
+
+.event-places {
+  color: var(--ink-soft);
+}
+
+.event-peak {
+  width: min(100%, 240px);
+  display: grid;
+  gap: 3px;
+  padding-block: 12px 0;
+  border-top: 1px solid var(--hairline);
+  font-size: var(--size-label);
+  color: var(--ink-soft);
+}
+
+.event-peak strong {
+  color: var(--ink);
+  font: 600 38px/1 var(--font-display);
+}
+
+.event-peak .bar {
+  height: 4px;
+  margin-top: 8px;
+}
+
+.event-action {
+  grid-row: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  color: var(--light);
+}

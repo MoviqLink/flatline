@@ -9,6 +9,7 @@ vi.mock("../../data/loaders.js", async (orig) => ({
   ...(await orig<typeof import("../../data/loaders.js")>()),
   loadLiveBundle: load,
 }));
+import { coverageAt } from "./SpatialCoverage.js";
 import { useLiveBundle } from "./useLiveBundle.js";
 
 const fetchImpl = () => Promise.resolve(new Response(""));
@@ -24,6 +25,32 @@ beforeEach(() => {
   load.mockResolvedValue({ ok: true, value: iberiaTestBundle });
 });
 afterEach(cleanup);
+
+describe("mapped coverage", () => {
+  it("counts five reporting probes only inside an unambiguous country cell of the selected bin", () => {
+    const sample = iberiaTestBundle;
+    const bin = sample.bins[0]!;
+    const cell = {
+      family: "ripe-atlas-probes",
+      lat: 40,
+      lon: -3,
+      cellSizeKm: 100,
+      zone: "ES",
+      count: 5,
+      cellId: "a",
+    };
+    const cells = [
+      cell,
+      { ...cell, cellId: "b", count: 4 },
+      { ...cell, cellId: "c", zone: null },
+      { ...cell, cellId: "d", family: "radio" },
+      { ...cell, cellId: "e", zone: "PT" },
+    ];
+    const bundle = { ...sample, beaconCells: { [bin]: cells } };
+    expect(coverageAt(bundle, "ES", bin)).toMatchObject({ covered: 1, mapped: 2 });
+    expect(coverageAt(bundle, "ES", bin - 1)).toBeNull();
+  });
+});
 
 describe("useLiveBundle", () => {
   it.each([false, true])("loads once and reaches ready (strict: %s)", async (strict) => {

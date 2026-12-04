@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { Words } from "../../copy/word-rule.js";
 import { useScoreboard } from "../../data/ScoreboardContext.js";
 import { Link } from "../../router/Router.js";
 import { Counter } from "../../ui/Counter.js";
@@ -19,7 +20,9 @@ export function Proven(): ReactElement {
       lede="Replayed through the same detector, from open archives."
     >
       {total === null || confirmed === null || watch === null ? (
-        <p className="notice">The scoreboard has not been built yet.</p>
+        <p className="notice">
+          <Words text="The scoreboard has not been built yet." />
+        </p>
       ) : (
         <div className="counters">
           <Counter
@@ -39,7 +42,7 @@ export function Proven(): ReactElement {
       )}
       <p>
         <Link href="/scoreboard" className="button">
-          Accuracy
+          <Words text="Accuracy" />
         </Link>
       </p>
     </Section>

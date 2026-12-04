@@ -39,7 +39,7 @@ describe("Rail rows", () => {
     expect(within(row("ES")).getByText("Confirmed")).toBeInTheDocument();
     expect(within(row("PT")).getByText("Watch")).toBeInTheDocument();
     expect(within(row("FR")).getByText("Quiet")).toBeInTheDocument();
-    expect(row("ES").textContent).toContain("0.98");
+    expect(row("ES").textContent).toContain("98 % estimated chance of disruption");
     expect(row("ES").textContent).not.toMatch(/\d\.\d\d \(\d\.\d\d to/);
   });
 

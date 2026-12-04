@@ -2,6 +2,10 @@
 // serves them. Nothing here reaches a network. Every other source answers 404.
 import type { FetchDeps } from "./http.ts";
 import { liveWindow } from "./fetch-window.ts";
+import { deviceReply } from "./testkit-devices.ts";
+import { operatorReply, publicPower, reeReply } from "./testkit-grid.ts";
+
+export { publicPower, reeReply };
 
 export const NOW = 1_796_300_000;
 const PER_ZONE = 40;
@@ -64,50 +68,11 @@ export interface FakeOptions {
   readonly noProbes?: readonly string[];
   /** Zones for which energy-charts publishes the load (one point every 15 minutes). */
   readonly grid?: readonly string[];
+  /** RTE and Elexon: their replies, whole or with the newest rows still being filled. */
+  readonly operators?: "ok" | "filling";
   /** Red Eléctrica: its JSON:API reply, or a reply of a shape nobody reads. */
   readonly ree?: "ok" | "unreadable";
   readonly zones: readonly string[];
-}
-
-/** The energy-charts `public_power` answer: the load in MW every 15 minutes over the window. */
-export function publicPower(now: number, dipFromBin: number | null): unknown {
-  const w = liveWindow(now);
-  const t = Array.from({ length: 32 }, (_, i) => w.start + i * 900);
-  const load = t.map((_, i) => {
-    const base = 28_000 + 4000 * Math.sin((i / 32) * Math.PI);
-    return dipFromBin !== null && i * 3 >= dipFromBin ? Math.round(base * 0.55) : Math.round(base);
-  });
-  return { unix_seconds: t, production_types: [{ name: "Load", data: load }] };
-}
-
-/** The Red Eléctrica reply in its real shape: every 300 s over the window, in Madrid winter time. */
-export function reeReply(now: number): unknown {
-  const w = liveWindow(now);
-  const at = (t: number): string =>
-    new Date((t + 3600) * 1000).toISOString().slice(0, 19) + ".000+01:00";
-  const times = Array.from({ length: 97 }, (_, i) => w.start + i * 300);
-  const part = (title: string, base: number): unknown => ({
-    type: title,
-    id: "1",
-    attributes: {
-      title,
-      "last-update": "2026-12-03T04:42:05.000+01:00",
-      values: times.map((t, i) => ({ value: base + (i % 9) * 10, percentage: 1, datetime: at(t) })),
-    },
-  });
-  return {
-    data: {
-      type: "Demanda nacional en tiempo real",
-      id: "dem15",
-      attributes: { title: "Demanda", "last-update": "2026-12-03T04:42:05.000+01:00" },
-    },
-    included: [
-      part("Real", 25_100),
-      part("Prevista", 25_300),
-      part("Programada", 25_200),
-      part("Programada total", 1),
-    ],
-  };
 }
 
 export function fakeDeps(o: FakeOptions, now: number = NOW): FetchDeps & { calls: string[] } {
@@ -118,6 +83,10 @@ export function fakeDeps(o: FakeOptions, now: number = NOW): FetchDeps & { calls
     calls.push(url);
     const host = new URL(url).host;
     if (o.down?.includes(host) === true) return Promise.reject(new Error("down"));
+    const counted = deviceReply(url, o.zones, now);
+    if (counted !== null) return Promise.resolve(json(counted));
+    const own = o.operators === undefined ? null : operatorReply(url, now, o.operators !== "ok");
+    if (own !== null) return Promise.resolve(json(own));
     if (url.includes("/measurements/7000/"))
       return Promise.resolve(json(connectionsOf(o.zones, now, o.dark ?? {})));
     const grid = /\/public_power\?country=([a-z]{2})/.exec(url)?.[1]?.toUpperCase();

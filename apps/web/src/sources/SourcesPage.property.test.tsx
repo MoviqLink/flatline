@@ -38,8 +38,7 @@ describe("SourcesList row fallback", () => {
         const rows = container.querySelectorAll("li[data-witness]");
         expect(rows).toHaveLength(entries.length);
         // Duplicate ids share one sources.json entry, the last one with that id.
-        const lastTerms = new Map<string, string | null>();
-        for (const g of gen) lastTerms.set(g.id, g.terms);
+        const lastTerms = new Map(sources.witnesses.map((w) => [w.id, w.terms]));
         gen.forEach((g, i) => {
           const row = rows[i]!;
           const terms = lastTerms.get(g.id) ?? null;

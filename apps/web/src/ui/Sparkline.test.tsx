@@ -20,6 +20,11 @@ describe("Sparkline", () => {
     expect(path.match(/M/g)).toHaveLength(2);
     expect(path.match(/L/g)).toHaveLength(1);
   });
+  it("describes the scale in megawatts and leaves an isolated measurement visible", () => {
+    const plot = render(<Sparkline values={[null, 500, null]} unit="MW" summary="Demand." />);
+    expect(plot.getByRole("img")).toHaveAccessibleName("Demand. Scale from 0 to 500 MW.");
+    expect(plot.container.querySelector("circle")).not.toBeNull();
+  });
   it("draws one point and an empty series without failing", () => {
     expect(d([null, 5, null]).match(/M/g)).toHaveLength(1);
     expect(d([null, null])).toBe("");

@@ -1,119 +1,91 @@
-import { useMemo, useState, type ReactElement } from "react";
-import { MapSlot } from "../../map/MapSlot.js";
-import { liveVisual, rankOf, type LiveMapProps } from "../../map/live-zones.js";
+import { useState, type ReactElement } from "react";
+import type { StateLevel } from "@flatline/catalog-types";
+import watchListJson from "../../../../../scripts/live/zones.json?raw";
+import { useLanguage } from "../../i18n/LanguageContext.js";
 import { useLive } from "../../live/LiveContext.js";
-import { Link } from "../../router/Router.js";
-import { Words } from "../../copy/word-rule.js";
-import { Glossary } from "../../copy/Glossary.js";
-import { Counter } from "../../ui/Counter.js";
-import { Notice, Skeleton } from "../../ui/Notice.js";
-import { Reveal } from "../../ui/Reveal.js";
-import { Section } from "../../ui/Section.js";
-import { Hero } from "./Hero.js";
-import { LiveSheet } from "./LiveSheet.js";
-import { Proven } from "./Proven.js";
-import { SourcesNow } from "./SourcesNow.js";
-import { useLiveBundle } from "./useLiveBundle.js";
+import { zoneName } from "../../copy/zone-name.js";
+import { utcClock } from "../../ui/time.js";
+import { IncidentMap } from "./IncidentMap.js";
+import { ZoneBrief } from "./ZoneBrief.js";
 import { ZoneList } from "./ZoneList.js";
+import { Words } from "../../copy/word-rule.js";
+import { PAGE_TEXT } from "../../copy/pages.js";
+import "./incidents.css";
 
-function Panel(): ReactElement {
-  const { view, state, loading } = useLive();
-  const [selected, setSelected] = useState<string | null>(null);
-  const bundle = useLiveBundle(selected !== null);
-  const stale = view.freshness === "stale";
-  const live = useMemo<LiveMapProps>(
-    () => ({
-      zones: view.zones.map((z) => ({
-        code: z.code,
-        name: z.name,
-        state: liveVisual(z.level, z.darkShare, stale),
-        rank: rankOf(z.level, stale),
-      })),
-      onSelect: setSelected,
-    }),
-    [view.zones, stale],
-  );
-  if (loading) return <Skeleton rows={5} />;
-  if (state === null) {
-    return (
-      <Notice>
-        {view.failed ? "The live reading could not be read." : "No live reading yet."} Zones will
-        appear here with their level and dark share once the first reading is published. Meanwhile,
-        real events are in{" "}
-        <Link href="/history">
-          <Words text="Blackout history" />
-        </Link>
-        .
-      </Notice>
-    );
-  }
-  return (
-    <>
-      {stale && <Notice>The live reading is stale. Levels are grey and are not current.</Notice>}
-      <div className="overview-panel">
-        <div className="overview-map">
-          <MapSlot live={live} />
-        </div>
-        <ZoneList zones={view.zones} selected={selected} onSelect={setSelected} />
-      </div>
-      {selected !== null && (
-        <LiveSheet zone={selected} line={state.zones[selected]?.line ?? null} bundle={bundle} />
-      )}
-    </>
-  );
-}
+const MONITORED: readonly string[] = JSON.parse(watchListJson);
+const LEGEND = [
+  ["none", "Stable"],
+  ["watch", "Watch"],
+  ["confirmed", "Confirmed"],
+  ["no_reading", "No reading"],
+] as const;
 
 export function OverviewPage(): ReactElement {
-  const { view, state, now } = useLive();
-  const c = view.counters;
+  const { t, language } = useLanguage();
+  const { state, view } = useLive();
+  const [selected, setSelected] = useState<string | null>(null);
+  const levels = new Map<string, StateLevel>(MONITORED.map((id) => [id, "no_reading"]));
+  for (const zone of view.zones) levels.set(zone.code, zone.greyed ? "no_reading" : zone.level);
+  const codes = [...levels.keys()].sort((a, b) =>
+    zoneName(a, language).localeCompare(zoneName(b, language), language),
+  );
+  const stale = view.freshness === "stale";
+  const { generatedAt } = view;
+
   return (
-    <>
-      <Hero />
-      <div className="page overview-body">
-        {c !== null && (
-          <div className="counters" data-stale={view.freshness === "stale"}>
-            <Counter
-              label="Zones watched"
-              value={String(c.watched)}
-              unit="zones"
-              certainty="inferred"
-            />
-            <Counter
-              label="Confirmed"
-              value={String(c.confirmed)}
-              unit="zones"
-              certainty="inferred"
-            />
-            <Counter label="On watch" value={String(c.onWatch)} unit="zones" certainty="inferred" />
-            <Counter
-              label="No reading"
-              value={String(c.noReading)}
-              unit="zones"
-              certainty="measured"
-            />
-          </div>
-        )}
-        <Reveal>
-          <section id="zones">
-            <Section
-              title="The zones"
-              level={2}
-              lede="Lit by the share of devices still reporting."
+    <div className="page incidents-page">
+      <header className="incidents-header">
+        <div>
+          <h1>{t("World power grid")}</h1>
+          <p data-opening>{t(PAGE_TEXT.incidents.opening)}</p>
+        </div>
+        <div className="incidents-reading">
+          <span className="status-pill" data-kind={view.pill.kind}>
+            {view.pill.text}
+          </span>
+          {generatedAt !== null && (
+            <time dateTime={new Date(generatedAt * 1000).toISOString()}>
+              {t("Latest reading: {time}", { time: utcClock(generatedAt) })}
+            </time>
+          )}
+        </div>
+      </header>
+      <section className="incidents-world" aria-label={t("Monitored countries")}>
+        <IncidentMap levels={levels} selected={selected} onSelect={setSelected} />
+        <div className="incident-controls">
+          <ul className="incident-legend" aria-label={t("Map legend")}>
+            {LEGEND.map(([level, word]) => (
+              <li key={level} data-level={level}>
+                {t(word)}
+              </li>
+            ))}
+          </ul>
+          <label>
+            {t("Choose a country")}
+            <select
+              value={selected ?? ""}
+              onChange={(e) => setSelected(e.currentTarget.value || null)}
             >
-              <Glossary terms={["watch", "confirmed", "darkShare"]} />
-              <Panel />
-            </Section>
-          </section>
-        </Reveal>
-        {state !== null && (
-          <Reveal>
-            <SourcesNow state={state} now={now} />
-          </Reveal>
-        )}
-        <Reveal>
-          <Proven />
-        </Reveal>
-      </div>
-    </>
+              <option value="">{t("Select a country")}</option>
+              {codes.map((code) => (
+                <option key={code} value={code}>
+                  {zoneName(code, language)}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </section>
+      {selected && state?.zones[selected] && (
+        <ZoneBrief state={state} zone={selected} stale={stale} />
+      )}
+      <section className="incident-list">
+        <h2>{t("{count} countries monitored", { count: levels.size })}</h2>
+        <p className="small" role="status">
+          <Words text={view.heroSentence} literal />
+        </p>
+        <ZoneList codes={codes} zones={view.zones} selected={selected} onSelect={setSelected} />
+      </section>
+    </div>
   );
 }

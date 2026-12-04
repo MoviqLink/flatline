@@ -93,6 +93,8 @@ function unitFor(witness: WitnessId, signal: string | undefined): string {
       if (signal?.startsWith("Renewable share") === true) return "%";
       return "MW";
     case "ree":
+    case "rte":
+    case "elexon":
       return "MW";
   }
 }
@@ -415,6 +417,10 @@ function reduce(
       if (!witness.ok) return witness.error;
       return levelAnswer(entry, witness.value, args, layout, creditLineFor(entry, witness.value));
     }
+    case "rte":
+    case "elexon":
+      // Read by the live reading only: `fixturePaths` gives no file, so no call gets here.
+      return noFixtures(entry.id, args.event, 0);
   }
 }
 

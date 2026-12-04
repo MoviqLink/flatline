@@ -1,14 +1,18 @@
 import type { ReactElement } from "react";
+import { useLanguage } from "../../i18n/LanguageContext.js";
 
 /** A handheld radio, the gateway, the line. Strokes only. */
 export function RadioDrawing(): ReactElement {
+  const { t } = useLanguage();
   return (
     <svg
       viewBox="0 0 480 120"
       width="100%"
       height="120"
       role="img"
-      aria-label="A handheld radio sends a short query to the gateway, which answers with one line of text."
+      aria-label={t(
+        "A handheld radio sends a short query to the gateway, which answers with one line of text.",
+      )}
       fill="none"
       stroke="var(--signal)"
       strokeWidth="1.5"

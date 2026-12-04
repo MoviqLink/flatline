@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "SE",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Stockholm",
+      "kind": "city",
+      "name": "Stockholm",
+      "names": { "en": "Stockholm", "es": "Estocolmo" },
+      "lon": 18.05,
+      "lat": 59.3333,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "SWE-262",
+      "kind": "administrative",
+      "name": "Blekinge",
+      "names": { "en": "Blekinge", "es": "Blekinge", "fr": "Blekinge" },
+      "lon": 15.2163,
+      "lat": 56.2929,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-181",
+      "kind": "administrative",
+      "name": "Dalarna",
+      "names": { "en": "Dalarna", "es": "Dalarna", "fr": "Dalécarlie" },
+      "lon": 14.4404,
+      "lat": 60.814,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-193",
+      "kind": "administrative",
+      "name": "Gotland",
+      "names": { "en": "Gotland", "es": "Gotland", "fr": "Gotland" },
+      "lon": 18.4826,
+      "lat": 57.4733,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-178",
+      "kind": "administrative",
+      "name": "Gävleborg",
+      "names": { "en": "Gävleborg", "es": "Gävleborg", "fr": "Gävleborg" },
+      "lon": 16.5023,
+      "lat": 61.3691,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-187",
+      "kind": "administrative",
+      "name": "Halland",
+      "names": { "en": "Halland", "es": "Halland", "fr": "Halland" },
+      "lon": 12.8007,
+      "lat": 56.9745,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-189",
+      "kind": "administrative",
+      "name": "Jämtland",
+      "names": { "en": "Jämtland", "es": "Jämtland", "fr": "Jämtland" },
+      "lon": 14.4806,
+      "lat": 63.3306,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-179",
+      "kind": "administrative",
+      "name": "Jönköping",
+      "names": { "en": "Jönköping", "es": "Jönköping", "fr": "Jönköping" },
+      "lon": 14.424,
+      "lat": 57.5478,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-180",
+      "kind": "administrative",
+      "name": "Kalmar",
+      "names": { "en": "Kalmar", "es": "Kalmar", "fr": "Kalmar" },
+      "lon": 16.0875,
+      "lat": 57.2764,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-182",
+      "kind": "administrative",
+      "name": "Kronoberg",
+      "names": { "en": "Kronoberg", "es": "Kronoberg", "fr": "Kronoberg" },
+      "lon": 14.5773,
+      "lat": 56.8265,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-190",
+      "kind": "administrative",
+      "name": "Norrbotten",
+      "names": { "en": "Norrbotten", "es": "Norrbotten", "fr": "Norrbotten" },
+      "lon": 20.4529,
+      "lat": 66.837,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-183",
+      "kind": "administrative",
+      "name": "Orebro",
+      "names": { "en": "Örebro", "es": "Örebro", "fr": "Örebro" },
+      "lon": 15.0594,
+      "lat": 59.3913,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-3429",
+      "kind": "administrative",
+      "name": "Skåne",
+      "names": { "en": "Skåne", "es": "Escania", "fr": "Scanie" },
+      "lon": 13.5193,
+      "lat": 55.9073,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-185",
+      "kind": "administrative",
+      "name": "Södermanland",
+      "names": { "en": "Södermanland", "es": "Södermanland", "fr": "Södermanland" },
+      "lon": 16.6334,
+      "lat": 59.0778,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-195",
+      "kind": "administrative",
+      "name": "Uppsala",
+      "names": { "en": "Uppsala", "es": "Upsala", "fr": "Uppsala" },
+      "lon": 17.7896,
+      "lat": 60.1522,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-188",
+      "kind": "administrative",
+      "name": "Värmland",
+      "names": { "en": "Värmland", "es": "Värmland", "fr": "Värmland" },
+      "lon": 13.0764,
+      "lat": 59.8068,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-192",
+      "kind": "administrative",
+      "name": "Västerbotten",
+      "names": { "en": "Västerbotten", "es": "Västerbotten", "fr": "Västerbotten" },
+      "lon": 18.3726,
+      "lat": 64.7048,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-191",
+      "kind": "administrative",
+      "name": "Västernorrland",
+      "names": { "en": "Västernorrland", "es": "Västernorrland", "fr": "Västernorrland" },
+      "lon": 17.3697,
+      "lat": 62.9145,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-186",
+      "kind": "administrative",
+      "name": "Västmanland",
+      "names": { "en": "Västmanland", "es": "Västmanland", "fr": "Västmanland" },
+      "lon": 16.4244,
+      "lat": 59.7979,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-3428",
+      "kind": "administrative",
+      "name": "Västra Götaland",
+      "names": { "en": "Västra Götaland", "es": "Västra Götaland", "fr": "Västra Götaland" },
+      "lon": 12.8371,
+      "lat": 58.2428,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SWE-184",
+      "kind": "administrative",
+      "name": "Östergötland",
+      "names": { "en": "Östergötland", "es": "Östergötland", "fr": "Östergötland" },
+      "lon": 15.7022,
+      "lat": 58.3655,
+      "rank": 2,
+      "minZoom": 6.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

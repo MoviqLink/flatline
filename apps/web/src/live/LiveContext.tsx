@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import type { StateFile } from "@flatline/catalog-types";
 import type { LoadLiveResult } from "../data/live-age.js";
 import { loadApiState, type FetchLike } from "../data/loaders.js";
@@ -48,6 +49,7 @@ export function LiveProvider(props: {
   readonly fetchImpl: FetchLike;
   readonly children: ReactNode;
 }): ReactElement {
+  const { language } = useLanguage();
   const [now, setNow] = useState(nowSeconds);
   const [result, setResult] = useState<LoadLiveResult<StateFile> | null>(null);
   const [tick, setTick] = useState(0);
@@ -65,12 +67,12 @@ export function LiveProvider(props: {
   }, [tick, props.fetchImpl]);
   const value = useMemo<LiveValue>(
     () => ({
-      view: liveView(result, now),
+      view: liveView(result, now, language),
       state: result !== null && (result.ok || result.status === "stale") ? result.value : null,
       loading: result === null,
       now,
     }),
-    [result, now],
+    [result, now, language],
   );
   return <LiveContext.Provider value={value}>{props.children}</LiveContext.Provider>;
 }

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { listFiles } from "./sizes.ts";
 
 export const MAX_HERO_BYTES = 120 * 1024;
-export const HERO_FILES = ["hero/earth-1920.webp", "hero/earth-808.webp"];
+export const HERO_FILES = ["hero/mesh-1862.webp", "hero/mesh-930.webp"];
 export const WORKER_FILE = /^assets\/maplibre-gl-worker-[\w-]+\.js$/;
 
 export function checkBuiltAssets(siteDir: string): string[] {

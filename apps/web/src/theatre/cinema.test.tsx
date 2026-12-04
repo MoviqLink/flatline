@@ -22,13 +22,14 @@ const PATH = "/replay/iberia-test";
 const slider = (): HTMLElement => screen.getByRole("slider", { name: "Replay time" });
 
 describe("cinema mode", () => {
-  it("is the class from ?cinema=1 and keeps map, clock, level word and credit lines", async () => {
+  it("is the class from ?cinema=1 and keeps map, clock and level word", async () => {
     const { container } = mountApp(`${PATH}?cinema=1`);
     await screen.findByRole("button", { name: "map click ES" });
     expect(container.querySelector(".page-root")).toHaveClass("cinema");
     const readout = container.querySelector(".cinema-readout") as HTMLElement;
     expect(readout.textContent).toMatch(/Quiet|Watch|Confirmed|No data/);
-    for (const line of iberiaTestBundle.creditLines) expect(readout.textContent).toContain(line);
+    for (const line of iberiaTestBundle.creditLines)
+      expect(readout.textContent).not.toContain(line);
     expect(container.querySelector(".timebar-now")?.textContent).toMatch(/UTC/);
   });
 

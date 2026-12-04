@@ -1,13 +1,14 @@
 import { useState, type ReactElement, type ReactNode } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { FigureSourcesContext } from "../figure/Figure.js";
 import { MagnitudeLine } from "../panel/MagnitudeLine.js";
 import { FusedTraceChart } from "../charts/FusedTraceChart.js";
 import { onsetOf } from "../charts/scale.js";
 import { WitnessChart } from "../charts/WitnessChart.js";
 import { useBundle } from "../data/BundleContext.js";
+import { sourceName } from "../copy/families.js";
 import { Glossary } from "../copy/Glossary.js";
 import { AttributionSection } from "../panel/AttributionSection.js";
-import { CreditLines } from "../panel/CreditLines.js";
 import { EngineReadingSection } from "../panel/EngineReadingSection.js";
 import { Headline } from "../panel/Headline.js";
 import { HindsightSwitch } from "../panel/HindsightSwitch.js";
@@ -25,16 +26,17 @@ function Fold(props: {
   readonly open: boolean;
   readonly children: ReactNode;
 }): ReactElement {
+  const { t } = useLanguage();
   return (
     <details className="fold" open={props.open} data-fold={props.title}>
-      <summary>{props.title}</summary>
+      <summary>{t(props.title)}</summary>
       {props.children}
     </details>
   );
 }
 
 /**
- * The four sections of a zone: Answer, Evidence, Power or network, Sources. Answer is open, the rest
+ * The four sections of a zone: Answer, Evidence, Power or network, Reading details. Answer is open, the rest
  * open on a tap; on a desktop Evidence is open too. It reads the bundle context, so the live reading
  * and a replay use the same sheet.
  */
@@ -43,6 +45,7 @@ export function ZoneSheet(props: {
   /** The one-line answer of the zone, when the live reading has it. */
   readonly line?: string | null;
 }): ReactElement | null {
+  const { t } = useLanguage();
   const { bundle, selectedZone, selectedBin, hindsightOn, setHindsight } = useBundle();
   const mode = useFigureMode();
   const [evidenceOpen] = useState(wide);
@@ -54,11 +57,11 @@ export function ZoneSheet(props: {
   const tz = bundle.zoneTimeZones[selectedZone] ?? bundle.timeZone;
   const missingLead =
     bundle.kind === "live"
-      ? "Not in the live reading yet"
+      ? "Not weighed by the detector in the live reading"
       : "Missing witnesses (not in this replay)";
   return (
     <FigureSourcesContext.Provider value="on-demand">
-      <aside className="right-panel sheet" aria-label="Zone detail" data-panel="root">
+      <aside className="right-panel sheet" aria-label={t("Zone detail")} data-panel="root">
         <Fold title="Answer" open>
           <Headline
             bundle={bundle}
@@ -101,11 +104,11 @@ export function ZoneSheet(props: {
             </>
           )}
           {noWitnesses && (
-            <p>{warming ? "Warming up: not enough history yet" : "No witnesses here"}</p>
+            <p>{t(warming ? "Warming up: not enough history yet" : "No witnesses here")}</p>
           )}
           {bundle.missingWitnesses.length > 0 && (
             <p data-panel="missing">
-              {missingLead}: {bundle.missingWitnesses.join(", ")}
+              {t(missingLead)}: {bundle.missingWitnesses.map((id) => t(sourceName(id))).join(", ")}
             </p>
           )}
         </Fold>
@@ -113,14 +116,13 @@ export function ZoneSheet(props: {
           {result !== undefined ? (
             <AttributionSection result={result} timeZone={tz} mode={mode} />
           ) : (
-            <p>No attribution without a result.</p>
+            <p>{t("No attribution without a result.")}</p>
           )}
         </Fold>
-        <Fold title="Sources" open={false}>
+        <Fold title="Reading details" open={false}>
           <WitnessStatusList result={result} mode={mode} />
           <EngineReadingSection result={result} mode={mode} />
           <VerifiedAccountSection account={bundle.verifiedAccount} timeZone={tz} />
-          <CreditLines lines={bundle.creditLines} />
         </Fold>
       </aside>
     </FigureSourcesContext.Provider>

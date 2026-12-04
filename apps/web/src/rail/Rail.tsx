@@ -1,4 +1,5 @@
 import { useMemo, useRef, type KeyboardEvent, type ReactElement } from "react";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { useBundle } from "../data/BundleContext.js";
 import { buildRailSnapshot, orderRail, shapeMissing } from "./order.js";
 import { useFigureMode } from "../shell/figure-mode.js";
@@ -13,12 +14,13 @@ export interface RailProps {
 
 /** Zones by level, then probability. Reads BundleContext only, so it works when the map fails. */
 export function Rail(props: RailProps): ReactElement {
+  const { language, t } = useLanguage();
   const { bundle, selectedBin, selectedZone, setSelectedZone } = useBundle();
   const contextMode = useFigureMode();
   const listRef = useRef<HTMLUListElement>(null);
   const ordered = useMemo(
-    () => orderRail(buildRailSnapshot(bundle, selectedBin)),
-    [bundle, selectedBin],
+    () => orderRail(buildRailSnapshot(bundle, selectedBin, language)),
+    [bundle, selectedBin, language],
   );
 
   const onKeyDown = (event: KeyboardEvent<HTMLUListElement>): void => {
@@ -39,11 +41,11 @@ export function Rail(props: RailProps): ReactElement {
   };
 
   return (
-    <nav aria-label="Zones" className="rail">
+    <nav aria-label={t("Zones")} className="rail">
       <ul
         ref={listRef}
         role="list"
-        aria-label="Zones by level"
+        aria-label={t("Zones by level")}
         onKeyDown={onKeyDown}
         style={{ listStyle: "none", padding: 0 }}
       >

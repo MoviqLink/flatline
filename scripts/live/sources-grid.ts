@@ -1,52 +1,60 @@
-// Grid witnesses: energy-charts (generation and load per country, and the frequency of the
-// continental area) and Red Eléctrica (Spain). Endpoints as written in docs/SOURCES.md. Only the
-// countries of the continental area that the energy-charts frequency series serves are asked,
-// because the registry knows no other coverage; the rate limit is two requests a minute.
-import { WITNESS_REGISTRY } from "@flatline/adapters";
+// Independent national electricity and synchronous-area frequency coverage.
 import { Collector } from "./http.ts";
 import type { FetchDeps, SourceResult } from "./http.ts";
 import type { LiveWindow } from "./fetch-window.ts";
 import { madridWallClock, reshapeRee } from "./ree-reshape.ts";
 import { LIVE_EVENT } from "./to-build-input.ts";
+import {
+  energyChartsFrequencyZones,
+  energyChartsZones,
+  powerApiPath,
+  scheduledPowerZones,
+} from "./energy-charts-coverage.ts";
+import { reshapePublicPower } from "./energy-charts-reshape.ts";
+import { ENERGY_HISTORY_SECONDS } from "./electricity-window.ts";
 
 export const ENERGY_CHARTS_PAUSE_MS = 30_000;
+const NATIONAL_REQUEST_TIMEOUT_MS = 5_000;
 
 const minutes = (epoch: number): string => new Date(epoch * 1000).toISOString().slice(0, 16);
 
-/** Countries the registry says energy-charts serves (its frequency series' zones). */
-export function energyChartsZones(zones: readonly string[]): string[] {
-  const served = WITNESS_REGISTRY.flatMap((e) => e.signals.flatMap((s) => s.servesZones ?? []));
-  return zones.filter((z) => served.includes(z));
-}
-
 export async function fetchEnergyCharts(
   deps: FetchDeps,
-  zones: readonly string[],
+  zones: readonly string[] | Promise<readonly string[]>,
   window: LiveWindow,
+  frequencyZones: readonly string[],
+  rotate = false,
 ): Promise<SourceResult> {
   const c = new Collector("energy-charts");
-  const range = `start=${minutes(window.start)}&end=${minutes(window.end)}`;
+  const start = window.end - ENERGY_HISTORY_SECONDS;
   const base = "https://api.energy-charts.info";
   const dir = `fixtures/energy-charts/${LIVE_EVENT}`;
+  const frequency =
+    energyChartsFrequencyZones(frequencyZones).length === 0
+      ? Promise.resolve()
+      : c.take(
+          deps,
+          `${base}/frequency?region=DE-Freiburg&start=${minutes(window.start)}&end=${minutes(window.end)}`,
+          `${dir}/frequency.json`,
+          "frequency",
+        );
+  const all = await zones;
+  const national = rotate ? scheduledPowerZones(all, window.end) : energyChartsZones(all);
+  const bounded = { ...deps, timeoutMs: Math.min(deps.timeoutMs, NATIONAL_REQUEST_TIMEOUT_MS) };
   let first = true;
-  for (const cc of energyChartsZones(zones)) {
+  for (const cc of national) {
     if (!first) await deps.pause(ENERGY_CHARTS_PAUSE_MS);
     first = false;
+    const country = cc.toLowerCase();
     await c.take(
-      deps,
-      `${base}/public_power?country=${cc.toLowerCase()}&${range}`,
+      bounded,
+      `${base}${powerApiPath(cc)}?country=${country}&start=${String(start)}&end=${String(window.end)}`,
       `${dir}/public_power.${cc.toLowerCase()}.json`,
       cc,
-      { absentStatuses: [400, 404] },
+      { absentStatuses: [400, 404], reshape: (body) => reshapePublicPower(body, country) },
     );
   }
-  if (!first) await deps.pause(ENERGY_CHARTS_PAUSE_MS);
-  await c.take(
-    deps,
-    `${base}/frequency?region=DE-Freiburg&${range}`,
-    `${dir}/frequency.json`,
-    "frequency",
-  );
+  await frequency;
   return c.result();
 }
 

@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import type { VerifiedAccount } from "@flatline/catalog-types";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { Quote } from "../copy/word-rule.js";
 import { isoToEpoch, zoneLabel } from "../time/labels.js";
 
@@ -19,28 +20,30 @@ export function VerifiedAccountSection(props: {
   readonly account: VerifiedAccount;
   readonly timeZone: string;
 }): ReactElement {
+  const { t } = useLanguage();
   const { account, timeZone } = props;
   return (
     <section data-panel="verified-account" aria-labelledby="va-h">
-      <h4 id="va-h">Verified account</h4>
+      <h4 id="va-h">{t("Verified account")}</h4>
       <p data-account="verdict">
-        {VERDICT_WORDS[account.verdict]} <span data-account="certainty">reference</span>
+        {t(VERDICT_WORDS[account.verdict])} <span data-account="certainty">{t("reference")}</span>
       </p>
-      <p data-account="assumed">Assumed onset {when(account.assumedOnsetUtc, timeZone)}</p>
+      <p data-account="assumed">
+        {t("Assumed onset")} {when(account.assumedOnsetUtc, timeZone)}
+      </p>
       {account.verifiedOnsetUtc !== null && (
-        <p data-account="verified">Verified onset {when(account.verifiedOnsetUtc, timeZone)}</p>
+        <p data-account="verified">
+          {t("Verified onset")} {when(account.verifiedOnsetUtc, timeZone)}
+        </p>
       )}
       {account.sourceGrade !== null && (
-        <p data-account="grade">Source grade: {account.sourceGrade}</p>
+        <p data-account="grade">
+          {t("Source grade:")} {t(account.sourceGrade)}
+        </p>
       )}
       {account.quote !== null && (
         <p data-account="quote">
-          Quoted from the source: <Quote text={account.quote} />
-        </p>
-      )}
-      {account.sourceUrl !== null && (
-        <p data-account="source">
-          Source: <a href={account.sourceUrl}>source page</a>
+          {t("Quoted from the source:")} <Quote text={account.quote} />
         </p>
       )}
     </section>

@@ -1,0 +1,55 @@
+.area-network {
+  margin-block: 16px;
+}
+.area-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-block: 12px;
+}
+.area-controls label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.area-controls select {
+  background: var(--night);
+  color: var(--ink);
+  padding: 8px;
+}
+.area-controls input {
+  accent-color: var(--light);
+}
+.area-plot {
+  width: 100%;
+  max-height: 340px;
+  background: var(--night);
+  border: 1px solid var(--hairline);
+}
+.area-plot [data-change="lower"] {
+  fill: var(--confirmed);
+}
+.area-plot [data-change="higher"] {
+  fill: var(--stable);
+}
+.area-plot [data-change="same"] {
+  fill: var(--signal);
+}
+.area-plot [data-change="unknown"] {
+  fill: var(--night);
+  stroke: var(--ink-soft);
+}
+
+/* Device counts by zone. On the overview the words go over the bar. On the devices page the figure
+   keeps its room, so the bars line up; on a phone the bar goes under the words. */
+.zone-list .zone-share {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.zone-list .zone-share .bar {
+  flex: none;
+}

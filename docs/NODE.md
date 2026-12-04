@@ -39,15 +39,18 @@ Every report goes into a queue on disk first and is then sent, oldest first, wit
 
 <!-- begin generated: settings. Script: apps/node/src/build-node-doc.ts. Inputs: apps/node/src/settings.ts (NODE_SETTINGS). -->
 
-| Setting                 | Default | Kind       | Meaning                                                                                                                                                                             |
-| ----------------------- | ------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `beatSeconds`           | 600     | assumption | Seconds between Beat_Reports while the reading does not change. Ten minutes keeps a node visible as a witness at a low report rate.                                                 |
-| `debounceReads`         | 3       | assumption | Consecutive reads that must show a new reading before a change is reported. It hides contact bounce and one-off glitches.                                                           |
-| `queueMaxReports`       | 200     | assumption | Most undelivered reports kept on disk. At one beat per ten minutes, 200 reports cover about 33 hours of outage.                                                                     |
-| `retryBackoffSeconds`   | 30      | assumption | Seconds to wait between two delivery attempts of the same report.                                                                                                                   |
-| `pollSeconds`           | 10      | assumption | Seconds between two reads of a power file or command. With three debounced reads, a change is confirmed in about thirty seconds. Stdin gives one read per line and does not use it. |
-| `deliverTimeoutSeconds` | 10      | assumption | Seconds to wait for the receiver before an attempt counts as a network error and the report stays queued.                                                                           |
-| `zoneCellMaxChars`      | 4       | assumption | Most characters of the cell identifier after the country code. Short on purpose, so a street or a place name cannot fit.                                                            |
+| Setting                 | Default | Kind       | Meaning                                                                                                                                                                                           |
+| ----------------------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `beatSeconds`           | 600     | assumption | Seconds between Beat_Reports while the reading does not change. Ten minutes keeps a node visible as a witness at a low report rate.                                                               |
+| `debounceReads`         | 3       | assumption | Consecutive reads that must show a new reading before a change is reported. It hides contact bounce and one-off glitches.                                                                         |
+| `queueMaxReports`       | 200     | assumption | Most undelivered reports kept on disk. At one beat per ten minutes, 200 reports cover about 33 hours of outage.                                                                                   |
+| `retryBackoffSeconds`   | 30      | assumption | Seconds to wait between two delivery attempts of the same report.                                                                                                                                 |
+| `pollSeconds`           | 10      | assumption | Seconds to wait after a poll of a power file, command or local UPS. With three debounced reads, a change is confirmed in about thirty seconds. Stdin gives one read per line and does not use it. |
+| `nutTimeoutSeconds`     | 3       | assumption | Maximum wait for one local NUT status response before the reading is unknown.                                                                                                                     |
+| `nutJournalMaxEvents`   | 200     | assumption | Most local UPS transfer events retained in the journal, including the initial known state if it still fits.                                                                                       |
+| `nutStatusMaxBytes`     | 1024    | assumption | Maximum bytes accepted from the single NUT status variable.                                                                                                                                       |
+| `deliverTimeoutSeconds` | 10      | assumption | Seconds to wait for the receiver before an attempt counts as a network error and the report stays queued.                                                                                         |
+| `zoneCellMaxChars`      | 4       | assumption | Most characters of the cell identifier after the country code. Short on purpose, so a street or a place name cannot fit.                                                                          |
 
 <!-- end generated: settings -->
 
@@ -68,17 +71,21 @@ A report that waits in the queue through a long outage is delivered with its ori
 
 Run `node src/main.ts` in `apps/node` with the options below. A wrong set of options prints one line on how to start and exits with code 2. The refusal never repeats a value, so a typed address or a URL with a token is not copied.
 
+See [Local UPS setup and verification / Montaje y verificación de un SAI local](NUT.md).
+
 <!-- begin generated: options. Script: apps/node/src/build-node-doc.ts. Inputs: apps/node/src/options.ts. -->
 
-| Option                      | Meaning                                                     |
-| --------------------------- | ----------------------------------------------------------- |
-| `--power-file <path>`       | Read the power state from a file. One of the three sources. |
-| `--power-command <command>` | Run a command. Exit code 0 is present, 1 is absent.         |
-| `--power-stdin`             | Read one power state per line on stdin.                     |
-| `--zone <CC[-cell]>`        | Zone: a country code, optionally a hyphen and a short cell. |
-| `--deliver <url>`           | Address that receives the reports. An http or https URL.    |
-| `--id-file <path>`          | File that keeps the random id. Default `flatline-node-id`.  |
-| `--queue-file <path>`       | Queue on disk. Default `flatline-node-queue.ndjson`.        |
+| Option                      | Meaning                                                                                       |
+| --------------------------- | --------------------------------------------------------------------------------------------- |
+| `--power-file <path>`       | Read the power state from a file. Choose one power source.                                    |
+| `--power-command <command>` | Run a command. Exit code 0 is present, 1 is absent.                                           |
+| `--power-stdin`             | Read one power state per line on stdin.                                                       |
+| `--power-nut <name>`        | Read one status variable from a local UPS via Network UPS Tools.                              |
+| `--nut-status-file <path>`  | Write the latest UPS observation to a local JSON file. Can run without a receiver or node ID. |
+| `--zone <CC[-cell]>`        | Zone: a country code, optionally a hyphen and a short cell.                                   |
+| `--deliver <url>`           | Address that receives the reports. An http or https URL.                                      |
+| `--id-file <path>`          | File that keeps the random id. Default `flatline-node-id`.                                    |
+| `--queue-file <path>`       | Queue on disk. Default `flatline-node-queue.ndjson`.                                          |
 
 <!-- end generated: options -->
 

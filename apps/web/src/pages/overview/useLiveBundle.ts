@@ -9,30 +9,42 @@ export type LiveBundleState =
   | { readonly status: "ready"; readonly bundle: ReplayBundle }
   | { readonly status: "failed" };
 
-/** The live bundle is large: one load per mount, the first time `enabled` is true. It is kept. */
-export function useLiveBundle(enabled: boolean): LiveBundleState {
+/** One request per publication on demand. A superseded response cannot replace newer evidence. */
+export function useLiveBundle(enabled: boolean, publication = ""): LiveBundleState {
   const fetchImpl = useFetch();
   const [state, setState] = useState<LiveBundleState>({ status: "idle" });
-  const started = useRef(false);
-  const mounted = useRef(true);
+  const pending = useRef<{
+    key: string;
+    fetcher: typeof fetchImpl;
+    request: ReturnType<typeof loadLiveBundle>;
+  } | null>(null);
   useEffect(() => {
-    mounted.current = true;
-    return () => {
-      mounted.current = false;
-    };
-  }, []);
-  useEffect(() => {
-    if (!enabled || started.current) return;
-    started.current = true;
-    setState({ status: "loading" });
-    loadLiveBundle(fetchImpl, Math.floor(Date.now() / 1000)).then(
-      (r) => {
-        if (!mounted.current) return;
-        if (r.ok || r.status === "stale") setState({ status: "ready", bundle: r.value });
-        else setState({ status: "failed" });
+    if (!enabled) return;
+    let active = true;
+    if (pending.current?.key !== publication || pending.current.fetcher !== fetchImpl) {
+      pending.current = {
+        key: publication,
+        fetcher: fetchImpl,
+        request: loadLiveBundle(fetchImpl, Math.floor(Date.now() / 1000)),
+      };
+      setState({ status: "loading" });
+    }
+    pending.current.request.then(
+      (result) => {
+        if (active)
+          setState(
+            result.ok || result.status === "stale"
+              ? { status: "ready", bundle: result.value }
+              : { status: "failed" },
+          );
       },
-      () => mounted.current && setState({ status: "failed" }),
+      () => {
+        if (active) setState({ status: "failed" });
+      },
     );
-  }, [enabled, fetchImpl]);
+    return () => {
+      active = false;
+    };
+  }, [enabled, publication, fetchImpl]);
   return state;
 }

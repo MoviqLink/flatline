@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "SK",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Bratislava",
+      "kind": "city",
+      "name": "Bratislava",
+      "names": { "en": "Bratislava", "es": "Bratislava" },
+      "lon": 17.1167,
+      "lat": 48.15,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "SVK-1052",
+      "kind": "administrative",
+      "name": "Banskobystrický",
+      "names": { "en": "Banská Bystrica", "es": "Banská Bystrica", "fr": "Banská Bystrica" },
+      "lon": 19.477,
+      "lat": 48.5213,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1051",
+      "kind": "administrative",
+      "name": "Bratislavský",
+      "names": { "en": "Bratislava", "es": "Bratislava", "fr": "Bratislava" },
+      "lon": 17.1882,
+      "lat": 48.2935,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1057",
+      "kind": "administrative",
+      "name": "Košický",
+      "names": { "en": "Košice", "es": "Košice", "fr": "Košice" },
+      "lon": 21.2753,
+      "lat": 48.6623,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1054",
+      "kind": "administrative",
+      "name": "Nitriansky",
+      "names": { "en": "Nitra", "es": "Nitra", "fr": "Nitra" },
+      "lon": 18.3966,
+      "lat": 48.1443,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1058",
+      "kind": "administrative",
+      "name": "Prešov",
+      "names": { "en": "Prešov", "es": "Prešov", "fr": "Prešov" },
+      "lon": 21.2037,
+      "lat": 49.1426,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1055",
+      "kind": "administrative",
+      "name": "Trenciansky",
+      "names": { "en": "Trenčín", "es": "Trenčín", "fr": "Trenčín" },
+      "lon": 18.0952,
+      "lat": 48.8824,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1056",
+      "kind": "administrative",
+      "name": "Trnavský",
+      "names": { "en": "Trnava", "es": "Trnava", "fr": "Trnava" },
+      "lon": 17.6989,
+      "lat": 48.3422,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "SVK-1053",
+      "kind": "administrative",
+      "name": "Žilinský",
+      "names": { "en": "Žilina", "es": "Žilina", "fr": "Žilina" },
+      "lon": 19.2076,
+      "lat": 49.1656,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "countryCode": "DK",
+  "attribution": [
+    {
+      "id": "natural-earth-admin1",
+      "name": "Made with Natural Earth, 1:10m Admin 1",
+      "license": "Public domain",
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "id": "iana-tzdb-zone-tab",
+      "name": "IANA Time Zone Database 2026f, zone.tab",
+      "license": "Public domain",
+      "sha256": "e2e8e31c4e10f44576c79345e76060591dbb3eef6ce14e006afc8a373caa9593"
+    }
+  ],
+  "places": [
+    {
+      "id": "Europe/Copenhagen",
+      "kind": "city",
+      "name": "Copenhagen",
+      "names": { "en": "Copenhagen", "es": "Copenhague" },
+      "lon": 12.5833,
+      "lat": 55.6667,
+      "rank": 1,
+      "minZoom": 4,
+      "source": "iana-tzdb-zone-tab"
+    },
+    {
+      "id": "DNK-3419",
+      "kind": "administrative",
+      "name": "Hovedstaden",
+      "names": { "en": "Denmark", "es": "Capital", "fr": "Hovedstaden" },
+      "lon": 12.3198,
+      "lat": 55.8486,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DNK-3416",
+      "kind": "administrative",
+      "name": "Midtjylland",
+      "names": { "en": "Central Denmark", "es": "Jutlandia Central", "fr": "Jutland-Central" },
+      "lon": 9.2686,
+      "lat": 56.2367,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DNK-3418",
+      "kind": "administrative",
+      "name": "Nordjylland",
+      "names": { "en": "North Denmark", "es": "Jutlandia Septentrional", "fr": "Jutland-du-Nord" },
+      "lon": 9.733,
+      "lat": 56.8261,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DNK-3420",
+      "kind": "administrative",
+      "name": "Sjaælland",
+      "names": { "en": "Zealand", "es": "Selandia", "fr": "Sjælland" },
+      "lon": 11.7483,
+      "lat": 55.4417,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    },
+    {
+      "id": "DNK-3417",
+      "kind": "administrative",
+      "name": "Syddanmark",
+      "names": { "en": "Southern Denmark", "es": "Dinamarca Meridional", "fr": "Danemark du Sud" },
+      "lon": 9.1292,
+      "lat": 55.349,
+      "rank": 2,
+      "minZoom": 7.7,
+      "source": "natural-earth-admin1"
+    }
+  ],
+  "water": { "type": "FeatureCollection", "features": [] },
+  "waterCoverage": "unavailable-local"
+}

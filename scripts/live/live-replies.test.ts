@@ -118,12 +118,25 @@ describe("a whole snapshot over the replies in their real shape", () => {
     const g = r.state.grid["ES"];
     if (g === undefined || !("demand" in g)) throw new Error("no grid feed");
     expect(g.demand.sourceId).toEqual(["ree"]);
+    expect(g.generation).toBeNull();
     expect(r.state.sources["ree"]?.answered).toBe(true);
     expect(r.state.sources["ree"]?.creditLine).toBe(
       "Source: Red Eléctrica de España. Last updated 2026-12-03T04:42:05.000+01:00",
     );
     expect(r.state.zones["ES"]?.missingWitnesses).not.toContain("ree");
     expect(reeReply(1796300000)).toBeDefined();
+  });
+
+  it("publishes where the electricity comes from, read from the answer the load comes in", async () => {
+    const r = await ran({ zones: ["ES", "DE"], grid: ["ES"], ree: "ok" });
+    const g = r.state.grid["ES"];
+    if (g === undefined || !g.operatorFeed) throw new Error("no grid feed");
+    expect(g.demand.sourceId).toEqual(["ree"]);
+    const mix = g.generation;
+    expect(mix?.sources.map((s) => s.name)).toEqual(["Nuclear", "Wind onshore", "Solar"]);
+    expect(mix?.total.value).toBe(mix?.sources.reduce((s, x) => s + x.power.value, 0));
+    expect(mix?.total.sourceId).toEqual(["energy-charts"]);
+    expect(r.state.grid["DE"]).toMatchObject({ operatorFeed: false });
   });
 
   it("names a reply that could not be read", async () => {

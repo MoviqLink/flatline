@@ -1,47 +1,50 @@
 # Flatline
 
-An open observatory that detects electrical blackouts from the outside, by fusing devices and signals that go quiet when the power fails. It asks no utility.
+Flatline is an open observatory that detects disruptions by combining public signals from connected devices, internet infrastructure and power grids.
 
 Built with Kiro for Kiroween 2026, category Frankenstein.
 
-**Live site:** <https://flatline-observatory.nycrec-7k2.workers.dev>. A workflow refreshes the live reading every 15 minutes: each run starts the next one itself, because the scheduler of GitHub may skip runs. The text page for a weak signal is at [`/lite/`](https://flatline-observatory.nycrec-7k2.workers.dev/lite/) and the reading as JSON at [`/api/v1/state.json`](https://flatline-observatory.nycrec-7k2.workers.dev/api/v1/state.json).
+**Hosted observatory:** [Flatline](https://flatline-observatory.nycrec-7k2.workers.dev). For low bandwidth, open [the text dashboard](https://flatline-observatory.nycrec-7k2.workers.dev/lite/) or read [the JSON state](https://flatline-observatory.nycrec-7k2.workers.dev/api/v1/state.json).
 
-## What it does today
+## Explore the observatory
 
-- **Replays** 13 recorded events in 17 countries, five minutes at a time, on a night map with every witness, its source and its certainty.
-- **Detects** per zone and five-minute bin: a level (quiet, watch, confirmed), the probability of an outage and the share of witnesses dark. "Confirmed" needs two independent witness blocks.
-- **Attributes** a confirmed disruption to one of three kinds: `electrical`, `internet_disruption` or `undetermined`. The word "blackout" is used only for `electrical`.
-- **Proves** itself with a scoreboard that `npm run validate` regenerates from data.
-- **Simulates** a large blackout and its recovery, always labelled as a simulation.
-- **Answers in one line** of plain text per zone, for low-rate radio, with a gateway program and a node program. Both are designs: not tested on air, and no node has been built. See `docs/RADIO.md` and `docs/NODE.md`.
-- **Reads the present**: `npm run live:snapshot` runs the same engine over the hours that end now and writes the live reading as plain files: a JSON state, the one-line answer of every zone and a text page under 15 KB that needs no JavaScript. A scheduled workflow refreshes them.
-- **Answers software**: the Worker serves the same reading as JSON and through a read-only Model Context Protocol endpoint at `/mcp`. See `docs/API.md`.
+| View                               | What you can see                                                                                                                                                                                                                                                                       |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Incidents · /incidencias           | A world map and directory of the 30 monitored territories. The reading time is visible, and the map turns grey when the last snapshot expires.                                                                                                                                         |
+| Power grid · /grid                 | Country dashboards with up to 48 hours of demand and generation where the operator publishes them. Each figure retains its time and source. Generation mix, installed power and cross-border flows appear where available.                                                             |
+| Connected devices · /devices       | A world device atlas and country views for probes, stations and other public sources. Open device groups and individual cards to inspect their readings.                                                                                                                               |
+| Territorial monitor · /monitor     | In the local service, the country selector is shared between the interactive connectivity map and the night observatory. Zoom in to inspect groups and device cards over the heat layer. Compare the latest usable VIIRS image with a dated reference or another territory.            |
+| Blackout history · /history        | 13 recorded events across 17 countries and a labelled simulation. The standalone replay consoles show the timeline, connectivity and available electricity data.                                                                                                                       |
+| Accuracy · /scoreboard             | 10 of 13 historical events confirmed, with a median confirmation time of 1 min 30 s. Each confirmed case shows its timing, first confirmation in UTC and supporting signal families. Four cards explain Kalman filtering, CUSUM, the hidden Markov model and the Wald sequential test. |
+| Radio and agents · /radio, /agents | A one-line text response for low-bandwidth links and read-only access through HTTP JSON, MCP and A2A.                                                                                                                                                                                  |
+
+The web is available in English and Spanish. The footer links to Credits, Contact and Privacy. The [UPS guide](apps/web/public/guides/ups.html) explains how to record transfers to battery power locally with Network UPS Tools.
 
 ## Run it
 
-Node 24 (pinned in `.nvmrc`).
+Use Node.js 24, pinned in [.nvmrc](.nvmrc).
 
 ```sh
-npm install           # install the workspace
-npm test              # unit and property tests
-npm run lint          # ESLint and Prettier
-npm run typecheck     # TypeScript, all packages
-npm run build         # compile all packages
-
-npm run fixtures:fetch   # fetch the IODA and RIPEstat data that may not be committed
-npm run build:catalog    # build the replay bundles of catalog/ from the recordings
-npm run live:snapshot    # fetch the last hours from the public sources and write the live reading to live-out/
-npm run validate         # run the engine over every recording; writes validation/scoreboard.json and SCOREBOARD.md
-npm run mcp              # start the Outage Lab MCP server (stdio)
-npm run mcp:docs         # regenerate the MCP section of docs/KIRO.md
-
-npm run dev --workspace @flatline/web     # the web app, locally
-npm run build --workspace @flatline/web   # the static site
-node apps/radio/src/main.ts --replay <bundle-file> --at <time>   # the radio gateway on a replay file
-node apps/radio/src/main.ts --api <url>                          # the radio gateway on a deployed site
+npm ci
+npm run -s typecheck
+npm run -s lint
+npm test
+(cd apps/web && npx vitest run --config vitest.config.ts)
+npm -w @flatline/web run build
 ```
 
-`npm run validate` needs the fetched data; without it the comparisons that use IODA and RIPEstat cannot run.
+For frontend development, run `npm -w @flatline/web run dev`. For the full local preview, a working copy with the separate territorial monitor can serve the build and saved data at `http://127.0.0.1:5367/`. Run `npm run monitor -- --offline` to browse saved readings or `npm run monitor -- --live` to collect new ones. `/monitor/v1/status.json` reports the local collection mode and current jobs.
+
+The hosted Worker serves the static build and reads the public snapshot files from `LIVE_ORIGIN`. The [live-reading workflow](.github/workflows/live-reading.yml) targets a 15-minute cadence and publishes snapshots to the `live` branch. The local territorial service and its private state are separate from that deployment.
+
+| Command                  | Purpose                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| `npm run build:catalog`  | Generate replay bundles from the recorded inputs.                                                                |
+| `npm run fixtures:fetch` | Fetch the IODA and RIPEstat validation inputs for local use.                                                     |
+| `npm run validate`       | Regenerate the historical validation report using the fetched inputs.                                            |
+| `npm run live:snapshot`  | Collect public observations and write a live snapshot to `live-out/`.                                            |
+| `npm run mcp`            | Start the Outage Lab MCP server over standard I/O.                                                               |
+| `npm run node:serve`     | Run the field gateway with its optional local UPS journal. See the [field gateway guide](docs/FIELD-GATEWAY.md). |
 
 ## How it knows what it knows
 
@@ -77,8 +80,15 @@ Not detected: Puerto Rico and Bangladesh. Cuba reached watch only. Full tables, 
 - No count of customers without power: the unit is the share of witnesses dark.
 - Flatline never estimates when power will return and never predicts a blackout.
 - Recordings stop three hours after each onset, so recorded replays do not show a recovery. Only the labelled simulation does.
-- The radio gateway and the node are designs, not field results.
-- The live reading uses internet probes, routing and connectivity signals and grid demand. Air sensors and radio receivers are not in the live reading yet.
+- The field gateway was verified over loopback HTTP with simulated connectivity failures and synthetic UPS statuses. On-air radio tests, a Starlink interruption on site and physical UPS transfers remain unverified.
+- The live reading weighs internet probes, routing and connectivity signals and grid demand. Air sensors and radio receivers are counted in it (how many report now, of those seen lately; receivers worldwide only) and the detector does not weigh them there: they were recorded for one past event and no control week, so their false-alarm rate was not measured.
+
+## What's next
+
+- **Build a 48-hour timeline.** Record probe connection losses, directly observed mains losses across multiple sites, and fault notices published by distributors as separate events. Keep each event's observation time, source and certainty.
+- **Take the volunteer UPS pilot into the field.** The NUT observer and local gateway already record transfers and restoration with simulated UPS states and a simulated loss of the upstream connection. Test both transitions on a physical UPS and check that the local journal and gateway remain accessible during a real link outage.
+- **Test statistical improvements.** Model the intervals between reports for each device, scan neighboring areas for correlated changes, and use a hierarchical beta-binomial model for devices that share a provider. Compare detection delays and false alarms with the current detector on the same recorded events and control periods.
+- **Extend coverage worldwide.** Add countries and device families as their public data and terms allow. Document each source's coverage, observation time, and known power and connection dependencies.
 
 ## Sources and licence
 
@@ -88,6 +98,4 @@ Code: MIT (`LICENSE`). Third-party data keeps the terms of its source. Some sour
 
 ## Built with Kiro
 
-Kiro wrote the application code, spec by spec: seventeen specs (ten feature specs and seven bugfix specs), five hooks, seven steering files, two custom agents, an MCP server and a power of its own. How, with what went wrong and what it cost: [`docs/KIRO.md`](docs/KIRO.md).
-
-Claude (Anthropic) was used outside the code: to plan and review the specs, diagnose defects on copies before each fix, draft documentation and make the video. All application code was written by Kiro.
+Development used Kiro specs, steering files, hooks, custom agents, property tests, MCP and a Kiro power. The [.kiro directory](.kiro/) contains the project workflow. [Kiro development notes](docs/KIRO.md) describe how the tools were used. Later release work also used coding assistants to review, test and refine the local website.

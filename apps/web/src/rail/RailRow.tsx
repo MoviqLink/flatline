@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import type { Fact } from "@flatline/catalog-types";
-import { Figure } from "../figure/Figure.js";
+import { Figure, FigureSourcesContext } from "../figure/Figure.js";
+import { useLanguage } from "../i18n/LanguageContext.js";
 import { zoneName } from "../copy/zone-name.js";
 import { NOT_DRAWN_NO_SHAPE as NO_SHAPE } from "../copy/copy.js";
 import { MiniTrace } from "./MiniTrace.js";
@@ -22,6 +23,7 @@ export interface RailRowProps {
 const SIX_HOURS = 6 * 3600;
 
 export function RailRow(props: RailRowProps): ReactElement {
+  const { language, t } = useLanguage();
   const { snapshot: s } = props;
   return (
     <li className="rail-row" data-zone={s.zone} data-hatched={s.hatched}>
@@ -33,18 +35,21 @@ export function RailRow(props: RailRowProps): ReactElement {
         style={{ minHeight: 44, width: "100%", textAlign: "left" }}
         onClick={() => props.onSelect(s.zone)}
       >
-        <span className="rail-name">{zoneName(s.zone)}</span>{" "}
+        <span className="rail-name">{zoneName(s.zone, language)}</span>{" "}
         <span className="rail-word" data-level={s.level ?? "hatched"}>
-          {s.word}
+          {t(s.word)}
         </span>
         {s.hatched ? null : (
           <>
-            {props.provisional ? <span className="rail-tag"> Provisional</span> : null}
-            {props.recovering ? <span className="rail-tag"> Recovering</span> : null}
+            {props.provisional ? <span className="rail-tag"> {t("Provisional")}</span> : null}
+            {props.recovering ? <span className="rail-tag"> {t("Recovering")}</span> : null}
             {props.pOutage === null ? null : (
               <>
                 {" "}
-                <Figure {...props.pOutage} mode={props.mode} provisional={props.provisional} />
+                <FigureSourcesContext.Provider value="value-only">
+                  <Figure {...props.pOutage} mode={props.mode} provisional={props.provisional} />
+                </FigureSourcesContext.Provider>{" "}
+                {t("estimated chance of disruption")}
               </>
             )}
             <MiniTrace
@@ -56,7 +61,7 @@ export function RailRow(props: RailRowProps): ReactElement {
             <span className="rail-summary">{s.trace.summary}</span>
           </>
         )}
-        {props.noShape ? <span className="rail-noshape"> {NO_SHAPE}</span> : null}
+        {props.noShape ? <span className="rail-noshape"> {t(NO_SHAPE)}</span> : null}
       </button>
     </li>
   );
