@@ -2,6 +2,18 @@
   width: 100%;
 }
 
+.page.territorial-operations {
+  gap: 16px;
+}
+
+.page.territorial-operations .page-head {
+  margin-bottom: 0;
+}
+
+.page.territorial-operations .atlas-canvas {
+  height: clamp(360px, 52vh, 550px);
+}
+
 .territorial-nav {
   display: grid;
   justify-items: center;

@@ -26,6 +26,7 @@ export default function CountryAtlas(props: {
   selected: string | null;
   entryCamera?: CameraSeed | undefined;
   mesh: boolean;
+  flatStart: boolean;
   showDevices: boolean;
   onSelect: (id: string) => void;
   onFailure: () => void;
@@ -37,7 +38,7 @@ export default function CountryAtlas(props: {
   const host = useRef<HTMLDivElement>(null);
   const instance = useRef<LibreMap | null>(null);
   const network = useRef<NetworkLayer | null>(null);
-  const angleChoice = useRef<number | null>(null);
+  const angleChoice = useRef<number | null>(props.flatStart ? 0 : null);
   const [ready, setReady] = useState(false);
   const latest = useRef(props);
   latest.current = props;

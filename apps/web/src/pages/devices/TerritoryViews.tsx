@@ -6,7 +6,6 @@ import { useEffect, useMemo, useState, type ReactElement } from "react";
 import type { ReplayBundle } from "@flatline/catalog-types";
 import { useLanguage } from "../../i18n/LanguageContext.js";
 import type { CountryFeature } from "../../map/countries.js";
-import { utcStamp } from "../../ui/time.js";
 import { useTerritoryNavigation } from "./territory-navigation.js";
 import type { TerritoryNode } from "./territory-types.js";
 import { TerritoryTimeline } from "./TerritoryTimeline.js";
@@ -24,6 +23,7 @@ export function TerritoryViews(props: {
   readonly referenceStations: readonly TerritoryNode[];
   readonly bundle: ReplayBundle | null;
   readonly showArchiveDate?: boolean;
+  readonly initialMesh?: boolean;
   readonly compact?: boolean;
   readonly entryCamera?: CameraSeed | undefined;
   readonly onReadingTime: ((at: number | null) => void) | undefined;
@@ -34,7 +34,7 @@ export function TerritoryViews(props: {
   const [station, setStation] = useState<string | null>(null);
   const [observation, setObservation] = useState<number | null>(null);
   const [chosen, setChosen] = useState<boolean | null>(null);
-  const areas = chosen ?? (!loading && inventory === null);
+  const areas = chosen ?? (!props.initialMesh && !loading && inventory === null);
   const navigation = useTerritoryNavigation();
   const { individuals, cells } = useMemo(() => {
     const saved = inventory?.nodes ?? [];
@@ -86,11 +86,6 @@ export function TerritoryViews(props: {
   };
   return (
     <>
-      {props.showArchiveDate && inventory && (
-        <time className="small" dateTime={new Date(inventory.cutoffAt * 1000).toISOString()}>
-          {t("Archive cut-off: {time}", { time: utcStamp(inventory.cutoffAt) })}
-        </time>
-      )}
       <TerritoryBoard
         zone={props.zone}
         feature={props.feature}
@@ -107,6 +102,8 @@ export function TerritoryViews(props: {
           ) : null
         }
         showAreas={areas}
+        initialMesh={props.initialMesh ?? false}
+        archiveCutoff={props.showArchiveDate ? inventory?.cutoffAt : undefined}
         offerInventory={loading || inventory !== null}
         compact={props.compact ?? false}
         selectedAt={selectedAt}

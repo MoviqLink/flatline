@@ -24,7 +24,7 @@ describe("menu", () => {
       "/incidencias",
       "/grid",
       "/devices",
-      "/satelite",
+      "/monitor",
       "/history",
       "/scoreboard",
       "/radio",

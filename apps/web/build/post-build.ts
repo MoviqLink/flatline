@@ -12,6 +12,7 @@ import { writeGeneratedText } from "./generated-text.ts";
 import { writeReplayConsoles } from "./replay-console.ts";
 import { budgetFailures, measure, report } from "./sizes.ts";
 import { writeFallback } from "./spa-fallback.ts";
+import { writeTerritoryIndex } from "./territory-index.ts";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const siteDir = resolve(repoRoot, "apps/web/dist/site");
@@ -38,6 +39,7 @@ function writeMonitorTheme(): void {
 function main(): number {
   const say = (lines: string[]) => lines.forEach((l) => console.log(l));
   say(copyInputs(repoRoot, siteDir));
+  writeTerritoryIndex(siteDir);
   const consoles = writeReplayConsoles(siteDir);
   console.log("Generated " + consoles.length + " replay control panels.");
   writeMonitorTheme();

@@ -4,6 +4,7 @@ import { zoneName } from "../../copy/zone-name.js";
 import { useLoadOnce } from "../../data/CatalogContext.js";
 import { useFetch } from "../../data/FetchContext.js";
 import { useLanguage } from "../../i18n/LanguageContext.js";
+import type { Language } from "../../i18n/translate.js";
 import { useLive } from "../../live/LiveContext.js";
 import { Link, useRouter } from "../../router/Router.js";
 import { PageHead } from "../../ui/PageHead.js";
@@ -15,6 +16,18 @@ import { loadNightReferences, referenceImageUrl } from "./references.js";
 import "./night-observatory.css";
 
 const monitored: readonly string[] = JSON.parse(monitoredJson);
+
+export function observatoryCountry(search: string): string {
+  const params = new URLSearchParams(search);
+  const requested = (params.get("pais") ?? params.get("country") ?? "ES").toUpperCase();
+  return monitored.includes(requested) ? requested : "ES";
+}
+
+export function observatoryOptions(language: Language) {
+  return monitored
+    .map((code) => ({ code, name: zoneName(code, language) }))
+    .sort((a, b) => a.name.localeCompare(b.name, language));
+}
 
 function NightFigure({
   title,
@@ -49,20 +62,31 @@ function NightFigure({
 }
 
 export function NightObservatoryPage(): ReactElement {
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
   const { search, navigate } = useRouter();
+  const zone = observatoryCountry(search);
+  return (
+    <div className="page night-observatory">
+      <PageHead page="satellite" />
+      <CountryPicker
+        options={observatoryOptions(language)}
+        selected={zone}
+        onSelect={(code) => navigate("/satelite?pais=" + code)}
+      />
+      <NightComparison zone={zone} />
+    </div>
+  );
+}
+
+export function NightComparison({ zone }: { readonly zone: string }): ReactElement {
+  const { t, language } = useLanguage();
   const fetchImpl = useFetch();
   const { state } = useLive();
   const references = useLoadOnce(loadNightReferences, fetchImpl);
   const images = useNightIndex(state?.reading.generatedAt);
   const [unavailable, setUnavailable] = useState<ReadonlySet<string>>(new Set());
 
-  const requested = (new URLSearchParams(search).get("pais") ?? "ES").toUpperCase();
-  const zone = monitored.includes(requested) ? requested : "ES";
   const country = zoneName(zone, language);
-  const options = monitored
-    .map((code) => ({ code, name: zoneName(code, language) }))
-    .sort((a, b) => a.name.localeCompare(b.name, language));
   const latest = images?.[zone];
   const reference = references.status === "ready" ? references.value[zone] : undefined;
   const liveSrc = latest && nightImageUrl(zone, latest.date);
@@ -72,13 +96,7 @@ export function NightObservatoryPage(): ReactElement {
   const failed = (src: string) => setUnavailable((previous) => new Set([...previous, src]));
 
   return (
-    <div className="page night-observatory">
-      <PageHead page="satellite" />
-      <CountryPicker
-        options={options}
-        selected={zone}
-        onSelect={(code) => navigate("/satelite?pais=" + code)}
-      />
+    <div className="night-observatory-content">
       <div className="night-observatory-status" role="status">
         {!showLatest && (
           <p>

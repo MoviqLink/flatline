@@ -63,7 +63,7 @@ export function HomeSatellite(): ReactElement {
           </figcaption>
         </figure>
       </div>
-      <Link className="home-link" href="/satelite?pais=ES">
+      <Link className="home-link" href="/monitor?pais=ES&vista=satelite">
         {t("Open the night observatory")} <span aria-hidden="true">→</span>
       </Link>
     </section>

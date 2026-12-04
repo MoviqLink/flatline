@@ -8,7 +8,7 @@ The UTC date comes from the requested daily product. The image response carries 
 
 ## Public observatory and static references
 
-Open the Night observatory at /satelite. Both panels use the NOAA-20 VIIRS Day/Night Band browse layer in EPSG:4326. The current panel reads /live/satellite/index.json and the matching PNG. The reference comes from the static observatory directory. The page can show a reference before a current image becomes available.
+Open the Night observatory under Territorial monitor at `/monitor?vista=satelite`. The direct `/satelite` address also works. Both panels use the NOAA-20 VIIRS Day/Night Band browse layer in EPSG:4326. The current panel reads /live/satellite/index.json and the matching PNG. The reference comes from the static observatory directory. The page can show a reference before a current image becomes available.
 
 The reference for each of the 30 countries is the pixel-by-pixel median of three earlier usable UTC product dates. The first release uses 1–3 December 2026. Input images share the live product's bounding box and 320-pixel maximum side. Some archived images in that same frame are area-resampled to those dimensions. The export accepts dates with at least 90% image coverage and excludes recorded events from the project catalogue for the country and date. It combines only pixels with at least two valid observations. These are comparison nights, and the selection does not certify local electricity supply or cloud-free conditions.
 

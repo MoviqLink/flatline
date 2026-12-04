@@ -10,6 +10,7 @@ import { countryPoints, type AtlasCountry } from "./world-atlas-data.js";
 export const WORLD_COUNTRY_LAYER = "world-hit-countries";
 export const WORLD_COUNT_LAYER = "world-device-counts";
 export const WORLD_COUNT_SOURCE = "world-inventories";
+const COUNT_ZOOM = 3.8;
 
 export function worldAtlasStyle(
   shapes: CountryCollection,
@@ -39,24 +40,16 @@ export function worldAtlasStyle(
       source: WORLD_COUNT_SOURCE,
       type: "circle",
       paint: {
-        "circle-color": TOKENS["--panel"],
-        "circle-stroke-color": TOKENS["--ink"],
+        "circle-color": ["step", ["zoom"], TOKENS["--signal"], COUNT_ZOOM, TOKENS["--panel"]],
+        "circle-stroke-color": ["step", ["zoom"], TOKENS["--night"], COUNT_ZOOM, TOKENS["--ink"]],
         "circle-stroke-width": 1.2,
         "circle-opacity": 0.86,
         "circle-radius": [
-          "interpolate",
-          ["linear"],
-          ["coalesce", ["get", "inventoryTotal"], ["get", "count"]],
-          0,
-          12,
-          400,
-          16,
-          2000,
-          18,
-          7000,
-          19,
-          18000,
-          25,
+          "step",
+          ["zoom"],
+          5,
+          COUNT_ZOOM,
+          ["interpolate", ["linear"], ["get", "count"], 0, 12, 400, 16, 2000, 18, 18000, 25],
         ],
       },
     },
@@ -64,6 +57,7 @@ export function worldAtlasStyle(
       id: "world-inventory-number",
       type: "symbol",
       source: WORLD_COUNT_SOURCE,
+      minzoom: COUNT_ZOOM,
       layout: {
         "text-field": ["to-string", ["coalesce", ["get", "inventoryTotal"], ["get", "count"]]],
         "text-font": ["sans-serif"],

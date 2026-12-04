@@ -12,6 +12,8 @@ import {
 } from "../../../scripts/live/satellite-source.ts";
 import { checkBuiltAssets } from "./built-assets.ts";
 import { firstLoadFiles, isLazy } from "./sizes.ts";
+import { writeTerritoryIndex } from "./territory-index.ts";
+import { readAtlasIndex } from "../src/pages/devices/world-atlas-data.js";
 
 let site: string;
 beforeEach(() => {
@@ -22,6 +24,32 @@ beforeEach(() => {
 afterEach(() => rmSync(site, { recursive: true, force: true }));
 
 const put = (name: string, size = 10): void => writeFileSync(join(site, name), "x".repeat(size));
+
+it("publishes the world atlas counts from individual positions in the country snapshots", () => {
+  const root = join(site, "territory/v1");
+  mkdirSync(join(root, "countries"), { recursive: true });
+  const cutoffAt = 1796328000;
+  const snapshot = (countryCode: string, precisions: string[]) =>
+    writeFileSync(
+      join(root, "countries", countryCode + ".json"),
+      JSON.stringify({
+        schemaVersion: 1,
+        cutoffAt,
+        countryCode,
+        nodes: precisions.map((locationPrecision) => ({ locationPrecision })),
+      }),
+    );
+  snapshot("ES", ["published-probe", "published-station", "published-sensor", "approximate-cell"]);
+  snapshot("PT", ["approximate-cell"]);
+  writeTerritoryIndex(site);
+  expect(readAtlasIndex(JSON.parse(readFileSync(join(root, "index.json"), "utf8")))).toEqual({
+    cutoffAt,
+    countries: [
+      { countryCode: "ES", individuals: 3 },
+      { countryCode: "PT", individuals: 0 },
+    ],
+  });
+});
 
 describe("checkBuiltAssets", () => {
   it("passes with the hero images, the favicon and the worker", () => {

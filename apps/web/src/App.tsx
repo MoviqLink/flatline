@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { OperationsPage } from "./pages/operations/OperationsPage.js";
+import { TerritorialMonitorPage } from "./pages/operations/TerritorialMonitorPage.js";
 import { NightObservatoryPage } from "./pages/observatory/NightObservatoryPage.js";
 import { AgentsPage } from "./pages/agents/AgentsPage.js";
 import { DevicesPage } from "./pages/devices/DevicesPage.js";
@@ -45,6 +46,7 @@ function renderPage(route: Route, fetchImpl: FetchLike): ReactElement {
     case "satellite":
       return <NightObservatoryPage />;
     case "monitor":
+      return <TerritorialMonitorPage />;
     case "mesh":
     case "mesh3d":
     case "cards":

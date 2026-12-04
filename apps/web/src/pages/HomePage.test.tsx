@@ -17,7 +17,7 @@ describe("HomePage", () => {
     );
     expect(screen.getByRole("link", { name: /Open the night observatory/ })).toHaveAttribute(
       "href",
-      "/satelite?pais=ES",
+      "/monitor?pais=ES&vista=satelite",
     );
     const detect = screen.getByRole("button", { name: "Detect" });
     fireEvent.click(detect);
@@ -35,6 +35,25 @@ describe("HomePage", () => {
 });
 
 describe("the public night observatory", () => {
+  it("keeps the selected country when switching between both public territorial views", async () => {
+    const { container } = mountAt("/monitor", null);
+    expect(screen.getByRole("heading", { name: "Territorial monitor" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Territorial mesh" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Country Spain" }));
+    fireEvent.click(screen.getByRole("button", { name: "Portugal" }));
+    expect(window.location.search).toBe("?pais=PT");
+    fireEvent.click(screen.getByRole("link", { name: "Night observatory" }));
+    expect(window.location.search).toBe("?pais=PT&vista=satelite");
+    expect(screen.getByRole("button", { name: "Country Portugal" })).toBeVisible();
+    expect(await screen.findByText(/reference image for Portugal/)).toBeVisible();
+    expect(container.querySelector("iframe")).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: "Territorial mesh" }));
+    expect(screen.getByRole("button", { name: "Country Portugal" })).toBeVisible();
+  });
+
   it("uses only the public files and keeps the reference when the country has no current image", async () => {
     window.history.replaceState(null, "", "/satelite?pais=ES");
     const fallback = liveFetch(null);

@@ -25,5 +25,6 @@ export function pageKeyOf(route: Route): PageKey {
 /** The menu entry marked as current: a replay belongs to Blackout history. */
 export const menuKeyOf = (route: Route): PageKey => {
   const key = pageKeyOf(route);
+  if (key === "satellite" || key === "mesh") return "monitor";
   return key === "replay" ? "history" : key;
 };

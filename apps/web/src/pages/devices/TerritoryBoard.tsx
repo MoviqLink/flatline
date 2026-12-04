@@ -5,6 +5,8 @@ import { TerritoryModes } from "./TerritoryModes.js";
 import type { ConnectionFrame } from "./territory-intervals.js";
 import { useMemo, type ReactElement } from "react";
 import type { CountryFeature } from "../../map/countries.js";
+import { useLanguage } from "../../i18n/LanguageContext.js";
+import { utcStamp } from "../../ui/time.js";
 import { TerritoryLegend } from "./TerritoryControls.js";
 import { DeviceViewport } from "./DeviceViewport.js";
 import type { CameraSeed } from "./atlas-camera.js";
@@ -21,6 +23,8 @@ export function TerritoryBoard(props: {
   readonly areas: AreaLayer;
   readonly areaControls: ReactElement | null;
   readonly showAreas: boolean;
+  readonly initialMesh?: boolean;
+  readonly archiveCutoff?: number | undefined;
   readonly offerInventory: boolean;
   readonly compact: boolean;
   readonly frames: readonly ConnectionFrame[];
@@ -32,6 +36,8 @@ export function TerritoryBoard(props: {
   readonly onSelect: (id: string) => void;
   readonly onToggleAreas: (value: boolean) => void;
 }): ReactElement {
+  const { t } = useLanguage();
+  const { archiveCutoff } = props;
   const inventoryDay = useMemo(() => {
     let latest = 0;
     for (const node of props.nodes)
@@ -79,7 +85,12 @@ export function TerritoryBoard(props: {
   const groups = useMemo(() => coincidenceGroups(plotNodes, dropped), [plotNodes, dropped]);
   return (
     <div className="territory-board">
-      {!props.compact && (
+      {archiveCutoff !== undefined && (
+        <time className="small" dateTime={new Date(archiveCutoff * 1000).toISOString()}>
+          {t("Archive cut-off: {time}", { time: utcStamp(archiveCutoff) })}
+        </time>
+      )}
+      {!props.compact && !props.initialMesh && (
         <TerritoryModes
           areas={props.showAreas}
           inventory={props.offerInventory}
@@ -93,6 +104,7 @@ export function TerritoryBoard(props: {
         />
       )}
       <DeviceViewport
+        initialMesh={props.initialMesh ?? false}
         entryCamera={props.entryCamera}
         at={day}
         until={props.frame?.until ?? null}

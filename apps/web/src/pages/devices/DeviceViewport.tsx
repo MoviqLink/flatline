@@ -16,12 +16,13 @@ export function DeviceViewport(
     at: number | null;
     until: number | null;
     liveReading?: boolean;
+    initialMesh?: boolean;
   },
 ): ReactElement {
   const { language } = useLanguage();
   const es = language === "es";
   const [failed, setFailed] = useState(false);
-  const [mesh, setMesh] = useState(false);
+  const [mesh, setMesh] = useState(props.initialMesh ?? false);
   const [open, setOpen] = useState(false);
   const fallback =
     failed ||
@@ -53,6 +54,7 @@ export function DeviceViewport(
               selected={open ? props.selectedNode : null}
               entryCamera={props.entryCamera}
               mesh={mesh}
+              flatStart={props.initialMesh ?? false}
               showDevices={props.liveReading ?? false}
               onFailure={() => setFailed(true)}
               onSelect={select}

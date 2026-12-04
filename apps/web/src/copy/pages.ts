@@ -51,8 +51,8 @@ export const PAGE_TEXT: Readonly<
   },
   monitor: {
     title: "Territorial monitor",
-    description: "Live device signals and measured cross-border electricity flows.",
-    opening: "Live device signals and measured cross-border electricity flows.",
+    description: "Explore the device map and night imagery for the same country.",
+    opening: "Explore the device map and night imagery for the same country.",
   },
   mesh: {
     title: "Territorial mesh",

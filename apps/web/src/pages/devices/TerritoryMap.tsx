@@ -20,6 +20,7 @@ const WorldDeviceAtlas = lazy(() => import("./WorldDeviceAtlas.js"));
 interface Props {
   readonly fixedZone?: string;
   readonly archiveOnly?: boolean;
+  readonly initialMesh?: boolean;
   readonly evidence: LiveBundleState;
   readonly onReadingTime?: (at: number | null) => void;
 }
@@ -27,6 +28,7 @@ interface Props {
 export function TerritoryMap({
   fixedZone,
   archiveOnly = false,
+  initialMesh = false,
   evidence,
   onReadingTime,
 }: Props): ReactElement {
@@ -103,6 +105,7 @@ export function TerritoryMap({
             referenceStations={airports}
             bundle={bundle}
             showArchiveDate={archiveOnly}
+            initialMesh={initialMesh}
             compact={Boolean(fixedZone) && !archiveOnly}
             entryCamera={fixedZone === undefined ? country?.seed : undefined}
             onReadingTime={onReadingTime ?? undefined}
