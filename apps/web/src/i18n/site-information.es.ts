@@ -30,7 +30,7 @@ export const siteInformation = {
   "Airport-area context": "Contexto local del aeropuerto",
   "Search countries": "Buscar un país",
   "No countries match.": "Ningún país coincide.",
-  "MIT licence": "Licencia MIT",
+  "Flatline · MIT licence": "Flatline · Licencia MIT",
   "Site information": "Información del sitio",
   Contact: "Contacto",
   Privacy: "Privacidad",

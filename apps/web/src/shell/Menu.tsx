@@ -18,6 +18,7 @@ const GROUPS = [
   ],
   [
     ["monitor", "Territorial monitor"],
+    ["satellite", "Night observatory"],
     ["history", "Past blackouts"],
     ["scoreboard", "Accuracy"],
   ],

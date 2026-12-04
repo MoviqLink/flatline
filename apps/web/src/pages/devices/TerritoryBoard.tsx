@@ -21,6 +21,7 @@ export function TerritoryBoard(props: {
   readonly areas: AreaLayer;
   readonly areaControls: ReactElement | null;
   readonly showAreas: boolean;
+  readonly offerInventory: boolean;
   readonly compact: boolean;
   readonly frames: readonly ConnectionFrame[];
   readonly frame: ConnectionFrame | null;
@@ -81,6 +82,7 @@ export function TerritoryBoard(props: {
       {!props.compact && (
         <TerritoryModes
           areas={props.showAreas}
+          inventory={props.offerInventory}
           areaControls={props.areaControls}
           inventoryDate={datedInventory && day !== null ? archiveTime(props.nodes, day) : null}
           frames={props.frames}

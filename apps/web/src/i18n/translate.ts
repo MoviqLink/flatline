@@ -9,6 +9,7 @@ import { gridDetails } from "./grid-details.es.js";
 import { replay } from "./replay.es.js";
 import { overview } from "./overview.es.js";
 import { home } from "./home.es.js";
+import { observatory } from "./observatory.es.js";
 import { grid } from "./grid.es.js";
 import { menu } from "./menu.es.js";
 import { figures } from "./figures.es.js";
@@ -47,6 +48,7 @@ const spanish = new Map(
     ...live,
     ...country,
     ...home,
+    ...observatory,
   }),
 );
 const missing = new Set<string>();

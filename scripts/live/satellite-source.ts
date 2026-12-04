@@ -32,7 +32,7 @@ export function isSatelliteArea(input: unknown): input is SatelliteArea {
   );
 }
 
-function imageSize([west, south, east, north]: SatelliteArea, side: number) {
+export function satelliteSize([west, south, east, north]: SatelliteArea, side: number) {
   const latitude = (south + north) / 2;
   const x = (east - west) * Math.cos((latitude * Math.PI) / 180);
   const y = north - south;
@@ -75,7 +75,7 @@ export async function fetchSatelliteImage(
   date: string,
   product: SatelliteProduct,
 ): Promise<ImageResult> {
-  const { width, height } = imageSize(area, product.side);
+  const { width, height } = satelliteSize(area, product.side);
   const q = new URLSearchParams({
     SERVICE: "WMS",
     REQUEST: "GetMap",

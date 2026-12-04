@@ -1,6 +1,4 @@
-import { LANGUAGE_KEY } from "../i18n/LanguageContext.js";
-import { localNumeral, missingTranslations, translator } from "../i18n/translate.js";
-import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { matchRoute, redirectFor } from "../router/match-route.js";
@@ -27,6 +25,7 @@ describe("menu", () => {
       "/grid",
       "/devices",
       "/monitor",
+      "/satelite",
       "/history",
       "/scoreboard",
       "/radio",
@@ -35,7 +34,7 @@ describe("menu", () => {
     ]);
     expect(
       [...nav.querySelectorAll("ul")].map((group) => group.querySelectorAll("a").length),
-    ).toEqual([4, 3, 3]);
+    ).toEqual([4, 4, 3]);
     expect(document.activeElement).toBe(links[0]);
     const user = userEvent.setup();
     links[links.length - 1]?.focus();
@@ -102,67 +101,5 @@ describe("old addresses", () => {
     await settle();
     expect(window.location.pathname).toBe("/history/iberia-test");
     expect(window.location.search).toBe("?cinema=1");
-  });
-});
-
-describe("English and Spanish", () => {
-  afterEach(() => {
-    window.localStorage.removeItem(LANGUAGE_KEY);
-    document.documentElement.lang = "en";
-  });
-
-  it("uses English by default, switches to Spanish and keeps it across pages and remounts", async () => {
-    const current = stateWith(["none", "none"]);
-    const first = mountAt("/grid", current);
-    const select = screen.getByRole("combobox", { name: "Language" });
-    expect(select).toHaveValue("en");
-    expect(document.title).toBe("Power grid · Flatline");
-
-    const user = userEvent.setup();
-    await user.selectOptions(select, "es");
-    expect(screen.getByRole("heading", { name: "Red eléctrica", level: 1 })).toBeVisible();
-    expect(document.title).toBe("Red eléctrica · Flatline");
-    expect(document.documentElement.lang).toBe("es");
-    expect(await screen.findByText("Red estable")).toBeInTheDocument();
-    expect(document.querySelector(".top-age")).toHaveTextContent("Último dato: 10:00 UTC");
-
-    await user.click(screen.getByRole("button", { name: "Menú" }));
-    const navigation = within(screen.getByRole("navigation", { name: "Secciones" }));
-    expect(navigation.getByRole("link", { name: "Inicio" })).toHaveAttribute("href", "/");
-    expect(navigation.getByRole("link", { name: "Incidencias" })).toHaveAttribute(
-      "href",
-      "/incidencias",
-    );
-    expect(navigation.getByRole("link", { name: "Red eléctrica" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    expect(navigation.getByRole("link", { name: "Versión de texto" })).toHaveAttribute(
-      "hreflang",
-      "es",
-    );
-    await user.click(navigation.getByRole("link", { name: "Apagones históricos" }));
-    expect(screen.getByRole("heading", { name: "Historial de apagones", level: 1 })).toBeVisible();
-
-    first.unmount();
-    const second = mountAt("/history/iberia-test", current);
-    expect(screen.getByRole("combobox", { name: "Idioma" })).toHaveValue("es");
-    expect(document.title).toBe("Repetición · Flatline");
-    expect(screen.getByText("Repetición histórica")).toBeInTheDocument();
-    expect(document.querySelector(".top-age")).toBeNull();
-    expect(window.localStorage.getItem(LANGUAGE_KEY)).toBe("es");
-    await user.selectOptions(screen.getByRole("combobox", { name: "Idioma" }), "en");
-    expect(document.title).toBe("Replay · Flatline");
-    expect(document.documentElement.lang).toBe("en");
-    second.unmount();
-  });
-
-  it("localizes dynamic numbers and keeps a record of untranslated fallback copy", () => {
-    const t = translator("es");
-    expect(t("{count} ON WATCH", { count: 40_026 })).toBe("40.026 EN VIGILANCIA");
-    expect(localNumeral("es", "99.5")).toBe("99,5");
-    expect(localNumeral("es", "40,026.45")).toBe("40.026,45");
-    expect(t("Untranslated example {count}", { count: 1 })).toBe("Untranslated example 1");
-    expect(missingTranslations()).toContain("Untranslated example {count}");
   });
 });

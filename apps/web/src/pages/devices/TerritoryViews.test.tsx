@@ -38,8 +38,9 @@ const archive: TerritoryCountry = {
   ],
 };
 
+let stored: TerritoryCountry | null = archive;
 vi.mock("./useTerritoryArchive.js", () => ({
-  useTerritoryArchive: () => ({ inventory: archive, loading: false }),
+  useTerritoryArchive: () => ({ inventory: stored, loading: false }),
 }));
 vi.mock("./country-regions.js", () => ({
   useCountryRegions: () => [],
@@ -51,7 +52,10 @@ vi.mock("./DeviceViewport.js", () => ({
   ),
 }));
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  stored = archive;
+});
 
 function open(compact = false) {
   return render(
@@ -104,5 +108,29 @@ describe("territory reading modes", () => {
     expect(screen.getByRole("list", { name: "Map legend" })).toHaveTextContent(
       "Listed as connected",
     );
+  });
+});
+
+describe("map of a country without a local monitor", () => {
+  it("opens on the aggregate areas and offers no probe inventory", () => {
+    stored = null;
+    open();
+    const toolbar = screen.getByRole("group", { name: "Map reading mode" });
+    expect(within(toolbar).queryByRole("button", { name: "Probe inventory" })).toBeNull();
+    expect(within(toolbar).getByRole("button", { name: "Aggregate areas" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("plot")).toHaveAttribute("data-areas", "true");
+  });
+
+  it("keeps the inventory first when the local monitor answers", () => {
+    open();
+    const toolbar = screen.getByRole("group", { name: "Map reading mode" });
+    expect(within(toolbar).getByRole("button", { name: "Probe inventory" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getByTestId("plot")).toHaveAttribute("data-areas", "false");
   });
 });

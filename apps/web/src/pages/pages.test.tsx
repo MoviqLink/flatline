@@ -275,7 +275,7 @@ describe("what a first-time visitor reads", () => {
     expect(map?.querySelector(".world-device-atlas")).toBeNull();
     expect(map?.querySelector("button.territory-world")).toHaveTextContent("World");
     expect(map?.querySelector(".territory-toolbar")?.textContent).toBe(
-      "● Listed as connected● Listed as disconnected● No observation",
+      "▼ Fewer probes reporting in the area▲ More area reports■ Area count unchanged◇ No observation or comparison",
     );
     expect(map?.querySelector("details")).toBeNull();
     expect(container.querySelector(".country-heading .chip")).toHaveTextContent("No reading");

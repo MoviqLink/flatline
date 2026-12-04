@@ -13,6 +13,7 @@ const MODES = [
 
 export function TerritoryModes(props: {
   readonly areas: boolean;
+  readonly inventory: boolean;
   readonly inventoryDate: string | null;
   readonly areaControls: ReactElement | null;
   readonly frame: ConnectionFrame | null;
@@ -37,7 +38,7 @@ export function TerritoryModes(props: {
   return (
     <header className="territory-mode-bar">
       <div className="territory-mode-buttons" role="group" aria-label={t("Map reading mode")}>
-        {MODES.map(([mode, label]) => {
+        {MODES.filter(([mode]) => props.inventory || mode !== "inventory").map(([mode, label]) => {
           const unavailable = mode === "events" && recentInterval === null;
           return (
             <button

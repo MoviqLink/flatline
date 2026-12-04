@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { SUPPLY_SOURCES } from "../copy/supply-record.js";
 import { useLanguage } from "../i18n/LanguageContext.js";
 
-const satelliteCredit =
+export const satelliteCredit =
   "We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).";
 const worldAtlasLicence = `Copyright 2013-2019 Michael Bostock
 

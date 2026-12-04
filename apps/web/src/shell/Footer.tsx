@@ -8,7 +8,7 @@ export function Footer(): ReactElement {
   return (
     <footer className="site-footer">
       <div>
-        <p>{t("MIT licence")}</p>
+        <p>{t("Flatline · MIT licence")}</p>
         <nav aria-label={t("Site information")}>
           <Link href="/sources">{t("Credits")}</Link>
           <Link href="/contacto">{t("Contact")}</Link>

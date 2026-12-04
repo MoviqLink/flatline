@@ -18,7 +18,6 @@ import {
 import { TerritoryBoard } from "./TerritoryBoard.js";
 import { TerritoryReading } from "./TerritoryReading.js";
 import { EMPTY_AREAS, territoryAreas } from "./territory-area.js";
-
 export function TerritoryViews(props: {
   readonly zone: string;
   readonly feature: CountryFeature | undefined;
@@ -34,7 +33,8 @@ export function TerritoryViews(props: {
   const [areaAt, setAreaAt] = useState<number | null>(null);
   const [station, setStation] = useState<string | null>(null);
   const [observation, setObservation] = useState<number | null>(null);
-  const [areas, setAreas] = useState(false);
+  const [chosen, setChosen] = useState<boolean | null>(null);
+  const areas = chosen ?? (!loading && inventory === null);
   const navigation = useTerritoryNavigation();
   const { individuals, cells } = useMemo(() => {
     const saved = inventory?.nodes ?? [];
@@ -78,7 +78,7 @@ export function TerritoryViews(props: {
     setObservation(frame?.eventTimes.get(at) ?? null);
   };
   const toggleAreas = (value: boolean) => {
-    setAreas(value);
+    setChosen(value);
     setFrame(null);
     navigation.reset();
     setStation(null);
@@ -107,6 +107,7 @@ export function TerritoryViews(props: {
           ) : null
         }
         showAreas={areas}
+        offerInventory={loading || inventory !== null}
         compact={props.compact ?? false}
         selectedAt={selectedAt}
         frames={frames}

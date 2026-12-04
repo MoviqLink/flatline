@@ -1,7 +1,7 @@
 import type { FetchLike } from "../../data/loaders.js";
 
 const ROOT = "/live/satellite";
-const LAYER = "VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance";
+export const NIGHT_LAYER = "VIIRS_NOAA20_DayNightBand_At_Sensor_Radiance";
 
 export interface NightImage {
   readonly date: string;
@@ -12,7 +12,8 @@ export interface NightImage {
 
 export const nightImageUrl = (zone: string, date: string): string => `${ROOT}/${zone}-${date}.png`;
 
-const dateOnly = (value: string): boolean =>
+export const isNightDate = (value: unknown): value is string =>
+  typeof value === "string" &&
   /^\d{4}-\d{2}-\d{2}$/.test(value) &&
   Number.isFinite(Date.parse(value)) &&
   new Date(value).toISOString().slice(0, 10) === value;
@@ -24,8 +25,7 @@ function validImage(raw: unknown): raw is NightImage {
   if (typeof raw !== "object" || raw === null) return false;
   const { date, width, height, acquiredAt } = raw as Partial<NightImage>;
   return (
-    typeof date === "string" &&
-    dateOnly(date) &&
+    isNightDate(date) &&
     dimension(width) &&
     dimension(height) &&
     (acquiredAt === null ||
@@ -46,7 +46,8 @@ export async function loadNightImages(
       readonly layer?: unknown;
       readonly zones?: unknown;
     } | null;
-    if (raw?.layer !== LAYER || typeof raw.zones !== "object" || raw.zones === null) return {};
+    if (raw?.layer !== NIGHT_LAYER || typeof raw.zones !== "object" || raw.zones === null)
+      return {};
     return Object.fromEntries(
       Object.entries(raw.zones).filter(
         (entry): entry is [string, NightImage] =>

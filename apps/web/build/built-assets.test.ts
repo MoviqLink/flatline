@@ -1,8 +1,15 @@
 // @vitest-environment node
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { satelliteDimensions } from "../../../scripts/live/satellite-png.ts";
+import {
+  isSatelliteArea,
+  NIGHT_THUMBNAIL,
+  satelliteSize,
+} from "../../../scripts/live/satellite-source.ts";
 import { checkBuiltAssets } from "./built-assets.ts";
 import { firstLoadFiles, isLazy } from "./sizes.ts";
 
@@ -49,5 +56,33 @@ describe("size budget", () => {
       "hero/mesh-1862.webp",
       "assets/barlow-condensed-latin-500-normal-x.woff2",
     ]);
+  });
+});
+
+describe("public observatory assets", () => {
+  it("ships every monitored country with three dated inputs and the same PNG geometry as the live product", () => {
+    const raw = (url: URL) => JSON.parse(readFileSync(url, "utf8"));
+    const folder = new URL("../public/observatory/", import.meta.url);
+    const index = raw(new URL("index.json", folder));
+    const zones: string[] = raw(new URL("../../../scripts/live/zones.json", import.meta.url));
+    const areas = raw(new URL("../../../scripts/live/satellite-areas.json", import.meta.url));
+    expect(index).toMatchObject({
+      schemaVersion: 1,
+      source: "NASA GIBS / NOAA-20 VIIRS",
+      layer: NIGHT_THUMBNAIL.layer,
+      method: "pixel-rgb-median",
+    });
+    expect(Object.keys(index.zones).sort()).toEqual([...zones].sort());
+    for (const zone of zones) {
+      const area: unknown = areas[zone];
+      if (!isSatelliteArea(area)) throw new Error("Missing observation bounds for " + zone);
+      const png = readFileSync(new URL(zone + ".png", folder));
+      const { dates, sha256 } = index.zones[zone];
+      expect(dates).toHaveLength(3);
+      expect(new Set(dates).size).toBe(3);
+      expect(dates.every((date: string) => /^\d{4}-\d{2}-\d{2}$/.test(date))).toBe(true);
+      expect(satelliteDimensions(png)).toEqual(satelliteSize(area, NIGHT_THUMBNAIL.side));
+      expect(createHash("sha256").update(png).digest("hex")).toBe(sha256);
+    }
   });
 });

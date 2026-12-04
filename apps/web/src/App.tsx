@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
 import { OperationsPage } from "./pages/operations/OperationsPage.js";
+import { NightObservatoryPage } from "./pages/observatory/NightObservatoryPage.js";
 import { AgentsPage } from "./pages/agents/AgentsPage.js";
 import { DevicesPage } from "./pages/devices/DevicesPage.js";
 import { CountryPage } from "./pages/grid/CountryPage.js";
@@ -41,8 +42,9 @@ function renderPage(route: Route, fetchImpl: FetchLike): ReactElement {
       return route.zone ? <CountryPage zone={route.zone} /> : <GridPage />;
     case "devices":
       return <DevicesPage />;
-    case "monitor":
     case "satellite":
+      return <NightObservatoryPage />;
+    case "monitor":
     case "mesh":
     case "mesh3d":
     case "cards":

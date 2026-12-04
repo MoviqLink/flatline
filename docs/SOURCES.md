@@ -87,7 +87,7 @@ Every endpoint below was called by hand during the reference analysis. None need
 - Space weather: `https://services.swpc.noaa.gov/products/noaa-planetary-k-index.json`
 - Earthquakes: `https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson`
 - US weather alerts: `https://api.weather.gov/alerts/active/count`
-- Night lights tiles (confirmation the next night): `https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_SNPP_DayNightBand_At_Sensor_Radiance/default/<YYYY-MM-DD>/500m/<z>/<y>/<x>.png`
+- Nighttime brightness: NOAA-20 VIIRS Day/Night Band from NASA GIBS. See the [product and reference method](SATELLITE.md).
 
 ## Supply record (official statistics, quoted)
 
@@ -128,7 +128,7 @@ Flatline is free, open source and non-commercial: no ads, no paid tier, no resal
 | Natural Earth, `world-atlas` | Public domain; ISC for the package | Keep the ISC notice. | Made with Natural Earth | Through the npm package |
 | OpenStreetMap | Open Database Licence (ODbL) 1.0 | Credit OpenStreetMap contributors. The private preview uses a Barcelona street subset from the locally archived Barcelona Bus Map edition of 9 September 2026. | © OpenStreetMap contributors | Private preview only |
 | Locally operated UPS via Network UPS Tools | [NUT distribution COPYING](https://raw.githubusercontent.com/networkupstools/nut/master/COPYING) and [the read-only `upsc` client manual](https://networkupstools.org/docs/man/upsc.html) | Invoke the separately installed client without bundling its code. The run reads a single UPS status variable on the operator’s own machine. | Local UPS via Network UPS Tools | No. Synthetic flags in tests only |
-| NASA Global Imagery Browse Services, NOAA-20 VIIRS | [NASA GIBS acknowledgement and open data policy](https://nasa-gibs.github.io/gibs-api-docs/#acknowledgement) | Public rendered imagery with the requested acknowledgement. No source logo. | We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). | No. The latest dated image per zone is served with the live reading. |
+| NASA Global Imagery Browse Services, NOAA-20 VIIRS | [NASA GIBS acknowledgement and open data policy](https://nasa-gibs.github.io/gibs-api-docs/#acknowledgement) | Public rendered imagery with the requested acknowledgement. No source logo. | We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS). | Derived three-night reference PNGs and their dates and hashes are committed. The latest dated PNG per zone is served with the live reading. |
 
 Not used: Cloudflare Radar (CC BY-NC 4.0 and an API token). The live-only sources further up have no terms on record yet and stay out until they do.
 

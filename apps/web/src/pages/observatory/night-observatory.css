@@ -1,0 +1,100 @@
+.page.night-observatory {
+  gap: 24px;
+}
+
+.night-observatory .page-head {
+  margin-bottom: 0;
+}
+
+.night-observatory .country-picker {
+  align-self: center;
+}
+
+.night-observatory .country-picker-label {
+  text-align: center;
+}
+
+.night-observatory-status {
+  display: grid;
+  gap: 6px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.night-observatory-status p {
+  margin: 0;
+}
+
+.night-observatory-status:empty {
+  display: none;
+}
+
+.night-observatory-images {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.night-observatory-images[data-pair="false"] {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
+.night-observatory-figure {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.night-observatory-figure figcaption {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+}
+
+.night-observatory-figure h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--size-zone);
+}
+
+.night-observatory-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: var(--size-label);
+}
+
+.night-observatory-figure img {
+  display: block;
+  align-self: end;
+  width: 100%;
+  height: auto;
+  background: var(--land);
+}
+
+.night-observatory-note,
+.night-observatory-credit {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--size-label);
+}
+
+.night-observatory-credit a {
+  margin-inline-start: 10px;
+  color: var(--signal);
+}
+
+@media (max-width: 720px) {
+  .night-observatory-images {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
