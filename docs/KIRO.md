@@ -740,36 +740,37 @@ One case went the weaker way. The property "the quantile inverts the distributio
 
 From the logs of the CLI sessions. One early session left no log (the design of the witness adapters).
 
-| Spec or work                                                          | Sessions             | Minutes   | Credits      |
-| --------------------------------------------------------------------- | -------------------- | --------- | ------------ |
-| `workspace`                                                           | 2                    | 14.8      | 28.30        |
-| `witness-adapters`                                                    | 4, one without a log | 23.7      | 78.56        |
-| Hooks and agents (no spec)                                            | 1                    | 6.7       | 11.99        |
-| `hook-lint-on-save`                                                   | 2                    | 15.0      | 21.84        |
-| `field-witnesses`                                                     | 4                    | 42.3      | 119.76       |
-| `detection-engine`, requirements to task list                         | 5                    | 147.1     | 232.22       |
-| `detection-engine`, task run                                          | 1                    | 191.9     | 459.46       |
-| `outage-lab`                                                          | 2                    | 31.5      | 102.68       |
-| `observatory-map`                                                     | 3                    | 86.4      | 240.77       |
-| `field-kit`                                                           | 3                    | 72.2      | 157.75       |
-| `scoreboard-contract`                                                 | 1                    | 6.6       | 13.03        |
-| `replay-catalog`                                                      | 2                    | 31.6      | 71.66        |
-| `live-reading`                                                        | 1                    | 28.6      | 78.79        |
-| `control-panel`                                                       | 1                    | 32.9      | 85.96        |
-| `live-reading-fixes`                                                  | 1                    | 11.5      | 31.57        |
-| `engine-recovery-realert`                                             | 1                    | 23.7      | 26.76        |
-| `control-panel-fixes`                                                 | 1                    | 13.8      | 38.29        |
-| `live-reading-gaps`                                                   | 1                    | 5.6       | 11.09        |
-| `housekeeping-fixes`                                                  | 1                    | 27.5      | 58.29        |
-| Live-site fixes (no spec)                                             | 1                    | 12.6      | 16.85        |
-| Clarity pass (no spec, a patch applied)                               | 1                    | 1.4       | 0.71         |
-| Truth pass (no spec, a patch applied)                                 | 1                    | 1.5       | 0.61         |
-| Observatory refresh (no spec, a patch applied and one change written) | 1                    | 5.5       | 13.26        |
-| Night observatory (no spec, a patch applied and two changes written)  | 1                    | 6.1       | 8.46         |
-| Menu without the territorial monitor (no spec)                        | 1                    | 2.5       | 1.62         |
-| **Total measured**                                                    | **43**               | **843.0** | **1,910.29** |
+| Spec or work                                                                 | Sessions             | Minutes   | Credits      |
+| ---------------------------------------------------------------------------- | -------------------- | --------- | ------------ |
+| `workspace`                                                                  | 2                    | 14.8      | 28.30        |
+| `witness-adapters`                                                           | 4, one without a log | 23.7      | 78.56        |
+| Hooks and agents (no spec)                                                   | 1                    | 6.7       | 11.99        |
+| `hook-lint-on-save`                                                          | 2                    | 15.0      | 21.84        |
+| `field-witnesses`                                                            | 4                    | 42.3      | 119.76       |
+| `detection-engine`, requirements to task list                                | 5                    | 147.1     | 232.22       |
+| `detection-engine`, task run                                                 | 1                    | 191.9     | 459.46       |
+| `outage-lab`                                                                 | 2                    | 31.5      | 102.68       |
+| `observatory-map`                                                            | 3                    | 86.4      | 240.77       |
+| `field-kit`                                                                  | 3                    | 72.2      | 157.75       |
+| `scoreboard-contract`                                                        | 1                    | 6.6       | 13.03        |
+| `replay-catalog`                                                             | 2                    | 31.6      | 71.66        |
+| `live-reading`                                                               | 1                    | 28.6      | 78.79        |
+| `control-panel`                                                              | 1                    | 32.9      | 85.96        |
+| `live-reading-fixes`                                                         | 1                    | 11.5      | 31.57        |
+| `engine-recovery-realert`                                                    | 1                    | 23.7      | 26.76        |
+| `control-panel-fixes`                                                        | 1                    | 13.8      | 38.29        |
+| `live-reading-gaps`                                                          | 1                    | 5.6       | 11.09        |
+| `housekeeping-fixes`                                                         | 1                    | 27.5      | 58.29        |
+| Live-site fixes (no spec)                                                    | 1                    | 12.6      | 16.85        |
+| Clarity pass (no spec, a patch applied)                                      | 1                    | 1.4       | 0.71         |
+| Truth pass (no spec, a patch applied)                                        | 1                    | 1.5       | 0.61         |
+| Observatory refresh (no spec, a patch applied and one change written)        | 1                    | 5.5       | 13.26        |
+| Night observatory (no spec, a patch applied and two changes written)         | 1                    | 6.1       | 8.46         |
+| Menu without the territorial monitor (no spec)                               | 1                    | 2.5       | 1.62         |
+| Territorial monitor and world view of the devices (no spec, a patch applied) | 1                    | 2.1       | 2.19         |
+| **Total measured**                                                           | **44**               | **845.1** | **1,912.48** |
 
-Session by session, in local time. The rows down to 19:01 are 2 December 2026 and the rows from 03:13 are 3 December. The last three rows, from 21:22, are 4 December.
+Session by session, in local time. The rows down to 19:01 are 2 December 2026 and the rows from 03:13 are 3 December. The last four rows, from 21:22, are 4 December.
 
 | Session            | Way of working                                   | What was done                                                                                                                                                 | Minutes      | Credits      | Reads        | Edits        | Commands     | Sub-agents   | Property-test runs |
 | ------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ------------ | ------------ | ------------ | ------------ | ------------ | ------------------ |
@@ -816,7 +817,8 @@ Session by session, in local time. The rows down to 19:01 are 2 December 2026 an
 | 21:22              | Vibe, no spec                                    | Observatory in two languages: applied a patch, wrote the change for the published site with its test, and the criteria of two specs                           | 5.5          | 13.26        | 0            | 5            | 58           | 0            | 0                  |
 | 21:46              | Vibe, no spec                                    | Night observatory on the published site: applied a patch, wrote the map that opens on its areas and the footer with their tests, corrected and added criteria | 6.1          | 8.46         | 0            | 9            | 42           | 0            | 0                  |
 | 22:37              | Vibe, no spec                                    | Menu: removed the entry of the territorial monitor, with its tests, and corrected one criterion                                                               | 2.5          | 1.62         | 0            | 0            | 16           | 0            | 0                  |
-| **Total measured** |                                                  |                                                                                                                                                               | **843.0**    | **1910.29**  |              |              |              |              |                    |
+| 22:51              | Vibe, no spec                                    | Territorial monitor with the mesh and the night observatory, and the countries on the world view: patch applied and checked, and the criteria written         | 2.1          | 2.19         | 0            | 1            | 16           | 0            | 0                  |
+| **Total measured** |                                                  |                                                                                                                                                               | **845.1**    | **1912.48**  |              |              |              |              |                    |
 
 ## Work done outside Kiro
 
@@ -830,5 +832,7 @@ Session by session, in local time. The rows down to 19:01 are 2 December 2026 an
 - The change of 4 December (commit `a96bc2b`): the two languages, the page of each country, the devices on a map, the replays as pages of their own and the night pictures. It was written and tried on a copy outside Kiro, with other AI coding assistants, and rehearsed on a clone of the repository. In the session of 21:22 of the table above (5.5 minutes, 13.26 credits) Kiro applied the patch, wrote the change that sends a visitor of the published site from the pages of the local monitor to the page of the country, with its test, removed two scripts that ran code this repository does not hold, ran the five checks, reviewed the diff against the steering and wrote 23 criteria in two specs (`observatory-map` and `live-reading`). It also found that `docs/SATELLITE.md` gave three hours where the code waits one; the document was corrected.
 - The night observatory of the published site (commit `e6e540a`, 4 December): the page that sets the latest night picture of a country beside a static reference, and the thirty reference pictures with their index. It was written and tried on a copy outside Kiro, with other AI coding assistants, and rehearsed on a clone; the reference pictures were derived from NASA GIBS imagery with a script outside the repository. A Kiro session applied it, wrote the map of a country that opens on its aggregate areas when there is no local monitor and the name in the footer, with their tests, ran the five checks, replaced a short credit line with the one `docs/SOURCES.md` requires, and corrected two criteria and added six in the `observatory-map` spec. It reported one gap it left open: the page shows the source and the dates of each picture and no certainty label.
 - The snapshot of device positions (commit `12994a3`, 4 December): sixty data files under `apps/web/public/territory/` and `apps/web/public/monitor/`, exported from the local monitor with a script outside the repository, so that the map of each country shows its devices on the published site. They hold positions, families and observation times, and no live state. No code changed.
+- The territorial monitor page and the world view of the devices (commit `33ce997`, 4 December) were written and tried outside Kiro; the Kiro session of 22:51 applied the patch and ran the checks.
+- The palette of the night pictures (commit `1f6ba9b`, 4 December): one component and two style rules, written outside Kiro in the last minutes before the deadline and checked with the web suite.
 - The schedule of the live-reading workflow, moved to minutes 7, 22, 37 and 52 of the hour (commit `cb82b8e`).
 - The job `next` of the live-reading workflow and the two cases of `scripts/live/workflow.test.ts` that pin it. The scheduler of GitHub started none of the scheduled runs of this repository on 3 December, so each run now starts the next one itself.
