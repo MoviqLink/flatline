@@ -4,19 +4,26 @@ Flatline is an open observatory that detects disruptions by combining public sig
 
 Built with Kiro for Kiroween 2026, category Frankenstein.
 
+## Why
+
+When the power fails over a wide area, people ask how far it goes and since when, and most of them have to wait for a news channel to tell them. Governments now ask households to be ready for that day: in 2025 the European Commission encouraged households to keep essential supplies for at least 72 hours. Flatline is an instrument that anyone can open. It measures all the time and shows what the devices themselves report, with the source and the time of every figure.
+
+It is stitched together from parts that were never meant to meet: internet measurement probes, citizen air sensors, amateur radio receivers, airport weather stations, environmental sensor boxes, routing tables, the demand curves of grid operators and a night-light sensor on a weather satellite. Each was built for another purpose. What they share is a physical dependency: a device needs mains power and a local connection to keep reporting, so the moment it stops reporting is an indirect measurement of both. Read together, more than 35,000 of them form one mesh that resolves a disruption by country and by area, from a local cut to the failure of a whole grid.
+
 **Hosted observatory:** [Flatline](https://flatline-observatory.nycrec-7k2.workers.dev). For low bandwidth, open [the text dashboard](https://flatline-observatory.nycrec-7k2.workers.dev/lite/) or read [the JSON state](https://flatline-observatory.nycrec-7k2.workers.dev/api/v1/state.json).
 
 ## Explore the observatory
 
-| View                               | What you can see                                                                                                                                                                                                                                                                       |
-| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Incidents · /incidencias           | A world map and directory of the 30 monitored territories. The reading time is visible, and the map turns grey when the last snapshot expires.                                                                                                                                         |
-| Power grid · /grid                 | Country dashboards with up to 48 hours of demand and generation where the operator publishes them. Each figure retains its time and source. Generation mix, installed power and cross-border flows appear where available.                                                             |
-| Connected devices · /devices       | A world device atlas and country views for probes, stations and other public sources. Open device groups and individual cards to inspect their readings.                                                                                                                               |
-| Territorial monitor · /monitor     | In the local service, the country selector is shared between the interactive connectivity map and the night observatory. Zoom in to inspect groups and device cards over the heat layer. Compare the latest usable VIIRS image with a dated reference or another territory.            |
-| Blackout history · /history        | 13 recorded events across 17 countries and a labelled simulation. The standalone replay consoles show the timeline, connectivity and available electricity data.                                                                                                                       |
-| Accuracy · /scoreboard             | 10 of 13 historical events confirmed, with a median confirmation time of 1 min 30 s. Each confirmed case shows its timing, first confirmation in UTC and supporting signal families. Four cards explain Kalman filtering, CUSUM, the hidden Markov model and the Wald sequential test. |
-| Radio and agents · /radio, /agents | A one-line text response for low-bandwidth links and read-only access through HTTP JSON, MCP and A2A.                                                                                                                                                                                  |
+| View                               | What you can see                                                                                                                                                                                                                                                                                           |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Incidents · /incidencias           | A world map and directory of the 30 monitored territories. The reading time is visible, and the map turns grey when the last snapshot expires.                                                                                                                                                             |
+| Power grid · /grid                 | Country dashboards with up to 48 hours of demand and generation where the operator publishes them. Each figure retains its time and source. Generation mix, installed power and cross-border flows appear where available.                                                                                 |
+| Connected devices · /devices       | A world device atlas and country views for probes, stations and other public sources. Open device groups and individual cards to inspect their readings.                                                                                                                                                   |
+| Night observatory · /satelite      | For each of the 30 countries, the latest usable night picture of the live reading (VIIRS on NOAA-20, from NASA GIBS) beside a static reference, the median of three earlier nights, each with its dates. When the reading has no picture of a country yet, the page says so and shows the reference alone. |
+| Territorial monitor · /monitor     | A separate local service that is not part of this repository: an interactive connectivity map with device cards over a heat layer. On the hosted site this address opens the page of the country.                                                                                                          |
+| Blackout history · /history        | 13 recorded events across 17 countries and a labelled simulation. The standalone replay consoles show the timeline, connectivity and available electricity data.                                                                                                                                           |
+| Accuracy · /scoreboard             | 10 of 13 historical events confirmed, with a median confirmation time of 1 min 30 s. Each confirmed case shows its timing, first confirmation in UTC and supporting signal families. Four cards explain Kalman filtering, CUSUM, the hidden Markov model and the Wald sequential test.                     |
+| Radio and agents · /radio, /agents | A one-line text response for low-bandwidth links and read-only access through HTTP JSON, MCP and A2A.                                                                                                                                                                                                      |
 
 The web is available in English and Spanish. The footer links to Credits, Contact and Privacy. The [UPS guide](apps/web/public/guides/ups.html) explains how to record transfers to battery power locally with Network UPS Tools.
 
@@ -33,7 +40,7 @@ npm test
 npm -w @flatline/web run build
 ```
 
-For frontend development, run `npm -w @flatline/web run dev`. For the full local preview, a working copy with the separate territorial monitor can serve the build and saved data at `http://127.0.0.1:5367/`. Run `npm run monitor -- --offline` to browse saved readings or `npm run monitor -- --live` to collect new ones. `/monitor/v1/status.json` reports the local collection mode and current jobs.
+For frontend development, run `npm -w @flatline/web run dev`. The territorial monitor is a separate local service that answers under `/monitor/v1/`; it is not part of this repository. Without it, as on the hosted site, the map of a country on the devices page opens on the aggregate areas of the live reading, and the monitor's addresses open the page of the country.
 
 The hosted Worker serves the static build and reads the public snapshot files from `LIVE_ORIGIN`. The [live-reading workflow](.github/workflows/live-reading.yml) targets a 15-minute cadence and publishes snapshots to the `live` branch. The local territorial service and its private state are separate from that deployment.
 
@@ -81,7 +88,8 @@ Not detected: Puerto Rico and Bangladesh. Cuba reached watch only. Full tables, 
 - Flatline never estimates when power will return and never predicts a blackout.
 - Recordings stop three hours after each onset, so recorded replays do not show a recovery. Only the labelled simulation does.
 - The field gateway was verified over loopback HTTP with simulated connectivity failures and synthetic UPS statuses. On-air radio tests, a Starlink interruption on site and physical UPS transfers remain unverified.
-- The live reading weighs internet probes, routing and connectivity signals and grid demand. Air sensors and radio receivers are counted in it (how many report now, of those seen lately; receivers worldwide only) and the detector does not weigh them there: they were recorded for one past event and no control week, so their false-alarm rate was not measured.
+- The live reading weighs internet probes, routing and connectivity signals and grid demand. Air sensors and radio receivers are counted in it (how many report now, of those seen lately; receivers worldwide only) and the detector does not weigh them there: they were recorded for one past event and no control week, so their false-alarm rate was not measured. Airport weather stations and openSenseMap boxes are counted and shown in the same way, outside the detector.
+- The night observatory shows two pictures for a person to compare. It does not measure the change. Clouds and moonlight change the brightness, so the pictures alone cannot confirm a loss of electricity.
 
 ## What's next
 
@@ -92,7 +100,7 @@ Not detected: Puerto Rico and Bangladesh. Cuba reached watch only. Full tables, 
 
 ## Sources and licence
 
-Data comes from RIPE Atlas, IODA, RIPEstat, Sensor.Community, WSPR (wspr.live), energy-charts and Red Eléctrica de España, each under its own terms, with its credit line shown in the app. IODA and RIPEstat data is read from the source and never committed. Terms, endpoints and credit lines: [`docs/SOURCES.md`](docs/SOURCES.md).
+Data comes from RIPE Atlas, IODA, RIPEstat, Sensor.Community, WSPR (wspr.live), the NOAA/NWS Aviation Weather Center, openSenseMap, energy-charts, Red Eléctrica de España, RTE, Elexon and NASA GIBS (VIIRS on NOAA-20), each under its own terms, with its credit line shown in the app. IODA and RIPEstat data is read from the source and never committed. Terms, endpoints and credit lines: [`docs/SOURCES.md`](docs/SOURCES.md).
 
 Code: MIT (`LICENSE`). Third-party data keeps the terms of its source. Some sources allow non-commercial use only.
 
