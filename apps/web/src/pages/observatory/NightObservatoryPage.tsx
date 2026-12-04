@@ -13,7 +13,7 @@ import { CountryPicker } from "../devices/CountryPicker.js";
 import { nightImageUrl } from "../overview/satellite.js";
 import { useNightIndex } from "../overview/useNightIndex.js";
 import { loadNightReferences, referenceImageUrl } from "./references.js";
-import "./night-observatory.css";
+import { NightImage } from "./NightImage.js";
 
 const monitored: readonly string[] = JSON.parse(monitoredJson);
 
@@ -56,7 +56,7 @@ function NightFigure({
           ))}
         </ul>
       </figcaption>
-      <img src={src} alt={alt} onError={onError} />
+      <NightImage src={src} alt={alt} onError={onError} />
     </figure>
   );
 }
