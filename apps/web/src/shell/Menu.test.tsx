@@ -24,7 +24,6 @@ describe("menu", () => {
       "/incidencias",
       "/grid",
       "/devices",
-      "/monitor",
       "/satelite",
       "/history",
       "/scoreboard",
@@ -34,7 +33,7 @@ describe("menu", () => {
     ]);
     expect(
       [...nav.querySelectorAll("ul")].map((group) => group.querySelectorAll("a").length),
-    ).toEqual([4, 4, 3]);
+    ).toEqual([4, 3, 3]);
     expect(document.activeElement).toBe(links[0]);
     const user = userEvent.setup();
     links[links.length - 1]?.focus();

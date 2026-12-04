@@ -89,7 +89,7 @@ Binding sources: the steering files `design`, `data-truth`, `science`, `privacy`
 3. WHEN the user opens the browser back or forward control, THE Router SHALL show the view of the matching history entry.
 4. IF the path matches no route, THEN THE Router SHALL show a page that states "Page not found" and links to `/` and `/replay`.
 5. IF the path is `/replay/<event>` and the Catalog_Index has no entry with that id, THEN THE Router SHALL show a page that states "No replay with this id" and links to `/replay`.
-6. THE Observatory_App SHALL show on every page a navigation with a menu that links to Home, Incidents, Power grid, Devices, Territorial monitor, Night observatory, Past blackouts, Accuracy, Radio, API and agents and Text version, in three groups, each reachable by keyboard.
+6. THE Observatory_App SHALL show on every page a navigation with a menu that links to Home, Incidents, Power grid, Devices, Night observatory, Past blackouts, Accuracy, Radio, API and agents and Text version, in three groups, each reachable by keyboard.
 7. THE Observatory_App SHALL hold application state in React state and context and SHALL use no state library, no CSS framework and no framework beyond React.
 8. WHEN `npm run build` completes, THE build SHALL write a file `404.html` whose content equals `index.html`, so that a static host opens `/replay/<event>` directly.
 9. THE Router SHALL also serve `/incidencias`, `/grid`, `/grid/<zone>`, `/devices`, `/history`, `/history/<event>`, `/monitor`, `/mapa/<zone>`, `/satelite`, `/radio`, `/agents`, `/contacto` and `/privacidad`, with `<zone>` two letters, and SHALL lead the old addresses `/replay` and `/replay/<event>` to `/history` and `/history/<event>`.
